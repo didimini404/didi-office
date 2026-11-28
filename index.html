@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F5EFE4">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -86,15 +86,21 @@
     color:var(--muted);
     font-weight:600;
   }
-  .hero__greet{
-    margin-top:11px;
-    padding-top:11px;
-    border-top:1px dashed #EFE6D8;
+  .hero__stack{width:100%; min-width:0}
+  .greet{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:10px 0 0;
+    padding:12px 15px;
     font-size:13px;
     color:var(--ink-soft);
+    background:#FFFDF8;
+    border:1px solid #F4ECDF;
+    border-radius:16px;
+    box-shadow:var(--shadow);
   }
-  .hero__greet b{font-weight:700; color:var(--ink)}
-  .hero__stack{width:100%}
+  .greet b{font-weight:750; color:var(--ink)}
 
   /* ── section ── */
   section{margin-top:26px}
@@ -325,9 +331,7 @@
       <p class="hero__sub">다미 님 전용 작업실</p>
     </div>
   </header>
-  <p class="hero__greet" id="greet" style="background:#FFFDF8;border:1px solid #F4ECDF;border-radius:16px;box-shadow:var(--shadow);padding:12px 15px;margin:10px 0 0">
-    <b>다미 님</b>, 오늘도 제가 챙길게요.
-  </p>
+  <p class="greet" id="greet"><b>다미 님</b>, 오늘도 제가 챙길게요.</p>
 
   <section aria-labelledby="s1">
     <div class="sec__head">
