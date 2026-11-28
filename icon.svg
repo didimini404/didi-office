@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="디디 비서실 아이콘">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE071"/>
+      <stop offset="1" stop-color="#FFCE3D"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="118" fill="url(#bg)"/>
+  <path d="M346 166 H166 V346 H346" fill="none" stroke="#2B2723" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
