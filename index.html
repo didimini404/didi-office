@@ -88,9 +88,7 @@
   }
   .hero__stack{width:100%; min-width:0}
   .greet{
-    display:flex;
-    align-items:center;
-    gap:8px;
+    display:block;
     margin:10px 0 0;
     padding:12px 15px;
     font-size:13px;
@@ -219,7 +217,7 @@
   }
   .tile__go span:last-child{font-size:13px; color:#C0B49F}
   .tile--wide .tile__name{flex:1 1 auto}
-  .tile--wide .tile__go{display:none}
+  .tile--wide .tile__go{display:flex; flex:0 0 auto; font-size:14px; color:#C0B49F}
 
   /* ── checklist ── */
   .check{
@@ -255,6 +253,7 @@
   .check[aria-pressed="true"] .check__box svg{opacity:1; transform:scale(1)}
   .check__body{flex:1 1 auto; min-width:0}
   .check__label{
+    display:block;
     font-size:14px;
     font-weight:700;
     letter-spacing:-0.02em;
@@ -286,7 +285,7 @@
     flex:1 1 auto;
     height:6px;
     border-radius:999px;
-    background:#E9E1D3;
+    background:#E4DACB;
     overflow:hidden;
   }
   .progress__bar i{
@@ -314,7 +313,7 @@
     line-height:1.7;
   }
   footer b{color:#8C8275; font-weight:750}
-  .dot{color:#D8CDBA; margin:0 5px}
+  .dot{color:#C9BCA4; margin:0 5px}
 
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important; animation:none !important}
@@ -488,9 +487,9 @@
     var due = new Date(+p[0], +p[1] - 1, +p[2]);
     var diff = Math.round((due - today) / 86400000);
     var base = el.textContent.trim();
-    if (diff > 0) el.textContent = base + " · D-" + diff;
-    else if (diff === 0) el.textContent = base + " · 오늘";
-    else el.textContent = base + " · D+" + Math.abs(diff);
+    if (diff > 0) el.textContent = "D-" + diff + " · " + base;
+    else if (diff === 0) el.textContent = "오늘 · " + base;
+    else el.textContent = "D+" + Math.abs(diff) + " · " + base;
   });
 
   /* ── 체크리스트 ── */
