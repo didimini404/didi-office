@@ -25,7 +25,12 @@
     --muted:#93897D;
     --line:#EDE4D6;
     --line2:#F5EFE2;
-    --shadow:0 1px 2px rgba(93,73,43,.05), 0 8px 22px rgba(93,73,43,.06);
+    --shadow:none;
+    --blue:#3182f6;
+    --blue-ink:#1B64DA;
+    --blue-soft:#E8F1FE;
+    --field:#F2F4F6;
+    --field-line:#E5E8EB;
     --r-lg:22px;
     --r-md:18px;
     --r-sm:13px;
@@ -68,10 +73,10 @@
   /* ── header ── */
   .hero{
     padding:15px 16px 14px;
-    background:linear-gradient(180deg,#FFFDF8 0%, #FFFFFF 100%);
-    border:1px solid #F4ECDF;
+    background:var(--paper);
+    border:1px solid var(--line);
     border-radius:var(--r-lg);
-    box-shadow:var(--shadow);
+    box-shadow:none;
   }
   .hero__row{display:flex; align-items:center; gap:12px}
   .hero__mark{
@@ -111,16 +116,18 @@
     flex:1 1 0; appearance:none; cursor:pointer;
     display:flex; align-items:center; justify-content:center; gap:5px;
     padding:10px 4px; border-radius:13px;
-    border:1px solid transparent; background:transparent;
+    border:1px solid var(--field-line); background:var(--field);
     color:var(--muted); font-size:12.5px; font-weight:750; letter-spacing:-.02em;
     transition:background .15s ease, color .15s ease, border-color .15s ease;
   }
   .tab .ti{font-size:15px; line-height:1}
   .tab[aria-selected="true"]{
-    background:var(--paper); color:var(--ink); border-color:var(--line);
-    box-shadow:var(--shadow);
+    background:var(--paper); color:var(--acc-ink); border-color:#D8DFE8;
+    font-weight:800;
   }
+  .tab[aria-selected="true"] .ti{filter:saturate(1.2)}
   .tab:active{transform:scale(.985)}
+  button:focus-visible, a:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
 
   main{padding-top:16px}
   .panel[hidden]{display:none}
@@ -131,8 +138,8 @@
   .sec__title{font-size:14px; font-weight:800; letter-spacing:-.02em; color:#3E3831}
   .sec__meta{font-size:11.5px; color:var(--muted); font-weight:600; text-align:right}
   .card{
-    background:var(--paper); border:1px solid #F4EDE1; border-radius:var(--r-md);
-    box-shadow:var(--shadow);
+    background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md);
+    box-shadow:none;
   }
   .hint{font-size:11.5px; color:var(--muted); font-weight:600; line-height:1.5}
   .sub{font-size:12px; color:var(--muted); font-weight:600}
@@ -158,43 +165,54 @@
   .chips::-webkit-scrollbar{display:none}
   .chip{
     flex:0 0 auto; appearance:none; cursor:pointer;
-    padding:7px 12px; border-radius:999px; border:1px solid var(--line);
-    background:var(--paper); color:var(--ink2);
+    padding:7px 12px; border-radius:999px; border:1px solid var(--field-line);
+    background:var(--field); color:var(--ink2);
     font-size:12.5px; font-weight:700; white-space:nowrap;
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
   }
   .chip .c{opacity:.55; font-weight:700; margin-left:4px; font-variant-numeric:tabular-nums}
-  .chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:#FFF9EF}
+  .chip[aria-pressed="true"]{background:var(--acc); border-color:var(--acc); color:#FFF9EF}
   .chip[aria-pressed="true"] .c{opacity:.75}
   .chip--acc[aria-pressed="true"]{background:var(--acc); border-color:var(--acc); color:#fff}
 
   /* ── inputs ── */
   input[type="text"], input[type="search"], input[type="date"], select, textarea{
     font:inherit; font-size:14px; color:var(--ink);
-    background:var(--card2); border:1.4px solid #E6DCCB; border-radius:12px;
+    background:var(--field); border:1px solid var(--field-line); border-radius:12px;
     padding:10px 12px; outline:none; min-width:0;
   }
-  input:focus, select:focus, textarea:focus{border-color:var(--acc); background:var(--paper)}
+  input:hover:not(:focus), select:hover:not(:focus), textarea:hover:not(:focus){border-color:#D8DDE3}
+  input:focus, select:focus, textarea:focus{
+    border-color:var(--blue); background:var(--paper);
+    outline:2px solid var(--blue); outline-offset:-2px;
+  }
   textarea{resize:vertical; line-height:1.55}
   .btn{
-    appearance:none; border:0; cursor:pointer; border-radius:13px;
-    background:var(--acc); color:#fff; font-size:14px; font-weight:800;
+    appearance:none; border:1px solid var(--blue); cursor:pointer; border-radius:13px;
+    background:var(--blue); color:#fff; font-size:14px; font-weight:800;
     padding:12px 16px; min-height:46px; letter-spacing:-.01em;
+    transition:background .15s ease, border-color .15s ease;
   }
-  .btn:disabled{opacity:.5}
+  .btn:hover{background:#2A74E4; border-color:#2A74E4}
+  .btn:disabled{opacity:.45; cursor:default}
   .btn:active{transform:translateY(1px)}
-  .btn--ghost{background:transparent; color:var(--acc-ink); border:1.4px solid var(--acc); min-height:40px; padding:8px 13px; font-size:12.5px}
+  .btn--ghost{background:var(--blue-soft); color:var(--blue-ink); border:1px solid #CFE3FB; min-height:40px; padding:8px 13px; font-size:12.5px}
+  .btn--ghost:hover{background:#DBEAFC; border-color:#BBD8F8}
   .mini{
-    appearance:none; border:0; cursor:pointer; border-radius:999px;
-    background:#F5F1E9; color:#7A7166; font-size:11.5px; font-weight:750; padding:6px 11px;
+    appearance:none; border:1px solid var(--field-line); cursor:pointer; border-radius:999px;
+    background:var(--field); color:var(--ink2); font-size:11.5px; font-weight:750; padding:6px 11px;
   }
+  .mini:hover{background:#E9ECEF}
+  .mini:active{background:#DDE1E5}
 
   /* ── 디어리빙: summary ── */
   .storebar{display:flex; flex-wrap:wrap; gap:9px; align-items:center; justify-content:space-between; padding:13px 14px 11px; border-bottom:1px dashed var(--line)}
   .store-link{
     display:inline-flex; align-items:center; gap:7px; text-decoration:none;
-    background:var(--acc-soft); color:var(--acc-ink); border-radius:999px;
+    background:var(--blue); color:#fff; border:1px solid var(--blue); border-radius:999px;
     padding:8px 13px; font-size:13px; font-weight:800;
   }
+  .store-link:hover{background:#2A74E4}
   .store-count{font-size:11.5px; color:var(--muted); font-weight:650}
   .orderline{padding:11px 14px 4px}
   .orderline .lb{font-size:11px; font-weight:750; color:var(--muted); letter-spacing:.04em}
@@ -209,7 +227,7 @@
   .order .arrow{color:var(--muted); font-size:10.5px}
   .kpis{display:grid; grid-template-columns:1fr 1fr; gap:7px; padding:11px 14px 14px}
   @media (min-width:640px){ .kpis{grid-template-columns:repeat(4,1fr)} }
-  .kpi{background:var(--card2); border:1px solid var(--line2); border-radius:12px; padding:9px 10px}
+  .kpi{background:var(--field); border:1px solid var(--field-line); border-radius:12px; padding:9px 10px}
   .kpi .k{font-size:10.5px; color:var(--muted); font-weight:650}
   .kpi .v{font-size:16.5px; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums; margin-top:1px}
   .kpi .s{font-size:10.5px; color:var(--muted); line-height:1.35; margin-top:1px}
@@ -235,12 +253,14 @@
   .chgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:5px}
   .ch{
     appearance:none; cursor:pointer; display:flex; align-items:center; gap:5px;
-    padding:6px; border-radius:9px; border:1px solid var(--line);
-    background:var(--card2); color:var(--muted); font-size:11px; font-weight:750;
+    padding:6px; border-radius:9px; border:1px solid var(--field-line);
+    background:var(--field); color:var(--muted); font-size:11px; font-weight:750;
     min-height:33px; min-width:0;
+    transition:background .12s ease, border-color .12s ease, color .12s ease;
   }
+  .ch:hover{background:#E9ECEF; border-color:#D8DDE3}
   .ch .box{
-    flex:none; width:14px; height:14px; border-radius:4px; border:1.5px solid #DCD2C2;
+    flex:none; width:14px; height:14px; border-radius:4px; border:1.5px solid #C9CFD6;
     display:flex; align-items:center; justify-content:center; background:var(--paper);
   }
   .ch[aria-checked="true"]{color:var(--ok); border-color:var(--ok); background:var(--ok-soft)}
@@ -250,9 +270,10 @@
   .chprog{font-size:10.5px; color:var(--muted); font-weight:750; margin-top:7px}
   .links{display:flex; flex-wrap:wrap; gap:5px; margin-top:7px}
   .links a{
-    font-size:11px; font-weight:750; text-decoration:none; color:var(--acc-ink);
-    background:var(--acc-soft); border-radius:7px; padding:3px 7px;
+    font-size:11px; font-weight:750; text-decoration:none; color:var(--blue-ink);
+    background:var(--blue-soft); border:1px solid #CFE3FB; border-radius:7px; padding:3px 7px;
   }
+  .links a:hover{background:#DBEAFC}
   .item .note{margin-top:8px; border-top:1px dashed var(--line2); padding-top:7px}
 
   /* ── 디어리빙: metrics ── */
@@ -278,7 +299,7 @@
   .fill{height:100%; border-radius:999px; min-width:2px}
   .scale{display:flex; justify-content:space-between; font-size:10px; color:var(--muted); margin-top:4px}
 
-  .tblwrap{overflow-x:auto; border-radius:var(--r-md)}
+  .tblwrap{overflow-x:auto; border-radius:var(--r-md); background:var(--paper)}
   table{width:100%; border-collapse:collapse; font-size:12px}
   th{text-align:right; font-size:10.5px; color:var(--muted); font-weight:750; padding:9px 10px; border-bottom:1px solid var(--line); white-space:nowrap}
   td{text-align:right; padding:9px 10px; border-bottom:1px solid var(--line2); font-variant-numeric:tabular-nums; white-space:nowrap}
@@ -294,12 +315,14 @@
   .cl{
     display:flex; gap:10px; align-items:flex-start; padding:11px 13px; cursor:pointer;
     border-top:1px solid var(--line2); text-align:left; width:100%; background:none; border-left:0; border-right:0; border-bottom:0;
-    appearance:none;
+    appearance:none; transition:background .12s ease;
   }
+  .cl:hover{background:#F7F8FA}
+  .cl:active{background:#EEF1F4}
   .cl:first-of-type{border-top:0}
   .cl .box{
-    flex:none; width:21px; height:21px; border-radius:7px; border:1.7px solid #DCD2C2;
-    background:var(--card2); display:flex; align-items:center; justify-content:center; margin-top:1px;
+    flex:none; width:21px; height:21px; border-radius:7px; border:1.7px solid #C9CFD6;
+    background:var(--field); display:flex; align-items:center; justify-content:center; margin-top:1px;
   }
   .cl[aria-checked="true"] .box{background:var(--ok); border-color:var(--ok)}
   .cl[aria-checked="true"] .box::after{content:""; width:10px; height:5px; border-left:2.2px solid #fff; border-bottom:2.2px solid #fff; transform:rotate(-45deg) translate(0,-1px)}
@@ -320,7 +343,7 @@
   .bar{height:9px; border-radius:999px; background:var(--line2); overflow:hidden}
   .bar > i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--acc),#6FC7A2); transition:width .45s ease}
   .stats3{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:13px}
-  .stat{background:var(--card2); border:1px solid var(--line2); border-radius:12px; padding:9px 10px; min-width:0}
+  .stat{background:var(--field); border:1px solid var(--field-line); border-radius:12px; padding:9px 10px; min-width:0}
   .stat dt{font-size:10.5px; color:var(--muted); font-weight:650}
   .stat dd{margin:2px 0 0; font-size:16.5px; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
   .stat dd small{font-size:10.5px; font-weight:650; color:var(--muted); margin-left:1px}
@@ -336,10 +359,12 @@
   .daterow{display:flex; align-items:center; gap:6px; margin-bottom:13px}
   .daterow input[type="date"]{flex:1 1 auto; font-variant-numeric:tabular-nums}
   .icon-btn{
-    flex:none; width:36px; height:40px; border-radius:12px; border:1px solid var(--line);
-    background:var(--card2); font-size:18px; line-height:1; cursor:pointer;
+    flex:none; width:36px; height:40px; border-radius:12px; border:1px solid var(--field-line);
+    background:var(--field); font-size:18px; line-height:1; cursor:pointer;
     display:grid; place-items:center;
   }
+  .icon-btn:hover{background:#E9ECEF}
+  .icon-btn:active{background:#DDE1E5}
   .field{display:block; margin-bottom:13px}
   .field:last-of-type{margin-bottom:0}
   .lbl{display:block; font-size:11.5px; font-weight:750; color:var(--muted); margin-bottom:5px}
@@ -349,10 +374,11 @@
   .wrow .unit{position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:11.5px; color:var(--muted); font-weight:650}
   .water{display:flex; align-items:center; gap:11px; background:var(--card2); border:1.4px solid #E6DCCB; border-radius:12px; padding:8px 10px}
   .round{
-    flex:none; width:33px; height:33px; border-radius:50%; border:1px solid var(--line);
-    background:var(--paper); font-size:17px; line-height:1; cursor:pointer; display:grid; place-items:center;
+    flex:none; width:33px; height:33px; border-radius:50%; border:1px solid var(--field-line);
+    background:var(--field); font-size:17px; line-height:1; cursor:pointer; display:grid; place-items:center;
   }
-  .round:active{background:var(--acc-soft)}
+  .round:hover{background:#E9ECEF}
+  .round:active{background:var(--blue-soft); border-color:#CFE3FB}
   .wmid{flex:1 1 auto; min-width:0; text-align:center}
   .wcount{font-size:14.5px; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
   .dots{display:flex; justify-content:center; gap:3px; margin-top:4px; flex-wrap:wrap}
@@ -378,7 +404,7 @@
   /* ── 카드: stats / banner ── */
   .stats4{display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-bottom:11px}
   @media (min-width:560px){ .stats4{grid-template-columns:repeat(4,1fr)} }
-  .kstat{background:var(--paper); border:1px solid #F4EDE1; border-radius:14px; padding:10px 11px; box-shadow:var(--shadow)}
+  .kstat{background:var(--field); border:1px solid var(--field-line); border-radius:14px; padding:10px 11px; box-shadow:none}
   .kstat .k{font-size:10.5px; color:var(--muted); font-weight:650}
   .kstat .v{font-size:16.5px; font-weight:800; letter-spacing:-.03em; margin-top:2px; font-variant-numeric:tabular-nums}
   .kstat .v small{font-size:11px; font-weight:650; color:var(--muted); margin-left:1px}
@@ -397,8 +423,8 @@
 
   /* ── 카드: NH hero ── */
   .heroCard{
-    background:linear-gradient(180deg,var(--paper) 0%, var(--card2) 100%);
-    border:1px solid #F4EDE1; border-radius:var(--r-lg); box-shadow:var(--shadow);
+    background:var(--paper);
+    border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:none;
     padding:14px 15px; position:relative; overflow:hidden; margin-bottom:10px;
   }
   .heroCard::before{content:""; position:absolute; inset:0 auto 0 0; width:4px; background:linear-gradient(180deg,#D6316B,#C99A3A)}
@@ -409,7 +435,7 @@
   .heroCard .sub b{color:var(--ink)}
   .stages{display:grid; gap:9px; margin-top:12px}
   @media (min-width:760px){ .stages{grid-template-columns:repeat(2,minmax(0,1fr))} }
-  .stage{background:var(--paper); border:1px solid var(--line2); border-radius:13px; padding:10px 11px; min-width:0}
+  .stage{background:var(--field); border:1px solid var(--field-line); border-radius:13px; padding:10px 11px; min-width:0}
   .stage-head{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:11.5px; font-weight:700; color:var(--ink2)}
   .stage-head b{font-size:12.5px; color:var(--ink); font-variant-numeric:tabular-nums}
   .stage .bar{margin:7px 0 5px; height:8px}
@@ -420,7 +446,8 @@
   .amounts{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px}
   .amounts.one{grid-template-columns:1fr}
   .amounts label{font-size:10.5px; color:var(--muted); font-weight:650; display:block}
-  .amounts .box{display:flex; align-items:center; gap:3px; margin-top:3px; background:var(--card2); border:1px solid var(--line); border-radius:9px; padding:5px 7px}
+  .amounts .box{display:flex; align-items:center; gap:3px; margin-top:3px; background:var(--field); border:1px solid var(--field-line); border-radius:9px; padding:5px 7px}
+  .amounts .box:focus-within{border-color:var(--blue); background:var(--paper); outline:2px solid var(--blue); outline-offset:-2px}
   .amounts input{flex:1 1 auto; min-width:0; border:0; background:transparent; color:var(--ink); font:inherit; font-weight:750; font-size:14px; text-align:right; padding:0; outline:none}
   .amounts .unit{font-size:10.5px; color:var(--muted); font-weight:650}
   .hero-tasks{margin-top:11px; border-top:1px dashed var(--line); padding-top:9px}
@@ -435,7 +462,7 @@
 
   .fcards{display:grid; grid-template-columns:1fr; gap:9px}
   @media (min-width:620px){ .fcards{grid-template-columns:1fr 1fr} }
-  .fcard{background:var(--paper); border:1px solid #F4EDE1; border-radius:var(--r-md); padding:12px 13px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:6px}
+  .fcard{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md); padding:12px 13px; box-shadow:none; display:flex; flex-direction:column; gap:6px}
   .fcard .head{display:flex; justify-content:space-between; align-items:flex-start; gap:8px}
   .fcard h3{font-size:13.5px; letter-spacing:-.02em}
   .iss{font-size:10.5px; font-weight:800; color:var(--acc-ink); letter-spacing:.03em}
@@ -443,15 +470,16 @@
 
   ul.tasks{list-style:none; padding:0; display:grid; gap:3px}
   .task{display:flex; gap:8px; align-items:flex-start; cursor:pointer; padding:4px 2px; border-radius:8px; font-size:12.5px; color:var(--ink2); line-height:1.45}
+  .task:hover{background:#F7F8FA}
   .task input{
     appearance:none; -webkit-appearance:none; flex:0 0 auto; width:19px; height:19px; margin:1px 0 0;
-    border:1.7px solid #DCD2C2; border-radius:6px; background:var(--paper); position:relative; cursor:pointer;
+    border:1.7px solid #C9CFD6; border-radius:6px; background:var(--field); position:relative; cursor:pointer;
   }
   .task input:checked{background:var(--acc); border-color:var(--acc)}
   .task input:checked::after{content:""; position:absolute; left:5.5px; top:2px; width:5px; height:10px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(42deg)}
   .task.done span{color:var(--muted); text-decoration:line-through}
 
-  .tl{background:var(--paper); border:1px solid #F4EDE1; border-radius:var(--r-md); padding:12px 13px; box-shadow:var(--shadow)}
+  .tl{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md); padding:12px 13px; box-shadow:none}
   .tl h3{font-size:13px; margin-bottom:7px}
   .tl ul{list-style:none; padding:0; display:grid; gap:6px}
   .tl li{display:flex; gap:8px; align-items:flex-start; font-size:12px}
@@ -465,7 +493,7 @@
   .sel{font-size:12.5px; font-weight:650; padding:8px 9px}
   .itemGrid{display:grid; grid-template-columns:1fr; gap:9px}
   @media (min-width:720px){ .itemGrid{grid-template-columns:1fr 1fr; align-items:start} }
-  .ev{background:var(--paper); border:1px solid #F4EDE1; border-radius:var(--r-md); padding:12px 13px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:6px}
+  .ev{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md); padding:12px 13px; box-shadow:none; display:flex; flex-direction:column; gap:6px}
   .ev.doneEv{opacity:.85}
   .ev .head{display:flex; justify-content:space-between; align-items:flex-start; gap:8px}
   .ev .who{display:flex; align-items:center; gap:5px; flex-wrap:wrap}
@@ -475,11 +503,11 @@
   .ev .meta{font-size:11px; color:var(--muted); display:flex; flex-wrap:wrap; gap:3px 9px}
   .ev .meta .nx{color:var(--ink2); font-weight:750}
   .memoIn{display:flex; margin-top:1px}
-  .memoIn input{width:100%; font-size:13px; padding:7px 9px; background:var(--card2); border:1px solid var(--line2); border-radius:9px}
-  .del{align-self:flex-start; font-size:11px; font-weight:750; color:var(--muted); background:transparent; border:1px solid var(--line); border-radius:8px; padding:4px 8px; cursor:pointer}
+  .memoIn input{width:100%; font-size:13px; padding:7px 9px; background:var(--field); border:1px solid var(--field-line); border-radius:9px}
+  .del{align-self:flex-start; font-size:11px; font-weight:750; color:var(--ink2); background:var(--field); border:1px solid var(--field-line); border-radius:8px; padding:4px 8px; cursor:pointer}
   .del.arm{color:var(--rose); border-color:var(--rose)}
 
-  .form{background:var(--paper); border:1px solid #F4EDE1; border-radius:var(--r-md); padding:13px; box-shadow:var(--shadow); display:grid; gap:8px}
+  .form{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md); padding:13px; box-shadow:none; display:grid; gap:8px}
   .form .row{display:grid; grid-template-columns:1fr 1fr; gap:7px}
   @media (min-width:620px){ .form .row{grid-template-columns:1fr 1fr 1fr} }
   .form label{font-size:11px; font-weight:750; color:var(--muted); display:block}
@@ -491,9 +519,11 @@
   .footlinks{display:flex; flex-wrap:wrap; gap:7px; margin:16px 0 8px}
   .footlinks a{
     display:inline-flex; align-items:center; gap:5px; text-decoration:none;
-    font-size:12px; font-weight:750; color:var(--acc-ink);
-    background:var(--acc-soft); border-radius:11px; padding:9px 12px;
+    font-size:12px; font-weight:750; color:var(--blue-ink);
+    background:var(--blue-soft); border:1px solid #CFE3FB; border-radius:11px; padding:9px 12px;
   }
+  .footlinks a::after{content:"↗"; font-size:11px; opacity:.7}
+  .footlinks a:hover{background:#DBEAFC}
   .foot{font-size:11px; color:#A79E92; line-height:1.65; padding:6px 4px 0; text-align:center}
   .foot b{color:#8C8275}
 
@@ -562,7 +592,7 @@
 
       <section class="block" id="dl-metrics" hidden>
         <div class="sec__head">
-          <h2 class="sec__title">[046] 이동식 데스크 — 채널별 성적</h2>
+          <h2 class="sec__title" id="dlTitle46">[046] 이동식 데스크 — 채널별 성적</h2>
           <span class="sec__meta">같은 영상 기준</span>
         </div>
         <div class="mcards" id="dlMcards"></div>
@@ -602,7 +632,7 @@
         </div>
 
         <div class="sec__head" style="padding-top:18px">
-          <h2 class="sec__title">[047] 양치컵걸이 — 채널별 첫 성적</h2>
+          <h2 class="sec__title" id="dlTitle47">[047] 양치컵걸이 — 채널별 첫 성적</h2>
           <span class="sec__meta">12/3 20시 · 에디츠·틱톡 앱 기준</span>
         </div>
         <div class="mcards" id="dlMcards47"></div>
@@ -1030,41 +1060,45 @@
     ],
 
     compare: {
+      title: "[046] 이동식 데스크 — 채널별 성적",
+      focus: "046",
       cards: [
-        { ch: "인스타", color: "#C13584", big: "210,777", bigsub: "조회 · 72시간 (12/3 20:18) · 도달 168,858",
+        { ch: "인스타", k: "ig", no: "046", color: "#C13584", big: "210,777", bigsub: "조회 · 72시간 (12/3 20:18) · 도달 168,858",
           rows: [["저장", "2,115"], ["팔로우 증가", "+503"], ["지속률", "41.8%"], ["평균 시청", "7초"],
                  ["건너뛰기", "58.2%"], ["댓글", "1,004"], ["소개링크 클릭", "1,043"], ["남 / 여", "49.1% / 50.9%"]],
           note: "저장·팔로우는 72시간 값 · 나머지는 48시간(12/2) 때 값 · 비팔로워 99.8%" },
-        { ch: "유튜브", color: "#D0322C", big: "1,441", bigsub: "누적 조회 · 좋아요 5 · 댓글 1",
+        { ch: "유튜브", k: "yt", no: "046", color: "#D0322C", big: "1,441", bigsub: "누적 조회 · 좋아요 5 · 댓글 1",
           rows: [["계속 시청률", "40.4%"], ["평균 지속률", "100%"], ["노출", "게시 직후 1,330 → 48h 165"], ["남 / 여", "84.4% / 15.6%"],
                  ["주 연령", "25-34 43.5%"], ["구독자 증가", "0"]],
           note: "끝까지 보는데 노출이 끊긴 케이스" },
-        { ch: "틱톡", color: "#111111", big: "103", bigsub: "조회 · 평균 5.5초",
+        { ch: "틱톡", k: "tt", no: "046", color: "#111111", big: "103", bigsub: "조회 · 평균 5.5초",
           rows: [["완료율", "15.0%"], ["평균 시청", "5.5초"], ["저장 / 공유", "0 / 0"], ["이탈 구간", "0~2초"]],
           note: "초반 2초에서 바로 빠짐" },
-        { ch: "쿠팡 파트너스", color: "#C2563B", big: "936", bigsub: "12/1 클릭 · 구매 33건",
+        { ch: "쿠팡 파트너스", k: "cp", no: "046", color: "#C2563B", big: "936", bigsub: "12/1 클릭 · 구매 33건",
           rows: [["구매전환율", "3.53%"], ["본품 9%", "0건"], ["타상품 5%", "33건"], ["취소율", "4.2%"],
                  ["구매금액", "740,890원"], ["수익", "37,057원"]],
           note: "인스타 소개링크 클릭 1,043이 클릭 936의 거의 전부" }
       ],
-      views: [{ l: "인스타", v: 210777, c: "#C13584" }, { l: "유튜브", v: 1441, c: "#D0322C" }, { l: "틱톡", v: 103, c: "#111111" }, { l: "쿠팡 클릭", v: 936, c: "#C2563B" }],
-      retention: [{ l: "인스타", v: 41.8, c: "#C13584" }, { l: "유튜브", v: 40.4, c: "#D0322C" }, { l: "틱톡", v: 15.0, c: "#111111" }],
-      react: [{ l: "인스타", v: 2.13, c: "#C13584" }, { l: "유튜브", v: 0.42, c: "#D0322C" }, { l: "틱톡", v: 0, c: "#111111" }],
+      views: [{ l: "인스타", v: 210777, c: "#C13584", k: "ig" }, { l: "유튜브", v: 1441, c: "#D0322C", k: "yt" }, { l: "틱톡", v: 103, c: "#111111", k: "tt" }, { l: "쿠팡 클릭", v: 936, c: "#C2563B", k: "cp" }],
+      retention: [{ l: "인스타", v: 41.8, c: "#C13584", k: "ig", f: "retentionRate" }, { l: "유튜브", v: 40.4, c: "#D0322C", k: "yt", f: "continueRate" }, { l: "틱톡", v: 15.0, c: "#111111", k: "tt", f: "completionRate" }],
+      react: [{ l: "인스타", v: 2.13, c: "#C13584", k: "ig" }, { l: "유튜브", v: 0.42, c: "#D0322C", k: "yt" }, { l: "틱톡", v: 0, c: "#111111", k: "tt" }],
       analysis: "<b>같은 영상, 다른 결과.</b> 인스타는 댓글·DM 유도가 먹혀 링크 클릭 1,043 → 쿠팡 클릭 936으로 이어졌고, 유튜브는 지속률 100%인데도 노출이 165에서 멈췄어요. 틱톡은 0~2초 이탈이라 훅이 안 잡힌 상태. → <b>다음 영상은 인스타用 첫 3초 훅 + 댓글 키워드 유도</b>를 기본으로, 유튜브는 제목·썸네일보다 <b>초반 노출 유지</b>가 관건입니다."
     },
 
     compare47: {
+      title: "[047] 양치컵걸이 — 채널별 첫 성적",
+      focus: "047",
       cards: [
-        { ch: "인스타 (에디츠)", color: "#C13584", big: "398", bigsub: "조회 · 도달 291 · 12/3 20:20",
+        { ch: "인스타 (에디츠)", k: "ig", no: "047", color: "#C13584", big: "398", bigsub: "조회 · 도달 291 · 12/3 20:20",
           rows: [["건너뛰기", "83.71%"], ["평균 시청", "3.0초"], ["5초 잔류", "12%"],
                  ["팔로워 / 비팔로워", "43.1% / 56.9%"], ["좋아요", "0"], ["댓글", "2 (0.64%)"],
                  ["저장", "1 (0.32%)"], ["공유", "0"], ["유입", "스토리 36.5% · 릴스탭 23.0%"]],
           note: "건너뛰기·잔류·유입은 에디츠에서만 보이는 값" },
-        { ch: "틱톡", color: "#111111", big: "191", bigsub: "조회 · 평균 8.7초(62%) · 12/3 20:18",
+        { ch: "틱톡", k: "tt", no: "047", color: "#111111", big: "191", bigsub: "조회 · 평균 8.7초(62%) · 12/3 20:18",
           rows: [["완료율", "18.3%"], ["평균 시청", "8.7초"], ["이탈", "0:02"],
                  ["좋아요", "4"], ["댓글", "4"], ["저장", "1"], ["공유", "0"], ["추천", "93.9%"]],
           note: "첫 191회 중 93.9%가 추천 피드" },
-        { ch: "유튜브 · 스레드 · 클립", color: "#2F6DB3", big: "798", bigsub: "유튜브 조회 · 12/3 18:30 기준",
+        { ch: "유튜브 · 스레드 · 클립", k: "yt", mix: true, no: "047", color: "#2F6DB3", big: "798", bigsub: "유튜브 조회 · 12/3 18:30 기준",
           rows: [["스레드", "26"], ["네이버클립", "14"]],
           note: "인스타·틱톡은 그녀가 직접 올린 채널" }
       ],
@@ -1100,6 +1134,345 @@
       ] }
     ]
   };
+
+  /* ══════════════════════════════════════════════════════════
+     1-b. Firebase 실시간 지표 오버레이
+     /board/dami_v2/dearliving/metrics 를 읽어 위 정적 DL 수치만 덮어쓴다.
+     Firebase에 없는 값은 정적 DL 값이 그대로 남는다(안전 fallback).
+     ══════════════════════════════════════════════════════════ */
+  var DLBASE = JSON.parse(JSON.stringify(DL));
+  var dlLive = false;
+  var dlLastMetrics = null;
+
+  function dnum(v) {
+    if (typeof v === "number" && isFinite(v)) return v;
+    if (typeof v === "string") {
+      var s = v.replace(/,/g, "").match(/-?\d+(\.\d+)?/);
+      if (s) return parseFloat(s[0]);
+    }
+    return null;
+  }
+  function dfmt(v) {
+    var n = dnum(v);
+    return n === null ? null : fmt(Math.round(n));
+  }
+  function dpct(v) {
+    var n = dnum(v);
+    if (n === null) return null;
+    if (n > 0 && n <= 1) n = n * 100;
+    var s = (Math.round(n * 100) / 100).toFixed(2).replace(/\.?0+$/, "");
+    return (s === "" ? "0" : s) + "%";
+  }
+  function dsec(v) {
+    var n = dnum(v);
+    return n === null ? null : (Math.round(n * 10) / 10) + "초";
+  }
+  function dtext(v) { return (typeof v === "string" && v.trim()) ? v.trim() : null; }
+  function dcap(s) {
+    var t = dtext(s);
+    if (!t) return "";
+    var m = t.match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}:\d{2})/);
+    return m ? (+m[2]) + "/" + (+m[3]) + " " + m[4] : t;
+  }
+
+  var DTRAFFIC = { story: "스토리", reelsTab: "릴스탭", explore: "탐색", profile: "프로필",
+                   feed: "피드", search: "검색", home: "홈", suggested: "추천", other: "기타" };
+  function dtraffic(ts) {
+    if (!ts || typeof ts !== "object") return null;
+    var out = [];
+    Object.keys(ts).forEach(function (k) {
+      var n = dnum(ts[k]), p = dpct(ts[k]);
+      if (p) out.push({ s: (DTRAFFIC[k] || k) + " " + p, n: n === null ? 0 : n });
+    });
+    if (!out.length) return null;
+    out.sort(function (a, b) { return b.n - a.n; });
+    return out.map(function (x) { return x.s; }).join(" · ");
+  }
+
+  /* 지표 카드의 행 라벨 → Firebase 필드 */
+  var DLABEL = {
+    "조회": ["views"], "도달": ["reach"], "저장": ["saves"], "좋아요": ["likes"],
+    "댓글": ["comments"], "공유": ["shares"], "팔로우 증가": ["follows"], "팔로우": ["follows"],
+    "구독자 증가": ["subscribers"], "건너뛰기": ["skipRate"], "이탈률": ["skipRate"],
+    "5초 잔류": ["retain5s"], "완료율": ["completionRate"], "지속률": ["retentionRate"],
+    "계속 시청률": ["continueRate"], "평균 지속률": ["retentionRate"], "추천": ["recommendRate"],
+    "이탈": ["dropAt"], "이탈 구간": ["dropAt"], "평균 시청": ["avgWatch"],
+    "소개링크 클릭": ["linkClicks"], "노출": ["impression"], "주 연령": ["ageTop"],
+    "남 / 여": ["genderMale", "genderFemale"],
+    "팔로워 / 비팔로워": ["followerShare", "nonFollowerShare"],
+    "저장 / 공유": ["saves", "shares"],
+    "구매전환율": ["cvr"], "본품 9%": ["p9"], "타상품 5%": ["p5"], "취소율": ["cancelRate"],
+    "구매금액": ["purchaseAmount"], "수익": ["revenue"], "유입": ["trafficText"],
+    "스레드": ["thViews"], "네이버클립": ["ncViews"], "페북": ["fbViews"]
+  };
+  var DPCENT = { skipRate: 1, retain5s: 1, completionRate: 1, avgWatchPct: 1, recommendRate: 1,
+    retentionRate: 1, continueRate: 1, saveRate: 1, commentRate: 1, shareRate: 1, likeRate: 1,
+    cvr: 1, p9: 1, p5: 1, cancelRate: 1, followerShare: 1, nonFollowerShare: 1,
+    genderMale: 1, genderFemale: 1, ageTopShare: 1 };
+
+  function dfld(f, met) {
+    if (!met) return null;
+    if (f === "avgWatch") {
+      var s = dtext(met.avgWatch);
+      if (s) return s;
+      return dsec(met.avgWatchSec);
+    }
+    if (f === "trafficText") return dtraffic(met.trafficSources);
+    if (f === "dropAt") return dtext(met.dropAt) || (met.dropAt != null ? String(met.dropAt) : null);
+    if (f === "ageTop") {
+      var a = dtext(met.ageTop);
+      if (!a) return null;
+      var sh = dpct(met.ageTopShare);
+      return sh ? a + " " + sh : a;
+    }
+    var v = met[f];
+    if (v === undefined || v === null || v === "") return null;
+    if (DPCENT[f]) return dpct(v);
+    if (typeof v === "string") return v;
+    return dfmt(v);
+  }
+  /* 행 라벨 옆에 같이 보여줄 반응률 필드 */
+  var DRATE = { "댓글": "commentRate", "저장": "saveRate", "좋아요": "likeRate", "공유": "shareRate" };
+
+  function drow(met, label) {
+    var fs = DLABEL[label];
+    if (!fs) return null;
+    var vals = [];
+    for (var i = 0; i < fs.length; i++) {
+      var t = dfld(fs[i], met);
+      if (!t) return null; /* 반쪽만 바뀌는 일 없게, 하나라도 없으면 기존 값 유지 */
+      vals.push(t);
+    }
+    var out = vals.join(fs.length > 1 ? " / " : "");
+    if (label.indexOf("증가") >= 0 && /^\d/.test(out)) out = "+" + out;
+    if (fs.length === 1 && DRATE[label]) {
+      var r = dpct(met[DRATE[label]]);
+      if (r) out += " (" + r + ")";
+    }
+    return out;
+  }
+
+  function dcardmet(vm, c) {
+    if (!vm || !c.k || c.k === "cp") return null;
+    var base = vm[c.k];
+    if (!c.mix) return (base && typeof base === "object") ? base : null;
+    var out = {};
+    if (base && typeof base === "object") Object.keys(base).forEach(function (k) { out[k] = base[k]; });
+    ["ig", "yt", "tt", "th", "nc", "fb"].forEach(function (k) {
+      if (vm[k] && dnum(vm[k].views) !== null) out[k + "Views"] = vm[k].views;
+    });
+    return Object.keys(out).length ? out : null;
+  }
+
+  function dbigsub(k, met, mix) {
+    var cap = dcap(met.captured);
+    if (k === "ig") {
+      var reach = dfmt(met.reach);
+      return "조회" + (met.window ? " · " + met.window : "") + (cap ? " (" + cap + ")" : "") +
+        (reach ? " · 도달 " + reach : "");
+    }
+    if (k === "tt") {
+      var avg = dfld("avgWatch", met);
+      var pct = dpct(met.avgWatchPct);
+      return "조회" + (avg ? " · 평균 " + avg + (pct ? "(" + pct + ")" : "") : "") + (cap ? " · " + cap : "");
+    }
+    if (k === "yt") return (mix ? "유튜브 조회" : "누적 조회") + (cap ? " · " + cap + " 기준" : "");
+    return "조회" + (cap ? " · " + cap : "");
+  }
+
+  function dlastcp(cp) {
+    if (!cp || typeof cp !== "object") return null;
+    if (!Array.isArray(cp)) return cp;
+    for (var i = cp.length - 1; i >= 0; i--) if (cp[i] && typeof cp[i] === "object") return cp[i];
+    return null;
+  }
+
+  function dcard(c, vm, cpCard, strict) {
+    var met = c.k === "cp" ? cpCard : dcardmet(vm, c);
+    /* 초점 영상이 바뀌었는데 그 채널 지표가 없으면, 다른 영상 숫자를 남기지 않고 카드를 빼다 */
+    if (!met) return (strict && c.k !== "cp") ? false : true;
+    var big = c.k === "cp" ? dfmt(met.click) : dfmt(met.views);
+    if (!big) return true;
+    c.big = big;
+    c.bigsub = c.k === "cp"
+      ? (dtext(met.d) ? met.d + " " : "") + "클릭" + (dfmt(met.buy) ? " · 구매 " + dfmt(met.buy) + "건" : "")
+      : dbigsub(c.k, met, c.mix);
+    if (Array.isArray(met.rows)) {
+      c.rows = met.rows.map(function (r) { return [String(r[0]), String(r[1])]; });
+    } else if (Array.isArray(c.rows)) {
+      var rows = [];
+      c.rows.forEach(function (r) {
+        var v = drow(met, r[0]);
+        if (v) rows.push([r[0], v]);
+        else if (!strict) rows.push(r); /* 초점 영상이 바뀌었을 땐 다른 영상 값을 남기지 않는다 */
+      });
+      c.rows = rows;
+    }
+    var nt = dtext(met.note);
+    if (nt) c.note = nt;
+    else if (strict) delete c.note;
+    return true;
+  }
+
+  function dcharts(list, vm, cpCard, strict) {
+    var out = [];
+    list.forEach(function (e) {
+      var met = e.k === "cp" ? cpCard : (vm ? vm[e.k] : null);
+      if (!met || typeof met !== "object") { if (!strict) out.push(e); return; }
+      var v = null;
+      if (e.k === "cp") v = dnum(met.click);
+      else if (e.f) v = dnum(met[e.f]);
+      else if (e.r) {
+        var likes = dnum(met.likes), cm = dnum(met.comments), sv = dnum(met.saves), sh = dnum(met.shares), vw = dnum(met.views);
+        if (likes !== null && cm !== null && sv !== null && sh !== null && vw) v = (likes + cm + sv + sh) / vw * 100;
+      }
+      if (v === null) { if (!strict) out.push(e); return; }
+      if (DPCENT[e.f] && v > 0 && v <= 1) v = v * 100;
+      var n = {};
+      Object.keys(e).forEach(function (k) { n[k] = e[k]; });
+      n.v = Math.round(v * 100) / 100;
+      out.push(n);
+    });
+    return out;
+  }
+
+  function dothers(list, vmap) {
+    return list.map(function (row) {
+      var vm = vmap[row.no];
+      if (!vm) return row;
+      var out = {};
+      Object.keys(row).forEach(function (k) { out[k] = row[k]; });
+      ["ig", "yt", "th", "tt", "fb", "nc"].forEach(function (k) {
+        var met = vm[k];
+        if (!met || typeof met !== "object") return;
+        var v = dfmt(met.views);
+        if (!v) return;
+        out[k] = (k === "ig" && dfmt(met.reach)) ? v + " (도달 " + dfmt(met.reach) + ")" : v;
+      });
+      return out;
+    });
+  }
+
+  function dcoupang(base, arr) {
+    if (!Array.isArray(arr) || !arr.length) return base.coupang;
+    return arr.map(function (r) {
+      r = (r && typeof r === "object") ? r : {};
+      function cell(v, p) {
+        if (v === undefined || v === null || v === "") return "—";
+        if (typeof v === "string") return v;
+        var t = p ? dpct(v) : dfmt(v);
+        return t === null ? String(v) : t;
+      }
+      return { d: cell(r.d), c: cell(r.c), click: cell(r.click), buy: cell(r.buy),
+               cvr: cell(r.cvr, 1), p9: cell(r.p9, 1), p5: cell(r.p5, 1),
+               cancel: cell(r.cancel, 1), note: r.note != null ? String(r.note) : "" };
+    });
+  }
+
+  function ditems(base, obj) {
+    if (!obj || typeof obj !== "object") return base.items;
+    return base.items.map(function (it) {
+      var o = obj[it.no];
+      if (!o || typeof o !== "object") return it;
+      var out = {};
+      Object.keys(it).forEach(function (k) { out[k] = it[k]; });
+      ["name", "title", "price", "note", "kw"].forEach(function (f) {
+        if (dtext(o[f]) !== null) out[f] = o[f];
+      });
+      if (o.status && DLSTATUS[o.status]) out.status = o.status;
+      if (o.channels && typeof o.channels === "object") {
+        out.ch = {};
+        DLCH.forEach(function (c) { out.ch[c.k] = !!o.channels[c.k]; });
+      }
+      return out;
+    });
+  }
+
+  function dkpis(base, arr) {
+    if (!Array.isArray(arr) || !arr.length) return base.kpis;
+    return arr.map(function (k) {
+      k = (k && typeof k === "object") ? k : {};
+      return { k: k.k != null ? String(k.k) : "", v: k.v != null ? String(k.v) : "",
+               s: k.s != null ? String(k.s) : "" };
+    });
+  }
+
+  /* 영상번호 → { 채널키: 지표 } — metrics/047/ig 와 metrics/videos/047/ig 둘 다 지원 */
+  function dvideos(m) {
+    var out = {};
+    function grab(obj) {
+      if (!obj || typeof obj !== "object") return;
+      Object.keys(obj).forEach(function (k) {
+        if (!/^\d{3}$/.test(k) || !obj[k] || typeof obj[k] !== "object") return;
+        var vm = out[k] || (out[k] = {});
+        Object.keys(obj[k]).forEach(function (ch) {
+          if (ch === "rows" || ch === "note") return;
+          if (obj[k][ch] && typeof obj[k][ch] === "object") vm[ch] = obj[k][ch];
+        });
+      });
+    }
+    if (m && typeof m === "object") {
+      grab(m);
+      grab(m.videos);
+    }
+    return out;
+  }
+
+  function applyDLMetrics(m) {
+    var base = JSON.parse(JSON.stringify(DLBASE));
+    dlLive = false;
+    if (m && typeof m === "object") {
+      var vmap = dvideos(m);
+      var cpCards = dcoupang(base, m.coupang);
+      var cpCard = dlastcp(m.coupangCard);
+      base.coupang = cpCards;
+
+      if (dtext(m.updated)) base.updated = dtext(m.updated);
+      if (Array.isArray(m.order) && m.order.length) base.order = m.order.map(String);
+      base.kpis = dkpis(base, m.kpis);
+      base.items = ditems(base, m.items);
+
+      var t = (m.titles && typeof m.titles === "object") ? m.titles : {};
+      var an = (m.analysis && typeof m.analysis === "object") ? m.analysis : {};
+      var fo = (m.focus && typeof m.focus === "object") ? m.focus : {};
+
+      ["compare", "compare47"].forEach(function (key) {
+        var blk = base[key];
+        if (!blk) return;
+        if (dtext(t[key])) blk.title = dtext(t[key]);
+        var vm = vmap[fo[key] || blk.focus || ""] || null;
+        var strict = !!dtext(fo[key]);
+        var keep = [];
+        (blk.cards || []).forEach(function (c) {
+          if (dcard(c, vm, cpCard, strict) !== false) keep.push(c);
+        });
+        blk.cards = keep;
+        if (blk.views) blk.views = dcharts(blk.views, vm, cpCard, strict);
+        if (blk.retention) blk.retention = dcharts(blk.retention, vm, null, strict);
+        if (blk.react) blk.react = dcharts(blk.react, vm, null, strict);
+        if (dtext(an[key])) blk.analysis = an[key];
+      });
+
+      base.otherVideos = dothers(base.otherVideos, vmap);
+      dlLive = Object.keys(vmap).length > 0 || !!dtext(m.updated) || Array.isArray(m.coupang);
+    }
+    DL = base;
+  }
+
+  function bootDLMetrics(db, ref, onValue, stableFn) {
+    try {
+      onValue(ref(db, FB_BASE + "/dearliving/metrics"), function (snap) {
+        var v = snap.val();
+        var sig = stableFn(v);
+        if (sig === dlLastMetrics) return;
+        dlLastMetrics = sig;
+        applyDLMetrics(v);
+        renderAll(true);
+      }, function (err) {
+        console.warn("metrics live fail", err);
+      });
+    } catch (e) { console.warn("metrics live fail", e); }
+  }
 
   /* ══════════════════════════════════════════════════════════
      2. 기준 데이터 — 체중·식단
@@ -1427,6 +1800,9 @@
         paintSync("off", "기기에만 저장 중");
         console.warn(err);
       });
+
+      /* 디어리빙 지표는 별도 경로를 구독해 수치만 덮어쓴다 */
+      bootDLMetrics(db, dbMod.ref, dbMod.onValue, stable);
     }).catch(function (err) {
       paintSync("off", "기기에만 저장 중");
       console.warn("firebase load fail", err);
@@ -1498,7 +1874,7 @@
     $("dlStoreCount").textContent = "공개 " + live + " · 대기 " + ready + " · 보류 " + hold;
     $("dlCount").textContent = DL.items.length;
     var st = $("dlStamp");
-    if (st) st.textContent = "기준 " + DL.updated + " · 6개 채널";
+    if (st) st.textContent = "기준 " + DL.updated + " · 6개 채널" + (dlLive ? " · 실시간" : "");
   }
 
   function renderDLFilters() {
@@ -1631,6 +2007,11 @@
   }
 
   function renderDLMetrics() {
+    var t46 = $("dlTitle46");
+    if (t46 && DL.compare.title) t46.textContent = DL.compare.title;
+    var t47 = $("dlTitle47");
+    if (t47 && DL.compare47.title) t47.textContent = DL.compare47.title;
+
     var box = $("dlMcards");
     box.textContent = "";
     DL.compare.cards.forEach(function (c) {
