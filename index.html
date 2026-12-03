@@ -694,7 +694,7 @@
                 <svg id="dlRevChart" viewBox="0 0 400 168" role="img" aria-label="일별 수익 추이"></svg>
               </div>
               <div class="trendcell">
-                <div class="cap"><span>클릭 · 전환율 (%)</span><span>선 = CVR</span></div>
+                <div class="cap"><span>클릭 · 전환율 (%)</span><span>막대 = 클릭 · 선 = CVR</span></div>
                 <svg id="dlClickChart" viewBox="0 0 400 168" role="img" aria-label="일별 클릭수와 전환율 추이"></svg>
               </div>
             </div>
@@ -1470,8 +1470,9 @@
     if (j !== i) dlSelect(dates[j]);
   }
 
-  function dlChartBase(n) {
-    return { W: 400, H: 168, L: 32, R: 10, T: 24, B: 26, slot: (400 - 32 - 10) / n };
+  function dlChartBase(n, right) {
+    var R = right || 10;
+    return { W: 400, H: 168, L: 32, R: R, T: 24, B: 26, slot: (400 - 32 - R) / n };
   }
 
   function renderDLRevChart(dates, map) {
@@ -1512,12 +1513,12 @@
     var svg = $("dlClickChart");
     if (!svg) return;
     if (!dates.length) { svg.innerHTML = '<text x="200" y="84" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.45">아직 기록이 없어요</text>'; return; }
-    var g = dlChartBase(dates.length);
+    var g = dlChartBase(dates.length, 34);
     var iw = g.W - g.L - g.R, ih = g.H - g.T - g.B;
     var clicks = dates.map(function (k) { return Math.max(0, (map[k] && map[k].click) || 0); });
     var cvrs = dates.map(function (k) { return (map[k] && map[k].cvr !== null) ? map[k].cvr : null; });
     var hi = niceCeil(Math.max.apply(null, clicks.concat([1])));
-    var cMax = Math.max(1, Math.ceil(Math.max.apply(null, cvrs.filter(function (v) { return v !== null; }).concat([1])) * 1.3));
+    var cMax = niceCeil(Math.max(1, Math.max.apply(null, cvrs.filter(function (v) { return v !== null; }).concat([0.5])) * 1.2));
     function yOf(v) { return g.T + ih - (v / hi) * ih; }
     function yCvr(v) { return g.T + ih - (v / cMax) * ih; }
     function xc(i) { return g.L + g.slot * (i + 0.5); }
@@ -1526,6 +1527,8 @@
       var y = yOf(hi * r);
       s.push('<line x1="' + g.L + '" y1="' + y.toFixed(1) + '" x2="' + (g.W - g.R) + '" y2="' + y.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.10" stroke-width="1"/>');
       s.push('<text x="' + (g.L - 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9" fill="currentColor" fill-opacity="0.5">' + fmt(Math.round(hi * r)) + '</text>');
+      /* 오른쪽 축 = 전환율(%) */
+      s.push('<text x="' + (g.W - g.R + 5) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="start" font-size="9" fill="#1B64DA" fill-opacity="0.55">' + Math.round(cMax * r) + '%</text>');
     });
     var bw = Math.min(30, g.slot * 0.46);
     var selIdx = dates.indexOf(dlCur);
@@ -1553,8 +1556,13 @@
       s.push('<path d="' + dd + '" fill="none" stroke="#3182f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>');
     }
     pts.forEach(function (p) {
-      s.push('<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="3.4" fill="#FFFFFF" stroke="#3182f6" stroke-width="2"/>');
-      s.push('<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 8).toFixed(1) + '" text-anchor="middle" font-size="8.5" font-weight="750" fill="#1B64DA" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity="0.9" paint-order="stroke" style="paint-order:stroke">' + dNum2(p.v) + '%</text>');
+      s.push('<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (p.k === dlCur ? 4.2 : 3.2) + '" fill="#FFFFFF" stroke="#3182f6" stroke-width="2"/>');
+    });
+    /* 숫자는 지금 보고 있는 날짜의 점에만 — 막대 숫자와 겹치지 않게 */
+    pts.forEach(function (p) {
+      if (p.k !== dlCur) return;
+      var below = p.y > g.T + ih - 24;
+      s.push('<text x="' + p.x.toFixed(1) + '" y="' + (below ? p.y + 13 : p.y - 9).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#1B64DA" stroke="#FFFFFF" stroke-width="2.8" stroke-opacity="0.95" paint-order="stroke" style="paint-order:stroke">' + dNum2(p.v) + '%</text>');
     });
     svg.innerHTML = s.join("");
     bindDLChartHits(svg);
