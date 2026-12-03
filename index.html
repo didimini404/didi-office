@@ -328,6 +328,32 @@
   .fill{height:100%; border-radius:999px; min-width:2px}
   .scale{display:flex; justify-content:space-between; font-size:10px; color:var(--muted); margin-top:4px}
 
+  /* ── 디어리빙: 날짜별 성적표 ── */
+  #dl-score{scroll-margin-top:70px}
+  .icon-btn:disabled{opacity:.32; cursor:default; box-shadow:none; background:var(--paper)}
+  .scorehead{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin-top:13px; padding-top:12px; border-top:1px solid var(--line)}
+  .scorehead .lab{font-size:10.5px; color:var(--muted); font-weight:700}
+  .scorehead .big{font-size:23px; font-weight:800; letter-spacing:-.035em; line-height:1.15; font-variant-numeric:tabular-nums; margin-top:1px}
+  .scorehead .big small{font-size:12px; font-weight:700; color:var(--muted); margin-left:2px}
+  .scorehead .side{text-align:right; font-size:10.5px; color:var(--muted); font-weight:650; line-height:1.45; padding-bottom:2px}
+  .scorehead .side b{display:block; font-size:11.5px; color:var(--acc-ink); font-weight:800}
+  .sgrid{display:grid; grid-template-columns:1fr 1fr; margin-top:12px; border-top:1px solid var(--line)}
+  .sgrid .cell{padding:9px 0 2px; min-width:0}
+  .sgrid .cell:nth-child(even){border-left:1px solid var(--line); padding-left:13px}
+  .sgrid .cell:nth-child(n+3){border-top:1px solid var(--line)}
+  .sgrid .k{font-size:10.5px; color:var(--muted); font-weight:650}
+  .sgrid .v{font-size:15.5px; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; margin-top:1px}
+  .sgrid .v small{font-size:10.5px; font-weight:650; color:var(--muted); margin-left:1px}
+  .sgrid .s{font-size:10px; color:var(--muted); font-weight:600; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .snote{margin-top:11px; padding-top:9px; border-top:1px dashed var(--line2); font-size:11.5px; color:var(--ink2); font-weight:600; line-height:1.5}
+  .sempty{padding:18px 4px 8px; text-align:center; font-size:12px; color:var(--muted); font-weight:650; line-height:1.6}
+  .trendgrid{display:grid; grid-template-columns:1fr; gap:14px}
+  @media (min-width:620px){ .trendgrid{grid-template-columns:1fr 1fr} }
+  .trendcell .cap{display:flex; justify-content:space-between; gap:8px; font-size:10.5px; color:var(--muted); font-weight:700; margin-bottom:2px}
+  .trendcell .cap span:last-child{font-weight:600; opacity:.85}
+  .trendcell svg{display:block; width:100%; height:auto; overflow:visible}
+  .trendcell .hit{cursor:pointer}
+
   .tblwrap{overflow-x:auto; border-radius:var(--r-md); background:var(--paper)}
   table{width:100%; border-collapse:collapse; font-size:12px}
   th{text-align:right; font-size:10.5px; color:var(--muted); font-weight:750; padding:9px 10px; border-bottom:1px solid var(--line); white-space:nowrap}
@@ -638,7 +664,49 @@
       </section>
 
       <section class="block" id="dl-metrics" hidden>
-        <div class="sec__head">
+
+        <section class="block" id="dl-score">
+          <div class="sec__head">
+            <h2 class="sec__title">지표 성적표</h2>
+            <span class="sec__meta" id="dlScoreMeta">쿠팡 파트너스 일별</span>
+          </div>
+          <div class="card" style="padding:14px 15px">
+            <div class="daterow">
+              <button class="icon-btn" type="button" id="dlPrevDay" aria-label="이전 날짜">‹</button>
+              <input type="date" id="dlDate" aria-label="성적표 날짜">
+              <button class="icon-btn" type="button" id="dlNextDay" aria-label="다음 날짜">›</button>
+              <button class="btn btn--ghost" type="button" id="dlLatest">최신</button>
+            </div>
+            <div id="dlScoreBody"></div>
+          </div>
+          <div class="callout muted">‹ › 로 날짜를 넘기거나 아래 그래프의 막대를 누르면 그날 성적표로 이동합니다.</div>
+        </section>
+
+        <section class="block">
+          <div class="sec__head">
+            <h2 class="sec__title">수익·전환율 추이</h2>
+            <span class="sec__meta" id="dlTrendMeta">—</span>
+          </div>
+          <div class="card" style="padding:13px 14px 14px">
+            <div class="trendgrid">
+              <div class="trendcell">
+                <div class="cap"><span>수익 (원)</span><span>막대 = 일별 수익</span></div>
+                <svg id="dlRevChart" viewBox="0 0 400 168" role="img" aria-label="일별 수익 추이"></svg>
+              </div>
+              <div class="trendcell">
+                <div class="cap"><span>클릭 · 전환율 (%)</span><span>선 = CVR</span></div>
+                <svg id="dlClickChart" viewBox="0 0 400 168" role="img" aria-label="일별 클릭수와 전환율 추이"></svg>
+              </div>
+            </div>
+            <div class="legend">
+              <span><i style="background:#C2563B"></i>수익</span>
+              <span><i style="background:#8FA6C8"></i>클릭</span>
+              <span><i style="background:#3182f6"></i>전환율</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="sec__head" style="padding-top:18px">
           <h2 class="sec__title" id="dlTitle46">[046] 이동식 데스크 — 채널별 성적</h2>
           <span class="sec__meta">같은 영상 기준</span>
         </div>
@@ -672,6 +740,7 @@
 
         <div class="sec__head" style="padding-top:18px">
           <h2 class="sec__title">쿠팡 파트너스 — 날짜별</h2>
+          <span class="sec__meta">최신순 · 11월 마감 92클릭 · 16건 · 12,082원</span>
         </div>
         <div class="card tblwrap" id="dlCoupang"></div>
         <div class="callout muted">
@@ -1007,9 +1076,9 @@
     store: "https://influencers.coupang.com/s/dearliving",
     order: ["046", "047", "045", "048", "044", "043"],
     kpis: [
-      { k: "12/1 클릭", v: "936", s: "구매 33건 · CVR 3.53%" },
-      { k: "12/1 수익", v: "37,057원", s: "구매 740,890원 · 5.0%" },
-      { k: "본품 9% / 5%", v: "0 / 33건", s: "9% 적용 0건" },
+      { k: "12/2 클릭", v: "843", s: "구매 88건 · CVR 10.44%" },
+      { k: "12/2 수익", v: "108,059원", s: "합산 2,160,660원 · 5.0%" },
+      { k: "본품 9% / 5%", v: "0% / 100%", s: "9% 적용 0건" },
       { k: "공개 / 대기", v: "8 / 5개", s: "보류 2개 · 041~055" }
     ],
     items: [
@@ -1158,11 +1227,23 @@
       { no: "047", name: "양치컵걸이", ig: "398 (도달 291)", yt: "798", th: "26", tt: "191" }
     ],
 
-    coupang: [
-      { d: "11월 마감", c: "041~046", click: "92", buy: "16", cvr: "17.39%", p9: "0.0%", p5: "100.0%", cancel: "15.2%", note: "고관여 제품 위주 → 본품보다 생필품 100% 구매" },
-      { d: "2026-12-01", c: "046 데스크", click: "936", buy: "33", cvr: "3.53%", p9: "0.0%", p5: "100.0%", cancel: "4.2%", note: "인스타 댓글 유도로 클릭 10배 · 연관소품·생필품으로 전환" },
-      { d: "2026-12-02", c: "047 양치컵", click: "집계 전", buy: "—", cvr: "—", p9: "—", p5: "—", cancel: "—", note: "12/3 16:00 이후 반영 · 19:00 점검 때 기록" }
-    ],
+    /* 날짜별 쿠팡 파트너스 확정 실적(파트너스 일별 리포트 · 주문/클릭 CSV 대조).
+       확인된 날만 넣는다 — 없는 날은 추정해서 채우지 않는다.
+       click·buy = 대시보드 값, amount = 합산 금액(취소 반영), revenue = 수익,
+       cvr·p9·p5·cancel = %, note = 원인 메모, c = 그날 올린 콘텐츠 */
+    daily: {
+      "2026-11-28": { c: "스레드 1·2호", click: 5, buy: 0, amount: 0, revenue: 0, cvr: 0, p9: null, p5: null, cancel: 0,
+        note: "스레드 글 링크로만 5클릭 · 구매 0건" },
+      "2026-11-29": { c: "044·045", click: 43, buy: 2, amount: 21630, revenue: 1082, cvr: 4.65, p9: 0, p5: 100, cancel: 0,
+        note: "[044] 압축봉·[045] 바람막이 공개일 · 11월 클릭 92의 47%가 이날" },
+      "2026-11-30": { c: "046", click: 32, buy: 4, amount: 80360, revenue: 4021, cvr: 12.5, p9: 0, p5: 100, cancel: 33.2,
+        note: "[046] 데스크 공개 · 1만원 미만 생활용품 구매 · 취소 2건 39,980원" },
+      "2026-12-01": { c: "046 데스크", click: 936, buy: 33, amount: 740890, revenue: 37057, cvr: 3.53, p9: 0, p5: 100, cancel: 4.2,
+        note: "인스타 댓글 유도로 클릭 10배 · 33건 모두 5%(9% 0건)" },
+      "2026-12-02": { c: "047 양치컵", click: 843, buy: 88, amount: 2160660, revenue: 108059, cvr: 10.44, p9: 0, p5: 100, cancel: 6.5,
+        note: "클릭 843 중 779(92%)가 [046] 3종 · 88건은 전부 스토어 장보기(5%)" }
+    },
+
 
     checklist: [
       { g: "업로드 전", items: [
@@ -1220,6 +1301,312 @@
     if (!t) return "";
     var m = t.match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}:\d{2})/);
     return m ? (+m[2]) + "/" + (+m[3]) + " " + m[4] : t;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     1-c. 날짜별 성적표 — /board/dami_v2/dearliving/dailyMetrics/{YYYY-MM-DD}
+     정적 시드(DL.daily) 위에 Firebase 값을 날짜별로 덮어쓴다.
+     ══════════════════════════════════════════════════════════ */
+  var dlRemoteDaily = {};
+  var dlLastDaily = null;
+  var dlCur = null;
+
+  function dpctn(v) {
+    var n = dnum(v);
+    if (n === null) return null;
+    if (n > 0 && n <= 1) n = n * 100;
+    return Math.round(n * 100) / 100;
+  }
+  function dhas(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+
+  /* 한 날짜 항목을 숫자로만 정리한다(없는 값은 null → 화면에 —) */
+  function ddayNorm(o) {
+    if (!o || typeof o !== "object") return null;
+    var out = {
+      c: dtext(o.c != null ? o.c : o.content) || "",
+      click: dnum(o.click), buy: dnum(o.buy),
+      amount: dnum(o.amount != null ? o.amount : o.purchaseAmount),
+      revenue: dnum(o.revenue), note: dtext(o.note) || ""
+    };
+    out.cvr = dnum(o.cvr);
+    if (out.cvr === null && out.click && out.buy !== null) out.cvr = out.buy / out.click * 100;
+    if (out.cvr !== null && out.cvr > 0 && out.cvr <= 1) out.cvr = out.cvr * 100;
+    out.p9 = dpctn(o.p9);
+    out.p5 = dpctn(o.p5);
+    if (out.p9 === null && out.p5 === null) {
+      var a9 = dnum(o.p9Amount), a5 = dnum(o.p5Amount);
+      if (a9 !== null && a5 !== null && (a9 + a5) > 0) {
+        out.p9 = Math.round(a9 / (a9 + a5) * 10000) / 100;
+        out.p5 = Math.round(a5 / (a9 + a5) * 10000) / 100;
+      }
+    }
+    if (out.p9 !== null && out.p5 === null) out.p5 = Math.round((100 - out.p9) * 100) / 100;
+    if (out.p5 !== null && out.p9 === null) out.p9 = Math.round((100 - out.p5) * 100) / 100;
+    out.cancel = dpctn(o.cancel != null ? o.cancel : o.cancelRate);
+    return out;
+  }
+
+  /* 시드 + Firebase 병합. Firebase에 있는 필드만 덮어쓴다. */
+  function dlDailyMap() {
+    var out = {}, k;
+    var seed = (DL && DL.daily) ? DL.daily : {};
+    for (k in seed) {
+      if (!dhas(seed, k) || !/^\d{4}-\d{2}-\d{2}$/.test(k)) continue;
+      var s = ddayNorm(seed[k]);
+      if (s) out[k] = s;
+    }
+    for (k in dlRemoteDaily) {
+      if (!dhas(dlRemoteDaily, k) || !/^\d{4}-\d{2}-\d{2}$/.test(k)) continue;
+      var r = ddayNorm(dlRemoteDaily[k]);
+      if (!r) continue;
+      if (!out[k]) { out[k] = r; continue; }
+      Object.keys(r).forEach(function (f) {
+        if (r[f] !== null && r[f] !== "") out[k][f] = r[f];
+      });
+    }
+    return out;
+  }
+  function dlDailyDates() {
+    var m = dlDailyMap();
+    return Object.keys(m).sort();
+  }
+  function dNum2(s) { return Math.round(s * 100) / 100; }
+  function wonShort(n) {
+    if (n === null || n === undefined) return "—";
+    if (n >= 10000) {
+      var v = n / 10000;
+      return (v >= 10 ? Math.round(v) : Math.round(v * 10) / 10) + "만";
+    }
+    return fmt(Math.round(n));
+  }
+  function niceCeil(v) {
+    if (!v || v <= 0) return 1;
+    var p = Math.pow(10, Math.floor(Math.log10(v)));
+    var n = v / p;
+    var m = n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10;
+    return m * p;
+  }
+
+  function renderDLScore() {
+    var map = dlDailyMap();
+    var dates = Object.keys(map).sort();
+    var inp = $("dlDate");
+    if (inp) {
+      if (dates.length) { inp.min = dates[0]; inp.max = dates[dates.length - 1]; }
+      if (!dlCur || !/^\d{4}-\d{2}-\d{2}$/.test(dlCur)) dlCur = dates.length ? dates[dates.length - 1] : todayKey();
+      if (document.activeElement !== inp) inp.value = dlCur;
+    }
+    var pv = $("dlPrevDay"), nx = $("dlNextDay");
+    var idx = dates.indexOf(dlCur);
+    if (pv) pv.disabled = !dates.length || idx === 0;
+    if (nx) nx.disabled = !dates.length || idx === dates.length - 1;
+    var meta = $("dlScoreMeta");
+    if (meta) {
+      meta.textContent = dates.length
+        ? dates.length + "일 기록 · " + md(dates[0]) + "~" + md(dates[dates.length - 1])
+        : "기록 없음";
+    }
+
+    var box = $("dlScoreBody");
+    if (!box) return;
+    var d = map[dlCur];
+    if (!d) {
+      box.innerHTML = '<div class="sempty">' + esc(md(dlCur)) + ' 성적표 기록이 없어요.<br>‹ › 로 기록이 있는 날짜로 넘겨 주세요.</div>';
+      return;
+    }
+    var day = parseYMD(dlCur);
+    var wd = day ? MON[day.getDay()] : "";
+    var rev = d.revenue;
+    var h = "";
+    h += '<div class="scorehead"><div>';
+    h += '<div class="lab">수익 · ' + esc(md(dlCur)) + ' (' + wd + ')</div>';
+    h += '<div class="big">' + (rev === null ? "—" : fmt(Math.round(rev)) + '<small>원</small>') + '</div>';
+    h += '</div><div class="side">' + (d.c ? '<b>' + esc(d.c) + '</b>' : '') + '확정 실적</div></div>';
+
+    var cells = [
+      { k: "클릭", v: d.click === null ? "—" : fmt(Math.round(d.click)) },
+      { k: "구매", v: d.buy === null ? "—" : fmt(Math.round(d.buy)) + '<small>건</small>' },
+      { k: "전환율 (CVR)", v: d.cvr === null ? "—" : dNum2(d.cvr) + '<small>%</small>' },
+      { k: "합산 금액", v: d.amount === null ? "—" : fmt(Math.round(d.amount)) + '<small>원</small>' },
+      { k: "본품 9%", v: d.p9 === null ? "—" : dNum2(d.p9) + '<small>%</small>' },
+      { k: "타상품 5%", v: d.p5 === null ? "—" : dNum2(d.p5) + '<small>%</small>' },
+      { k: "취소율", v: d.cancel === null ? "—" : dNum2(d.cancel) + '<small>%</small>' },
+      { k: "수익률", v: (rev === null || !d.amount) ? "—" : (Math.round(rev / d.amount * 1000) / 10) + '<small>%</small>' }
+    ];
+    h += '<div class="sgrid">';
+    cells.forEach(function (c) {
+      h += '<div class="cell"><div class="k">' + esc(c.k) + '</div><div class="v">' + c.v + '</div></div>';
+    });
+    h += '</div>';
+    if (d.note) h += '<div class="snote">' + esc(d.note) + '</div>';
+    box.innerHTML = h;
+  }
+
+  function dlSelect(date, scroll) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) return;
+    dlCur = date;
+    renderDLScore();
+    renderDLTrend();
+    if (scroll) {
+      var box = $("dl-score");
+      if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+  function dlStep(dir) {
+    var dates = dlDailyDates();
+    if (!dates.length) return;
+    var i = dates.indexOf(dlCur);
+    if (i < 0) {
+      var target = null;
+      dates.forEach(function (d) {
+        if (dir < 0 ? d < dlCur : d > dlCur) {
+          if (!target || (dir < 0 ? d > target : d < target)) target = d;
+        }
+      });
+      dlSelect(target || (dir < 0 ? dates[0] : dates[dates.length - 1]));
+      return;
+    }
+    var j = Math.max(0, Math.min(dates.length - 1, i + dir));
+    if (j !== i) dlSelect(dates[j]);
+  }
+
+  function dlChartBase(n) {
+    return { W: 400, H: 168, L: 32, R: 10, T: 24, B: 26, slot: (400 - 32 - 10) / n };
+  }
+
+  function renderDLRevChart(dates, map) {
+    var svg = $("dlRevChart");
+    if (!svg) return;
+    if (!dates.length) { svg.innerHTML = '<text x="200" y="84" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.45">아직 기록이 없어요</text>'; return; }
+    var g = dlChartBase(dates.length);
+    var iw = g.W - g.L - g.R, ih = g.H - g.T - g.B;
+    var vals = dates.map(function (k) { return Math.max(0, (map[k] && map[k].revenue) || 0); });
+    var hi = niceCeil(Math.max.apply(null, vals.concat([1])));
+    function yOf(v) { return g.T + ih - (v / hi) * ih; }
+    function xc(i) { return g.L + g.slot * (i + 0.5); }
+    var s = [];
+    [0, 0.5, 1].forEach(function (r) {
+      var y = yOf(hi * r);
+      s.push('<line x1="' + g.L + '" y1="' + y.toFixed(1) + '" x2="' + (g.W - g.R) + '" y2="' + y.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.10" stroke-width="1"/>');
+      s.push('<text x="' + (g.L - 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9" fill="currentColor" fill-opacity="0.5">' + wonShort(hi * r) + '</text>');
+    });
+    var bw = Math.min(30, g.slot * 0.46);
+    var selIdx = dates.indexOf(dlCur);
+    if (selIdx >= 0) {
+      s.push('<line x1="' + xc(selIdx).toFixed(1) + '" y1="' + (g.T - 8) + '" x2="' + xc(selIdx).toFixed(1) + '" y2="' + (g.T + ih) + '" stroke="#3182f6" stroke-opacity="0.18" stroke-width="1"/>');
+    }
+    dates.forEach(function (k, i) {
+      var v = vals[i];
+      var x = xc(i), sel = i === selIdx;
+      var y = yOf(v), hgt = Math.max(v > 0 ? 3 : 1.5, g.T + ih - y);
+      s.push('<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + (g.T + ih - hgt).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hgt.toFixed(1) + '" rx="4" fill="#C2563B" fill-opacity="' + (sel ? 1 : 0.34) + '"/>');
+      s.push('<text x="' + x.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="' + (sel ? 800 : 700) + '" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '">' + wonShort(v) + '</text>');
+      s.push('<text x="' + x.toFixed(1) + '" y="' + (g.H - 9) + '" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '" font-weight="' + (sel ? 800 : 600) + '">' + md(k) + '</text>');
+      s.push('<rect class="hit" data-d="' + k + '" x="' + (x - g.slot / 2).toFixed(1) + '" y="' + (g.T - 10) + '" width="' + g.slot.toFixed(1) + '" height="' + (ih + 12) + '" fill="transparent"/>');
+    });
+    svg.innerHTML = s.join("");
+    bindDLChartHits(svg);
+  }
+
+  function renderDLClickChart(dates, map) {
+    var svg = $("dlClickChart");
+    if (!svg) return;
+    if (!dates.length) { svg.innerHTML = '<text x="200" y="84" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.45">아직 기록이 없어요</text>'; return; }
+    var g = dlChartBase(dates.length);
+    var iw = g.W - g.L - g.R, ih = g.H - g.T - g.B;
+    var clicks = dates.map(function (k) { return Math.max(0, (map[k] && map[k].click) || 0); });
+    var cvrs = dates.map(function (k) { return (map[k] && map[k].cvr !== null) ? map[k].cvr : null; });
+    var hi = niceCeil(Math.max.apply(null, clicks.concat([1])));
+    var cMax = Math.max(1, Math.ceil(Math.max.apply(null, cvrs.filter(function (v) { return v !== null; }).concat([1])) * 1.3));
+    function yOf(v) { return g.T + ih - (v / hi) * ih; }
+    function yCvr(v) { return g.T + ih - (v / cMax) * ih; }
+    function xc(i) { return g.L + g.slot * (i + 0.5); }
+    var s = [];
+    [0, 0.5, 1].forEach(function (r) {
+      var y = yOf(hi * r);
+      s.push('<line x1="' + g.L + '" y1="' + y.toFixed(1) + '" x2="' + (g.W - g.R) + '" y2="' + y.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.10" stroke-width="1"/>');
+      s.push('<text x="' + (g.L - 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9" fill="currentColor" fill-opacity="0.5">' + fmt(Math.round(hi * r)) + '</text>');
+    });
+    var bw = Math.min(30, g.slot * 0.46);
+    var selIdx = dates.indexOf(dlCur);
+    if (selIdx >= 0) {
+      s.push('<line x1="' + xc(selIdx).toFixed(1) + '" y1="' + (g.T - 8) + '" x2="' + xc(selIdx).toFixed(1) + '" y2="' + (g.T + ih) + '" stroke="#3182f6" stroke-opacity="0.18" stroke-width="1"/>');
+    }
+    dates.forEach(function (k, i) {
+      var v = clicks[i];
+      var x = xc(i), sel = i === selIdx;
+      var y = yOf(v), hgt = Math.max(v > 0 ? 3 : 1.5, g.T + ih - y);
+      s.push('<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + (g.T + ih - hgt).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hgt.toFixed(1) + '" rx="4" fill="#8FA6C8" fill-opacity="' + (sel ? 0.95 : 0.4) + '"/>');
+      s.push('<text x="' + x.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="' + (sel ? 800 : 700) + '" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '">' + fmt(v) + '</text>');
+      s.push('<text x="' + x.toFixed(1) + '" y="' + (g.H - 9) + '" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '" font-weight="' + (sel ? 800 : 600) + '">' + md(k) + '</text>');
+      s.push('<rect class="hit" data-d="' + k + '" x="' + (x - g.slot / 2).toFixed(1) + '" y="' + (g.T - 10) + '" width="' + g.slot.toFixed(1) + '" height="' + (ih + 12) + '" fill="transparent"/>');
+    });
+    /* 전환율 선 — 막대 위에 흰 테두리를 두고 그린다 */
+    var pts = [];
+    dates.forEach(function (k, i) {
+      if (cvrs[i] === null) return;
+      pts.push({ x: xc(i), y: yCvr(cvrs[i]), v: cvrs[i], k: k });
+    });
+    if (pts.length > 1) {
+      var dd = "M" + pts.map(function (p) { return p.x.toFixed(1) + " " + p.y.toFixed(1); }).join(" L");
+      s.push('<path d="' + dd + '" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.9"/>');
+      s.push('<path d="' + dd + '" fill="none" stroke="#3182f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>');
+    }
+    pts.forEach(function (p) {
+      s.push('<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="3.4" fill="#FFFFFF" stroke="#3182f6" stroke-width="2"/>');
+      s.push('<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 8).toFixed(1) + '" text-anchor="middle" font-size="8.5" font-weight="750" fill="#1B64DA" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity="0.9" paint-order="stroke" style="paint-order:stroke">' + dNum2(p.v) + '%</text>');
+    });
+    svg.innerHTML = s.join("");
+    bindDLChartHits(svg);
+  }
+
+  function bindDLChartHits(svg) {
+    var hits = svg.querySelectorAll(".hit");
+    for (var i = 0; i < hits.length; i++) {
+      hits[i].addEventListener("click", function () {
+        dlSelect(this.getAttribute("data-d"), true);
+      });
+    }
+  }
+
+  function renderDLTrend() {
+    var map = dlDailyMap();
+    var dates = Object.keys(map).sort();
+    renderDLRevChart(dates, map);
+    renderDLClickChart(dates, map);
+    var meta = $("dlTrendMeta");
+    if (meta) {
+      meta.textContent = dates.length
+        ? dates.length + "일 · " + md(dates[0]) + "~" + md(dates[dates.length - 1])
+        : "기록 없음";
+    }
+  }
+
+  /* 쿠팡 파트너스 날짜별 표 — 날짜별 성적표와 같은 데이터로 그린다 */
+  function renderDLCoupangTable() {
+    var box = $("dlCoupang");
+    if (!box) return;
+    var map = dlDailyMap();
+    var dates = Object.keys(map).sort().reverse();
+    if (!dates.length) {
+      box.innerHTML = '<div class="empty" style="border:0">아직 날짜별 기록이 없어요.</div>';
+      return;
+    }
+    var html = "<table><thead><tr><th>날짜</th><th>콘텐츠</th><th>클릭</th><th>구매</th><th>CVR</th><th>수익</th><th>9%</th><th>5%</th><th>취소</th></tr></thead><tbody>";
+    dates.forEach(function (k) {
+      var d = map[k];
+      html += "<tr><td><b>" + esc(md(k)) + "</b></td><td>" + esc(d.c || "—") + "</td><td>" +
+        (d.click === null ? "—" : esc(fmt(Math.round(d.click)))) + "</td><td>" +
+        (d.buy === null ? "—" : esc(fmt(Math.round(d.buy)))) + "</td><td class=\"strong\">" +
+        (d.cvr === null ? "—" : esc(dNum2(d.cvr) + "%")) + "</td><td>" +
+        (d.revenue === null ? "—" : esc(fmt(Math.round(d.revenue)))) + "</td><td>" +
+        (d.p9 === null ? "—" : esc(dNum2(d.p9) + "%")) + "</td><td>" +
+        (d.p5 === null ? "—" : esc(dNum2(d.p5) + "%")) + "</td><td>" +
+        (d.cancel === null ? "—" : esc(dNum2(d.cancel) + "%")) + "</td></tr>";
+      if (d.note) html += "<tr class=\"note-row\"><td colspan=\"9\">" + esc(d.note) + "</td></tr>";
+    });
+    html += "</tbody></table>";
+    box.innerHTML = html;
   }
 
   var DTRAFFIC = { story: "스토리", reelsTab: "릴스탭", explore: "탐색", profile: "프로필",
@@ -1470,9 +1857,8 @@
     dlLive = false;
     if (m && typeof m === "object") {
       var vmap = dvideos(m);
-      var cpCards = dcoupang(base, m.coupang);
       var cpCard = dlastcp(m.coupangCard);
-      base.coupang = cpCards;
+      if (Array.isArray(m.coupang) && m.coupang.length) base.coupang = dcoupang(base, m.coupang);
 
       if (dtext(m.updated)) base.updated = dtext(m.updated);
       if (Array.isArray(m.order) && m.order.length) base.order = m.order.map(String);
@@ -1501,9 +1887,36 @@
       });
 
       base.otherVideos = dothers(base.otherVideos, vmap);
-      dlLive = Object.keys(vmap).length > 0 || !!dtext(m.updated) || Array.isArray(m.coupang);
+      dlLive = Object.keys(vmap).length > 0 || !!dtext(m.updated) || Object.keys(dlRemoteDaily).length > 0;
     }
     DL = base;
+  }
+
+  /* 날짜별 성적표 구독 — 새 날이 추가되면 그래프와 날짜 선택에 바로 붙는다 */
+  function bootDLDaily(db, ref, onValue, stableFn) {
+    try {
+      onValue(ref(db, FB_BASE + "/dearliving/dailyMetrics"), function (snap) {
+        var v = snap.val();
+        var sig = stableFn(v);
+        if (sig === dlLastDaily) return;
+        dlLastDaily = sig;
+        /* 최신 날짜를 보고 있었다면 새로 들어온 날짜로 따라간다(과거를 보고 있으면 그대로) */
+        var wasLatest = (function () {
+          var ds = dlDailyDates();
+          return ds.length > 0 && ds[ds.length - 1] === dlCur;
+        })();
+        dlRemoteDaily = (v && typeof v === "object") ? v : {};
+        if (wasLatest) {
+          var nd = dlDailyDates();
+          if (nd.length) dlCur = nd[nd.length - 1];
+        }
+        renderDLScore();
+        renderDLTrend();
+        renderDLCoupangTable();
+      }, function (err) {
+        console.warn("daily metrics live fail", err);
+      });
+    } catch (e) { console.warn("daily metrics live fail", e); }
   }
 
   function bootDLMetrics(db, ref, onValue, stableFn) {
@@ -1850,6 +2263,8 @@
 
       /* 디어리빙 지표는 별도 경로를 구독해 수치만 덮어쓴다 */
       bootDLMetrics(db, dbMod.ref, dbMod.onValue, stable);
+      /* 날짜별 성적표도 따로 구독한다 */
+      bootDLDaily(db, dbMod.ref, dbMod.onValue, stable);
     }).catch(function (err) {
       paintSync("off", "기기에만 저장 중");
       console.warn("firebase load fail", err);
@@ -2106,16 +2521,10 @@
     html += "</tbody></table>";
     $("dlOther").innerHTML = html;
 
-    /* 쿠팡 표 */
-    html = "<table><thead><tr><th>날짜</th><th>콘텐츠</th><th>클릭</th><th>구매</th><th>CVR</th><th>9%</th><th>5%</th><th>취소</th></tr></thead><tbody>";
-    DL.coupang.forEach(function (r) {
-      html += "<tr><td><b>" + esc(r.d) + "</b></td><td>" + esc(r.c) + "</td><td>" + esc(r.click) +
-        "</td><td>" + esc(r.buy) + "</td><td class=\"strong\">" + esc(r.cvr) + "</td><td>" + esc(r.p9) +
-        "</td><td>" + esc(r.p5) + "</td><td>" + esc(r.cancel) + "</td></tr>";
-      html += "<tr class=\"note-row\"><td colspan=\"8\">" + esc(r.note) + "</td></tr>";
-    });
-    html += "</tbody></table>";
-    $("dlCoupang").innerHTML = html;
+    /* 날짜별 성적표 · 추이 그래프 · 쿠팡 표 */
+    renderDLScore();
+    renderDLTrend();
+    renderDLCoupangTable();
   }
 
   function dlDay() {
@@ -2163,6 +2572,19 @@
 
     var ta = $("dlMemo");
     if (document.activeElement !== ta) ta.value = stored.memo || "";
+  }
+
+  function bindDLScore() {
+    var pv = $("dlPrevDay"), nx = $("dlNextDay"), inp = $("dlDate"), last = $("dlLatest");
+    if (pv) pv.addEventListener("click", function () { dlStep(-1); });
+    if (nx) nx.addEventListener("click", function () { dlStep(1); });
+    if (inp) inp.addEventListener("change", function () {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(this.value)) dlSelect(this.value);
+    });
+    if (last) last.addEventListener("click", function () {
+      var dates = dlDailyDates();
+      if (dates.length) dlSelect(dates[dates.length - 1], true);
+    });
   }
 
   function bindDLMemo() {
@@ -3032,7 +3454,7 @@
   bindWeight();
   bindCard();
   bindDLMemo();
-
+  bindDLScore();
   wCurrent = todayKey();
   var bootPts = wSeries();
   if (bootPts.length) {
