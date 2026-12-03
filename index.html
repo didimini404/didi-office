@@ -222,12 +222,12 @@
   .no{
     flex:none; font-size:12px; font-weight:800; font-variant-numeric:tabular-nums;
     background:var(--card2); border:1px solid var(--line); border-radius:8px;
-    padding:3px 6px; color:var(--ink2);
+    padding:3px 6px; color:var(--ink2); white-space:nowrap;
   }
   .item.live .no{background:var(--acc); color:#fff; border-color:var(--acc)}
   .names{min-width:0; flex:1 1 auto}
-  .nm{font-size:14px; font-weight:800; letter-spacing:-.015em; line-height:1.35}
-  .nm-sub{font-size:11.5px; color:var(--muted); margin-top:1px; line-height:1.35}
+  .nm{font-size:14px; font-weight:800; letter-spacing:-.015em; line-height:1.35; word-break:keep-all; overflow-wrap:anywhere}
+  .nm-sub{font-size:11.5px; color:var(--muted); margin-top:1px; line-height:1.35; word-break:keep-all; overflow-wrap:anywhere}
   .kwrow{display:flex; flex-wrap:wrap; gap:5px; margin:8px 0 7px; align-items:center}
   .kw{font-size:11px; font-weight:750; background:var(--acc-soft); color:var(--acc-ink); border-radius:7px; padding:3px 7px}
   .kw.none{background:#EFF1F2; color:#7A8085; font-weight:650}
@@ -330,7 +330,7 @@
   .legend{display:flex; gap:11px; flex-wrap:wrap; margin-top:7px; font-size:10.5px; color:var(--muted); font-weight:600}
   .legend i{display:inline-block; width:14px; height:2px; background:var(--acc); vertical-align:middle; margin-right:4px; border-radius:2px}
   .legend i.dash{background:none; border-top:2px dashed var(--muted); height:0}
-  svg#weightChart{display:block; width:100%; height:auto; overflow:visible}
+  svg#weightChart{display:block; width:100%; max-width:520px; margin:0 auto; height:auto; overflow:visible}
 
   /* ── 체중: editor ── */
   .daterow{display:flex; align-items:center; gap:6px; margin-bottom:13px}
@@ -408,8 +408,8 @@
   .heroCard .sub{margin-top:3px}
   .heroCard .sub b{color:var(--ink)}
   .stages{display:grid; gap:9px; margin-top:12px}
-  @media (min-width:760px){ .stages{grid-template-columns:1fr 1fr} }
-  .stage{background:var(--paper); border:1px solid var(--line2); border-radius:13px; padding:10px 11px}
+  @media (min-width:760px){ .stages{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .stage{background:var(--paper); border:1px solid var(--line2); border-radius:13px; padding:10px 11px; min-width:0}
   .stage-head{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:11.5px; font-weight:700; color:var(--ink2)}
   .stage-head b{font-size:12.5px; color:var(--ink); font-variant-numeric:tabular-nums}
   .stage .bar{margin:7px 0 5px; height:8px}
@@ -1303,6 +1303,15 @@
   var remoteSeen = false;
   var pendingWrites = {};
 
+  /* 키 순서가 달라도 같은 값인지 비교하기 위한 정렬 직렬화 */
+  function stable(v) {
+    if (v === null || typeof v !== "object") return JSON.stringify(v === undefined ? null : v);
+    if (Array.isArray(v)) return "[" + v.map(stable).join(",") + "]";
+    return "{" + Object.keys(v).sort().map(function (k) {
+      return JSON.stringify(k) + ":" + stable(v[k]);
+    }).join(",") + "}";
+  }
+
   try {
     var rawLocal = localStorage.getItem(LS_KEY);
     if (rawLocal) S = normalize(JSON.parse(rawLocal));
@@ -1376,7 +1385,7 @@
 
         if (!remoteSeen) {
           remoteSeen = true;
-          var hasLocal = JSON.stringify(S) !== JSON.stringify(blankState());
+          var hasLocal = stable(S) !== stable(blankState());
           /* 서버가 비어 있으면 지금 기기 값을 올려 둔다 */
           if (v === null && hasLocal) {
             try { dbMod.set(dbMod.ref(db, FB_BASE), S); } catch (e) {}
@@ -1386,13 +1395,14 @@
             pathSet(server, k, pendingWrites[k]);
           });
           pendingWrites = {};
+          var changed = stable(server) !== stable(S);
           S = server;
           saveLocal();
-          renderAll();
+          if (changed) renderAll(true);
           return;
         }
 
-        if (JSON.stringify(server) === JSON.stringify(S)) return; /* 내가 쓴 값의 메아리 */
+        if (stable(server) === stable(S)) return; /* 내가 쓴 값의 메아리 */
         S = server;
         saveLocal();
         renderAll(true);
@@ -1855,11 +1865,12 @@
 
     var s = [];
     s.push('<rect x="0" y="0" width="' + Wd + '" height="' + H + '" fill="none"/>');
+    var dec = (hi - lo) < 1 ? 2 : 1;
     for (var t = 0; t < 4; t++) {
       var val = lo + (hi - lo) * (t / 3);
       var y = yOf(val);
       s.push('<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (Wd - R) + '" y2="' + y.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.10" stroke-width="1"/>');
-      s.push('<text x="' + (L - 7) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9.5" fill="currentColor" fill-opacity="0.5">' + val.toFixed(1) + '</text>');
+      s.push('<text x="' + (L - 7) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9.5" fill="currentColor" fill-opacity="0.5">' + val.toFixed(dec) + '</text>');
     }
     var dayCount = diffDays(rangeStart, rangeEnd);
     var step = Math.max(1, Math.ceil((dayCount + 1) / 5));
@@ -2060,14 +2071,14 @@
     var dec = items.filter(function (i) {
       return i.deadline && i.deadline.indexOf("2026-12") === 0 && i.status !== "done";
     }).length;
-    var payouts = 210000 + 165000 + 10000;
+    var payouts = 210000 + 155000 + 10000;
     var payDday = daysTo("2027-04-01");
 
     $("cStats").innerHTML =
       '<div class="kstat"><div class="k">진행중</div><div class="v">' + active + '<small>건</small></div></div>' +
       '<div class="kstat hot"><div class="k">12월 마감</div><div class="v">' + dec + '<small>건</small></div></div>' +
       '<div class="kstat acc"><div class="k">12월 입금 예정</div><div class="v" style="font-size:15px">' + moneyShort(payouts) + '</div></div>' +
-      '<div class="kstat"><div class="k">신한 급여 이벤트</div><div class="v">D-' + (payDday === null ? "-" : payDday) + '<small>04.01</small></div></div>';
+      '<div class="kstat"><div class="k">신한 급여 이벤트</div><div class="v">D-' + (payDday === null ? "-" : payDday) + '</div><div class="s">2027.04.01 재확인</div></div>';
 
     var d = new Date();
     $("cToday").textContent = (d.getMonth() + 1) + "/" + d.getDate() + " (" + MON[d.getDay()] + ") 기준";
@@ -2206,8 +2217,8 @@
       if (it.deadline) head.appendChild(el("span", "dday " + ddayClass(it.deadline), ddayText(it.deadline)));
       card.appendChild(head);
       card.appendChild(el("div", "benefit", it.benefit || ""));
-      if (it.deadlineLabel) {
-        card.appendChild(el("div", "note", (it.deadline ? dateShort(it.deadline) + " · " : "") + it.deadlineLabel));
+      if (it.deadlineLabel && it.deadline) {
+        card.appendChild(el("div", "note", dateShort(it.deadline) + " · " + it.deadlineLabel));
       }
       if (it.tasks && it.tasks.length) {
         var ul = el("ul", "tasks");
@@ -2281,7 +2292,7 @@
       "<h3>" + esc(it.name) + (it.tag ? ' <span class="tag">' + esc(it.tag) + "</span>" : "") + "</h3>" +
       (it.benefit ? '<div class="benefit">' + esc(it.benefit) + "</div>" : "") +
       metaHTML + nextHTML +
-      (it.deadlineLabel ? '<div class="meta"><span>' + (it.deadline ? dateShort(it.deadline) + " · " : "") + esc(it.deadlineLabel) + "</span></div>" : "") +
+      (it.deadlineLabel && it.deadline ? '<div class="meta"><span>' + dateShort(it.deadline) + " · " + esc(it.deadlineLabel) + "</span></div>" : "") +
       tasks +
       (it.note ? '<div class="note">' + esc(it.note) + "</div>" : "") +
       '<div class="memoIn"><input type="text" data-memo="' + esc(it.id) + '" placeholder="내 메모" value="' + esc(memo) + '" autocomplete="off"></div>' +
