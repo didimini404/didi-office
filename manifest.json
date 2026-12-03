@@ -1,7 +1,7 @@
 {
   "name": "디디 비서실",
   "short_name": "디디",
-  "description": "다미 님 전용 작업실 — 디디 비서실",
+  "description": "디어리빙 채널 보드 · 체중·식단 트래커 · 카드·통장 이벤트 현황판을 한 곳에 모은 개인 대시보드",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
