@@ -580,6 +580,17 @@
   .del{align-self:flex-start; font-size:11px; font-weight:750; color:var(--rose); background:var(--paper); border:1px solid #EAD9D4; box-shadow:0 2px 6px rgba(15,23,42,.08); border-radius:8px; padding:4px 8px; cursor:pointer}
   .del.arm{color:#fff; background:var(--rose); border-color:var(--rose)}
 
+  /* ── 카드: 참여이벤트 사진 기록 ── */
+  .ev .per{font-size:11.5px; color:var(--ink2); font-weight:700}
+  .ev .per.miss{color:var(--muted); font-weight:600}
+  .ev .st{font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); white-space:nowrap}
+  .ev .st.active{color:#1B6B3A; border-color:#BEDFC8; background:#EEF8F1}
+  .ev .st.wait{color:#8A5A00; border-color:#EBD9B4; background:#FDF6E7}
+  .plinks{display:flex; flex-wrap:wrap; gap:6px; margin-top:1px}
+  .plink{display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:750; color:var(--blue-ink); background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:5px 9px; text-decoration:none; box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  .plink::after{content:"↗"; font-size:10px; opacity:.65}
+  .plink:hover{border-color:var(--blue)}
+
   .form{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md); padding:13px; box-shadow:none; display:grid; gap:8px}
   .form .row{display:grid; grid-template-columns:1fr 1fr; gap:7px}
   @media (min-width:620px){ .form .row{grid-template-columns:1fr 1fr 1fr} }
@@ -945,6 +956,21 @@
         </div>
         <div class="itemGrid" id="cList"></div>
         <p class="hint" id="cEmpty" style="display:none; padding:8px 2px">조건에 맞는 항목이 없어요.</p>
+      </section>
+
+      <section class="block">
+        <div class="sec__head">
+          <h2 class="sec__title">📸 참여이벤트 사진 기록</h2>
+          <span class="sec__meta" id="cEvCount"></span>
+        </div>
+        <p class="hint" style="margin:-2px 0 9px">구글 드라이브 <b>참여이벤트</b> 폴더 캡처를 정리한 기록이에요. 기간은 사진에 적힌 그대로이고, 사진에 없으면 '기간 미상 · 사진 참조'로 두었어요. 등록 날짜는 앞으로 새로 들어오는 것부터 적어요.</p>
+        <div class="filters" id="cEvFilters">
+          <button class="chip" type="button" data-evfilter="all" aria-pressed="true">전체 <span class="c" id="ce-all"></span></button>
+          <button class="chip" type="button" data-evfilter="카드" aria-pressed="false">카드 <span class="c" id="ce-card"></span></button>
+          <button class="chip" type="button" data-evfilter="통장" aria-pressed="false">통장·금융 <span class="c" id="ce-bank"></span></button>
+          <button class="chip" type="button" data-evfilter="기타" aria-pressed="false">기타 <span class="c" id="ce-etc"></span></button>
+        </div>
+        <div class="itemGrid" id="cEvList"></div>
       </section>
 
       <section class="block">
@@ -2125,6 +2151,141 @@
     { d: "2027-10-31", t: "현대 zero 에디션3 해지 가능" }
   ];
   /* ══════════════════════════════════════════════════════════
+     3-2. 참여이벤트 사진 기록 (구글 드라이브 '참여이벤트' 폴더)
+     ══════════════════════════════════════════════════════════ */
+  var DRV = "https://drive.google.com/file/d/";
+  var CEV = [
+    { id: "ev-woori-495", cat: "카드", ord: 20251201, issuer: "우리카드", name: "12월 통합 이벤트 (최대 49.5만원)",
+      benefit: "23만 + 1만 + 최대 20만 + 최대 5.5만원", period: "2025.12.1~12.31", status: "wait",
+      note: "이용 26.1.31(해외 12: 26.1.31 · 추가 1만은 26.2.28) · 혜택1 25만 이상 23만(마케팅 전체 동의·장기가드대출 동의 유지), 혜택3 해외 30만→5만·300만→20만, 혜택4 자동납부·정기결제 최대 5.5만 · 응모 기록 없음",
+      photos: ["1oJZycgZT9WHf92cyZFicG0XF5hvGq0DS"] },
+    { id: "ev-woori-acct", cat: "카드", ord: 20251201, issuer: "우리카드", name: "결제계좌 변경 1만5천원 캐시백",
+      benefit: "15,000원 캐시백", period: "2025.12.1~12.31", status: "wait",
+      note: "응모 + 우리은행으로 결제계좌 변경 후 입월 말까지 유지 · 10만원 이상 이용 · 지급 2026.2.25까지 · 참여 여부 미확인",
+      photos: ["1S8IqxaQWcGQOpBHHboickSzcG3n_RH1z", "1dsqKqfSZYl5UGQiBdFExjfpY-5IAxJUb"] },
+    { id: "ev-woori-auto", cat: "카드", ord: 20251201, issuer: "우리카드", name: "자동납부 모아모아 캐시백 (최대 3.2만)",
+      benefit: "최대 32,000원 캐시백", period: "응모 25.12.1~12.31 · 결제 26.1.31", status: "wait",
+      note: "혜택1 아파트관리비·전기·가스·학부모부담금 자동납부 신규 승인 최대 2.2만, 혜택2 구독서비스 최대 1만 · 업체별 6개월 내 이용 이력 없어야 함",
+      photos: ["11yNWPOU7iJWLLHEwL-YW_XFIQRduDknW"] },
+    { id: "ev-woori-auto2", cat: "카드", ord: 20251201, issuer: "우리카드", name: "자동납부 이벤트 모아보기 (최대 5.5만)",
+      benefit: "이벤트1 3.2만 + 이벤트2 2.3만 중복 가능", period: "응모 25.12.1~12.31", status: "wait",
+      note: "이벤트1(자동납부)과 이벤트2(멤버십·OTT)는 중복 수혜 가능하지만 각각 따로 응모해야 함",
+      photos: ["1Ly8FYWS4ZJ3EkY02uKW8v9MBQ1etspH0"] },
+    { id: "ev-woori-digital", cat: "카드", ord: 20251201, issuer: "우리카드", name: "디지털 정기결제 캐시백 (최대 2.3만)",
+      benefit: "최대 23,000원 캐시백", period: "2025.12.1~12.31", status: "wait",
+      note: "배민클럽·쿠팡와우·넷플릭스·티빙·쿠팡플레이·스포츠패스 등 멤버십·OTT 정기결제",
+      photos: ["1zEw-nxBnnChituPjBkFwSnQRe9eVJbas"] },
+    { id: "ev-woori-fee", cat: "카드", ord: 20251201, issuer: "우리카드", name: "연회비 100% 캐시백 (온라인 신규 발급)",
+      benefit: "연회비 전액 캐시백", period: "2025.12.1~12.31", status: "done",
+      note: "우리WON페이에 카드 등록 후 26.1.31까지 5만원 이상 이용 · 지급 26.3.25 · 카드의정석 shopping+ 25.12.22 발급과 일치",
+      photos: ["1IC8AKRphew8rv_dewKenTq_YeCQ27d4W", "1Nd67zwWVUe1lNwkQLvTP-H3blQ-nEKp1"] },
+    { id: "ev-woori-revolv", cat: "카드", ord: 20251222, issuer: "우리카드", name: "일부결제금액이월약정(리볼빙) 동의",
+      benefit: "5,000원 네이버페이 상품권", period: "2025.12.22 동의 완료", status: "done",
+      note: "리볼빙 이용 안내에 동의한 화면 · 상품권 지급 여부는 미확인",
+      photos: ["1xh-GvNOwz7SNprAq6O6Jb-7Q0_NYEDN4"] },
+
+    { id: "ev-lotte-23", cat: "카드", ord: 20251001, issuer: "롯데카드", name: "전용관 최대 23만원",
+      benefit: "20만 + 1만 + 2만원 캐시백", period: "2025.10.1~10.31", status: "done",
+      note: "혜택1 21만원 이상→20만(이용 25.11.10), 혜택2 리볼빙 신청→1만, 혜택3 해외 10만원 이상→2만(이용 25.11.30) · 라스베가스로 20만+1만 수령, 해외 2만은 미확인",
+      photos: ["121zRYcKYJ0hMjPwokaDdcKX73WMtJvjO", "1ETl6hf1JNHMhrdVPciwt3TWiJm262UdY", "1l4Nvkiy5FLDZHAZE0qQRto3KBacX8eq3"] },
+    { id: "ev-lotte-cu", cat: "카드", ord: 20260210, issuer: "롯데카드", name: "CU 모바일 쿠폰 혜택",
+      benefit: "CU 1만원 모바일 쿠폰 1장", period: "2026.2.10~2.27", status: "done",
+      note: "롯데 개인신용카드 일시불·할부 합산 10만원 이상 이용 · 지급 26.3.31까지 · 사진에 '참여완료' 표시",
+      photos: ["19KTC-0LGVyn50O0IXpwk3GzrgeFs0z4z"] },
+    { id: "ev-lotte-sb", cat: "카드", ord: 20260423, issuer: "롯데카드", name: "스타벅스 쿠폰 이벤트",
+      benefit: "아메리카노 Tall 쿠폰 4장", period: "2026.4.23~5.22", status: "wait",
+      note: "응모 후 롯데 개인신용카드 80만원 이상 이용 · 2026년 5월 말 등록 휴대폰번호로 발송 · 이용·응모 여부 미확인",
+      photos: ["13Su53DYXn8SboV17P9dhu2QVbXhmck2e"] },
+    { id: "ev-hyundai-pack", cat: "카드", ord: 20251201, issuer: "현대카드", name: "혜택 패키지 (7만원 상당)",
+      benefit: "1만원 청구할인 + 25,800원 캐시백 + 기프티콘", period: "2025.12.1~12.31", status: "done",
+      note: "5만원 이상 이용 1만원 할인 · 이모티콘플러스팩 6개월 캐시백 25,800원 · 3층 선물·스타벅스 Tall · 사진에 '받은 혜택 55,000원' 메모(25.12.23)",
+      photos: ["1FC3nhNIyYn-O8zs5jmgQbNbGkpVjXl5c"] },
+    { id: "ev-hyundai-sb", cat: "카드", ord: 20251202, issuer: "현대카드", name: "정기결제·간편결제 스타벅스 쿠폰",
+      benefit: "스타벅스 아메리카노 Tall 1매", period: "2025.12.2~12.31", status: "wait",
+      note: "생활요금 정기결제 신청 후 5천원 이상 이용 + 간편결제(삼성·네이버·카카오페이) 누적 10만원 이상 · 사진에 '10만원 스벅' 메모",
+      photos: ["1PnsQaG3DYr6hZeN3BcO95i9kAIoUJUcm"] },
+    { id: "ev-kb-nori2", cat: "카드", ord: 20251201, issuer: "KB국민", name: "노리2 체크카드 신규 발급 3만원",
+      benefit: "30,000원 캐시백", period: "발급 25.12.1~12.31 · 이용 26.1.10", status: "done",
+      note: "신규 발급 후 KB Pay 3만원 이상 이용 · 배너 통한 발급 시 자동 응모 · 노리2체크글로벌 25.12.30 발급",
+      photos: ["1s685hJvkLKJb8RQNh3c0qHQlQSrbsM1Z", "1n7tgm8S-7XaVET1OWPeIcahcGAthdliw", "1s5Umnp2__hjtTonpopcb2AIHSV9-wdjo"] },
+    { id: "ev-shinhan-gsall", cat: "카드", ord: 20251222, issuer: "신한카드", name: "GS ALL 체크카드 발급 1만 포인트",
+      benefit: "GS ALL 포인트 10,000점", period: "2025.12.22~2026.12.31", status: "done",
+      note: "신한은행 계좌 연결 필수 · 다음 달 20일 적립 · 사진에 '참여완료' 표시 · 기본 적립 GS25 10%·GS SHOP 5%·GS THE FRESH 5%(월 5,000P)",
+      photos: ["1RSdGIwpJvWh-zEk-KUNiAYV2dfu8l9VK"] },
+    { id: "ev-bc-green", cat: "카드", ord: 20251218, issuer: "BC", name: "그린 크리스마스 그린카드 2만P",
+      benefit: "에코머니 20,000P", period: "2025.12.18~12.31", status: "done",
+      note: "그린카드로 제휴 유통사(편의점·이마트·홈플러스·킴스클럽 등) 누적 5만원 이상 결제 · 적립 26.1.31 이내 · 사진에 '신청완료' 메모",
+      photos: ["1DVSOX2JthiSWrWsWtOpkj59KH1sQ-G8X"] },
+
+    { id: "ev-kb-gspay", cat: "통장", ord: 20251215, issuer: "KB국민은행", name: "GS Pay통장 사진 이벤트",
+      benefit: "추첨 · 1등 아이폰17 프로 256GB 3명", period: "2025.12.15~12.31", status: "wait",
+      note: "KB GS Pay통장 사진알림 신청 + 응모 · 입금 시 파킹통장 금리 혜택, GS Pay 연동 결제 시 GS25 편의점 간식까지",
+      photos: ["1OlRWtLmwEZ9fDbpRFTe8gFiA_lEo5NJH"] },
+    { id: "ev-kb-gs25", cat: "통장", ord: 20260309, issuer: "KB국민은행", name: "GS25 간식지원금 (GS ALL 포인트)",
+      benefit: "3만 / 2만 / 1만 / 5천원 선착순", period: "2026.3.9~12.31", status: "active",
+      note: "KB GS Pay통장 가입 후 GS25에서 GS Pay 현장결제(최종 1천원 이상) · 예산 소진 시 조기 종료 · 3만원 15,000명분은 사진 촬영 시점(26.3.21)에 진행중",
+      photos: ["1aNUimR9T-bWU3DIWSclAtSf6J23Z4RgB"] },
+    { id: "ev-kb-star2", cat: "통장", ord: 20260806, issuer: "KB국민은행", name: "별별통장2 (스타벅스)",
+      benefit: "매월 별 최대 15개 + 아메리카노 쿠폰 최대 24장", period: "", status: "active",
+      note: "입금 실적(월 50만원 이상) 또는 KB국민카드(신용·체크) 월 10만원 이상 시 쿠폰 지급 · 사진에 기간 표기 없음(준법감시인 심의필 26.8.6~27.8.5) · 사진은 26.9.1 촬영",
+      photos: ["1ADWq95CXuN1h-srwyNW93qqd_K6Qvbm7", "1oX2Off6lyRkM74yNN57leB_h2oKZF7BE", "17MNpVylt0QJ3P33OVKYOEso3w_hfd6oY"] },
+    { id: "ev-karrot-hana", cat: "통장", ord: 0, issuer: "하나은행 × 당근", name: "당근머니 하나 통장 & 체크카드",
+      benefit: "최대 연 3% 이자 · 뽁기권 2배", period: "", status: "wait",
+      note: "기본 연 0.1%, 300만원까지, 월 최대 3만원 적립 · 사진에 기간 표기 없음(상시 상품) · 가입 여부 미확인",
+      photos: ["1sFBiajLGv1aX5I2iT7VA_c7XlxXcIDFb"] },
+    { id: "ev-mstock", cat: "통장", ord: 20260209, issuer: "M-STOCK", name: "주식 모으기 혜택 대하기",
+      benefit: "스탁마일리지 10,000원", period: "신청 2026.2.9~3.20 · 챌린지 ~4.3", status: "wait",
+      note: "관심 국내주식에 매일 1만원 이상 10회 투자 · 퇴직연금(DC·IRP) 계좌 제외 · 참여 여부 미확인",
+      photos: ["1_eM-WxtiW_nrVwIRfFmNlly4LcGpbUOy"] },
+
+    { id: "ev-won-mas", cat: "기타", ord: 20251107, issuer: "우리WON모바일", name: "MERRY WON-MAS (최대 36.2만)",
+      benefit: "추천코드 14만 + 요금제 10만 + eSIM 1만 + 쿠폰·요금할인", period: "2025.11.7~12.31", status: "wait",
+      note: "알뜰폰 이벤트 · WONMOBILE 추천코드 개통 14만 Xpay포인트, BEST8 최대 10만, eSIM 1만, 멤버십 쿠폰 최대 6만, 1년 요금할인 52,800원 · 가입 여부 미확인",
+      photos: ["1SvBzOSHJB34hFN3aMgjalaEYaEV5UxEw"] },
+    { id: "ev-won-miracle", cat: "기타", ord: 20251107, issuer: "우리WON모바일", name: "WONMOBILE의 기적 (14만원)",
+      benefit: "140,000원 상당 혜택", period: "2025.11.7~12.31", status: "wait",
+      note: "우리WON모바일 추천코드 입력만 하면 14만원 혜택", photos: ["1M_mi0fPGcg98_F5lX9eHJdQkGPPwo53l"] },
+    { id: "ev-won-best8", cat: "기타", ord: 20251107, issuer: "우리WON모바일", name: "BEST8 요금제 선물 (최대 10만)",
+      benefit: "꿀머니 최대 100,000원", period: "2025.11.7~12.31", status: "wait",
+      note: "BEST8 요금제 개통 시 꿀머니 지급", photos: ["1_i0floLd36-DppWUqgn2gr0cP-ZV4fXe"] },
+    { id: "ev-won-esim", cat: "기타", ord: 20251107, issuer: "우리WON모바일", name: "eSIM 전심 (1만원)",
+      benefit: "10,000원 Xpay 포인트", period: "2025.11.7~12.31", status: "wait",
+      note: "우리WON모바일 eSIM 개통 시 지급", photos: ["1VnP3tGtYKZoDg9R8rmwzF8XQ3I-K9RFm"] },
+    { id: "ev-won-friend", cat: "기타", ord: 20250915, issuer: "우리WON모바일", name: "친구결합 데이터 MORE",
+      benefit: "데이터 추가 제공", period: "2025.9.15~12.31", status: "wait",
+      note: "지인 결합 시 데이터 추가 · 가입 여부 미확인", photos: ["1biwF-suFKhDWVunj6uQTZn8VNr2U1Al-"] },
+
+    { id: "ev-life-lab", cat: "기타", ord: 20251219, issuer: "삼성생명", name: "연금LAB 똑맞는 연금 알아보기",
+      benefit: "네이버페이 5,000원 (500명 추첨)", period: "2025.12.19~2026.1.31", status: "done",
+      note: "연금LAB에서 연금 알아보기 참여 · 사진에 참여 표시", photos: ["1Kc3kS6PMMK2IIAuHubVFc_ESYjEvQlAS"] },
+    { id: "ev-life-review", cat: "기타", ord: 20251219, issuer: "삼성생명", name: "연금LAB 오픈 기념 후기 이벤트",
+      benefit: "네이버페이 상품권", period: "2025.12.19~2026.1.31", status: "done",
+      note: "연금LAB 기능 후기 작성 · 사진에 '이벤트 참여 완료' 메모", photos: ["1fiRBBO0Vi6wBIzra_PseIHjuwZ8u8bS0"] },
+    { id: "ev-ohouse", cat: "기타", ord: 0, issuer: "오늘의집", name: "한샘 커튼·블라인드 포토후기",
+      benefit: "스타벅스 아메리카노 Tall (100% 당첨)", period: "", status: "done",
+      note: "사진에 '1/11 제출완료 · 2월에 받은 거 확인' 메모 · 사진에 이벤트 기간 표기 없음", photos: ["108kC1HiJSVcHa1eD4QpbkTBStRbDqjh5"] },
+    { id: "ev-seoul-book", cat: "기타", ord: 0, issuer: "서울시 × 교보문고", name: "마음여행 독서챌린지 2기",
+      benefit: "기프티콘 선착순", period: "", status: "wait",
+      note: "2기 특별챌린지 · 사진에 기간 표기 없음(알림마당 공지) · 참여 여부 미확인", photos: ["1t2za-f-uT7KFEKTUlZPZB9oVshYwojqz"] },
+    { id: "ev-monimo", cat: "기타", ord: 20260101, issuer: "monimo × 삼성전자", name: "삼성 세일 페스타",
+      benefit: "경품 응모 · 매주 할인 공개", period: "2026.1.1~2.9", status: "wait",
+      note: "삼성 제품 구매 인증 후 응모 · 참여 여부 미확인", photos: ["1-VhiajVMEN_jobjJ54eBUjFaiFw1xcNI"] },
+    { id: "ev-eland", cat: "기타", ord: 0, issuer: "이랜드리테일", name: "포인트 조회 (4,895P)",
+      benefit: "4,895P 보유", period: "", status: "wait",
+      note: "이벤트 참여 근거가 아니라 포인트 잔액 조회 화면(25.9.3) · 기간 표기 없음", photos: ["1MA8MW2Ua6ejpRnNIV2d2A2txVJYSpKI_"] },
+    { id: "ev-boruneo", cat: "기타", ord: 0, issuer: "N+ (BIF)", name: "보루네오 구매 포토후기",
+      benefit: "신세계 상품권 10,000원 (100% 증정)", period: "", status: "wait",
+      note: "사진에 기간 표기 없음 · 후기 등록 여부 미확인", photos: ["11_mKyFc2RAzB1aucGMgiXlO4DUan_oAL"] },
+    { id: "ev-gym", cat: "기타", ord: 20251220, issuer: "BOUND GYM", name: "회원권 양도·양수 계약서",
+      benefit: "월 55,000원", period: "2025.12.20 작성", status: "done",
+      note: "이벤트 자료가 아니라 헬스장 회원권 양수도 계약서 · 참고용", photos: ["1b53J06NWh-jIqBdSlAO_aIC_R76l8NLP"] },
+    { id: "ev-bujagom", cat: "기타", ord: 20251229, issuer: "삼삼엠투", name: "부자곰툴 숏폼 채널 문의 DM",
+      benefit: "월 85만원 조건 안내", period: "2025.12.29 수신", status: "wait",
+      note: "이벤트 자료가 아니라 채널 구매·대행 영업 DM · 응답 여부 미확인", photos: ["1KD5zGrgnmau2Qvv5zlP4jq4kxhPAsBgm"] }
+  ];
+  var cevView = { filter: "all" };
+
+  /* ══════════════════════════════════════════════════════════
      4. 저장소 — localStorage + Firebase(/board/dami_v2)
      ══════════════════════════════════════════════════════════ */
   var LS_KEY = "didi.office.v3";
@@ -3247,6 +3408,50 @@
     renderCList();
     toast("추가했어요 · 목록에서 확인해 보세요");
   }
+  function cevStatusText(s) {
+    return s === "active" ? "진행중" : (s === "wait" ? "확인 필요" : "완료");
+  }
+
+  function cevHTML(it) {
+    var st = it.status || "wait";
+    var per = it.period
+      ? '<span class="per">기간 ' + esc(it.period) + "</span>"
+      : '<span class="per miss">기간 미상 · 사진 참조</span>';
+    var links = (it.photos || []).map(function (pid, i) {
+      var label = it.photos.length > 1 ? "사진 " + (i + 1) : "원본 사진";
+      return '<a class="plink" href="' + DRV + pid + '/view" target="_blank" rel="noopener noreferrer">' + label + "</a>";
+    }).join("");
+    return '<article class="ev' + (st === "done" ? " doneEv" : "") + '" data-ev="' + esc(it.id) + '">' +
+      '<div class="head"><div class="who">' +
+        '<span class="iss">' + esc(it.issuer) + "</span>" +
+        '<span class="tag">' + esc(it.cat) + "</span>" +
+      "</div>" +
+      '<span class="st ' + esc(st) + '">' + cevStatusText(st) + "</span></div>" +
+      "<h3>" + esc(it.name) + "</h3>" +
+      (it.benefit ? '<div class="benefit">' + esc(it.benefit) + "</div>" : "") +
+      '<div class="meta">' + per + "</div>" +
+      (it.note ? '<div class="note">' + esc(it.note) + "</div>" : "") +
+      '<div class="plinks">' + links + "</div>" +
+      "</article>";
+  }
+
+  function renderCEv() {
+    var box = $("cEvList");
+    if (!box) return;
+    var list = CEV.slice().sort(function (a, b) { return (b.ord || 0) - (a.ord || 0); });
+    var shown = list.filter(function (it) { return cevView.filter === "all" || it.cat === cevView.filter; });
+    box.innerHTML = shown.map(cevHTML).join("");
+    var photos = CEV.reduce(function (n, it) { return n + (it.photos ? it.photos.length : 0); }, 0);
+    $("cEvCount").textContent = CEV.length + "건 · 사진 " + photos + "장";
+    $("ce-all").textContent = String(CEV.length);
+    $("ce-card").textContent = String(CEV.filter(function (i) { return i.cat === "카드"; }).length);
+    $("ce-bank").textContent = String(CEV.filter(function (i) { return i.cat === "통장"; }).length);
+    $("ce-etc").textContent = String(CEV.filter(function (i) { return i.cat === "기타"; }).length);
+    Array.prototype.forEach.call(document.querySelectorAll("#cEvFilters .chip[data-evfilter]"), function (c) {
+      c.setAttribute("aria-pressed", c.getAttribute("data-evfilter") === cevView.filter ? "true" : "false");
+    });
+  }
+
   /* ══════════════════════════════════════════════════════════
      8. 화면 전환 · 전체 렌더
      ══════════════════════════════════════════════════════════ */
@@ -3284,6 +3489,7 @@
     renderCFocus();
     renderCTimeline();
     if (!isRemote || !inFocus("#cList")) renderCList();
+    renderCEv();
   }
 
   /* ══════════════════════════════════════════════════════════
@@ -3405,6 +3611,13 @@
     document.addEventListener("click", function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
+
+      var evchip = t.closest(".chip[data-evfilter]");
+      if (evchip) {
+        cevView.filter = evchip.getAttribute("data-evfilter");
+        renderCEv();
+        return;
+      }
 
       var chip = t.closest(".chip[data-filter]");
       if (chip) {
