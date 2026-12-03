@@ -608,6 +608,13 @@
         <div class="callout muted">
           <b>9% vs 5%</b> — 인플루언서 링크에서 마지막에 클릭한 <b>그 상품</b>을 그대로 사면 9%, 스토어에서 다른 상품으로 넘어가면 5%. 12/1은 33건 모두 5%(9% 0건).
         </div>
+
+        <div class="sec__head" style="padding-top:18px">
+          <h2 class="sec__title">[047] 양치컵걸이 — 채널별 첫 성적</h2>
+          <span class="sec__meta">12/3 20시 · 에디츠·틱톡 앱 기준</span>
+        </div>
+        <div class="mcards" id="dlMcards47"></div>
+        <div class="callout" id="dlNote47"></div>
       </section>
 
       <section class="block" id="dl-today" hidden>
@@ -927,7 +934,7 @@
      1. 기준 데이터 — 디어리빙 (2026-12-03 18:40 기준)
      ══════════════════════════════════════════════════════════ */
   var DL = {
-    updated: "2026-12-03 18:40",
+    updated: "2026-12-03 20:20",
     store: "https://influencers.coupang.com/s/dearliving",
     order: ["046", "047", "045", "048", "044", "043"],
     kpis: [
@@ -980,8 +987,8 @@
 
       { no: "047", name: "공중부양 컵걸이 (자석 멀티 4컵)", title: "양치컵을 수납장 밑에 붙여봤더니 · 14.14초", status: "live", kw: "욕실",
         price: "3종 17,880 · 19,900 · 10,690",
-        note: "유튜브·스레드·클립 완료. 인스타에는 올라갔고 페북 페이지는 아직, 틱톡은 확인 안 됨.",
-        ch: { ig: true, fb: false, tt: false, yt: true, th: true, nc: true },
+        note: "6곳 중 페북 페이지만 남음. 12/3 20시 기준 인스타 398(도달 291) · 틱톡 191 · 유튜브 798 · 스레드 26 · 클립 14.",
+        ch: { ig: true, fb: false, tt: true, yt: true, th: true, nc: true },
         links: [{ t: "유튜브", u: "https://youtube.com/shorts/vSCxqk2UlLU" },
                 { t: "스레드", u: "https://www.threads.com/@dear__living/post/DgcPIfhigeQ" },
                 { t: "클립", u: "https://naver.me/FYrWNr7p" }] },
@@ -1032,10 +1039,10 @@
 
     compare: {
       cards: [
-        { ch: "인스타", color: "#C13584", big: "198,840", bigsub: "조회 · 48시간 (12/2 19:48)",
-          rows: [["지속률", "41.8%"], ["평균 시청", "7초"], ["건너뛰기", "58.2%"], ["저장 / 공유", "1,877 / 1,355"],
-                 ["댓글", "1,004"], ["소개링크 클릭", "1,043"], ["팔로우 증가", "+438"], ["남 / 여", "49.1% / 50.9%"]],
-          note: "비팔로워 99.8% · 프로필→링크 전환 78.7%" },
+        { ch: "인스타", color: "#C13584", big: "210,777", bigsub: "조회 · 72시간 (12/3 20:18) · 도달 168,858",
+          rows: [["저장", "2,115"], ["팔로우 증가", "+503"], ["지속률", "41.8%"], ["평균 시청", "7초"],
+                 ["건너뛰기", "58.2%"], ["댓글", "1,004"], ["소개링크 클릭", "1,043"], ["남 / 여", "49.1% / 50.9%"]],
+          note: "저장·팔로우는 72시간 값 · 나머지는 48시간(12/2) 때 값 · 비팔로워 99.8%" },
         { ch: "유튜브", color: "#D0322C", big: "1,441", bigsub: "누적 조회 · 좋아요 5 · 댓글 1",
           rows: [["계속 시청률", "40.4%"], ["평균 지속률", "100%"], ["노출", "게시 직후 1,330 → 48h 165"], ["남 / 여", "84.4% / 15.6%"],
                  ["주 연령", "25-34 43.5%"], ["구독자 증가", "0"]],
@@ -1048,16 +1055,34 @@
                  ["구매금액", "740,890원"], ["수익", "37,057원"]],
           note: "인스타 소개링크 클릭 1,043이 클릭 936의 거의 전부" }
       ],
-      views: [{ l: "인스타", v: 198840, c: "#C13584" }, { l: "유튜브", v: 1441, c: "#D0322C" }, { l: "틱톡", v: 103, c: "#111111" }, { l: "쿠팡 클릭", v: 936, c: "#C2563B" }],
+      views: [{ l: "인스타", v: 210777, c: "#C13584" }, { l: "유튜브", v: 1441, c: "#D0322C" }, { l: "틱톡", v: 103, c: "#111111" }, { l: "쿠팡 클릭", v: 936, c: "#C2563B" }],
       retention: [{ l: "인스타", v: 41.8, c: "#C13584" }, { l: "유튜브", v: 40.4, c: "#D0322C" }, { l: "틱톡", v: 15.0, c: "#111111" }],
       react: [{ l: "인스타", v: 2.13, c: "#C13584" }, { l: "유튜브", v: 0.42, c: "#D0322C" }, { l: "틱톡", v: 0, c: "#111111" }],
       analysis: "<b>같은 영상, 다른 결과.</b> 인스타는 댓글·DM 유도가 먹혀 링크 클릭 1,043 → 쿠팡 클릭 936으로 이어졌고, 유튜브는 지속률 100%인데도 노출이 165에서 멈췄어요. 틱톡은 0~2초 이탈이라 훅이 안 잡힌 상태. → <b>다음 영상은 인스타用 첫 3초 훅 + 댓글 키워드 유도</b>를 기본으로, 유튜브는 제목·썸네일보다 <b>초반 노출 유지</b>가 관건입니다."
     },
 
+    compare47: {
+      cards: [
+        { ch: "인스타 (에디츠)", color: "#C13584", big: "398", bigsub: "조회 · 도달 291 · 12/3 20:20",
+          rows: [["건너뛰기", "83.71%"], ["평균 시청", "3.0초"], ["5초 잔류", "12%"],
+                 ["팔로워 / 비팔로워", "43.1% / 56.9%"], ["좋아요", "0"], ["댓글", "2 (0.64%)"],
+                 ["저장", "1 (0.32%)"], ["공유", "0"], ["유입", "스토리 36.5% · 릴스탭 23.0%"]],
+          note: "건너뛰기·잔류·유입은 에디츠에서만 보이는 값" },
+        { ch: "틱톡", color: "#111111", big: "191", bigsub: "조회 · 평균 8.7초(62%) · 12/3 20:18",
+          rows: [["완료율", "18.3%"], ["평균 시청", "8.7초"], ["이탈", "0:02"],
+                 ["좋아요", "4"], ["댓글", "4"], ["저장", "1"], ["공유", "0"], ["추천", "93.9%"]],
+          note: "첫 191회 중 93.9%가 추천 피드" },
+        { ch: "유튜브 · 스레드 · 클립", color: "#2F6DB3", big: "798", bigsub: "유튜브 조회 · 12/3 18:30 기준",
+          rows: [["스레드", "26"], ["네이버클립", "14"]],
+          note: "인스타·틱톡은 그녀가 직접 올린 채널" }
+      ],
+      analysis: "<b>[047] 첫 성적.</b> 같은 영상인데 인스타는 건너뛰기 <b>83.71%</b>·평균 <b>3.0초</b>로 첫 3초에서 끊기고, 틱톡은 평균 <b>8.7초(62%)</b>·완료율 <b>18.3%</b>로 붙잡혔어요. 틱톡 조회 191 중 추천이 <b>93.9%</b>. 반응도 틱톡(좋아요 4·댓글 4)이 인스타(좋아요 0·댓글 2)보다 높습니다. → <b>인스타는 첫 3초 훅</b>을 더 세게, 틱톡은 지금 흐름을 유지하는 쪽이 낫습니다."
+    },
+
     otherVideos: [
       { no: "044", name: "압축봉 바구니", ig: "2,649 (공유 17)", yt: "1,206", th: "416", tt: "2" },
       { no: "045", name: "틈새 바람막이", ig: "—", yt: "—", th: "—", tt: "—" },
-      { no: "047", name: "양치컵걸이", ig: "확인 필요", yt: "12/3 18:30 측정", th: "—", tt: "—" }
+      { no: "047", name: "양치컵걸이", ig: "398 (도달 291)", yt: "798", th: "26", tt: "191" }
     ],
 
     coupang: [
@@ -1593,28 +1618,43 @@
     return row;
   }
 
+  function metricCard(c) {
+    var card = el("div", "card mcard");
+    var cd = el("span", "chdot");
+    var dot = el("i");
+    dot.style.background = c.color;
+    cd.appendChild(dot);
+    cd.appendChild(document.createTextNode(c.ch));
+    card.appendChild(cd);
+    card.appendChild(el("div", "big", c.big));
+    card.appendChild(el("div", "bigsub", c.bigsub));
+    c.rows.forEach(function (r) {
+      var row = el("div", "mrow");
+      row.appendChild(el("span", "mk", r[0]));
+      row.appendChild(el("span", "mv", r[1]));
+      card.appendChild(row);
+    });
+    if (c.note) card.appendChild(el("div", "note", c.note));
+    return card;
+  }
+
   function renderDLMetrics() {
     var box = $("dlMcards");
     box.textContent = "";
     DL.compare.cards.forEach(function (c) {
-      var card = el("div", "card mcard");
-      var cd = el("span", "chdot");
-      var dot = el("i");
-      dot.style.background = c.color;
-      cd.appendChild(dot);
-      cd.appendChild(document.createTextNode(c.ch));
-      card.appendChild(cd);
-      card.appendChild(el("div", "big", c.big));
-      card.appendChild(el("div", "bigsub", c.bigsub));
-      c.rows.forEach(function (r) {
-        var row = el("div", "mrow");
-        row.appendChild(el("span", "mk", r[0]));
-        row.appendChild(el("span", "mv", r[1]));
-        card.appendChild(row);
-      });
-      if (c.note) card.appendChild(el("div", "note", c.note));
-      box.appendChild(card);
+      box.appendChild(metricCard(c));
     });
+
+    /* [047] 카드 */
+    var box47 = $("dlMcards47");
+    if (box47) {
+      box47.textContent = "";
+      DL.compare47.cards.forEach(function (c) {
+        box47.appendChild(metricCard(c));
+      });
+      var n47 = $("dlNote47");
+      if (n47) n47.innerHTML = DL.compare47.analysis;
+    }
 
     var vbox = $("dlChartViews");
     vbox.textContent = "";
