@@ -2831,13 +2831,15 @@
   }
 
   function bindGreet() {
+    var box = $("greet");
+    if (!box) return; /* 인사말 영역을 뺄 때 여기서 멈춰 화면 전체가 안 뜨는 일이 없게 */
     var h = new Date().getHours();
     var g = h < 5 ? "늦은 밤까지 수고 많으세요."
       : h < 11 ? "좋은 아침이에요."
       : h < 17 ? "오늘 하루도 잘 보내고 계시죠?"
       : h < 23 ? "오늘도 수고 많으셨어요."
       : "늦은 밤까지 수고 많으세요.";
-    $("greet").textContent = g;
+    box.textContent = g;
   }
 
   function bindWeight() {
