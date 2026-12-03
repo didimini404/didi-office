@@ -2446,9 +2446,12 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-dl]"), function (b) {
       b.addEventListener("click", function () { showDL(b.getAttribute("data-dl")); });
     });
+    var urlTab = null;
+    try { urlTab = new URLSearchParams(window.location.search).get("tab"); } catch (e) {}
     var saved = null;
     try { saved = localStorage.getItem("didi.tab"); } catch (e) {}
-    if (saved === "weight" || saved === "card") switchTab(saved);
+    var initTab = (urlTab === "dearliving" || urlTab === "weight" || urlTab === "card") ? urlTab : saved;
+    if (initTab === "dearliving" || initTab === "weight" || initTab === "card") switchTab(initTab);
     var subsaved = null;
     try { subsaved = localStorage.getItem("didi.dl"); } catch (e) {}
     showDL(subsaved === "metrics" || subsaved === "today" ? subsaved : "pipeline");
