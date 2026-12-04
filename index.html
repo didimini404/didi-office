@@ -291,6 +291,11 @@
   }
   .links a:hover{text-decoration:underline}
   .item .note{margin-top:8px; border-top:1px dashed var(--line2); padding-top:7px}
+  /* 상품 목록 상태 묶음 머리 — 전체 보기에서만. 올린 것은 최신순, 앞으로 올릴 것은 작은 번호순 */
+  .itemgrp{display:flex; align-items:center; gap:7px; grid-column:1/-1; margin:7px 4px -1px; font-size:11px; font-weight:800; letter-spacing:.04em; color:var(--ink2)}
+  .itemgrp:first-child{margin-top:0}
+  .itemgrp .rule{font-size:10px; font-weight:750; letter-spacing:.02em; color:var(--muted)}
+  .itemgrp .ln{flex:1 1 auto; height:1px; background:var(--line)}
 
   /* ── 디어리빙: metrics ── */
 
@@ -878,7 +883,7 @@
           <span class="sec__meta" id="dlRankMeta">총조회 높은 순</span>
         </div>
         <div class="card tblwrap" id="dlRank"></div>
-        <div class="cvrnote" style="padding:0 4px">머리글을 누르면 그 항목 기준으로 다시 줄 세워요(한 번 더 누르면 반대 순서) · 24시간 = 업로드 뒤 링크별 클릭이 처음 잡힌 날의 값(046 12/2 · 048 12/3) · 총 = 확인된 링크 클릭 누적 · 유지율 = 유튜브 계속 시청 · 인스타 100−건너뛰기 · 틱톡 완료율(아래 초 = 평균 시청) · 유지율 정렬은 확인된 채널 값의 평균 · 반응률 = (좋아요+댓글+저장+공유) ÷ 총조회</div>
+        <div class="cvrnote" style="padding:0 4px">머리글을 누르면 그 항목 기준으로 다시 줄 세워요(한 번 더 누르면 반대 순서) · <b>조회 24h</b> = 업로드 뒤 약 24시간 시점에 확인된 채널 조회 합(048 12/4 19시 · 047 12/3 20시, 그전 영상은 기록이 없어 —) · 총 = 확인된 채널 조회 합 · <b>클릭 24h</b> = 링크별 클릭이 처음 잡힌 날의 값(046 12/2 · 048 12/3) · 총 = 확인된 링크 클릭 누적 · 유지율 = 유튜브 계속 시청 · 인스타 100−건너뛰기 · 틱톡 완료율(아래 초 = 평균 시청) · 유지율 정렬은 확인된 채널 값의 평균 · 반응률 = (좋아요+댓글+저장+공유) ÷ 총조회</div>
         <div class="callout muted">
           쿠팡 파트너스는 <b>마지막에 클릭한 그 상품</b>만 세요. 그래서 이 표는 “영상 상품 링크가 몇 번 눌렸는지”만 보여주고, 구매·수익은 <b>그날 전체 합계</b>로만 확인됩니다.
         </div>
@@ -1459,6 +1464,8 @@
                     { l: "틱톡", v: 18.3, c: "#111111", k: "tt", f: "completionRate" }],
         react: [{ l: "인스타", v: 0.72, c: "#C13584", k: "ig" }, { l: "유튜브", v: 0.25, c: "#D0322C", k: "yt" },
                 { l: "틱톡", v: 4.71, c: "#111111", k: "tt" }],
+        /* 업로드(12/2 18:30) 뒤 약 24시간 시점(12/3 20:18 캡처)의 확인된 채널 조회 합 = 398+798+191+26+14 */
+        h24views: 1427, h24at: "12/3 20:18",
         analysis: "<b>[047]은 419·798에서 멈췄습니다.</b> 인스타 419(도달 320·평균 3초·저장 1), 유튜브 798(계속 시청 16.5%), 틱톡은 12/3 캡처 191, 스레드 30, 클립 18, 페북은 12/4 10:00 공개 후 15. 인스타 건너뛰기 83.71%·틱톡 이탈 0:02로 <b>첫 2~3초에서 끝난 영상</b>입니다.",
         cou: { click: "—", sub: "[047] 링크별 클릭은 따로 확인된 값이 없어요",
           rows: [["클릭한 상품 구매", "0건"], ["본품 9% / 타상품 5%", "0% / 100%"], ["영상 몫 수익", "확인 불가"]],
@@ -1495,6 +1502,8 @@
                     { l: "틱톡", v: 6.25, c: "#111111", k: "tt", f: "completionRate" }],
         react: [{ l: "인스타", v: 1.21, c: "#C13584", k: "ig" }, { l: "유튜브", v: 1.43, c: "#D0322C", k: "yt" },
                 { l: "틱톡", v: 4.65, c: "#111111", k: "tt" }],
+        /* 업로드(12/3 18:00) 뒤 25시간 시점(12/4 19:07~19:22 캡처)의 확인된 채널 조회 합 = 663+1,603+86+29+141+18 */
+        h24views: 2540, h24at: "12/4 19:07",
         analysis: "<b>[048]은 유튜브가 끌었습니다.</b> 25시간에 조회 1,603 — 046이 나흘 만에 모은 1,474보다 많고, 계속 시청률 <b>45.1%</b>(046 40.7% · 047 16.5%)에 15초 영상 평균 시청이 <b>0:21(1.4회 반복)</b>입니다. 유입은 Shorts 피드 <b>94.7%</b>, 구독 <b>+6</b>. 반면 인스타는 <b>663</b>으로 046(216,767)의 0.3% — 평균 시청 <b>4초</b>로 첫 3초에서 끊기고 저장 0·좋아요 0. 스레드는 밤 재게시로 <b>141</b>(직전 16), 클립은 18로 그대로입니다. → <b>같은 영상도 인스타는 첫 컷, 유튜브는 루프</b>가 갈렸습니다.",
         cou: { click: "8", sub: "텐트 5종 합산 · 12/3 (개별 상품 분해 불가)",
           rows: [["클릭한 상품 구매", "0건"], ["본품 9% / 타상품 5%", "0% / 100%"], ["영상 몫 수익", "확인 불가"]],
@@ -1611,6 +1620,8 @@
   var dlLastDaily = null;
   /* metrics/{번호}/{채널} 원본 — 유지율·반응률을 채널 값 그대로 다시 계산할 때 쓴다 */
   var dlRawMetrics = {};
+  /* 영상번호 → 업로드 뒤 24시간 시점 총조회 — 확인된 값만 넣는다(없으면 null → —) */
+  var dlViews24 = {};
   /* 보고 있는 날짜는 dlRangeEnd(구간 끝) · dlPoint(요약 줄)로 관리한다 */
 
   function dpctn(v) {
@@ -2726,9 +2737,31 @@
     var base = JSON.parse(JSON.stringify(DLBASE));
     dlLive = false;
     dlRawMetrics = {};
+    /* 코드에 박아 둔 마지막 24시간 확인값 — Firebase metrics/{번호}/views24h 가 있으면 아래에서 덮어쓴다 */
+    dlViews24 = {};
+    (base.videos || []).forEach(function (v) {
+      var hv = dnum(v.h24views);
+      if (hv !== null) dlViews24[v.no] = hv;
+    });
     if (m && typeof m === "object") {
       var vmap = dvideos(m);
       dlRawMetrics = vmap;
+      /* 24시간 조회수: metrics/{번호}/views24h 또는 채널별 {채널}.views24h 합 */
+      [m, (m.videos && typeof m.videos === "object") ? m.videos : {}].forEach(function (src) {
+        Object.keys(src).forEach(function (k) {
+          if (!/^\d{3}$/.test(k) || !src[k] || typeof src[k] !== "object") return;
+          var o = src[k];
+          var direct = dnum(o.views24h);
+          if (direct !== null) { dlViews24[k] = direct; return; }
+          var sum = 0, any = false;
+          Object.keys(o).forEach(function (ch) {
+            if (!o[ch] || typeof o[ch] !== "object") return;
+            var cv = dnum(o[ch].views24h);
+            if (cv !== null) { sum += cv; any = true; }
+          });
+          if (any) dlViews24[k] = sum;
+        });
+      });
       var cpCard = dlastcp(m.coupangCard);
       if (Array.isArray(m.coupang) && m.coupang.length) base.coupang = dcoupang(base, m.coupang);
 
@@ -3479,76 +3512,118 @@
     });
   }
 
+  /* 상태 묶음 — 올린 것(공개완료)·보류는 최신순, 앞으로 올릴 비공개·편집대기는 작은 번호순 */
+  var DL_GROUPS = [
+    { k: "live", l: "공개완료", rule: "최신순", asc: false },
+    { k: "ready", l: "비공개·편집대기", rule: "작은 번호순", asc: true },
+    { k: "hold", l: "보류", rule: "최신순", asc: false }
+  ];
+  function dlNoVal(no) { return parseInt(no, 10) || 0; }
+  function dlSortByNo(list, asc) {
+    list.sort(function (a, b) { return asc ? dlNoVal(a.no) - dlNoVal(b.no) : dlNoVal(b.no) - dlNoVal(a.no); });
+    return list;
+  }
+
   function renderDLItems() {
     var box = $("dlItems");
     box.textContent = "";
-    var list = DL.items.filter(function (it) { return dlFilter === "all" || it.status === dlFilter; });
-    list.sort(function (a, b) { return (parseInt(b.no, 10) || 0) - (parseInt(a.no, 10) || 0); });
+    var all = DL.items || [];
 
-    list.forEach(function (it) {
-      var card = el("article", "card item " + it.status);
-      var checks = dlChecks(it.no);
+    /* 필터를 고른 화면 — 그 상태의 규칙대로만 줄을 세운다 */
+    if (dlFilter !== "all") {
+      var only = null;
+      DL_GROUPS.forEach(function (g) { if (g.k === dlFilter) only = g; });
+      var picked = dlSortByNo(all.filter(function (it) { return it.status === dlFilter; }), only ? only.asc : false);
+      picked.forEach(function (it) { box.appendChild(dlItemCard(it)); });
+      if (!picked.length) box.appendChild(el("div", "empty", "이 상태의 항목이 없어요."));
+      return;
+    }
 
-      var head = el("div", "head");
-      head.appendChild(el("span", "no", "[" + it.no + "]"));
-      var names = el("div", "names");
-      names.appendChild(el("div", "nm", it.name));
-      if (it.title) names.appendChild(el("div", "nm-sub", it.title));
-      head.appendChild(names);
-      var st = DLSTATUS[it.status];
-      head.appendChild(el("span", "badge badge--" + st.c, st.l));
-      card.appendChild(head);
-
-      var kwrow = el("div", "kwrow");
-      if (it.kw) kwrow.appendChild(el("span", "kw", "DM " + it.kw));
-      else kwrow.appendChild(el("span", "kw none", "DM 키워드 없음"));
-      if (it.price) kwrow.appendChild(el("span", "price", it.price));
-      card.appendChild(kwrow);
-
-      var grid = el("div", "chgrid");
-      DLCH.forEach(function (c) {
-        var b = el("button", "ch");
-        b.type = "button";
-        b.setAttribute("role", "checkbox");
-        b.setAttribute("aria-checked", checks[c.k] ? "true" : "false");
-        b.setAttribute("aria-label", "[" + it.no + "] " + c.l + " 업로드 완료");
-        b.appendChild(el("span", "box"));
-        b.appendChild(el("span", "lbl", c.l));
-        b.addEventListener("click", function () {
-          var cur = dlChecks(it.no);
-          cur[c.k] = !cur[c.k];
-          store("dearliving/checks/" + it.no, cur);
-          b.setAttribute("aria-checked", cur[c.k] ? "true" : "false");
-          var n = 0;
-          DLCH.forEach(function (x) { if (cur[x.k]) n++; });
-          prog.textContent = n + " / " + DLCH.length + " 채널 완료";
-        });
-        grid.appendChild(b);
-      });
-      card.appendChild(grid);
-
-      var n0 = 0;
-      DLCH.forEach(function (x) { if (checks[x.k]) n0++; });
-      var prog = el("div", "chprog", n0 + " / " + DLCH.length + " 채널 완료");
-      card.appendChild(prog);
-
-      if (it.links && it.links.length) {
-        var links = el("div", "links");
-        it.links.forEach(function (l) {
-          var a = document.createElement("a");
-          a.href = l.u;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.textContent = l.t + " ↗";
-          links.appendChild(a);
-        });
-        card.appendChild(links);
-      }
-      if (it.note) card.appendChild(el("div", "note", it.note));
-      box.appendChild(card);
+    /* 전체 보기 — 상태별로 묶고 묶음마다 자기 순서(올린 것 최신순 · 앞으로 올릴 것 작은 번호순) */
+    DL_GROUPS.forEach(function (g) {
+      var list = dlSortByNo(all.filter(function (it) { return it.status === g.k; }), g.asc);
+      if (!list.length) return;
+      var head = el("div", "itemgrp");
+      head.appendChild(document.createTextNode(g.l + " " + list.length));
+      head.appendChild(el("span", "rule", g.rule));
+      head.appendChild(el("span", "ln"));
+      box.appendChild(head);
+      list.forEach(function (it) { box.appendChild(dlItemCard(it)); });
     });
+    /* 모르는 상태가 들어와도 사라지지 않게 맨 아래에 둔다 */
+    var known = {};
+    DL_GROUPS.forEach(function (g) { known[g.k] = true; });
+    var rest = dlSortByNo(all.filter(function (it) { return !known[it.status]; }), false);
+    if (rest.length) {
+      var rh = el("div", "itemgrp");
+      rh.appendChild(document.createTextNode("기타 " + rest.length));
+      rh.appendChild(el("span", "ln"));
+      box.appendChild(rh);
+      rest.forEach(function (it) { box.appendChild(dlItemCard(it)); });
+    }
+  }
 
-    if (!list.length) box.appendChild(el("div", "empty", "이 상태의 항목이 없어요."));
+  function dlItemCard(it) {
+    var card = el("article", "card item " + it.status);
+    var checks = dlChecks(it.no);
+
+    var head = el("div", "head");
+    head.appendChild(el("span", "no", "[" + it.no + "]"));
+    var names = el("div", "names");
+    names.appendChild(el("div", "nm", it.name));
+    if (it.title) names.appendChild(el("div", "nm-sub", it.title));
+    head.appendChild(names);
+    var st = DLSTATUS[it.status];
+    head.appendChild(el("span", "badge badge--" + st.c, st.l));
+    card.appendChild(head);
+
+    var kwrow = el("div", "kwrow");
+    if (it.kw) kwrow.appendChild(el("span", "kw", "DM " + it.kw));
+    else kwrow.appendChild(el("span", "kw none", "DM 키워드 없음"));
+    if (it.price) kwrow.appendChild(el("span", "price", it.price));
+    card.appendChild(kwrow);
+
+    var grid = el("div", "chgrid");
+    DLCH.forEach(function (c) {
+      var b = el("button", "ch");
+      b.type = "button";
+      b.setAttribute("role", "checkbox");
+      b.setAttribute("aria-checked", checks[c.k] ? "true" : "false");
+      b.setAttribute("aria-label", "[" + it.no + "] " + c.l + " 업로드 완료");
+      b.appendChild(el("span", "box"));
+      b.appendChild(el("span", "lbl", c.l));
+      b.addEventListener("click", function () {
+        var cur = dlChecks(it.no);
+        cur[c.k] = !cur[c.k];
+        store("dearliving/checks/" + it.no, cur);
+        b.setAttribute("aria-checked", cur[c.k] ? "true" : "false");
+        var n = 0;
+        DLCH.forEach(function (x) { if (cur[x.k]) n++; });
+        prog.textContent = n + " / " + DLCH.length + " 채널 완료";
+      });
+      grid.appendChild(b);
+    });
+    card.appendChild(grid);
+
+    var n0 = 0;
+    DLCH.forEach(function (x) { if (checks[x.k]) n0++; });
+    var prog = el("div", "chprog", n0 + " / " + DLCH.length + " 채널 완료");
+    card.appendChild(prog);
+
+    if (it.links && it.links.length) {
+      var links = el("div", "links");
+      it.links.forEach(function (l) {
+        var a = document.createElement("a");
+        a.href = l.u;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = l.t + " ↗";
+        links.appendChild(a);
+      });
+      card.appendChild(links);
+    }
+    if (it.note) card.appendChild(el("div", "note", it.note));
+    return card;
   }
 
   /* ── 영상별 성적 — ‹ › 로 넘기는 부분 ── */
@@ -3631,7 +3706,8 @@
         no: v.no, name: v.name, total: tot, ch: vv ? vv.ch : {},
         ret: q.ret, avgRet: dlRetAvg(q),
         react: dlReactRate(v.no, tot, q, vv ? vv.ch : null),
-        h24: c.h24, sum: c.sum, day: c.day
+        h24: c.h24, sum: c.sum, day: c.day,
+        h24v: dlViews24[v.no] !== undefined ? dlViews24[v.no] : null
       };
     });
   }
@@ -3666,7 +3742,7 @@
         (on ? '<span class="sortmark">' + (dlRankDesc ? "▼" : "▲") + "</span>" : "") + "</th>";
     }
     var html = '<table><thead><tr><th class="rk">순위</th><th>영상</th>' +
-      th("views", "총조회") + th("click", "클릭", "24h / 총") +
+      th("views", "조회", "24h / 총") + th("click", "클릭", "24h / 총") +
       th("ret", "유지율", "유·인·틱") + th("react", "반응률") + "</tr></thead><tbody>";
     rows.forEach(function (r, i) {
       var rets = DLRATE_SHOW.filter(function (k) { return r.ret[k] !== undefined && r.ret[k] !== null; });
@@ -3680,10 +3756,12 @@
       var clickCell = (r.h24 === null && r.sum === null)
         ? "—"
         : '<span class="l1">' + (r.h24 === null ? "—" : fmt(Math.round(r.h24))) + '</span><span class="l2">' + (r.sum === null ? "—" : fmt(Math.round(r.sum))) + "</span>";
+      /* 조회 칸도 클릭 칸과 같은 2줄 — 위 24시간 시점, 아래 누적 총조회 */
+      var viewsCell = '<span class="l1">' + (r.h24v === null ? "—" : fmt(Math.round(r.h24v))) + '</span><span class="l2">' + (r.total ? fmt(Math.round(r.total)) : "—") + "</span>";
       html += "<tr>" +
         '<td class="rk"><b>' + (i + 1) + "</b></td>" +
         '<td class="nm2"><span class="nm-no">[' + esc(r.no) + ']</span><span class="nm-name">' + esc(r.name) + "</span></td>" +
-        "<td><b>" + (r.total ? fmt(Math.round(r.total)) : "—") + "</b></td>" +
+        "<td>" + viewsCell + "</td>" +
         "<td>" + clickCell + "</td>" +
         '<td><span class="l1">' + retLine + "</span>" + (secLine ? '<span class="l2">' + secLine + "</span>" : "") + "</td>" +
         "<td><b>" + (r.react === null ? "—" : pnum(r.react) + "%") + "</b></td>" +
