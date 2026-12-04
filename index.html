@@ -1766,6 +1766,7 @@
   /* ── 영상별 조회수 · SNS 비중 (채널별 누적 막대) ── */
   var dlStackMode = "abs";      /* abs | pct */
   var dlStackPick = null;       /* 선택한 영상 번호 */
+  var dlStackUser = false;      /* 막대를 직접 눌렀는지 — 아니면 늘 최신 영상을 가리킨다 */
 
   var DLCH_ORDER = ["ig", "yt", "tt", "fb", "th", "nc"];
   var DLCH_COLOR = { ig: "#C13584", yt: "#D0322C", tt: "#111111", fb: "#1877F2", th: "#4B5563", nc: "#03C75A" };
@@ -1858,7 +1859,7 @@
     }
     var found = false;
     list.forEach(function (x) { if (x.no === dlStackPick) found = true; });
-    if (!found) dlStackPick = list[list.length - 1].no;
+    if (!dlStackUser || !found) dlStackPick = list[list.length - 1].no;
 
     var W = 400, H = 196, L = 42, R = 10, T = 18, B = 34;
     var iw = W - L - R, ih = H - T - B;
@@ -1945,6 +1946,7 @@
     for (var h = 0; h < hits.length; h++) {
       hits[h].addEventListener("click", function () {
         dlStackPick = this.getAttribute("data-v");
+        dlStackUser = true;
         renderDLVideoStack();
       });
     }
