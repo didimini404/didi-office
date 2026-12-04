@@ -1620,8 +1620,17 @@
   var dlLastDaily = null;
   /* metrics/{번호}/{채널} 원본 — 유지율·반응률을 채널 값 그대로 다시 계산할 때 쓴다 */
   var dlRawMetrics = {};
-  /* 영상번호 → 업로드 뒤 24시간 시점 총조회 — 확인된 값만 넣는다(없으면 null → —) */
-  var dlViews24 = {};
+  /* 영상번호 → 업로드 뒤 24시간 시점 총조회 — 확인된 값만 넣는다(없으면 null → —)
+     Firebase metrics 를 읽기 전 첫 화면에서도 코드에 박아 둔 값이 바로 보이게 미리 채운다 */
+  var dlViews24 = dlViews24FromDL();
+  function dlViews24FromDL() {
+    var out = {};
+    ((DL && DL.videos) || []).forEach(function (v) {
+      var hv = dnum(v.h24views);
+      if (hv !== null) out[v.no] = hv;
+    });
+    return out;
+  }
   /* 보고 있는 날짜는 dlRangeEnd(구간 끝) · dlPoint(요약 줄)로 관리한다 */
 
   function dpctn(v) {
