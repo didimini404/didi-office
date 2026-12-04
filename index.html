@@ -290,11 +290,15 @@
   .pointinfo b{color:var(--acc-ink); font-weight:800}
   .pointinfo .pi-date{color:var(--ink); font-weight:800}
   .cvrnote{margin-top:7px; font-size:10.5px; color:var(--muted); font-weight:650; line-height:1.4}
+  /* 목표 기준 한 줄 — 표 아래에 붙는 다미 님 계정 목표 */
+  .goalnote{display:flex; flex-wrap:wrap; align-items:center; gap:3px 6px; margin-top:8px; padding:7px 10px; border-radius:10px;
+    background:var(--blue-soft); color:var(--blue-ink); font-size:10.5px; font-weight:800; line-height:1.4}
+  .goalnote b{font-weight:850}
   .stacknav{display:flex; flex-wrap:wrap; gap:6px 8px; margin-bottom:10px}
   .stacknav .chips{margin-bottom:0}
   #dlStackChart{display:block; width:100%; height:auto; overflow:visible}
   #dlStackChart .hit{cursor:pointer}
-  /* 조회수 모드에서 막대 위에 겹칠 선 선택 — 유지율과 반응률은 눈금이 15배 차이라 한 번에 하나만 */
+  /* 조회수 모드에서 막대 위에 겹칠 선 선택 — 유지율과 저장·공유율은 눈금이 100배 넘게 차이라 한 번에 하나만 */
   .linepick{display:flex; align-items:center; gap:5px; margin:-3px 0 9px}
   .linepick[hidden]{display:none}
   .linepick .lp-lab{font-size:10px; font-weight:800; color:var(--muted); margin-right:1px}
@@ -333,8 +337,8 @@
   #dlRank td.nm2 .nm-name{display:block; font-size:9.8px; font-weight:750; line-height:1.22}
   #dlRank th:nth-child(3), #dlRank td:nth-child(3){width:56px}
   #dlRank th:nth-child(4), #dlRank td:nth-child(4){width:48px}
-  #dlRank th:nth-child(5), #dlRank td:nth-child(5){width:106px}
-  #dlRank th:nth-child(6), #dlRank td:nth-child(6){width:42px; padding-right:7px}
+  #dlRank th:nth-child(5), #dlRank td:nth-child(5){width:100px}
+  #dlRank th:nth-child(6), #dlRank td:nth-child(6){width:56px; padding-right:7px}
   #dlRank td .l1{display:block; font-weight:800; font-size:9.6px; line-height:1.3; white-space:nowrap}
   #dlRank td .l2{display:block; font-size:8.8px; color:var(--muted); font-weight:700; line-height:1.3; white-space:nowrap}
   /* 유지율 칸 — 머리글 "유 | 인 | 틱"과 데이터 3칸을 같은 X 위치로 세로 정렬
@@ -359,15 +363,15 @@
     #dlRank th:nth-child(3), #dlRank td:nth-child(3){width:90px}
     #dlRank th:nth-child(4), #dlRank td:nth-child(4){width:74px}
     #dlRank th:nth-child(5), #dlRank td:nth-child(5){width:130px}
-    #dlRank th:nth-child(6), #dlRank td:nth-child(6){width:66px}
+    #dlRank th:nth-child(6), #dlRank td:nth-child(6){width:86px}
   }
   @media (max-width:359px){
     #dlRank th, #dlRank td{padding:7px 2px; font-size:10px}
     #dlRank th.rk, #dlRank td.rk{width:22px; padding-left:5px}
     #dlRank th:nth-child(3), #dlRank td:nth-child(3){width:50px}
     #dlRank th:nth-child(4), #dlRank td:nth-child(4){width:44px}
-    #dlRank th:nth-child(5), #dlRank td:nth-child(5){width:98px}
-    #dlRank th:nth-child(6), #dlRank td:nth-child(6){width:38px}
+    #dlRank th:nth-child(5), #dlRank td:nth-child(5){width:92px}
+    #dlRank th:nth-child(6), #dlRank td:nth-child(6){width:52px}
     #dlRank td .l1{font-size:9px}
     #dlRank td .l2{font-size:8.4px}
   }
@@ -844,18 +848,18 @@
                     <button class="chip" type="button" data-mode="abs" aria-pressed="true">조회수</button>
                     <button class="chip" type="button" data-mode="pct" aria-pressed="false">비중 %</button>
                     <button class="chip" type="button" data-mode="rate" aria-pressed="false">유지율 %</button>
-                    <button class="chip" type="button" data-mode="react" aria-pressed="false">반응률 %</button>
+                    <button class="chip" type="button" data-mode="ss" aria-pressed="false">저장·공유 %</button>
                   </div>
                 </div>
                 <div class="linepick" id="dlLinePick" hidden>
                   <span class="lp-lab">겹칠 선</span>
                   <button class="lp" type="button" data-ov="ret" aria-pressed="true">평균 유지율</button>
-                  <button class="lp" type="button" data-ov="react" aria-pressed="false">반응률</button>
+                  <button class="lp" type="button" data-ov="ss" aria-pressed="false">저장·공유율</button>
                 </div>
-                <svg id="dlStackChart" viewBox="0 0 400 214" role="img" aria-label="날짜별 영상 채널 조회수·유지율·반응률 막대"></svg>
+                <svg id="dlStackChart" viewBox="0 0 400 214" role="img" aria-label="날짜별 영상 채널 조회수·유지율·저장공유율 막대"></svg>
                 <div class="legend legend--stack" id="dlStackLegend"></div>
-                <div class="pointinfo" id="dlStackInfo">막대를 누르면 그 영상의 총 조회수·채널별 비중·유지율·반응률이 여기에 나와요.</div>
-                <div class="cvrnote">아래 클릭·전환율, 수익 그래프와 <b>같은 날짜 칸</b>에 그날 올린 영상을 놓았어요 · 확인된 채널 값만 더했고, 캡처가 없는 채널은 0이 아니라 빼고 그렸습니다. 조회수가 큰 영상은 축을 끊어(≈) 위쪽 구간에 따로 그렸습니다. · 유지율 = 유튜브 계속 시청 · 인스타 100−건너뜀 · 틱톡 완료율, 반응률 = (좋아요+댓글+저장+공유) ÷ 조회 · 조회수 모드에서는 막대 위에 <b>고른 선 하나</b>를 오른쪽 % 축에 맞춰 크게 겹쳐 그렸어요 — 유지율과 반응률은 눈금이 15배 차이라 한 번에 하나씩 그립니다</div>
+                <div class="pointinfo" id="dlStackInfo">막대를 누르면 그 영상의 총 조회수·채널별 비중·유지율·저장·공유율이 여기에 나와요.</div>
+                <div class="cvrnote">아래 클릭·전환율, 수익 그래프와 <b>같은 날짜 칸</b>에 그날 올린 영상을 놓았어요 · 확인된 채널 값만 더했고, 캡처가 없는 채널은 0이 아니라 빼고 그렸습니다. 조회수가 큰 영상은 축을 끊어(≈) 위쪽 구간에 따로 그렸습니다. · 유지율 = 유튜브 계속 시청 · 인스타 100−건너뜀 · 틱톡 완료율, 저장·공유 = (저장+공유) ÷ 조회(기록 있는 채널만) · 조회수 모드에서는 막대 위에 <b>고른 선 하나</b>를 오른쪽 % 축에 맞춰 크게 겹쳐 그렸어요 — 유지율과 저장·공유율은 눈금이 100배 넘게 차이라 한 번에 하나씩 그립니다</div>
               </div>
               <div class="trendcell">
                 <div class="cap"><span>클릭 · 전환율 (%)</span><span>막대 = 클릭 · 선 = CVR</span></div>
@@ -896,7 +900,8 @@
           <span class="sec__meta" id="dlRankMeta">총조회 높은 순</span>
         </div>
         <div class="card tblwrap" id="dlRank"></div>
-        <div class="cvrnote" style="padding:0 4px">머리글을 누르면 그 항목 기준으로 다시 줄 세워요(한 번 더 누르면 반대 순서) · <b>조회 24h</b> = 업로드 뒤 약 24시간 시점에 확인된 채널 조회 합(048 12/4 19시 · 047 12/3 20시, 그전 영상은 기록이 없어 —) · 총 = 확인된 채널 조회 합 · <b>클릭 24h</b> = 링크별 클릭이 처음 잡힌 날의 값(046 12/2 · 048 12/3) · 총 = 확인된 링크 클릭 누적 · 유지율 = 유튜브 계속 시청 · 인스타 100−건너뛰기 · 틱톡 완료율 (아래 칸 = 평균 시청 초) · 유지율 정렬은 확인된 채널 값의 평균 · 반응률 = (좋아요+댓글+저장+공유) ÷ 총조회</div>
+        <div class="cvrnote" style="padding:0 4px">머리글을 누르면 그 항목 기준으로 다시 줄 세워요(한 번 더 누르면 반대 순서) · <b>조회 24h</b> = 업로드 뒤 약 24시간 시점에 확인된 채널 조회 합(048 12/4 19시 · 047 12/3 20시, 그전 영상은 기록이 없어 —) · 총 = 확인된 채널 조회 합 · <b>클릭 24h</b> = 링크별 클릭이 처음 잡힌 날의 값(046 12/2 · 048 12/3) · 총 = 확인된 링크 클릭 누적 · 유지율 = 유튜브 계속 시청 · 인스타 100−건너뛰기 · 틱톡 완료율 (아래 칸 = 평균 시청 초) · 유지율 정렬은 확인된 채널 값의 평균 · 저장·공유 = (저장+공유) ÷ 총조회 (기록 있는 채널만, 없으면 —)</div>
+        <div class="goalnote">🎯 목표 <b>유튜브 계속시청 40%+</b> · <b>인스타 평균 7초+(50%+)</b> · <b>저장·공유 1.0%+</b></div>
         <div class="callout muted">
           쿠팡 파트너스는 <b>마지막에 클릭한 그 상품</b>만 세요. 그래서 이 표는 “영상 상품 링크가 몇 번 눌렸는지”만 보여주고, 구매·수익은 <b>그날 전체 합계</b>로만 확인됩니다.
         </div>
@@ -1807,19 +1812,19 @@
   }
 
   /* ── 영상별 조회수 · SNS 비중 (아래 클릭·전환율·수익 그래프와 같은 날짜 칸에 그날 올린 영상) ── */
-  var dlStackMode = "abs";      /* abs | pct | rate | react */
-  var dlOverlayLine = "ret";    /* abs 모드에서 막대 위에 겹칠 선 — ret(평균 유지율) | react(반응률) */
+  var dlStackMode = "abs";      /* abs | pct | rate | ss */
+  var dlOverlayLine = "ret";    /* abs 모드에서 막대 위에 겹칠 선 — ret(평균 유지율) | ss(저장·공유율) */
   var dlStackPick = null;       /* 선택한 영상 번호 */
   var dlStackUser = false;      /* 막대를 직접 눌렀는지 — 아니면 늘 최신 영상을 가리킨다 */
 
   var DLCH_ORDER = ["ig", "yt", "tt", "fb", "th", "nc"];
   var DLCH_COLOR = { ig: "#C13584", yt: "#D0322C", tt: "#111111", fb: "#1877F2", th: "#4B5563", nc: "#03C75A" };
   var DLCH_NAME = { ig: "인스타", yt: "유튜브", tt: "틱톡", fb: "페이스북", th: "스레드", nc: "클립" };
-  var DLQMODE = { rate: "유지율", react: "반응률" };
+  var DLQMODE = { rate: "유지율", ss: "저장·공유율" };
   var DLRATE_CH = ["ig", "yt", "tt"];   /* 유지율·반응률을 재는 세 채널 */
   var DLRATE_SHOW = ["yt", "ig", "tt"];  /* 표·범례에 보여주는 순서 (유 · 인 · 틱) */
   var DLCH_SHORT = { ig: "인", yt: "유", tt: "틱", fb: "페", th: "스", nc: "클" };
-  var DLPCT_COLOR = { ret: "#6D4AFF", react: "#E08A00" };   /* 조회수 그래프 위 % 선 색 */
+  var DLPCT_COLOR = { ret: "#6D4AFF", ss: "#0E8F6E" };   /* 조회수 그래프 위 % 선 색 */
 
   function cntShort(n) {
     if (n === null || n === undefined) return "—";
@@ -1882,38 +1887,34 @@
     });
     return out;
   }
-  /* 영상별 총 반응률 = (좋아요+댓글+저장+공유) ÷ 총조회 — 확인된 채널 값만 더한다 */
-  function dlReactTotal(no, total) {
+  /* 영상별 저장·공유율 — (저장+공유) ÷ 조회. 저장·공유 기록이 있는 채널만 더하고, 없는 채널은 빼고 센다.
+     048 유튜브처럼 저장 기록 없이 공유만 있는 채널은 공유만 넣는다. */
+  function dlSaveShare(no, total) {
     var vm = no ? dlRawMetrics[no] : null;
-    if (!vm || !total) return null;
-    var sum = 0, any = false;
+    var out = { ch: {}, total: null };
+    if (!vm) return out;
+    var sum = 0, sumViews = 0, any = false;
     Object.keys(vm).forEach(function (k) {
       var met = vm[k];
       if (!met || typeof met !== "object") return;
+      var sv = dnum(met.saves), sh = dnum(met.shares);
+      if (sv === null && sh === null) return;
       var vw = dnum(met.views);
-      if (!vw) return;
-      var lk = dnum(met.likes), cm = dnum(met.comments), sv = dnum(met.saves), sh = dnum(met.shares);
-      if (lk === null && cm === null && sv === null && sh === null) return;
+      var add = (sv || 0) + (sh || 0);
       any = true;
-      sum += (lk || 0) + (cm || 0) + (sv || 0) + (sh || 0);
+      sum += add;
+      if (vw) { out.ch[k] = Math.round(add / vw * 10000) / 100; sumViews += vw; }
     });
-    if (!any) return null;
-    return Math.round(sum / total * 10000) / 100;
+    if (!any) return out;
+    var den = (total && total > 0) ? total : sumViews;
+    if (den) out.total = Math.round(sum / den * 10000) / 100;
+    return out;
   }
-  /* 영상 단위 반응률 — 원본 metrics 가 없으면 확인된 채널 반응률을 그 채널 조회수로 가중평균한다 */
-  function dlReactRate(no, total, q, ch) {
-    if (!total) return null;
-    var re = dlReactTotal(no, total);
-    if (re === null && q && q.react) {
-      var rsum = 0, rw = 0;
-      Object.keys(q.react).forEach(function (k) {
-        var vw = (ch && ch[k]) ? ch[k] : 0;
-        if (!vw) return;
-        rsum += q.react[k] * vw; rw += vw;
-      });
-      if (rw) re = Math.round(rsum / rw * 100) / 100;
-    }
-    return re;
+  /* 작은 % 눈금 — 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10 … (저장·공유율처럼 0~2%대 값을 납작하지 않게) */
+  function niceSmall(v) {
+    var steps = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 15, 20, 25, 30, 40, 50, 60, 80, 100];
+    for (var i = 0; i < steps.length; i++) if (steps[i] >= v) return steps[i];
+    return Math.ceil(v / 10) * 10;
   }
   /* 영상 단위 평균 유지율 = 확인된 채널(유·인·틱) 값의 단순 평균 */
   function dlRetAvg(q) {
@@ -1978,40 +1979,51 @@
     });
     return "[" + q.no + "] " + q.name + " · 유지율 " + (parts.length ? parts.join(" · ") : "확인된 값 없음");
   }
+  /* 모드별 막대 값 — rate는 채널별 유지율, ss는 채널별 저장·공유율 */
+  function dlStackArr(v, qmap, ssmap) {
+    if (dlStackMode === "rate") {
+      var q = qmap ? qmap[v.no] : null;
+      return q ? q.ret : {};
+    }
+    var ss = ssmap ? ssmap[v.no] : null;
+    return ss ? ss.ch : {};
+  }
   function renderDLStackInfo(list) {
     var box = $("dlStackInfo");
     if (!box) return;
     var v = null;
     list.forEach(function (x) { if (x.no === dlStackPick) v = x; });
-    var rateMode = dlStackMode === "rate" || dlStackMode === "react";
+    var rateMode = dlStackMode === "rate" || dlStackMode === "ss";
     if (!v) {
       box.innerHTML = rateMode
         ? "막대를 누르면 그 영상의 " + DLQMODE[dlStackMode] + "이 여기에 나와요."
-        : "막대를 누르면 그 영상의 총 조회수·채널별 비중·유지율·반응률이 여기에 나와요.";
+        : "막대를 누르면 그 영상의 총 조회수·채널별 비중·유지율·저장·공유율이 여기에 나와요.";
       return;
     }
     if (rateMode) {
       var q = null;
       dlVideoQual().forEach(function (x) { if (x.no === v.no) q = x; });
-      var arr = q ? (dlStackMode === "rate" ? q.ret : q.react) : {};
+      var ss = dlSaveShare(v.no, v.total);
+      var arr = dlStackMode === "rate" ? (q ? q.ret : {}) : ss.ch;
       var parts = [];
-      DLRATE_CH.forEach(function (k) {
+      DLCH_ORDER.forEach(function (k) {
         if (arr[k] === undefined || arr[k] === null) return;
         parts.push(DLCH_NAME[k] + " " + pnum(arr[k]) + "%");
       });
       box.innerHTML = '<span class="pi-date">[' + esc(v.no) + "] " + esc(v.name) + "</span> · " +
-        DLQMODE[dlStackMode] + " " + (parts.length ? esc(parts.join(" · ")) : "확인된 값 없음");
+        DLQMODE[dlStackMode] + " " + (parts.length ? esc(parts.join(" · ")) : "확인된 값 없음") +
+        (dlStackMode === "ss" && ss.total !== null ? " · <b>합계 " + pnum(ss.total) + "%</b>" : "");
       return;
     }
     box.innerHTML = '<span class="pi-date">[' + esc(v.no) + "] " + esc(v.name) + "</span> · 총 " +
       fmt(Math.round(v.total)) + "회<br>" + esc(dlStackParts(v).join(" · ")) + dlQualLine(v);
   }
-  /* 막대 아래 요약 줄에 붙는 '유지율 · 반응률' 한 줄 */
+  /* 막대 아래 요약 줄에 붙는 '유지율 · 저장·공유' 한 줄 */
   function dlQualLine(v) {
     var q = null;
     dlVideoQual().forEach(function (x) { if (x.no === v.no) q = x; });
     var a = dlRetAvg(q);
-    var b = dlReactRate(v.no, v.total, q, v.ch);
+    var ss = dlSaveShare(v.no, v.total).total;
     var parts = [];
     DLRATE_SHOW.forEach(function (k) {
       if (!q || q.ret[k] === undefined || q.ret[k] === null) return;
@@ -2019,7 +2031,7 @@
     });
     return "<br>평균 유지율 <b>" + (a === null ? "—" : pnum(Math.round(a * 10) / 10) + "%") + "</b>" +
       (parts.length ? ' <span style="opacity:.75">(' + esc(parts.join(" · ")) + ')</span>' : "") +
-      " · 반응률 <b>" + (b === null ? "—" : pnum(b) + "%") + "</b>";
+      " · 저장·공유 <b>" + (ss === null ? "—" : pnum(ss) + "%") + "</b>";
   }
 
   function renderDLVideoStack() {
@@ -2036,7 +2048,10 @@
     });
     var qmap = {};
     dlVideoQual().forEach(function (x) { qmap[x.no] = x; });
-    var rateMode = dlStackMode === "rate" || dlStackMode === "react";
+    /* 저장·공유율은 영상·채널마다 따로 — 막대를 그릴 때도 같은 값을 쓴다 */
+    var ssmap = {};
+    dlVideoViews().forEach(function (v) { ssmap[v.no] = dlSaveShare(v.no, v.total); });
+    var rateMode = dlStackMode === "rate" || dlStackMode === "ss";
 
     var modeBox = $("dlStackMode");
     if (modeBox) {
@@ -2076,19 +2091,17 @@
     var slot = iw / dates.length;
     var every = Math.max(1, Math.ceil(dates.length / 7));   /* 날짜 글자는 위 추이 그래프와 같은 간격으로 */
 
-    /* ── 세로축: 조회수(축 끊기) · 비중 % · 유지율 % · 반응률 % ── */
+    /* ── 세로축: 조회수(축 끊기) · 비중 % · 유지율 % · 저장·공유 % ── */
     var s = [];
     var broken = false, bottomMax = 1, topZoneH = 0, gapH = 0, bottomH = ih, bottomTop = T, topZoneBottom = T, topMax = 1;
     var hiQ = 1;
     if (rateMode) {
       var vals = [];
       list.forEach(function (v) {
-        var q = qmap[v.no];
-        if (!q) return;
-        var arr = dlStackMode === "rate" ? q.ret : q.react;
-        DLRATE_CH.forEach(function (k) { if (arr[k] !== undefined && arr[k] !== null) vals.push(arr[k]); });
+        var arr = dlStackArr(v, qmap, ssmap);
+        DLCH_ORDER.forEach(function (k) { if (arr[k] !== undefined && arr[k] !== null) vals.push(arr[k]); });
       });
-      hiQ = niceCeil(Math.max.apply(null, vals.concat([1])));
+      hiQ = dlStackMode === "ss" ? niceSmall(Math.max.apply(null, vals.concat([1])) * 1.05) : Math.max(50, niceCeil(Math.max.apply(null, vals.concat([1]))));
       bottomMax = hiQ;
     } else if (dlStackMode === "pct") {
       bottomMax = 100;
@@ -2128,6 +2141,15 @@
       s.push('<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.10" stroke-width="1"/>');
       s.push('<text x="' + (L - 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9" fill="currentColor" fill-opacity="0.5">' + lab + '</text>');
     });
+    /* 목표선 — 유지율은 유튜브 계속 시청 40%, 저장·공유는 1.0%. 축 위쪽에 얇게 점선으로 깔아 달성 여부가 바로 보이게 */
+    if (rateMode) {
+      var tgt = dlStackMode === "rate" ? { v: 40, t: "유튜브 목표 40%", c: "#6D4AFF" } : { v: 1, t: "목표 1.0%+", c: "#0E8F6E" };
+      if (tgt.v <= bottomMax) {
+        var ty = plotBottom - (tgt.v / bottomMax) * ih;
+        s.push('<line x1="' + L + '" y1="' + ty.toFixed(1) + '" x2="' + (W - R) + '" y2="' + ty.toFixed(1) + '" stroke="' + tgt.c + '" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="5 3"/>');
+        s.push('<text x="' + (W - R - 1) + '" y="' + Math.max(T + 8, ty - 3.4).toFixed(1) + '" text-anchor="end" font-size="8.4" font-weight="800" fill="' + tgt.c + '" fill-opacity="0.9">' + tgt.t + '</text>');
+      }
+    }
     /* 위 구간 윗선 + 끊긴 축 표시 */
     if (broken) {
       s.push('<line x1="' + L + '" y1="' + T.toFixed(1) + '" x2="' + (W - R) + '" y2="' + T.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.10" stroke-width="1"/>');
@@ -2152,12 +2174,11 @@
       var vs = byDate[k] || [];
 
       if (rateMode) {
-        /* 그날 올린 영상의 채널별 유지율·반응률을 채널 색으로 나란히 */
+        /* 그날 올린 영상의 채널별 유지율·저장·공유율을 채널 색으로 나란히 */
         var groups = [];
         vs.forEach(function (v) {
-          var q = qmap[v.no];
-          var arr = q ? (dlStackMode === "rate" ? q.ret : q.react) : {};
-          var chs = DLRATE_CH.filter(function (c) { return arr[c] !== undefined && arr[c] !== null; });
+          var arr = dlStackArr(v, qmap, ssmap);
+          var chs = DLCH_ORDER.filter(function (c) { return arr[c] !== undefined && arr[c] !== null; });
           if (chs.length) groups.push({ v: v, arr: arr, chs: chs });
         });
         if (groups.length) {
@@ -2176,7 +2197,7 @@
               var y = yOf(g.arr[c]);
               var hgt = Math.max(1.5, plotBottom - y);
               s.push('<rect x="' + (bx - bw2 / 2).toFixed(1) + '" y="' + (plotBottom - hgt).toFixed(1) + '" width="' + bw2.toFixed(1) + '" height="' + hgt.toFixed(1) + '" rx="2" fill="' + DLCH_COLOR[c] + '" fill-opacity="' + (sel ? 0.95 : 0.7) + '"><title>' + esc("[" + g.v.no + "] " + g.v.name + " · " + DLCH_NAME[c] + " " + DLQMODE[dlStackMode] + " " + pnum(g.arr[c]) + "%") + '</title></rect>');
-              s.push('<rect class="hit" data-v="' + g.v.no + '" x="' + (bx - bw2 / 2).toFixed(1) + '" y="' + T + '" width="' + bw2.toFixed(1) + '" height="' + ih + '" fill="transparent"><title>' + esc(dlQualTip(qmap[g.v.no]) + (dlStackMode === "react" ? " · 반응률 " + pnum(g.arr[c]) + "%" : "")) + '</title></rect>');
+              s.push('<rect class="hit" data-v="' + g.v.no + '" x="' + (bx - bw2 / 2).toFixed(1) + '" y="' + T + '" width="' + bw2.toFixed(1) + '" height="' + ih + '" fill="transparent"><title>' + esc(dlQualTip(qmap[g.v.no] || { no: g.v.no, name: g.v.name, ret: {} })) + '</title></rect>');
               cx += bw2 + gapIn;
             });
             cx -= gapIn;
@@ -2246,22 +2267,22 @@
       }
     });
 
-    /* ── 조회수 모드: 누적 막대 위에 고른 선 하나(평균 유지율 또는 반응률)를 오른쪽 % 축에 맞춰 겹친다
-       유지율(15~45%)과 반응률(1~3%)은 눈금이 15배 차이라 두 선을 한 축에 같이 그리면 하나가 납작해진다. ── */
+    /* ── 조회수 모드: 누적 막대 위에 고른 선 하나(평균 유지율 또는 저장·공유율)를 오른쪽 % 축에 맞춰 겹친다
+       유지율(15~45%)과 저장·공유율(0~2%)은 눈금이 100배 넘게 차이라 두 선을 한 축에 같이 그리면 하나가 납작해진다. ── */
     if (dlStackMode === "abs") {
-      var useReact = dlOverlayLine === "react";
+      var useSS = dlOverlayLine === "ss";
       var lineColor = DLPCT_COLOR[dlOverlayLine];
       var series = [];
       list.forEach(function (v) {
         var q = qmap[v.no], x = dlPctX[v.no];
         if (x === undefined) return;
-        var val = useReact ? dlReactRate(v.no, v.total, q, v.ch) : dlRetAvg(q);
+        var val = useSS ? dlSaveShare(v.no, v.total).total : dlRetAvg(q);
         if (val !== null) series.push({ x: x, v: val, no: v.no });
       });
       if (series.length) {
         var rawMax = 1;
         series.forEach(function (p) { if (p.v > rawMax) rawMax = p.v; });
-        var pMax = niceCeil(useReact ? rawMax * 1.2 : rawMax);
+        var pMax = useSS ? niceSmall(rawMax * 1.15) : niceCeil(rawMax);
         var pTop = broken ? bottomTop : T;   /* 축을 끊었으면 아래 구간에만 % 축을 둔다 */
         var pH = plotBottom - pTop;
         var yPct = function (val) { return plotBottom - (val / pMax) * pH; };
@@ -2274,7 +2295,7 @@
         if (series.length > 1) {
           var d = "M" + series.map(function (p) { return p.x.toFixed(1) + " " + yPct(p.v).toFixed(1); }).join(" L");
           ov.push('<path d="' + d + '" fill="none" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.9"/>');
-          ov.push('<path d="' + d + '" fill="none" stroke="' + lineColor + '" stroke-width="2"' + (useReact ? ' stroke-dasharray="4.5 3"' : '') + ' stroke-linecap="round" stroke-linejoin="round"/>');
+          ov.push('<path d="' + d + '" fill="none" stroke="' + lineColor + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>');
         }
         series.forEach(function (p) {
           ov.push('<circle cx="' + p.x.toFixed(1) + '" cy="' + yPct(p.v).toFixed(1) + '" r="' + (p.no === dlStackPick ? 3.3 : 2.4) + '" fill="#FFFFFF" stroke="' + lineColor + '" stroke-width="1.9"/>');
@@ -2284,7 +2305,7 @@
           if (p.no !== dlStackPick) return;
           var ay = yPct(p.v) - 7;
           if (barLabY[p.no] !== undefined && Math.abs(ay - barLabY[p.no]) < 11) ay = yPct(p.v) + 13;   /* 막대 총조회 숫자와 겹치면 점 아래로 */
-          if (useReact && yPct(p.v) > plotBottom - 15) ay = yPct(p.v) - 8;                            /* 반응률은 바닥에 붙어 라벨을 위로 */
+          if (useSS && yPct(p.v) > plotBottom - 15) ay = yPct(p.v) - 8;                             /* 저장·공유율은 바닥에 붙어 라벨을 위로 */
           if (ay < T + 8) ay = yPct(p.v) + 13;
           ov.push('<text x="' + p.x.toFixed(1) + '" y="' + ay.toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="800" fill="' + lineColor + '" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity="0.95" style="paint-order:stroke">' + pnum(Math.round(p.v * 10) / 10) + '%</text>');
         });
@@ -2309,23 +2330,21 @@
       var used = {};
       if (rateMode) {
         list.forEach(function (v) {
-          var q = qmap[v.no];
-          if (!q) return;
-          var arr = dlStackMode === "rate" ? q.ret : q.react;
-          DLRATE_CH.forEach(function (k) { if (arr[k] !== undefined && arr[k] !== null) used[k] = 1; });
+          var arr = dlStackArr(v, qmap, ssmap);
+          DLCH_ORDER.forEach(function (k) { if (arr[k] !== undefined && arr[k] !== null) used[k] = 1; });
         });
-        lg.innerHTML = DLRATE_CH.filter(function (k) { return used[k]; }).map(function (k) {
+        lg.innerHTML = DLCH_ORDER.filter(function (k) { return used[k]; }).map(function (k) {
           return '<span><i style="background:' + DLCH_COLOR[k] + '"></i>' + DLCH_NAME[k] + '</span>';
-        }).join("");
+        }).join("") + (dlStackMode === "rate"
+          ? '<span><i style="border-top:1.5px dashed #6D4AFF; background:none; height:0; width:14px"></i>목표 40%</span>'
+          : '<span><i style="border-top:1.5px dashed #0E8F6E; background:none; height:0; width:14px"></i>목표 1.0%</span>');
       } else {
         list.forEach(function (v) { DLCH_ORDER.forEach(function (k) { if (v.ch[k]) used[k] = 1; }); });
         lg.innerHTML = DLCH_ORDER.filter(function (k) { return used[k]; }).map(function (k) {
           return '<span><i style="background:' + DLCH_COLOR[k] + '"></i>' + DLCH_NAME[k] + '</span>';
         }).join("") + (dlStackMode === "abs"
-          ? '<span><i class="' + (dlOverlayLine === "react" ? "dash" : "") + '" style="' + (dlOverlayLine === "react"
-              ? "border-top-color:" + DLPCT_COLOR.react + "; background:none; height:0; width:14px"
-              : "background:" + DLPCT_COLOR.ret + "; width:14px; height:2px; border-radius:2px") + '"></i>' +
-            (dlOverlayLine === "react" ? "반응률 %" : "평균 유지율 %") + "</span>"
+          ? '<span><i style="background:' + DLPCT_COLOR[dlOverlayLine] + '; width:14px; height:2px; border-radius:2px"></i>' +
+            (dlOverlayLine === "ss" ? "저장·공유율 %" : "평균 유지율 %") + "</span>"
           : "");
       }
     }
@@ -3749,8 +3768,8 @@
     if (an) an.innerHTML = v.analysis || "";
   }
 
-  /* ── 영상별 종합 순위 — 확인 클릭 + 퀄리티(유지율·반응률)를 한 표로. 머리글을 누르면 그 항목으로 다시 줄 세운다 ── */
-  var dlRankSort = "views";   /* views | click | ret | react */
+  /* ── 영상별 종합 순위 — 확인 클릭 + 퀄리티(유지율·저장·공유)를 한 표로. 머리글을 누르면 그 항목으로 다시 줄 세운다 ── */
+  var dlRankSort = "views";   /* views | click | ret | ss */
   var dlRankDesc = true;
 
   function dlRankRows() {
@@ -3769,7 +3788,7 @@
       return {
         no: v.no, name: v.name, total: tot, ch: vv ? vv.ch : {},
         ret: q.ret, avgRet: dlRetAvg(q),
-        react: dlReactRate(v.no, tot, q, vv ? vv.ch : null),
+        ss: dlSaveShare(v.no, tot).total,
         h24: c.h24, sum: c.sum, day: c.day,
         h24v: dlViews24[v.no] !== undefined ? dlViews24[v.no] : null
       };
@@ -3778,7 +3797,7 @@
   function dlRankVal(r, key) {
     if (key === "click") return r.sum !== null ? r.sum : r.h24;
     if (key === "ret") return r.avgRet;
-    if (key === "react") return r.react;
+    if (key === "ss") return r.ss;
     return r.total;
   }
   function renderDLRank() {
@@ -3817,7 +3836,7 @@
     }
     var html = '<table><thead><tr><th class="rk">순위</th><th>영상</th>' +
       th("views", "조회", "24h / 총") + th("click", "클릭", "24h / 총") +
-      retTh() + th("react", "반응률") + "</tr></thead><tbody>";
+      retTh() + th("ss", "저장·공유") + "</tr></thead><tbody>";
     rows.forEach(function (r, i) {
       /* 유지율 칸 = 3칸 세로줄. 윗줄 유지율 %, 아랫줄 평균 시청 초 — 글자(유·인·틱)는 머리글에만 */
       var retP = DLRATE_SHOW.map(function (k) {
@@ -3844,14 +3863,14 @@
         "<td>" + viewsCell + "</td>" +
         "<td>" + clickCell + "</td>" +
         retCell +
-        "<td><b>" + (r.react === null ? "—" : pnum(r.react) + "%") + "</b></td>" +
+        "<td><b>" + (r.ss === null ? "—" : pnum(r.ss) + "%") + "</b></td>" +
         "</tr>";
     });
     html += "</tbody></table>";
     box.innerHTML = html;
 
     var m = $("dlRankMeta");
-    if (m) m.textContent = ({ views: "총조회", click: "클릭", ret: "유지율", react: "반응률" })[key] + (dlRankDesc ? " 높은 순" : " 낮은 순");
+    if (m) m.textContent = ({ views: "총조회", click: "클릭", ret: "유지율", ss: "저장·공유" })[key] + (dlRankDesc ? " 높은 순" : " 낮은 순");
     var ths = box.querySelectorAll("th[data-sort]");
     for (var t = 0; t < ths.length; t++) {
       ths[t].addEventListener("click", function () {
