@@ -380,6 +380,17 @@
   #dlQuality th:nth-child(5), #dlQuality td:nth-child(5){width:38px}
   #dlQuality th:nth-child(6), #dlQuality td:nth-child(6){width:46px; padding-right:8px}
   #dlQuality th .thsub{display:block; font-size:8.5px; font-weight:700; color:var(--muted); margin-top:1px}
+  /* PC 폭에서는 숫자 칸이 오른쪽 끝으로 밀리지 않게 비율로 나눈다 */
+  @media (min-width:620px){
+    #dlRankClick th:first-child, #dlRankClick td:first-child{width:52px}
+    #dlRankClick th:nth-child(3), #dlRankClick td:nth-child(3){width:96px}
+    #dlRankClick th:nth-child(4), #dlRankClick td:nth-child(4){width:104px}
+    #dlQuality th:nth-child(2), #dlQuality td:nth-child(2){width:16%}
+    #dlQuality th:nth-child(3), #dlQuality td:nth-child(3),
+    #dlQuality th:nth-child(4), #dlQuality td:nth-child(4){width:13%}
+    #dlQuality th:nth-child(5), #dlQuality td:nth-child(5){width:12%}
+    #dlQuality th:nth-child(6), #dlQuality td:nth-child(6){width:14%}
+  }
   @media (max-width:359px){
     #dlRankClick th, #dlRankClick td{padding:8px 3px; font-size:10.5px}
     #dlRankClick th:first-child, #dlRankClick td:first-child{width:30px; padding-left:5px}
