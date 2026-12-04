@@ -623,6 +623,8 @@
   .bli__meta{font-size:11px; color:var(--ink2); font-weight:650; margin-top:2px; line-height:1.45}
   .bli__note{font-size:11px; color:var(--muted); font-weight:600; line-height:1.45; margin-top:1px; word-break:keep-all}
   .bc__warn{font-size:11px; color:var(--ink2); font-weight:600; line-height:1.45; margin-top:10px; padding:1px 0 1px 9px; border-left:2px solid var(--line)}
+  .bc__excl{font-size:11px; color:var(--muted); font-weight:600; line-height:1.45; margin-top:7px}
+  .bc__excl b{font-weight:800; color:var(--ink2)}
   .bsum{grid-column:1/-1; background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md); padding:4px 13px 7px}
   .bsum__row{padding:9px 0; border-top:1px dashed var(--line2)}
   .bsum__row:first-child{border-top:0}
@@ -3184,6 +3186,7 @@
       cap: "영역 합계 월 32,000원",
       key: "스타벅스 50% · 배달 10% · 교통·통신 7% · 온라인쇼핑·편의점 5% · 영화 30% · NH pay 1,000원",
       warn: "할인받은 결제는 금액 전체가 전월실적에서 빠져요. 간편결제 전용 가맹점으로 찍히면 그 가맹점 할인은 제외.",
+      excl: "할인받은 결제 전액 · 상품권·선불카드 · 등록금·교육비 · 임대료 · 세금·공과금·관리비 · 사회보험 · 과태료 · 무이자할부 · 취소",
       benefits: [
         { cat: "카페", merchants: "스타벅스(사이렌오더 포함)", rate: 0.5, per: "일 1회·월 2회", cap: "일 5,000원·월 10,000원", note: "건당 조건 없음 · 상품권·선불 제외" },
         { cat: "스트리밍", merchants: "유튜브 프리미엄 · 넷플릭스 · 멜론 정기결제", rate: 0.2, min: 7000, per: "가맹점별 월 1회", cap: "스트리밍+배달 통합 월 5,000원", note: "공식 홈·앱에 카드 직접 등록 결제만(인앱·1회성 제외)" },
@@ -3207,6 +3210,7 @@
       cap: "통합할인한도 20/30/40/50,000원(20/40/60/80만)",
       key: "스타벅스·커피빈 10% · 편의점·뷰티 5% · CGV 4,000원 · 통신 2,500원 · 해외 2%",
       warn: "커피 할인은 전월실적과 무관해요. 후불교통·상품권·지방세·등록금은 실적에서 빠져요.",
+      excl: "후불교통 · 무승인금액 · 상품권·선불 · 지방세 · 등록금 · 정부지원금 · 취소 (백화점·대형마트·역사·호텔 입점 매장은 할인 제외)",
       benefits: [
         { cat: "카페", merchants: "스타벅스(사이렌오더 포함) · 커피빈", rate: 0.1, per: "", cap: "월 3,000원", note: "전월실적 무관" },
         { cat: "모바일", merchants: "구글플레이스토어 · 앱스토어", rate: 0.1, per: "", cap: "월 5,000원", note: "" },
@@ -3232,6 +3236,7 @@
       cap: "3팩 통합 일 1,000원·월 20,000원",
       key: "3개 혜택팩 중 1개 선택 · 편의점·커피·멤버십·다이소/올리브영 5% · 전 가맹점 0.5%",
       warn: "팩은 하루 1회 바꿀 수 있고, 3팩 통합 일 1,000원·월 20,000원까지예요. 후불교통 4,000원은 별도 조건(전월 30만 + 교통 5만).",
+      excl: "등록금 · 상품권·기프티콘·선불 · 세금·공과금·관리비 · 정부지원금·사회보험 · 후불교통 · 취소 (팩별 온라인·PG 결제 제외)",
       benefits: [
         { cat: "전 가맹점", merchants: "국내 전 가맹점", rate: 0.005, per: "어디서나 팩", cap: "통합 한도", note: "국세·지방세·보험료·상품권 결제 포함, 후불교통·RF유통기관 제외" },
         { cat: "편의점", merchants: "GS25", rate: 0.05, per: "알뜰하게 팩", cap: "통합 한도", note: "온라인·우리동네GS앱(픽업·배달·택배)·임대매장·상품권 제외" },
@@ -3258,6 +3263,7 @@
       cap: "통합할인한도 15,000 / 30,000 / 60,000원",
       key: "간편결제 10% · OTT(영상 스트리밍) 50% · 디지털 멤버십 50%",
       warn: "할인받은 결제도 실적에 포함돼요. 결제계좌는 새마을금고 계좌만 가능.",
+      excl: "국세·지방세 · 공과금·관리비 · 4대보험 · 등록금 · 상품권·기프트카드 · 선불충전(하나머니) · 임대료 · 무이자할부",
       benefits: [
         { cat: "간편결제", merchants: "네이버페이 · 카카오페이 · 토스페이 · SSG페이 · 11pay · 스마일페이", rate: 0.1, min: 10000, per: "", cap: "통합 한도", note: "매출 건당 혜택이 큰 서비스 1개만 적용" },
         { cat: "영상 스트리밍", merchants: "넷플릭스 · 유튜브 프리미엄 · 디즈니+ · 티빙 · Wavve", rate: 0.5, per: "월 정기결제", cap: "통합 한도", note: "포인트·캐시·머니 충전, 콘텐츠 개별결제, 인앱결제 제외" },
@@ -3274,6 +3280,7 @@
       cap: "SHOPPING·EAT 2/4/6천 · PLAY·LIFE 3/6/9천 · 건당 최대 1,000원",
       key: "4영역 5% 캐시백 · 쿠팡·무신사·스타벅스(사이렌오더)·배달·교통·통신",
       warn: "쿠팡은 일반·쿠페이 결제만(와우·다른 간편결제 제외). 해외 이용금액은 실적에서 빠져요.",
+      excl: "국세·지방세·공공요금 · 등록금 · 상품권·선불 · 교통카드 충전 · 고속버스 · 정부지원금 · 관리비 · 해외 이용금액",
       benefits: [
         { cat: "온라인쇼핑", merchants: "쿠팡 · 무신사 · 지그재그", rate: 0.05, per: "", cap: "SHOPPING 한도 · 건당 1,000원", note: "쿠팡은 일반·쿠페이만, 무신사·지그재그는 공식 앱/홈페이지" },
         { cat: "안경점", merchants: "안경점(안경·렌즈 업종)", rate: 0.05, per: "", cap: "SHOPPING 한도 · 건당 1,000원", note: "오프라인만" },
@@ -3298,6 +3305,7 @@
       cap: "온라인 4/8/16천 + 오프라인 6/12/24천",
       key: "온·오프라인 쇼핑 10%(온라인 간편결제 15%) · 주말 주유 리터 60원 · 스타벅스 10%",
       warn: "신규 발급이 끝난 카드예요(기존 보유자만 유지). 할인받은 매출은 50%만 실적으로 인정.",
+      excl: "할인받은 매출의 50%만 실적 인정 · 해외가맹점 · 무이자할부 · 등록금 · 국세·지방세 · 상품권·선불 · 현금서비스",
       benefits: [
         { cat: "온라인쇼핑", merchants: "인터넷 PG · 인터넷 상거래", rate: 0.1, per: "", cap: "온라인 한도 · 건당 5만 원까지", note: "" },
         { cat: "온라인 간편결제", merchants: "삼성페이 · 네이버페이 · 카카오페이 · PAYCO", rate: 0.15, per: "", cap: "온라인 한도 · 건당 5만 원까지", note: "온라인 업종에서 4대 PAY 등록 결제만(10%+5%)" },
@@ -3316,6 +3324,7 @@
       cap: "통합 월 5,000P · 60만 구간 10,000P",
       key: "전기차 충전 20% · 공유모빌리티·커피 5% · 전 가맹점 0.1%",
       warn: "상품명이 'BC바로 그린체크'로 확인되지 않아 '어디로든 그린체크' 기준이에요. 카드 실물 명칭을 확인해 주세요.",
+      excl: "제세공과금 · 관리비 · 보험료 · 통신요금 · 등록금 · 자동차 구매 · 상품권·선불 · 임대료 · 취소",
       benefits: [
         { cat: "전기·수소차 충전", merchants: "그린카드 지정 충전소", rate: 0.2, per: "", cap: "월 5,000P", note: "관리비 포함 충전요금 제외, 멤버십 가입 후 카드 등록 또는 현장결제" },
         { cat: "공유 모빌리티", merchants: "쏘카 · 투루카 · 카카오T바이크 · 따릉이 · 누비자 · 어울링", rate: 0.05, per: "", cap: "공유모빌리티+커피+전가맹점 통합 월 5,000P", note: "간편결제로 찍히면 제외될 수 있음" },
@@ -3438,6 +3447,7 @@
       '<div class="bc__cond"><b>' + esc(card.spend) + '</b><br>' + esc(card.cap) + '</div>' +
       '<ul class="blist">' + hits.map(function (b) { return cBenRowHTML(card, b); }).join("") + '</ul>' +
       '<div class="bc__warn">' + esc(card.warn) + '</div>' +
+      (card.excl ? '<div class="bc__excl"><b>실적·할인 제외</b> ' + esc(card.excl) + '</div>' : "") +
       '</article>';
   }
   function cBenSummaryHTML() {
