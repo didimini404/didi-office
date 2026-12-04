@@ -738,7 +738,7 @@
 
         <div class="card chartcard">
           <h3>영상 반응률 — (좋아요+댓글+저장+공유) ÷ 조회</h3>
-          <div class="cap">인스타는 댓글·저장·공유가 폭발, 틱톡은 반응 0.</div>
+          <div class="cap">조회 대비 좋아요·댓글·저장·공유 비율 · 기록이 없는 항목은 0으로 계산.</div>
           <div id="dlChartReact"></div>
         </div>
 
@@ -1782,18 +1782,24 @@
     return true;
   }
 
-  function dcharts(list, vm, cpCard, strict) {
+  /* kind: "views"(조회수) | "retention"(f 필드) | "react"(반응률)
+     views·react 항목에는 f가 없으므로 채널(k)로 지표를 직접 골라 읽는다. */
+  function dcharts(list, vm, cpCard, strict, kind) {
     var out = [];
     list.forEach(function (e) {
       var met = e.k === "cp" ? cpCard : (vm ? vm[e.k] : null);
       if (!met || typeof met !== "object") { if (!strict) out.push(e); return; }
       var v = null;
-      if (e.k === "cp") v = dnum(met.click);
-      else if (e.f) v = dnum(met[e.f]);
-      else if (e.r) {
-        var likes = dnum(met.likes), cm = dnum(met.comments), sv = dnum(met.saves), sh = dnum(met.shares), vw = dnum(met.views);
-        if (likes !== null && cm !== null && sv !== null && sh !== null && vw) v = (likes + cm + sv + sh) / vw * 100;
+      if (e.f) v = dnum(met[e.f]);
+      else if (kind === "react" || e.r) {
+        /* (좋아요+댓글+저장+공유) ÷ 조회 — 기록이 없는 항목은 0으로 본다 */
+        var likes = dnum(met.likes) || 0, cm = dnum(met.comments) || 0,
+            sv = dnum(met.saves) || 0, sh = dnum(met.shares) || 0,
+            vw = dnum(met.views);
+        if (vw) v = (likes + cm + sv + sh) / vw * 100;
       }
+      else if (e.k === "cp") v = dnum(met.click);
+      else v = dnum(met.views); /* views 차트: 채널 조회수 */
       if (v === null) { if (!strict) out.push(e); return; }
       if (DPCENT[e.f] && v > 0 && v <= 1) v = v * 100;
       var n = {};
@@ -1914,9 +1920,9 @@
           if (dcard(c, vm, cpCard, strict) !== false) keep.push(c);
         });
         blk.cards = keep;
-        if (blk.views) blk.views = dcharts(blk.views, vm, cpCard, strict);
-        if (blk.retention) blk.retention = dcharts(blk.retention, vm, null, strict);
-        if (blk.react) blk.react = dcharts(blk.react, vm, null, strict);
+        if (blk.views) blk.views = dcharts(blk.views, vm, cpCard, strict, "views");
+        if (blk.retention) blk.retention = dcharts(blk.retention, vm, null, strict, "retention");
+        if (blk.react) blk.react = dcharts(blk.react, vm, null, strict, "react");
         if (dtext(an[key])) blk.analysis = an[key];
       });
 
