@@ -3779,7 +3779,7 @@
       /* 유지율 칸 = 3칸 세로줄. 윗줄 유지율 %, 아랫줄 평균 시청 초 — 글자(유·인·틱)는 머리글에만 */
       var retP = DLRATE_SHOW.map(function (k) {
         var v = r.ret[k];
-        return (v === undefined || v === null) ? null : pnum(Math.round(v * 10) / 10);
+        return (v === undefined || v === null) ? null : pnum(Math.round(v * 10) / 10) + "%";
       });
       var retS = DLRATE_SHOW.map(function (k) {
         var s = dlAvgWatch(r.no, k);
