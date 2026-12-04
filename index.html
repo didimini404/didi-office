@@ -649,10 +649,12 @@
   .bli__l{min-width:0}
   .bli__cat{font-size:10.5px; font-weight:750; color:var(--muted); letter-spacing:.02em}
   .bli__val{font-size:11px; font-weight:750; color:var(--muted); margin-left:5px; white-space:nowrap}
-  /* 한도(최대 할인 금액) = 행에서 가장 크게 */
-  .bli__max{flex:none; display:flex; flex-direction:column; align-items:flex-end; text-align:right}
-  .bli__max b{font-size:15.5px; font-weight:900; color:var(--acc-ink); letter-spacing:-.03em; line-height:1.2; white-space:nowrap; font-variant-numeric:tabular-nums}
-  .bli__max i{font-style:normal; font-size:10px; font-weight:700; color:var(--muted); margin-top:1px; line-height:1.3; text-align:right}
+  /* 핵심 = 할인율 + 1회·건당 한도 → 행에서 가장 큰 글씨(오른쪽) */
+  .bli__max{flex:none; max-width:72%; display:flex; flex-direction:column; align-items:flex-end; text-align:right}
+  .bli__max b{font-size:16px; font-weight:900; color:var(--acc-ink); letter-spacing:-.035em; line-height:1.2; white-space:nowrap; font-variant-numeric:tabular-nums}
+  .bli__pct{font-size:18.5px; font-weight:900; letter-spacing:-.05em}
+  .bli__sep{margin:0 4px; font-size:12px; font-weight:800; opacity:.5; vertical-align:1.5px}
+  .bli__max i{font-style:normal; font-size:10.5px; font-weight:700; color:var(--muted); margin-top:2px; line-height:1.3; text-align:right}
   .bli__m{font-size:12px; font-weight:700; color:var(--ink); margin-top:2px; word-break:keep-all; overflow-wrap:anywhere}
   .bli__meta{font-size:11px; color:var(--ink2); font-weight:650; margin-top:2px; line-height:1.45}
   .bli__note{font-size:11px; color:var(--muted); font-weight:600; line-height:1.45; margin-top:1px; word-break:keep-all}
@@ -3643,11 +3645,12 @@
     bc_green_check:     { issue: "",      key: 0,      sub: "발급월 미확인",       ready: false, stat: "보유·실적 확인", detail: "30만 · 상품명 미확인" }
   };
 
-  /* 혜택 한 줄에 붙는 값: [큰 글씨 한도, 작은 글씨 조건, 월 한도(원), 월 횟수, 통합 한도 이름, 1회 기준금액]
+  /* 혜택 한 줄에 붙는 값: [오른쪽 큰 글씨(1회·건당·1일 한도 → 없으면 월 한도), 아래 작은 글씨(월 한도·실적 구간), 월 한도(원), 월 횟수, 통합 한도 이름, 1회 기준금액]
+     할인율(%)은 benefit의 rate에서 자동으로 큰 글씨 앞에 붙는다(50% · 1회 5,000원).
      통합 한도가 있는 혜택은 월 한도를 비우고 pool로 묶어 계산한다. */
   var CBEN_LIM = {
     nh_flex: {
-      "카페": ["월 10,000원", "1회 5,000원", 10000, 2, null, 5000],
+      "카페": ["1회 5,000원", "월 10,000원 한도", 10000, 2, null, 5000],
       "스트리밍": ["월 5,000원", "배달과 합쳐서", null, null, "nh_sd", null],
       "배달": ["월 5,000원", "스트리밍과 합쳐서", null, null, "nh_sd", null],
       "영화": ["월 5,000원", "", 5000, null, null, null],
@@ -3655,7 +3658,7 @@
       "이동통신": ["월 5,000원", "교통과 합쳐서", null, null, "nh_tt", null],
       "온라인쇼핑": ["월 5,000원", "편의점과 합쳐서", null, null, "nh_sc", null],
       "편의점": ["월 5,000원", "쇼핑과 합쳐서", null, null, "nh_sc", null],
-      "간편결제": ["월 2,000원", "1회 1,000원", 2000, 2, null, 1000],
+      "간편결제": ["건당 1,000원", "월 2,000원 한도", 2000, 2, null, 1000],
       "공항라운지": ["연 1회 무료", "본인 1명", null, null, null, null]
     },
     kb_nori2_global: {
@@ -3664,33 +3667,33 @@
       "문화": ["월 7,000원", "", 7000, null, null, null],
       "뷰티": ["월 2,000원", "", 2000, null, null, null],
       "편의점": ["월 2,000원", "", 2000, null, null, null],
-      "구독": ["월 2,000원", "1회 1,000원", 2000, 2, null, 1000],
-      "배달": ["월 1,000원", "1회 1,000원", 1000, 1, null, 1000],
-      "이동통신": ["월 2,500원", "", 2500, 1, null, 2500],
-      "영화": ["월 8,000원", "1회 4,000원", 8000, 2, null, 4000],
-      "놀이공원": ["월 15,000원", "1회 15,000원", 15000, 1, null, 15000],
+      "구독": ["건당 1,000원", "월 2,000원 한도", 2000, 2, null, 1000],
+      "배달": ["건당 1,000원", "월 1,000원 한도", 1000, 1, null, 1000],
+      "이동통신": ["건당 2,500원", "월 2,500원 한도", 2500, 1, null, 2500],
+      "영화": ["건당 4,000원", "월 8,000원 한도", 8000, 2, null, 4000],
+      "놀이공원": ["건당 15,000원", "월 15,000원 한도", 15000, 1, null, 15000],
       "해외": ["월 5,000원", "전월 30만", 5000, null, null, null],
       "공항라운지": ["연 1회 무료", "전월 30만", null, null, null, null]
     },
     kakaobank_the: {
-      "전 가맹점": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", null],
-      "편의점": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", 1000],
-      "카페": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", 1000],
-      "멤버십": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", 1000],
-      "쇼핑": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", 1000],
-      "알뜰폰": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", 1000],
-      "전통시장": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", 1000],
-      "안경점": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", 1000],
-      "헬스장": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", 1000],
-      "병원·약국": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", 1000],
-      "학원": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", 1000],
-      "문화비": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", 1000],
-      "대중교통": ["월 4,000원", "팩 한도와 별도", 4000, 1, null, 4000]
+      "전 가맹점": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", null],
+      "편의점": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", 1000],
+      "카페": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", 1000],
+      "멤버십": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", 1000],
+      "쇼핑": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", 1000],
+      "알뜰폰": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", 1000],
+      "전통시장": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", 1000],
+      "안경점": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", 1000],
+      "헬스장": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", 1000],
+      "병원·약국": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", 1000],
+      "학원": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", 1000],
+      "문화비": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", 1000],
+      "대중교통": ["건당 4,000원", "월 4,000원(팩 한도와 별도)", 4000, 1, null, 4000]
     },
     hana_mgplus_s: {
-      "간편결제": ["통합 30,000원", "60만 구간 · 15,000~60,000원", null, null, "ha", null],
-      "영상 스트리밍": ["통합 30,000원", "60만 구간 · 15,000~60,000원", null, null, "ha", null],
-      "디지털 멤버십": ["통합 30,000원", "60만 구간 · 15,000~60,000원", null, null, "ha", null]
+      "간편결제": ["월 30,000원", "60만 구간 · 15,000~60,000원", null, null, "ha", null],
+      "영상 스트리밍": ["월 30,000원", "60만 구간 · 15,000~60,000원", null, null, "ha", null],
+      "디지털 멤버십": ["월 30,000원", "60만 구간 · 15,000~60,000원", null, null, "ha", null]
     },
     woori_ohacheck: {
       "온라인쇼핑": ["건당 1,000원", "SHOPPING 월 2,000~6,000원", null, null, "wo_shop", 1000],
@@ -3709,8 +3712,8 @@
       "온라인쇼핑": ["월 4,000원", "30만 구간 · 70만 8,000원", null, null, "ws_on", null],
       "온라인 간편결제": ["월 4,000원", "30만 구간 · 70만 8,000원", null, null, "ws_on", null],
       "오프라인쇼핑": ["월 6,000원", "30만 구간 · 70만 12,000원", null, null, "ws_off", null],
-      "주유": ["월 300,000원", "건당 100,000원", 300000, null, null, null],
-      "카페": ["월 5,000원", "1회 1,000원", 5000, null, null, 1000]
+      "주유": ["주말 리터당 60원", "건당 10만·월 30만 원까지", 300000, null, null, null],
+      "카페": ["건당 1,000원", "월 5,000원 한도", 5000, null, null, 1000]
     },
     bc_green_check: {
       "전기·수소차 충전": ["월 5,000P", "60만 구간 10,000P", null, null, "bc", null],
@@ -3742,7 +3745,7 @@
     card.benefits.forEach(function (b) {
       var v = tbl[b.cat];
       if (v) {
-        b.max = v[0]; b.maxSub = v[1]; b.lim = v[2]; b.cnt = v[3]; b.pool = v[4]; b.per1 = v[5];
+        b.emph = v[0]; b.emphSub = v[1]; b.lim = v[2]; b.cnt = v[3]; b.pool = v[4]; b.per1 = v[5];
       }
     });
   });
@@ -3956,15 +3959,35 @@
     out += '<span class="bc__sep">·</span><span class="bc__isu">' + (card.issue ? '<b>' + esc(card.issue) + '</b> 발급' : "발급월 미확인") + '</span>';
     return out;
   }
+  /* 행 오른쪽 큰 글씨 = 할인율(%) + 1회·건당·1일 최대 금액(없으면 월 한도). 아래 작은 글씨 = 월 한도·실적 구간 + 받는 방식 */
+  function cBenEmphHTML(card, b) {
+    var hasRate = b.rate !== null && b.rate !== undefined;
+    var pct = hasRate ? cBenPct(b.rate) : "";
+    var big = b.emph || "";
+    if (!big) {
+      if (b.amount) big = "건당 " + nf(b.amount) + "원";
+      else if (b.amountNote) big = b.amountNote;
+      else if (b.free) big = b.free;
+      else if (b.cap && b.cap !== "—") big = b.cap;
+    }
+    if (!pct && !big) return "";
+    var sub = b.emphSub || "";
+    /* 돈으로 돌려받는 혜택에만 받는 방식을 붙인다(라운지·주유 같은 이용 혜택은 그대로) */
+    if ((hasRate || b.amount) && card.reward) sub = sub ? sub + " · " + card.reward : card.reward;
+    return '<span class="bli__max"><b>' +
+      (pct ? '<span class="bli__pct">' + esc(pct) + '</span>' + (big ? '<span class="bli__sep">·</span>' : "") : "") +
+      (big ? esc(big) : "") + '</b>' +
+      (sub ? '<i>' + esc(sub) + '</i>' : "") + '</span>';
+  }
   function cBenRowHTML(card, b) {
     var meta = [];
     if (b.min) meta.push("건당 " + nf(b.min) + "원 이상");
     if (b.per) meta.push(b.per);
-    var maxTxt = b.max || (b.cap && b.cap !== "—" ? b.cap : "");
+    var emph = cBenEmphHTML(card, b);
     return '<li class="bli">' +
       '<div class="bli__h"><div class="bli__l"><span class="bli__cat">' + esc(b.cat) + '</span>' +
-      '<span class="bli__val">' + esc(cBenValue(card, b)) + '</span></div>' +
-      (maxTxt ? '<span class="bli__max"><b>' + esc(maxTxt) + '</b>' + (b.maxSub ? '<i>' + esc(b.maxSub) + '</i>' : "") + '</span>' : "") +
+      (emph ? "" : '<span class="bli__val">' + esc(cBenValue(card, b)) + '</span>') + '</div>' +
+      emph +
       '</div>' +
       '<div class="bli__m">' + esc(b.merchants) + '</div>' +
       (meta.length ? '<div class="bli__meta">' + esc(meta.join(" · ")) + '</div>' : "") +
