@@ -823,8 +823,8 @@
               <span><i style="background:#8FA6C8"></i>클릭</span>
               <span><i style="background:#3182f6"></i>전환율</span>
             </div>
-            <div class="pointinfo" id="dlPointInfo">막대나 점을 누르면 그날 수익·클릭·구매·D+1 CVR이 여기에 나와요.</div>
-            <div class="cvrnote">CVR = 당일 구매 ÷ 전날 클릭 × 100 (전날 클릭이 없으면 —)</div>
+            <div class="pointinfo" id="dlPointInfo">막대나 점을 누르면 그날 수익·클릭·구매·CVR이 여기에 나와요.</div>
+            <div class="cvrnote">CVR = 당일 구매 ÷ 당일 클릭 × 100 (쿠팡 파트너스 확정치 기준)</div>
           </div>
         </section>
 
@@ -1252,7 +1252,7 @@
     store: "https://influencers.coupang.com/s/dearliving",
     order: ["046", "047", "045", "048", "044", "043"],
     kpis: [
-      { k: "12/2 클릭", v: "843", s: "구매 88건 · CVR(D+1) 9.40%" },
+      { k: "12/3 클릭", v: "312", s: "구매 27건 · CVR 8.65%" },
       { k: "12/2 수익", v: "108,059원", s: "합산 2,160,660원 · 5.0%" },
       { k: "본품 9% / 5%", v: "0% / 100%", s: "9% 적용 0건" },
       { k: "공개 / 대기", v: "8 / 5개", s: "보류 2개 · 041~055" }
@@ -1522,7 +1522,7 @@
        확인된 날만 넣는다 — 없는 날은 추정해서 채우지 않는다.
        click·buy = 대시보드 값, amount = 합산 금액(취소 반영), revenue = 수익,
        cvr·p9·p5·cancel = %, note = 원인 메모, c = 그날 올린 콘텐츠
-       ※ cvr은 기록용일 뿐 화면에는 쓰지 않는다 — 앱이 당일 구매 ÷ 전날 클릭(D+1)으로 다시 계산한다 */
+       ※ CVR = 그날 구매 ÷ 그날 클릭 (쿠팡 파트너스 확정치). 저장된 cvr이 없으면 앱이 계산한다 */
     daily: {
       "2026-11-28": { c: "스레드 1·2호", click: 5, buy: 0, amount: 0, revenue: 0, cvr: 0, p9: null, p5: null, cancel: 0,
         note: "스레드 글 링크로만 5클릭 · 구매 0건" },
@@ -1626,8 +1626,10 @@
       amount: dnum(o.amount != null ? o.amount : o.purchaseAmount),
       revenue: dnum(o.revenue), note: dtext(o.note) || ""
     };
-    /* cvr는 기록값을 쓰지 않는다 — 전날 클릭 대비(D+1)로 dlDailyMap에서 계산한다 */
-    out.cvr = null;
+    /* CVR = 그날 구매 ÷ 그날 클릭 (쿠팡 파트너스 확정치). 저장된 cvr이 있으면 그 값을 쓴다 */
+    out.cvr = dnum(o.cvr);
+    if (out.cvr === null && out.click !== null && out.click > 0 && out.buy !== null) out.cvr = out.buy / out.click * 100;
+    if (out.cvr !== null && out.cvr > 0 && out.cvr <= 1) out.cvr = out.cvr * 100;
     out.p9 = dpctn(o.p9);
     out.p5 = dpctn(o.p5);
     if (out.p9 === null && out.p5 === null) {
@@ -1661,14 +1663,11 @@
         if (r[f] !== null && r[f] !== "") out[k][f] = r[f];
       });
     }
-    /* CVR = 당일 구매 ÷ 전날 클릭 (D+1). 전날 기록이나 클릭이 없으면 null → 화면에 — */
-    var keys = Object.keys(out).sort();
-    keys.forEach(function (k, i) {
-      var d = out[k], prev = i > 0 ? out[keys[i - 1]] : null;
-      d.prevDate = prev ? keys[i - 1] : null;
-      d.prevClick = prev ? prev.click : null;
-      d.cvr = (prev && prev.click !== null && prev.click > 0 && d.buy !== null)
-        ? Math.round(d.buy / prev.click * 10000) / 100 : null;
+    /* CVR = 그날 구매 ÷ 그날 클릭 (쿠팡 파트너스 확정치). 클릭 0이거나 구매 미집계면 null → 화면에 — */
+    Object.keys(out).sort().forEach(function (k) {
+      var d = out[k];
+      if (d.cvr === null && d.click !== null && d.click > 0 && d.buy !== null) d.cvr = d.buy / d.click * 100;
+      d.cvr = (d.cvr === null) ? null : Math.round(d.cvr * 100) / 100;
     });
     return out;
   }
@@ -1772,7 +1771,7 @@
     var k = pick || dlPoint;
     var d = k ? map[k] : null;
     if (!d) {
-      box.innerHTML = "막대나 점을 누르면 그날 수익·클릭·구매·D+1 CVR이 여기에 나와요.";
+      box.innerHTML = "막대나 점을 누르면 그날 수익·클릭·구매·CVR이 여기에 나와요.";
       return;
     }
     var day = parseYMD(k);
