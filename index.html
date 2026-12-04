@@ -534,10 +534,10 @@
   .stage .bar.full i{background:linear-gradient(90deg,var(--ok),#57C9A4)}
   .stage-note{font-size:10.5px; color:var(--muted); font-weight:600}
   .stage-note.done{color:var(--ok); font-weight:750}
-  .amounts{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px}
-  .amounts.one{grid-template-columns:1fr}
-  .amounts label{font-size:10.5px; color:var(--muted); font-weight:650; display:block}
-  .amounts .box{display:flex; align-items:center; gap:3px; margin-top:3px; background:var(--field); border:1px solid var(--field-line); border-radius:9px; padding:5px 7px}
+  .amounts{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-top:8px}
+  .amounts.one{grid-template-columns:minmax(0,1fr)}
+  .amounts label{font-size:10.5px; color:var(--muted); font-weight:650; display:block; min-width:0; overflow-wrap:anywhere}
+  .amounts .box{display:flex; align-items:center; gap:3px; min-width:0; margin-top:3px; background:var(--field); border:1px solid var(--field-line); border-radius:9px; padding:5px 7px}
   .amounts .box:focus-within{border-color:var(--blue); background:var(--paper); outline:2px solid var(--blue); outline-offset:-2px}
   .amounts input{flex:1 1 auto; min-width:0; border:0; background:transparent; color:var(--ink); font:inherit; font-weight:750; font-size:14px; text-align:right; padding:0; outline:none; background-image:none}
   .amounts .unit{font-size:10.5px; color:var(--muted); font-weight:650}
@@ -1154,7 +1154,7 @@
       <div class="footlinks">
         <a href="https://docs.google.com/spreadsheets/d/1bcvX96R9OvbqWweYwtNDFmHsyp267SbdYVayFQePl3w/edit" target="_blank" rel="noopener noreferrer">📊 카드·통장 시트</a>
       </div>
-      <p class="foot">원본 시트 <b>카드·통장 이벤트 관리</b>(4개 탭)를 보기 좋게 옮긴 사본이에요.<br>체크·금액·메모는 자동으로 저장돼요.</p>
+      <p class="foot">카드·통장 탭은 <b>혜택 검색 · 보유 현황 · 이벤트 기록</b> 세 가지로 나뉘어 있어요.<br>보유 현황은 PDF 메모(2026-11-20)와 카드 기록을 합친 것 · 체크·금액·메모는 자동으로 저장돼요.</p>
     </section>
 
   </main>
@@ -3085,17 +3085,17 @@
       next: "27.05~ (재참여 2년)" },
     { id: "kbank", name: "케이뱅크", status: "chk",
       cards: [
-        { n: "카드명 기록 없음", k: "PDF ☆", d: "확인 필요", on: true }
+        { n: "카드명 기록 없음", k: "PDF ☆", d: "발급일 미상", on: true }
       ],
       next: "PDF 메모에 ☆만 있어 카드명·발급일 확인 필요 (달력에 CU 포인트 11/10·12/10 기록)" },
     { id: "suhyup", name: "수협", status: "chk",
       cards: [
-        { n: "카드명 기록 없음", k: "PDF ☆", d: "확인 필요", on: true }
+        { n: "카드명 기록 없음", k: "PDF ☆", d: "발급일 미상", on: true }
       ],
       next: "PDF 메모에 ☆(실사용 6개월)만 있음 · 신용·체크 모두 표시되어 확인 필요" },
     { id: "sc", name: "SC제일은행", status: "chk",
       cards: [
-        { n: "카드명 기록 없음", k: "PDF ☆", d: "확인 필요", on: true }
+        { n: "카드명 기록 없음", k: "PDF ☆", d: "발급일 미상", on: true }
       ],
       next: "PDF 메모에 ☆(실사용 6개월)만 있음 · 신용·체크 모두 표시되어 확인 필요" }
   ];
@@ -4801,7 +4801,7 @@
             '<span class="own__dt">' + esc(c.d) + '</span></li>';
         }).join("") + '</ul>' +
         '<div class="own__nx"><b>다음 이벤트</b> ' + esc(o.next) + '</div>' +
-        '<input class="own__memo" type="text" data-memo="' + esc(key) + '" value="' + esc(memo) + '" placeholder="확인한 내용을 적어 두세요" aria-label="' + esc(o.name) + ' 메모" autocomplete="off">' +
+        '<input class="own__memo" type="text" data-memo="' + esc(key) + '" value="' + esc(memo) + '" placeholder="메모" aria-label="' + esc(o.name) + ' 메모" autocomplete="off">' +
         '</article>';
     }).join("");
   }
