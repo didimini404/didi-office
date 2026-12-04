@@ -685,6 +685,42 @@
   .bu__undo{flex:none; appearance:none; cursor:pointer; border:1px solid #DCE3EA; background:var(--paper); color:var(--ink2); border-radius:10px; font-size:12px; font-weight:800; padding:7px 10px; min-height:32px}
   .bu__undo:active{background:#EEF2F6}
   #cBenEmpty{margin:9px 2px 0}
+  /* 기본화면 카드 요약 = 누르면 그 카드 전체 혜택이 펼쳐지는 버튼 */
+  .bsum__row{display:block; width:100%; text-align:left; font:inherit; color:inherit; background:none; border:0; border-top:1px dashed var(--line2); border-radius:10px; padding:9px 6px; cursor:pointer}
+  .bsum__row:first-child{border-top:0}
+  .bsum__row:hover{background:#F7F8FA}
+  .bsum__more{font-size:10.5px; font-weight:800; color:var(--blue-ink); margin-top:4px}
+  .backchip{display:inline-flex; align-items:center; gap:5px; appearance:none; cursor:pointer; font:inherit; font-size:12px; font-weight:800; color:var(--blue-ink); background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:7px 12px; box-shadow:0 2px 6px rgba(15,23,42,.08); margin-bottom:9px}
+
+  /* ── 카드: 보유 현황 ── */
+  .ownsum{display:flex; flex-wrap:wrap; gap:5px 13px; align-items:center; margin:0 2px 10px; font-size:11.5px; font-weight:750; color:var(--ink2)}
+  .ownsum span{display:inline-flex; align-items:center; gap:5px}
+  .ownsum i{width:7px; height:7px; border-radius:50%; background:currentColor; display:inline-block}
+  .ownsum .hold{color:var(--ok)}
+  .ownsum .off{color:var(--muted)}
+  .ownsum .chk{color:var(--warn)}
+  .ownlist{display:grid; grid-template-columns:1fr; gap:8px}
+  @media (min-width:700px){ .ownlist{grid-template-columns:1fr 1fr; align-items:start} }
+  .own{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md); padding:11px 12px 11px; box-shadow:none; min-width:0}
+  .own.is-off{background:#FBFBFA}
+  .own__hd{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .own__iss{font-size:14px; font-weight:850; letter-spacing:-.02em}
+  .own__st{display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:850; white-space:nowrap}
+  .own__st::before{content:""; flex:none; width:7px; height:7px; border-radius:50%; background:currentColor}
+  .own__st--hold{color:var(--ok)}
+  .own__st--off{color:var(--muted)}
+  .own__st--chk{color:var(--warn)}
+  .own__cards{list-style:none; margin:7px 0 0; padding:0; display:grid; gap:4px}
+  .own__cards li{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px 8px; font-size:12px; line-height:1.4}
+  .own__nm{flex:1 1 auto; min-width:0; font-weight:750; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere}
+  .own__nm .k{font-size:10.5px; font-weight:750; color:var(--muted); margin-left:3px}
+  .own__dt{flex:none; font-size:11px; font-weight:700; color:var(--ink2); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .own__cards li.is-off .own__nm{color:var(--muted); font-weight:700}
+  .own__cards li.is-off .own__dt{color:var(--muted)}
+  .own__nx{margin-top:8px; padding-top:7px; border-top:1px dashed var(--line2); font-size:11.5px; color:var(--ink2); font-weight:650; line-height:1.45}
+  .own__nx b{font-weight:850; color:var(--ink)}
+  .own .own__memo{width:100%; margin-top:7px; font:inherit; font-size:12px; color:var(--ink); padding:7px 9px; background-color:var(--field); border:1px solid var(--field-line); border-radius:8px}
+  .own .own__memo:focus{background:#fff; border-color:var(--blue); outline:2px solid var(--blue); outline-offset:-2px}
 
   /* ── footer ── */
   .footlinks{display:flex; flex-wrap:wrap; gap:6px 16px; margin:16px 0 8px}
@@ -1002,6 +1038,13 @@
         </div>
       </div>
 
+      <div class="chips" role="tablist" aria-label="카드·통장 보기">
+        <button class="chip chip--acc" type="button" role="tab" data-cs="benefit" aria-selected="true" aria-pressed="true">혜택 검색</button>
+        <button class="chip chip--acc" type="button" role="tab" data-cs="own" aria-selected="false" aria-pressed="false">보유 현황 <span class="c" id="cOwnCount"></span></button>
+        <button class="chip chip--acc" type="button" role="tab" data-cs="event" aria-selected="false" aria-pressed="false">이벤트 기록 <span class="c" id="cEvChip"></span></button>
+      </div>
+
+      <div id="csec-benefit">
       <section class="block" id="cBen">
         <div class="sec__head">
           <h2 class="sec__title">🔍 내 카드 혜택 검색</h2>
@@ -1012,9 +1055,23 @@
         <div class="bencards" id="cBenList"></div>
         <p class="hint" id="cBenEmpty" hidden>해당하는 혜택이 없어요. 다른 가맹점이나 업종으로 찾아보세요.</p>
         <p class="hint" style="margin-top:9px">2026-12-04 카드사 공시 기준이에요. 실제 적용은 가맹점 업종 등록과 결제수단(간편결제 포함)에 따라 달라질 수 있어요. BC 그린체크는 상품명 미확인, 하나 MG+는 S 기준으로 정리했어요.</p>
-        <p class="hint" style="margin-top:5px">지금 실적 걱정 없이 혜택 받을 수 있는 카드를 위에 두고, 그 안에서 <b>만든 달이 최신인 순서</b>로 놓았어요. 혜택마다 <b>이번 달 쓴 금액·횟수</b>를 적으면 남은 한도를 계산해요(기기·서버에 같이 저장). 금액을 비우고 <b>+1회</b>를 누르면 1회 기준 금액으로 잡힙니다.</p>
+        <p class="hint" style="margin-top:5px">기본화면은 <b>만든 달이 최신인 순서</b>로 놓았어요. 카드를 누르면 그 카드의 혜택이 전부 펼쳐지고, 혜택마다 <b>이번 달 쓴 금액·횟수</b>를 적으면 남은 한도를 계산해요(기기·서버에 같이 저장). 금액을 비우고 <b>+1회</b>를 누르면 1회 기준 금액으로 잡힙니다.</p>
       </section>
+      </div>
 
+      <div id="csec-own" hidden>
+      <section class="block">
+        <div class="sec__head">
+          <h2 class="sec__title">📇 카드사별 보유 현황</h2>
+          <span class="sec__meta">한눈에 보기</span>
+        </div>
+        <div class="ownsum" id="cOwnSum"></div>
+        <div class="ownlist" id="cOwnList"></div>
+        <p class="hint" style="margin-top:9px">PDF 메모(2026-11-20)와 카드·통장 기록을 합친 거예요. <b>☆</b>는 메모의 '실사용 6개월', 날짜가 없는 건 <b>확인 필요</b>로 두었어요. 줄 아래 메모칸에 확인한 내용을 적으면 기기·서버에 같이 저장되고, 카드사 재참여 주기(1년·2년 등)는 카드사마다 달라 확인이 필요해요.</p>
+      </section>
+      </div>
+
+      <div id="csec-event" hidden>
       <section class="block">
         <div class="sec__head">
           <h2 class="sec__title">🔥 지금 챙길 것</h2>
@@ -1092,6 +1149,7 @@
           <p class="hint">추가한 항목은 지우고 싶을 때 카드의 <b>삭제</b>를 두 번 누르면 돼요.</p>
         </div>
       </section>
+      </div>
 
       <div class="footlinks">
         <a href="https://docs.google.com/spreadsheets/d/1bcvX96R9OvbqWweYwtNDFmHsyp267SbdYVayFQePl3w/edit" target="_blank" rel="noopener noreferrer">📊 카드·통장 시트</a>
@@ -2946,6 +3004,102 @@
     { d: "2027-04-01", t: "신한 급여 이벤트 재확인 (알림 예약)" },
     { d: "2027-10-31", t: "현대 zero 에디션3 해지 가능" }
   ];
+
+  /* ══════════════════════════════════════════════════════════
+     3-1. 카드사별 보유 현황 (PDF 메모 2026-11-20 + 카드·통장 기록)
+     status: hold = 카드 1장 이상 보유 · off = 전부 해지/미보유 · chk = 기록만 있고 확인 필요
+     PDF 메모의 ☆ = '실사용 6개월'. 모르는 날짜·주기는 지어내지 않고 '확인 필요'로 둔다.
+     ══════════════════════════════════════════════════════════ */
+  var OWN = [
+    { id: "nh", name: "NH농협", status: "hold",
+      cards: [
+        { n: "올바른 FLEX", k: "신용", d: "26.11.28 신청", on: true },
+        { n: "NH트래블리 체크", k: "체크", d: "24.10.08 해지", on: false }
+      ],
+      next: "27.12경 (혜택 26.12 + 12개월) · 시트에 6개월로 적힌 기록과 갈려 카드사 확인 필요" },
+    { id: "hyundai", name: "현대", status: "hold",
+      cards: [
+        { n: "zero 에디션3", k: "신용", d: "26.10.23 발급", on: true },
+        { n: "스마일 Edition3", k: "신용", d: "26.05.13 해지", on: false },
+        { n: "넥슨 신용", k: "신용", d: "25.05.15 해지", on: false },
+        { n: "네이버 신용", k: "신용", d: "25.01.31 해지", on: false }
+      ],
+      next: "27.10.31 해지 가능 (혜택 26.10 + 12개월)" },
+    { id: "woori", name: "우리", status: "hold",
+      cards: [
+        { n: "카드의정석 오하CHECK", k: "체크", d: "26.10.17 발급(기억)", on: true },
+        { n: "카드의정석 shopping+", k: "신용", d: "25.12.22 발급", on: true },
+        { n: "카드의정석", k: "신용", d: "25.01.31 해지", on: false }
+      ],
+      next: "27.01~ (shopping+ 26.12.31까지 유지 후 탈회) · 오하CHECK는 체크라 신용 1년 제한과 무관" },
+    { id: "kakao", name: "카카오뱅크", status: "hold",
+      cards: [
+        { n: "더(The) 체크", k: "체크", d: "26.10.17 발급", on: true }
+      ],
+      next: "혜택 기간 ~27.06.30 · 체크라 신용 제한과 무관 · 1회 사용 조건 확인" },
+    { id: "kb", name: "KB국민", status: "hold",
+      cards: [
+        { n: "노리2 체크(Global)", k: "체크", d: "25.12.30 발급", on: true },
+        { n: "쿠팡카드(추정)", k: "신용", d: "25년 말 해지 추정", on: false },
+        { n: "트래블러스 체크", k: "체크", d: "25.05.14 해지", on: false },
+        { n: "KaPick", k: "신용", d: "25.01.31 해지", on: false },
+        { n: "톡신이 체크", k: "체크", d: "24.10.08 해지", on: false }
+      ],
+      next: "신용(쿠팡·KaPick) 해지는 확인됨 · 카드사 재참여 가능월은 KB 앱에서 확인 필요 (KaPick 25.01.31 해지)" },
+    { id: "lotte", name: "롯데", status: "hold",
+      cards: [
+        { n: "라스베가스", k: "신용", d: "25.10.14 발급", on: true },
+        { n: "디지로카 London", k: "신용", d: "해지 시점 확인 필요", on: false }
+      ],
+      next: "27.01~ (라스베가스 26.12.31까지 유지 후 탈회)" },
+    { id: "hana", name: "하나", status: "hold",
+      cards: [
+        { n: "MG+ S", k: "신용", d: "25.09~ 명세서", on: true },
+        { n: "SK Club", k: "신용", d: "25.05.23 해지", on: false },
+        { n: "트래블로그", k: "체크", d: "24.10.15 해지", on: false }
+      ],
+      next: "26.08~ 재참여 가능 (혜택 25.08 + 12개월) · 지금 사용 중" },
+    { id: "bc", name: "BC", status: "hold",
+      cards: [
+        { n: "KaPick", k: "신용", d: "24.09.10 발급", on: true },
+        { n: "그린체크(상품명 미확인)", k: "체크", d: "25.12.19 발급", on: true },
+        { n: "IBK(BC) 포인트", k: "신용", d: "25.05.16 해지", on: false }
+      ],
+      next: "KaPick 26.02부터 해지 가능(미해지) · 카드사 재참여 주기 메모 '21년'은 확인 필요" },
+    { id: "shinhan", name: "신한", status: "hold",
+      cards: [
+        { n: "GS ALL 체크", k: "체크", d: "25.12.23 발급", on: true },
+        { n: "B.Big빽", k: "신용", d: "25.02 해지", on: false }
+      ],
+      next: "신용 26.01~ (혜택 24.12 + 12개월) · 메모에 '유지형 카드라 조건이 더 있다'고 적혀 확인 필요" },
+    { id: "samsung", name: "삼성", status: "off",
+      cards: [
+        { n: "네이버페이 탭탭", k: "신용", d: "26.08 해지", on: false },
+        { n: "모니모", k: "신용", d: "24.10.14 탈회", on: false }
+      ],
+      next: "26.08~ 재참여 가능 · 재참여 주기 메모 '22년'은 확인 필요" },
+    { id: "ibk", name: "IBK기업", status: "off",
+      cards: [
+        { n: "IBK(BC) 포인트", k: "신용", d: "25.05.16 해지", on: false }
+      ],
+      next: "27.05~ (재참여 2년)" },
+    { id: "kbank", name: "케이뱅크", status: "chk",
+      cards: [
+        { n: "카드명 기록 없음", k: "PDF ☆", d: "확인 필요", on: true }
+      ],
+      next: "PDF 메모에 ☆만 있어 카드명·발급일 확인 필요 (달력에 CU 포인트 11/10·12/10 기록)" },
+    { id: "suhyup", name: "수협", status: "chk",
+      cards: [
+        { n: "카드명 기록 없음", k: "PDF ☆", d: "확인 필요", on: true }
+      ],
+      next: "PDF 메모에 ☆(실사용 6개월)만 있음 · 신용·체크 모두 표시되어 확인 필요" },
+    { id: "sc", name: "SC제일은행", status: "chk",
+      cards: [
+        { n: "카드명 기록 없음", k: "PDF ☆", d: "확인 필요", on: true }
+      ],
+      next: "PDF 메모에 ☆(실사용 6개월)만 있음 · 신용·체크 모두 표시되어 확인 필요" }
+  ];
+
   /* ══════════════════════════════════════════════════════════
      3-2. 참여이벤트 사진 기록 (구글 드라이브 '참여이벤트' 폴더)
      ══════════════════════════════════════════════════════════ */
@@ -3668,6 +3822,20 @@
     });
     try { localStorage.setItem("didi.dl", name); } catch (e) {}
   }
+
+  /* 💳 카드·통장 소탭: 혜택 검색 · 보유 현황 · 이벤트 기록 */
+  function showCSub(name) {
+    ["benefit", "own", "event"].forEach(function (k) {
+      var p = $("csec-" + k);
+      if (p) p.hidden = (k !== name);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cs]"), function (b) {
+      var on = b.getAttribute("data-cs") === name;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    try { localStorage.setItem("didi.cs", name); } catch (e) {}
+  }
   /* ══════════════════════════════════════════════════════════
      6. 체중·식단
      ══════════════════════════════════════════════════════════ */
@@ -4283,6 +4451,12 @@
     if (a.c.issueKey !== b.c.issueKey) return b.c.issueKey - a.c.issueKey;
     return a.i - b.i;
   }).map(function (o) { return o.c; });
+  /* 기본화면(검색어 없음) = 만든 달 최신순. 발급월 미확인은 그룹 맨 뒤 —
+     검색·칩을 누를 때만 위의 CBEN_SORTED('바로 가능' 상단)를 쓴다. */
+  var CBEN_BY_ISSUE = CBEN.map(function (c, i) { return { c: c, i: i }; }).sort(function (a, b) {
+    if (a.c.issueKey !== b.c.issueKey) return b.c.issueKey - a.c.issueKey;
+    return a.i - b.i;
+  }).map(function (o) { return o.c; });
 
   var CBEN_TOTAL = CBEN.reduce(function (n, c) { return n + c.benefits.length; }, 0);
   var CBEN_CHIPS = [
@@ -4337,7 +4511,7 @@
     "구독": ["스트리밍", "멤버십", "ott", "넷플릭스"],
     "멤버십": ["멤버십"]
   };
-  var cBen = { q: "", chip: null };
+  var cBen = { q: "", chip: null, focus: null };
 
   function cBenPct(r) {
     var p = Math.round(Number(r) * 1000) / 10;
@@ -4537,14 +4711,15 @@
       '</article>';
   }
   function cBenSummaryHTML() {
-    return '<div class="bsum">' + CBEN_SORTED.map(function (card) {
+    return '<div class="bsum">' + CBEN_BY_ISSUE.map(function (card) {
       var tot = cCardUse(card);
-      return '<div class="bsum__row">' +
+      return '<div class="bsum__row" role="button" tabindex="0" data-bencard="' + esc(card.id) + '" aria-label="' + esc(card.name) + ' 혜택 보기">' +
         '<div class="bsum__hd"><span class="bsum__nm">' + esc(card.name) + ' <span class="bc__type">' + esc(card.type) + '</span></span></div>' +
         '<div class="bc__meta">' + cMetaHTML(card) + '</div>' +
         '<div class="bsum__meta">' + esc(card.spend) + ' · ' + esc(card.cap) + '</div>' +
         '<div class="bsum__key">' + esc(card.key) + '</div>' +
         (tot.n ? '<div class="bc__use">이번 달 혜택 ' + nf(tot.a) + '원 · ' + tot.n + '회</div>' : '') +
+        '<div class="bsum__more">혜택 ' + card.benefits.length + '개 전체 보기 ›</div>' +
         '</div>';
     }).join("") + '</div>';
   }
@@ -4565,9 +4740,22 @@
     });
     var cnt = $("cBenCount");
     var empty = $("cBenEmpty");
+    /* 카드를 눌렀을 때 = 그 카드만 검색한 것처럼 전체 혜택 펼침 */
+    if (!cBen.q && !cBen.chip && cBen.focus) {
+      var fc = null;
+      CBEN.forEach(function (c) { if (c.id === cBen.focus) fc = c; });
+      if (fc) {
+        box.innerHTML = '<button class="backchip" type="button" data-benback>← 전체 카드 보기</button>' +
+          '<div class="bencards">' + cBenCardHTML(fc, fc.benefits) + '</div>';
+        if (cnt) cnt.textContent = fc.name + " · 혜택 " + fc.benefits.length + "개";
+        if (empty) empty.hidden = true;
+        return;
+      }
+      cBen.focus = null;
+    }
     if (!cBen.q && !cBen.chip) {
       box.innerHTML = cBenSummaryHTML();
-      if (cnt) cnt.textContent = CBEN.length + "종 카드 · 혜택 " + CBEN_TOTAL + "개 · 바로 가능 " + CBEN.filter(function (c) { return c.ready; }).length + "종";
+      if (cnt) cnt.textContent = CBEN.length + "종 카드 · 혜택 " + CBEN_TOTAL + "개 · 만든 달 최신순";
       if (empty) empty.hidden = true;
       return;
     }
@@ -4581,6 +4769,41 @@
     box.innerHTML = out.join("");
     if (cnt) cnt.textContent = cards ? cards + "개 카드 · 혜택 " + n + "개" : "결과 없음";
     if (empty) empty.hidden = cards > 0;
+  }
+
+  /* ══════ 카드사별 보유 현황 ══════ */
+  function renderCOwn() {
+    var box = $("cOwnList");
+    if (!box) return;
+    var hold = 0, off = 0, chk = 0;
+    OWN.forEach(function (o) {
+      if (o.status === "hold") hold++;
+      else if (o.status === "off") off++;
+      else chk++;
+    });
+    var sum = $("cOwnSum");
+    if (sum) sum.innerHTML =
+      '<span class="hold"><i></i>보유중 ' + hold + '곳</span>' +
+      '<span class="off"><i></i>미보유·해지 ' + off + '곳</span>' +
+      '<span class="chk"><i></i>확인 필요 ' + chk + '곳</span>';
+    if ($("cOwnCount")) $("cOwnCount").textContent = String(OWN.length);
+    box.innerHTML = OWN.map(function (o) {
+      var stCls = o.status === "hold" ? "hold" : (o.status === "off" ? "off" : "chk");
+      var stTxt = o.status === "hold" ? "보유중" : (o.status === "off" ? "해지·미보유" : "확인 필요");
+      var key = "own:" + o.id;
+      var memo = S.card.note[key] || "";
+      return '<article class="own' + (o.status === "off" ? " is-off" : "") + '">' +
+        '<div class="own__hd"><span class="own__iss">' + esc(o.name) + '</span>' +
+          '<span class="own__st own__st--' + stCls + '">' + stTxt + '</span></div>' +
+        '<ul class="own__cards">' + o.cards.map(function (c) {
+          return '<li class="' + (c.on ? "" : "is-off") + '">' +
+            '<span class="own__nm">' + esc(c.n) + (c.k ? '<span class="k">' + esc(c.k) + '</span>' : "") + '</span>' +
+            '<span class="own__dt">' + esc(c.d) + '</span></li>';
+        }).join("") + '</ul>' +
+        '<div class="own__nx"><b>다음 이벤트</b> ' + esc(o.next) + '</div>' +
+        '<input class="own__memo" type="text" data-memo="' + esc(key) + '" value="' + esc(memo) + '" placeholder="확인한 내용을 적어 두세요" aria-label="' + esc(o.name) + ' 메모" autocomplete="off">' +
+        '</article>';
+    }).join("");
   }
 
   function renderCStats() {
@@ -4910,6 +5133,7 @@
     box.innerHTML = shown.map(cevHTML).join("");
     var photos = CEV.reduce(function (n, it) { return n + (it.photos ? it.photos.length : 0); }, 0);
     $("cEvCount").textContent = CEV.length + "건 · 사진 " + photos + "장";
+    if ($("cEvChip")) $("cEvChip").textContent = String(CEV.length);
     $("ce-all").textContent = String(CEV.length);
     $("ce-card").textContent = String(CEV.filter(function (i) { return i.cat === "카드"; }).length);
     $("ce-bank").textContent = String(CEV.filter(function (i) { return i.cat === "통장"; }).length);
@@ -4953,6 +5177,7 @@
 
     renderCStats();
     if (!isRemote || !inFocus("#cBenList")) renderCBen();
+    if (!isRemote || !inFocus("#cOwnList")) renderCOwn();
     if (!isRemote || !inFocus("#cHero")) renderCHero();
     renderCFocus();
     renderCTimeline();
@@ -4970,6 +5195,9 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-dl]"), function (b) {
       b.addEventListener("click", function () { showDL(b.getAttribute("data-dl")); });
     });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cs]"), function (b) {
+      b.addEventListener("click", function () { showCSub(b.getAttribute("data-cs")); });
+    });
     var urlTab = null;
     try { urlTab = new URLSearchParams(window.location.search).get("tab"); } catch (e) {}
     if (urlTab === "cards") urlTab = "card";
@@ -4981,6 +5209,15 @@
     var subsaved = null;
     try { subsaved = localStorage.getItem("didi.dl"); } catch (e) {}
     showDL(subsaved === "metrics" || subsaved === "today" ? subsaved : "pipeline");
+
+    /* 카드·통장 소탭 — 주소(?tab=cards&sub=own)가 있으면 그것부터 */
+    var urlSub = null;
+    try { urlSub = new URLSearchParams(window.location.search).get("sub"); } catch (e) {}
+    var csSaved = null;
+    try { csSaved = localStorage.getItem("didi.cs"); } catch (e) {}
+    var csInit = (urlSub === "own" || urlSub === "event" || urlSub === "benefit") ? urlSub
+      : (csSaved === "own" || csSaved === "event" ? csSaved : "benefit");
+    showCSub(csInit);
   }
 
   function bindGreet() {
@@ -5052,6 +5289,12 @@
     document.addEventListener("keydown", function (e) {
       var t = e.target;
       if (!t || !t.closest || e.key !== "Enter") return;
+      var bcRow = t.closest("[data-bencard]");
+      if (bcRow && t === bcRow) {
+        e.preventDefault();
+        bcRow.click();
+        return;
+      }
       var uin = t.closest(".bu__in[data-uin]");
       if (!uin) return;
       e.preventDefault();
@@ -5098,6 +5341,26 @@
         return;
       }
 
+      /* 기본화면 카드 줄 → 그 카드 전체 혜택 펼치기 / 돌아가기 */
+      var bcard = t.closest("[data-bencard]");
+      if (bcard) {
+        cBen.focus = bcard.getAttribute("data-bencard");
+        cBen.q = ""; cBen.chip = null;
+        if ($("cBenQ")) $("cBenQ").value = "";
+        renderCBen();
+        var benBlk = $("cBen");
+        if (benBlk && benBlk.scrollIntoView) {
+          try { benBlk.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (err) { benBlk.scrollIntoView(); }
+        }
+        return;
+      }
+      var bback = t.closest("[data-benback]");
+      if (bback) {
+        cBen.focus = null;
+        renderCBen();
+        return;
+      }
+
       var uadd = t.closest("[data-uadd]");
       if (uadd) { cUseAdd(uadd.getAttribute("data-uadd")); return; }
 
@@ -5113,6 +5376,7 @@
         } else {
           cBen.chip = bc;
           cBen.q = "";
+          cBen.focus = null;
           if ($("cBenQ")) $("cBenQ").value = "";
         }
         renderCBen();
@@ -5171,6 +5435,7 @@
       benQ.addEventListener("input", function (e) {
         cBen.q = e.target.value.trim().toLowerCase();
         cBen.chip = null;
+        cBen.focus = null;
         renderCBen();
       });
       benQ.addEventListener("keydown", function (e) {
@@ -5178,6 +5443,7 @@
           benQ.value = "";
           cBen.q = "";
           cBen.chip = null;
+          cBen.focus = null;
           renderCBen();
         }
       });
