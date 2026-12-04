@@ -599,6 +599,38 @@
   .form textarea{min-height:56px}
   .empty{padding:18px 14px; text-align:center; font-size:12px; color:var(--muted); font-weight:650; background:none; border:1px dashed var(--line); border-radius:var(--r-md)}
 
+  /* ── 카드: 내 카드 혜택 검색 ── */
+  .benq{width:100%; font-size:14px}
+  .benchips{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 11px}
+  .benchips .chip{padding:6px 11px; font-size:12px}
+  .bencards{display:grid; grid-template-columns:1fr; gap:9px}
+  @media (min-width:720px){ .bencards{grid-template-columns:1fr 1fr; align-items:start} }
+  .bc{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md); padding:12px 13px; box-shadow:none; min-width:0}
+  .bc__hd{display:flex; align-items:flex-start; justify-content:space-between; gap:8px}
+  .bc__nm{font-size:13.5px; font-weight:800; letter-spacing:-.02em; line-height:1.35; word-break:keep-all}
+  .bc__type{flex:none; font-size:10.5px; font-weight:800; color:var(--acc-ink); background:var(--acc-soft); border-radius:999px; padding:2px 8px}
+  .bc__iss{font-size:11px; color:var(--muted); font-weight:650; margin-top:2px}
+  .bc__cond{font-size:11.5px; color:var(--ink2); font-weight:650; margin-top:6px; line-height:1.45}
+  .bc__cond b{font-weight:800; color:var(--ink)}
+  .blist{list-style:none; margin:9px 0 0; padding:0; display:grid}
+  .bli{padding:8px 0 1px; border-top:1px dashed var(--line2)}
+  .bli:first-child{border-top:0; padding-top:2px}
+  .bli__h{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+  .bli__cat{font-size:10.5px; font-weight:750; color:var(--muted); letter-spacing:.02em}
+  .bli__val{font-size:13px; font-weight:800; color:var(--acc-ink); white-space:nowrap; font-variant-numeric:tabular-nums}
+  .bli__m{font-size:12px; font-weight:700; color:var(--ink); margin-top:1px; word-break:keep-all; overflow-wrap:anywhere}
+  .bli__meta{font-size:11px; color:var(--ink2); font-weight:650; margin-top:2px; line-height:1.45}
+  .bli__note{font-size:11px; color:var(--muted); font-weight:600; line-height:1.45; margin-top:1px; word-break:keep-all}
+  .bc__warn{font-size:11px; color:var(--ink2); font-weight:600; line-height:1.45; margin-top:10px; padding:1px 0 1px 9px; border-left:2px solid var(--line)}
+  .bsum{grid-column:1/-1; background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md); padding:4px 13px 7px}
+  .bsum__row{padding:9px 0; border-top:1px dashed var(--line2)}
+  .bsum__row:first-child{border-top:0}
+  .bsum__hd{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+  .bsum__nm{font-size:12.5px; font-weight:800; letter-spacing:-.015em; word-break:keep-all}
+  .bsum__meta{font-size:11px; color:var(--ink2); font-weight:700; margin-top:2px; line-height:1.45}
+  .bsum__key{font-size:11px; color:var(--muted); font-weight:600; margin-top:1px; line-height:1.45; word-break:keep-all}
+  #cBenEmpty{margin:9px 2px 0}
+
   /* ── footer ── */
   .footlinks{display:flex; flex-wrap:wrap; gap:6px 16px; margin:16px 0 8px}
   .footlinks a{
@@ -918,6 +950,18 @@
           <p>2026-03까지 급여를 받고 <b>1년 무급여</b>를 채우는 중이에요. 급여가 들어오면 1년이 리셋되어 <b>3~5만원대 급여 이벤트</b>를 놓칩니다. 작은 이벤트(산타 5천원)도 일부러 패스한 상태예요.</p>
         </div>
       </div>
+
+      <section class="block" id="cBen">
+        <div class="sec__head">
+          <h2 class="sec__title">🔍 내 카드 혜택 검색</h2>
+          <span class="sec__meta" id="cBenCount">—</span>
+        </div>
+        <input class="benq" id="cBenQ" type="search" placeholder="가맹점·업종 검색 (스타벅스, 편의점, 쿠팡, 배달…)" aria-label="내 카드 혜택 검색" autocomplete="off">
+        <div class="benchips" id="cBenChips" role="group" aria-label="자주 찾는 혜택"></div>
+        <div class="bencards" id="cBenList"></div>
+        <p class="hint" id="cBenEmpty" hidden>해당하는 혜택이 없어요. 다른 가맹점이나 업종으로 찾아보세요.</p>
+        <p class="hint" style="margin-top:9px">2026-12-04 카드사 공시 기준이에요. 실제 적용은 가맹점 업종 등록과 결제수단(간편결제 포함)에 따라 달라질 수 있어요. BC 그린체크는 상품명 미확인, 하나 MG+는 S 기준으로 정리했어요.</p>
+      </section>
 
       <section class="block">
         <div class="sec__head">
@@ -3127,6 +3171,320 @@
   function ckGet(key) { return Number(S.card.ck[key] || 0) === 1; }
   function ckSet(key, on) { store("card/ck/" + key, on ? 1 : 0); }
 
+  /* ══════ 내 카드 혜택 검색 (2026-12-04 카드사 공시 기준) ══════ */
+  var CBEN = [
+    {
+      id: "nh_flex",
+      name: "NH농협 올바른 FLEX",
+      issuer: "NH농협카드",
+      type: "신용",
+      reward: "청구할인",
+      spend: "전월 30만 원 이상",
+      cap: "영역 합계 월 32,000원",
+      key: "스타벅스 50% · 배달 10% · 교통·통신 7% · 온라인쇼핑·편의점 5% · 영화 30% · NH pay 1,000원",
+      warn: "할인받은 결제는 금액 전체가 전월실적에서 빠져요. 간편결제 전용 가맹점으로 찍히면 그 가맹점 할인은 제외.",
+      benefits: [
+        { cat: "카페", merchants: "스타벅스(사이렌오더 포함)", rate: 0.5, per: "일 1회·월 2회", cap: "일 5,000원·월 10,000원", note: "건당 조건 없음 · 상품권·선불 제외" },
+        { cat: "스트리밍", merchants: "유튜브 프리미엄 · 넷플릭스 · 멜론 정기결제", rate: 0.2, min: 7000, per: "가맹점별 월 1회", cap: "스트리밍+배달 통합 월 5,000원", note: "공식 홈·앱에 카드 직접 등록 결제만(인앱·1회성 제외)" },
+        { cat: "배달", merchants: "배달의민족 · 요기요", rate: 0.1, min: 15000, per: "통합 일 1회", cap: "스트리밍+배달 통합 월 5,000원", note: "공식 앱 카드 결제만(만나서결제·현장결제 제외)" },
+        { cat: "영화", merchants: "CGV · 롯데시네마", rate: 0.3, min: 10000, per: "", cap: "월 5,000원", note: "현장·공식 앱 결제만(예매대행·매점 제외)" },
+        { cat: "대중교통", merchants: "지하철 · 버스", rate: 0.07, per: "", cap: "교통+통신 통합 월 5,000원", note: "실물카드 후불교통만(시외·고속버스 제외)" },
+        { cat: "이동통신", merchants: "SKT · KT · LG U+", rate: 0.07, per: "월 1회", cap: "교통+통신 통합 월 5,000원", note: "자동납부만(알뜰폰 제외)" },
+        { cat: "온라인쇼핑", merchants: "쿠팡 · G마켓 · 11번가 · 티몬 · 농협몰", rate: 0.05, min: 20000, per: "통합 일 1회", cap: "쇼핑+편의점 통합 월 5,000원", note: "" },
+        { cat: "편의점", merchants: "CU · GS25", rate: 0.05, min: 5000, per: "통합 일 1회", cap: "쇼핑+편의점 통합 월 5,000원", note: "결제수단이 간편결제로 찍히면 편의점 할인 불가" },
+        { cat: "간편결제", merchants: "NH pay(올원터치 등 온·오프라인)", amount: 1000, min: 20000, per: "일 1회·월 2회", cap: "일 1,000원·월 2,000원", note: "다른 서비스 혜택과 중복 적용 가능" },
+        { cat: "공항라운지", merchants: "인천 T1·T2 · 김포 · 김해", free: "무료 이용", per: "연 1회", cap: "—", note: "등록월 미제공, 다음 달부터 실적 충족 시" }
+      ]
+    },
+    {
+      id: "kb_nori2_global",
+      name: "KB국민 노리2 체크카드(Global)",
+      issuer: "KB국민카드",
+      type: "체크",
+      reward: "할인",
+      spend: "일상 전월 20만 / Global 30만 원",
+      cap: "통합할인한도 20/30/40/50,000원(20/40/60/80만)",
+      key: "스타벅스·커피빈 10% · 편의점·뷰티 5% · CGV 4,000원 · 통신 2,500원 · 해외 2%",
+      warn: "커피 할인은 전월실적과 무관해요. 후불교통·상품권·지방세·등록금은 실적에서 빠져요.",
+      benefits: [
+        { cat: "카페", merchants: "스타벅스(사이렌오더 포함) · 커피빈", rate: 0.1, per: "", cap: "월 3,000원", note: "전월실적 무관" },
+        { cat: "모바일", merchants: "구글플레이스토어 · 앱스토어", rate: 0.1, per: "", cap: "월 5,000원", note: "" },
+        { cat: "문화", merchants: "인터파크 티켓(공연)", rate: 0.1, per: "", cap: "월 7,000원", note: "공연 티켓만" },
+        { cat: "뷰티", merchants: "올리브영 · 미용실 업종", rate: 0.05, per: "", cap: "월 2,000원", note: "" },
+        { cat: "편의점", merchants: "GS25 · CU", rate: 0.05, per: "", cap: "월 2,000원", note: "상품권·선불 제외" },
+        { cat: "구독", merchants: "넷플릭스 · 유튜브 프리미엄", amount: 1000, min: 10000, per: "월 2회", cap: "월 2,000원", note: "" },
+        { cat: "배달", merchants: "배달의민족 · 요기요", amount: 1000, min: 10000, per: "월 1회", cap: "월 1,000원", note: "" },
+        { cat: "이동통신", merchants: "SKT · KT · LG U+ · Liiv M", amount: 2500, min: 50000, per: "월 1회", cap: "월 2,500원", note: "통신요금 자동이체 납부금액 기준" },
+        { cat: "영화", merchants: "CGV", amount: 4000, min: 10000, per: "월 2회", cap: "월 8,000원", note: "상품권·매점 제외" },
+        { cat: "놀이공원", merchants: "에버랜드 · 롯데월드", amount: 15000, min: 30000, per: "월 1회", cap: "월 15,000원", note: "티켓 결제만" },
+        { cat: "해외", merchants: "해외 가맹점", rate: 0.02, per: "", cap: "월 5,000원", note: "전월 30만 원 이상" },
+        { cat: "공항라운지", merchants: "더라운지멤버스(전 세계)", free: "무료 이용권", per: "연 1회", cap: "본인 1명", note: "전월 30만 원 이상" }
+      ]
+    },
+    {
+      id: "kakaobank_the",
+      name: "카카오뱅크 더(The) 체크카드",
+      issuer: "카카오뱅크 (모두의카드)",
+      type: "체크",
+      reward: "캐시백",
+      spend: "전월실적 조건 없음",
+      cap: "3팩 통합 일 1,000원·월 20,000원",
+      key: "3개 혜택팩 중 1개 선택 · 편의점·커피·멤버십·다이소/올리브영 5% · 전 가맹점 0.5%",
+      warn: "팩은 하루 1회 바꿀 수 있고, 3팩 통합 일 1,000원·월 20,000원까지예요. 후불교통 4,000원은 별도 조건(전월 30만 + 교통 5만).",
+      benefits: [
+        { cat: "전 가맹점", merchants: "국내 전 가맹점", rate: 0.005, per: "어디서나 팩", cap: "통합 한도", note: "국세·지방세·보험료·상품권 결제 포함, 후불교통·RF유통기관 제외" },
+        { cat: "편의점", merchants: "GS25", rate: 0.05, per: "알뜰하게 팩", cap: "통합 한도", note: "온라인·우리동네GS앱(픽업·배달·택배)·임대매장·상품권 제외" },
+        { cat: "카페", merchants: "메가MGC커피 · 빽다방 · 컴포즈커피 · 매머드커피", rate: 0.05, per: "알뜰하게 팩", cap: "통합 한도", note: "온라인·앱·PG·임대매장·상품권 제외" },
+        { cat: "멤버십", merchants: "네이버플러스 · 쿠팡와우 · 배민클럽", rate: 0.05, per: "알뜰하게 팩", cap: "통합 한도", note: "공식 홈·앱 카드 정기결제만(인앱결제 제외)" },
+        { cat: "쇼핑", merchants: "다이소 · 올리브영", rate: 0.05, per: "알뜰하게 팩", cap: "통합 한도", note: "상품권 결제 제외" },
+        { cat: "알뜰폰", merchants: "알뜰폰 통신요금 자동납부", rate: 0.05, per: "알뜰하게 팩", cap: "통합 한도", note: "결합상품·선불폰 제외" },
+        { cat: "전통시장", merchants: "전통시장", rate: 0.05, per: "연말정산 팩", cap: "통합 한도", note: "국세청 지정 기준 매월 1회 갱신" },
+        { cat: "안경점", merchants: "안경점", rate: 0.05, per: "연말정산 팩", cap: "통합 한도", note: "온라인·PG 제외" },
+        { cat: "헬스장", merchants: "종합스포츠센터 · 수영장", rate: 0.05, per: "연말정산 팩", cap: "통합 한도", note: "온라인·PG 제외" },
+        { cat: "병원·약국", merchants: "약국 · 병원 · 치과 · 한방병원 · 한의원 · 건강진단센터", rate: 0.05, per: "연말정산 팩", cap: "통합 한도", note: "온라인·PG 제외, 업종은 KB국민카드 기준" },
+        { cat: "학원", merchants: "학원", rate: 0.05, per: "연말정산 팩", cap: "통합 한도", note: "학습지 업종 제외" },
+        { cat: "문화비", merchants: "교보문고 · CGV", rate: 0.05, per: "연말정산 팩", cap: "통합 한도", note: "상품권 결제 제외" },
+        { cat: "대중교통", merchants: "버스 · 지하철", amount: 4000, per: "월 1회", cap: "월 4,000원(팩 한도와 별도)", note: "전월 30만 원 이상(교통 이용액은 실적 제외) + 월 5만 원 이상, 다음 달 10일 지급 · 택시·시외·고속·공항버스 제외" }
+      ]
+    },
+    {
+      id: "hana_mgplus_s",
+      name: "하나카드 MG+ S 하나카드",
+      issuer: "하나카드 · 새마을금고 제휴",
+      type: "신용",
+      reward: "청구할인",
+      spend: "전월 30 / 60 / 100만 원 이상",
+      cap: "통합할인한도 15,000 / 30,000 / 60,000원",
+      key: "간편결제 10% · OTT(영상 스트리밍) 50% · 디지털 멤버십 50%",
+      warn: "할인받은 결제도 실적에 포함돼요. 결제계좌는 새마을금고 계좌만 가능.",
+      benefits: [
+        { cat: "간편결제", merchants: "네이버페이 · 카카오페이 · 토스페이 · SSG페이 · 11pay · 스마일페이", rate: 0.1, min: 10000, per: "", cap: "통합 한도", note: "매출 건당 혜택이 큰 서비스 1개만 적용" },
+        { cat: "영상 스트리밍", merchants: "넷플릭스 · 유튜브 프리미엄 · 디즈니+ · 티빙 · Wavve", rate: 0.5, per: "월 정기결제", cap: "통합 한도", note: "포인트·캐시·머니 충전, 콘텐츠 개별결제, 인앱결제 제외" },
+        { cat: "디지털 멤버십", merchants: "네이버플러스멤버십 · 쿠팡와우멤버십 · 컬리멤버스", rate: 0.5, per: "월 정기결제", cap: "통합 한도", note: "연 정기결제는 한도 내 1회" }
+      ]
+    },
+    {
+      id: "woori_ohacheck",
+      name: "우리 카드의정석(2) 오하CHECK",
+      issuer: "우리카드",
+      type: "체크",
+      reward: "캐시백",
+      spend: "전월 20만 원 이상(50만·70만 구간)",
+      cap: "SHOPPING·EAT 2/4/6천 · PLAY·LIFE 3/6/9천 · 건당 최대 1,000원",
+      key: "4영역 5% 캐시백 · 쿠팡·무신사·스타벅스(사이렌오더)·배달·교통·통신",
+      warn: "쿠팡은 일반·쿠페이 결제만(와우·다른 간편결제 제외). 해외 이용금액은 실적에서 빠져요.",
+      benefits: [
+        { cat: "온라인쇼핑", merchants: "쿠팡 · 무신사 · 지그재그", rate: 0.05, per: "", cap: "SHOPPING 한도 · 건당 1,000원", note: "쿠팡은 일반·쿠페이만, 무신사·지그재그는 공식 앱/홈페이지" },
+        { cat: "안경점", merchants: "안경점(안경·렌즈 업종)", rate: 0.05, per: "", cap: "SHOPPING 한도 · 건당 1,000원", note: "오프라인만" },
+        { cat: "간편결제", merchants: "네이버페이 · 우리WON페이", rate: 0.05, per: "", cap: "SHOPPING 한도 · 건당 1,000원", note: "페이에 카드 등록 후 온라인 업종 결제만" },
+        { cat: "카페", merchants: "스타벅스", rate: 0.05, per: "", cap: "EAT 한도 · 건당 1,000원", note: "사이렌오더 앱 주문·결제만(매장 카운터 결제 불가)" },
+        { cat: "배달", merchants: "배달의민족 · 쿠팡이츠 · B마트 · 마켓컬리", rate: 0.05, per: "", cap: "EAT 한도 · 건당 1,000원", note: "공식 앱/홈페이지, 컬리패스는 멤버십 자동납부 월 1회" },
+        { cat: "OTT", merchants: "넷플릭스 · 멜론", rate: 0.05, per: "", cap: "PLAY 한도 · 건당 1,000원", note: "정기결제만(넷플릭스 광고형·1회성 구매 제외)" },
+        { cat: "공연티켓", merchants: "인터파크티켓 · YES24티켓 · 티켓링크 · 멜론티켓", rate: 0.05, per: "", cap: "PLAY 한도 · 건당 1,000원", note: "공식 앱/홈페이지 예매" },
+        { cat: "대중교통", merchants: "시내버스 · 지하철", rate: 0.05, per: "", cap: "LIFE 한도 · 건당 1,000원", note: "후불교통(고속·시외·공항버스·공항철도 직통 제외), 삼성페이 등록 후불도 가능" },
+        { cat: "이동통신", merchants: "SKT · KT · LG U+ · 헬로모바일 · KTM모바일 · U+유모바일", rate: 0.05, per: "", cap: "LIFE 한도 · 건당 1,000원", note: "자동납부 신청 건만(인터넷·결합상품 제외)" },
+        { cat: "해외", merchants: "해외 온·오프라인 가맹점", rate: 0.05, per: "", cap: "LIFE 한도 · 건당 1,000원", note: "Mastercard 브랜드만" },
+        { cat: "어학시험", merchants: "TOEIC · OPIc · HSK · TEPS · TOEFL", rate: 0.05, per: "", cap: "LIFE 한도 · 건당 1,000원", note: "해외와 중복 시 어학시험으로 적용" }
+      ]
+    },
+    {
+      id: "woori_shopping_plus",
+      name: "우리 카드의정석(2) SHOPPING+",
+      issuer: "우리카드",
+      type: "신용",
+      reward: "청구할인",
+      spend: "전월 30만 원 이상(70만·120만 구간)",
+      cap: "온라인 4/8/16천 + 오프라인 6/12/24천",
+      key: "온·오프라인 쇼핑 10%(온라인 간편결제 15%) · 주말 주유 리터 60원 · 스타벅스 10%",
+      warn: "신규 발급이 끝난 카드예요(기존 보유자만 유지). 할인받은 매출은 50%만 실적으로 인정.",
+      benefits: [
+        { cat: "온라인쇼핑", merchants: "인터넷 PG · 인터넷 상거래", rate: 0.1, per: "", cap: "온라인 한도 · 건당 5만 원까지", note: "" },
+        { cat: "온라인 간편결제", merchants: "삼성페이 · 네이버페이 · 카카오페이 · PAYCO", rate: 0.15, per: "", cap: "온라인 한도 · 건당 5만 원까지", note: "온라인 업종에서 4대 PAY 등록 결제만(10%+5%)" },
+        { cat: "오프라인쇼핑", merchants: "백화점(롯데·현대·신세계) · 대형마트(이마트·홈플러스·롯데마트·메가마트) · 트레이더스·이케아 · 슈퍼 · 아울렛 · 편의점(CU·GS25·이마트24) · 올리브영·LOHB's·시코르·다이소", rate: 0.1, per: "", cap: "오프라인 한도 · 건당 5만 원까지", note: "" },
+        { cat: "주유", merchants: "SK주유소 · GS칼텍스 · S-OIL · HD현대오일뱅크", amountNote: "주말 리터당 60원", per: "주말", cap: "건당 10만·월 30만 원까지", note: "LPG 제외" },
+        { cat: "카페", merchants: "스타벅스 · 폴바셋", rate: 0.1, per: "", cap: "건당 1,000원·월 5,000원", note: "상품권·선불, 백화점/대형마트 입점 매장 제외" }
+      ]
+    },
+    {
+      id: "bc_green_check",
+      name: "BC(바로) 그린체크 계열",
+      issuer: "BC바로카드 · BC 계열 은행",
+      type: "체크",
+      reward: "에코머니 적립",
+      spend: "전월 30만 / 60만 원 이상",
+      cap: "통합 월 5,000P · 60만 구간 10,000P",
+      key: "전기차 충전 20% · 공유모빌리티·커피 5% · 전 가맹점 0.1%",
+      warn: "상품명이 'BC바로 그린체크'로 확인되지 않아 '어디로든 그린체크' 기준이에요. 카드 실물 명칭을 확인해 주세요.",
+      benefits: [
+        { cat: "전기·수소차 충전", merchants: "그린카드 지정 충전소", rate: 0.2, per: "", cap: "월 5,000P", note: "관리비 포함 충전요금 제외, 멤버십 가입 후 카드 등록 또는 현장결제" },
+        { cat: "공유 모빌리티", merchants: "쏘카 · 투루카 · 카카오T바이크 · 따릉이 · 누비자 · 어울링", rate: 0.05, per: "", cap: "공유모빌리티+커피+전가맹점 통합 월 5,000P", note: "간편결제로 찍히면 제외될 수 있음" },
+        { cat: "카페", merchants: "스타벅스 · 폴바셋 · 이디야", rate: 0.05, per: "", cap: "통합 월 5,000P", note: "현장결제·공식 앱 결제만(입점 매장·상품권 제외)" },
+        { cat: "전 가맹점", merchants: "국내 가맹점", rate: 0.001, per: "", cap: "통합 월 5,000P", note: "위 대상 가맹점·실적 제외 대상은 제외" }
+      ]
+    }
+  ];
+  var CBEN_TOTAL = CBEN.reduce(function (n, c) { return n + c.benefits.length; }, 0);
+  var CBEN_CHIPS = [
+    { label: "스타벅스", terms: ["스타벅스"] },
+    { label: "편의점", terms: ["편의점", "cu", "gs25", "이마트24"] },
+    { label: "배달", terms: ["배달"] },
+    { label: "쇼핑·쿠팡", terms: ["쇼핑", "쿠팡", "무신사", "지그재그", "백화점", "마트", "g마켓", "11번가"] },
+    { label: "대중교통", terms: ["대중교통", "버스", "지하철"] },
+    { label: "올리브영·다이소", terms: ["올리브영", "다이소"] },
+    { label: "OTT", terms: ["ott", "스트리밍", "넷플릭스", "유튜브", "디즈니", "티빙", "웨이브", "멜론"] },
+    { label: "간편결제", terms: ["간편결제"] },
+    { label: "병원·약국", terms: ["병원", "약국", "치과", "한의원", "건강진단"] }
+  ];
+  /* 검색어를 실제 가맹점·업종 낱말로 넓혀 주는 사전 */
+  var CBEN_ALIAS = {
+    "배민": ["배달의민족", "배민"],
+    "배달의민족": ["배달의민족"],
+    "요기요": ["요기요"],
+    "스벅": ["스타벅스"],
+    "스타벅스": ["스타벅스"],
+    "커피": ["카페", "커피빈", "메가mgc", "빽다방", "컴포즈", "매머드", "폴바셋", "이디야"],
+    "카페": ["카페"],
+    "편의점": ["편의점", "cu", "gs25", "이마트24"],
+    "편의": ["편의점", "cu", "gs25", "이마트24"],
+    "ott": ["ott", "스트리밍", "넷플릭스", "유튜브", "디즈니", "티빙", "웨이브", "멜론"],
+    "넷플릭스": ["넷플릭스"],
+    "넷플": ["넷플릭스"],
+    "유튜브": ["유튜브"],
+    "멜론": ["멜론"],
+    "교통": ["대중교통", "버스", "지하철"],
+    "대중교통": ["대중교통", "버스", "지하철"],
+    "버스": ["버스"],
+    "지하철": ["지하철"],
+    "택시": ["택시"],
+    "간편결제": ["간편결제"],
+    "페이": ["간편결제", "페이", "pay"],
+    "쿠팡": ["쿠팡", "쿠페이", "쿠팡이츠", "쿠팡와우"],
+    "병원": ["병원", "치과", "한방병원", "건강진단"],
+    "약국": ["약국"],
+    "쇼핑": ["쇼핑", "쿠팡", "무신사", "지그재그", "백화점", "마트", "아울렛", "올리브영", "다이소", "g마켓", "11번가"],
+    "마트": ["대형마트", "이마트", "홈플러스", "롯데마트", "트레이더스", "메가마트", "슈퍼"],
+    "주유": ["주유", "gs칼텍스", "s-oil", "오일뱅크"],
+    "영화": ["영화", "cgv", "롯데시네마"],
+    "통신": ["이동통신", "skt", "kt", "lg u+", "알뜰폰", "헬로모바일", "ktm모바일"],
+    "해외": ["해외"],
+    "라운지": ["라운지"],
+    "놀이공원": ["놀이공원", "에버랜드", "롯데월드"],
+    "에버랜드": ["에버랜드"],
+    "전기차": ["전기", "수소차", "충전"],
+    "어학": ["toeic", "opic", "hsk", "teps", "toefl", "어학시험"],
+    "도서": ["교보문고"],
+    "구독": ["스트리밍", "멤버십", "ott", "넷플릭스"],
+    "멤버십": ["멤버십"]
+  };
+  var cBen = { q: "", chip: null };
+
+  function cBenPct(r) {
+    var p = Math.round(Number(r) * 1000) / 10;
+    return String(p) + "%";
+  }
+  function cBenValue(card, b) {
+    if (b.rate !== null && b.rate !== undefined) return cBenPct(b.rate) + " " + card.reward;
+    if (b.amount) return nf(b.amount) + "원 " + card.reward;
+    if (b.amountNote) return b.amountNote + " " + card.reward;
+    return b.free || "—";
+  }
+  function cBenHay(card, b) {
+    /* 카드 요약문(card.key)은 넣지 않아요 — 넣으면 '스타벅스' 검색에 카드의 모든 혜택이 걸려요.
+       '멤버스' 같은 낱말 안의 '버스'가 교통으로 잡히지 않도록 지워 둡니다. */
+    return [card.name, card.issuer, card.type, b.cat, b.merchants]
+      .join(" ").toLowerCase().replace(/멜론티켓/g, "").replace(/멤버스/g, "");
+  }
+  function cBenTokenHit(hay, tok) {
+    var terms = CBEN_ALIAS[tok] || [tok];
+    for (var i = 0; i < terms.length; i++) {
+      if (hay.indexOf(String(terms[i]).toLowerCase()) >= 0) return true;
+    }
+    return false;
+  }
+  function cBenHit(card, b) {
+    var hay = cBenHay(card, b);
+    if (cBen.chip) {
+      var t = cBen.chip.terms;
+      for (var i = 0; i < t.length; i++) if (hay.indexOf(String(t[i]).toLowerCase()) >= 0) return true;
+      return false;
+    }
+    var q = cBen.q;
+    if (!q) return true;
+    var toks = q.split(/\s+/);
+    for (var j = 0; j < toks.length; j++) {
+      if (!toks[j]) continue;
+      if (!cBenTokenHit(hay, toks[j])) return false;
+    }
+    return true;
+  }
+  function cBenRowHTML(card, b) {
+    var meta = [];
+    if (b.min) meta.push("건당 " + nf(b.min) + "원 이상");
+    if (b.per) meta.push(b.per);
+    if (b.cap && b.cap !== "—") meta.push(b.cap);
+    return '<li class="bli">' +
+      '<div class="bli__h"><span class="bli__cat">' + esc(b.cat) + '</span>' +
+      '<span class="bli__val">' + esc(cBenValue(card, b)) + '</span></div>' +
+      '<div class="bli__m">' + esc(b.merchants) + '</div>' +
+      (meta.length ? '<div class="bli__meta">' + esc(meta.join(" · ")) + '</div>' : "") +
+      (b.note ? '<div class="bli__note">' + esc(b.note) + '</div>' : "") +
+      '</li>';
+  }
+  function cBenCardHTML(card, hits) {
+    return '<article class="bc">' +
+      '<div class="bc__hd"><div class="bc__nm">' + esc(card.name) + '</div>' +
+      '<span class="bc__type">' + esc(card.type) + '</span></div>' +
+      '<div class="bc__iss">' + esc(card.issuer) + '</div>' +
+      '<div class="bc__cond"><b>' + esc(card.spend) + '</b><br>' + esc(card.cap) + '</div>' +
+      '<ul class="blist">' + hits.map(function (b) { return cBenRowHTML(card, b); }).join("") + '</ul>' +
+      '<div class="bc__warn">' + esc(card.warn) + '</div>' +
+      '</article>';
+  }
+  function cBenSummaryHTML() {
+    return '<div class="bsum">' + CBEN.map(function (card) {
+      return '<div class="bsum__row">' +
+        '<div class="bsum__hd"><span class="bsum__nm">' + esc(card.name) + '</span>' +
+        '<span class="bc__type">' + esc(card.type) + '</span></div>' +
+        '<div class="bsum__meta">' + esc(card.spend) + ' · ' + esc(card.cap) + '</div>' +
+        '<div class="bsum__key">' + esc(card.key) + '</div>' +
+        '</div>';
+    }).join("") + '</div>';
+  }
+  function renderCBenChips() {
+    var box = $("cBenChips");
+    if (!box) return;
+    box.innerHTML = CBEN_CHIPS.map(function (c, i) {
+      return '<button class="chip" type="button" data-benchip="' + i + '" aria-pressed="false">' + esc(c.label) + '</button>';
+    }).join("");
+  }
+  function renderCBen() {
+    var box = $("cBenList");
+    if (!box) return;
+    Array.prototype.forEach.call(document.querySelectorAll("#cBenChips .chip"), function (c) {
+      var idx = Number(c.getAttribute("data-benchip"));
+      var on = !!(cBen.chip && CBEN_CHIPS[idx] && CBEN_CHIPS[idx].label === cBen.chip.label);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var cnt = $("cBenCount");
+    var empty = $("cBenEmpty");
+    if (!cBen.q && !cBen.chip) {
+      box.innerHTML = cBenSummaryHTML();
+      if (cnt) cnt.textContent = CBEN.length + "종 카드 · 혜택 " + CBEN_TOTAL + "개";
+      if (empty) empty.hidden = true;
+      return;
+    }
+    var out = [], cards = 0, n = 0;
+    CBEN.forEach(function (card) {
+      var hits = card.benefits.filter(function (b) { return cBenHit(card, b); });
+      if (!hits.length) return;
+      cards++; n += hits.length;
+      out.push(cBenCardHTML(card, hits));
+    });
+    box.innerHTML = out.join("");
+    if (cnt) cnt.textContent = cards ? cards + "개 카드 · 혜택 " + n + "개" : "결과 없음";
+    if (empty) empty.hidden = cards > 0;
+  }
+
   function renderCStats() {
     var items = cAll();
     var active = items.filter(function (i) { return i.status === "active"; }).length;
@@ -3496,6 +3854,7 @@
     if (!isRemote || !wDirty) fillWForm();
 
     renderCStats();
+    renderCBen();
     if (!isRemote || !inFocus("#cHero")) renderCHero();
     renderCFocus();
     renderCTimeline();
@@ -3515,6 +3874,8 @@
     });
     var urlTab = null;
     try { urlTab = new URLSearchParams(window.location.search).get("tab"); } catch (e) {}
+    if (urlTab === "cards") urlTab = "card";
+    if (urlTab === "weights") urlTab = "weight";
     var saved = null;
     try { saved = localStorage.getItem("didi.tab"); } catch (e) {}
     var initTab = (urlTab === "dearliving" || urlTab === "weight" || urlTab === "card") ? urlTab : saved;
@@ -3630,6 +3991,22 @@
         return;
       }
 
+      var benchip = t.closest(".chip[data-benchip]");
+      if (benchip) {
+        var bi = Number(benchip.getAttribute("data-benchip"));
+        var bc = CBEN_CHIPS[bi];
+        if (!bc) return;
+        if (cBen.chip && cBen.chip.label === bc.label) {
+          cBen.chip = null;
+        } else {
+          cBen.chip = bc;
+          cBen.q = "";
+          if ($("cBenQ")) $("cBenQ").value = "";
+        }
+        renderCBen();
+        return;
+      }
+
       var chip = t.closest(".chip[data-filter]");
       if (chip) {
         cView.filter = chip.getAttribute("data-filter");
@@ -3676,6 +4053,23 @@
       cView.cat = e.target.value;
       renderCList();
     });
+    renderCBenChips();
+    var benQ = $("cBenQ");
+    if (benQ) {
+      benQ.addEventListener("input", function (e) {
+        cBen.q = e.target.value.trim().toLowerCase();
+        cBen.chip = null;
+        renderCBen();
+      });
+      benQ.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          benQ.value = "";
+          cBen.q = "";
+          cBen.chip = null;
+          renderCBen();
+        }
+      });
+    }
   }
 
   /* ══════════════════════════════════════════════════════════
