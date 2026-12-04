@@ -245,19 +245,6 @@
   }
   .order .num.top{background:none; color:var(--ink); border:0}
   .order .arrow{color:var(--muted); font-size:10.5px}
-  /* 요약 숫자 = 흰 바탕 + 얇은 구분선만 */
-  .kpis{display:grid; grid-template-columns:1fr 1fr; gap:0; padding:11px 14px 14px}
-  @media (min-width:640px){ .kpis{grid-template-columns:repeat(4,1fr)} }
-  .kpi{background:none; border:0; border-top:1px solid var(--line); border-radius:0; padding:9px 0 3px}
-  .kpi:nth-child(-n+2){border-top:0; padding-top:0}
-  .kpi:nth-child(even){border-left:1px solid var(--line); padding-left:14px}
-  @media (min-width:640px){
-    .kpi{border-top:0; padding-top:0}
-    .kpi + .kpi{border-left:1px solid var(--line); padding-left:14px}
-  }
-  .kpi .k{font-size:10.5px; color:var(--muted); font-weight:650}
-  .kpi .v{font-size:16.5px; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums; margin-top:1px}
-  .kpi .s{font-size:10.5px; color:var(--muted); line-height:1.35; margin-top:1px}
 
   /* ── 디어리빙: items ── */
   .items{display:grid; grid-template-columns:1fr; gap:9px}
@@ -348,8 +335,9 @@
   .legend--stack{flex-wrap:wrap; row-gap:5px}
   .legend--stack span{font-size:10.5px}
   .legend--stack i{width:9px; height:9px; border-radius:3px; margin-right:5px}
-  .trendgrid{display:grid; grid-template-columns:1fr; gap:14px}
-  @media (min-width:620px){ .trendgrid{grid-template-columns:1fr 1fr} }
+  /* 3개 그래프는 폰·PC 모두 세로 1단 — 날짜 막대가 위아래로 1:1 맞도록 폭을 같이 쓴다 */
+  .trendstack{display:flex; flex-direction:column; gap:16px}
+  .trendstack .trendcell{width:100%}
   .trendcell .cap{display:flex; justify-content:space-between; gap:8px; font-size:10.5px; color:var(--muted); font-weight:700; margin-bottom:2px}
   .trendcell .cap span:last-child{font-weight:600; opacity:.85}
   .trendcell svg{display:block; width:100%; height:auto; overflow:visible}
@@ -757,7 +745,7 @@
     <!-- ══════════════ 📦 디어리빙 ══════════════ -->
     <section class="panel" id="panel-dearliving" role="tabpanel" aria-labelledby="tab-dearliving">
 
-      <section class="block">
+      <section class="block" id="dlTop">
         <div class="card">
           <div class="storebar">
             <a class="store-link" href="https://influencers.coupang.com/s/dearliving" target="_blank" rel="noopener noreferrer">쿠팡 스토어 열기 ↗</a>
@@ -767,7 +755,6 @@
             <div class="lb">스토어 노출 순서</div>
             <div class="order" id="dlOrder"></div>
           </div>
-          <div class="kpis" id="dlKpis"></div>
         </div>
         <div class="sec__head" style="padding-top:10px">
           <span class="sec__meta" id="dlStamp">기준 —</span>
@@ -790,7 +777,7 @@
 
         <section class="block">
           <div class="sec__head">
-            <h2 class="sec__title">수익·전환율 추이</h2>
+            <h2 class="sec__title">지표 추이</h2>
             <span class="sec__meta" id="dlTrendMeta">—</span>
           </div>
           <div class="card" style="padding:13px 14px 14px">
@@ -808,44 +795,38 @@
               </div>
             </div>
             <div class="rangelabel" id="dlRangeLabel">—</div>
-            <div class="trendgrid">
+            <div class="trendstack">
               <div class="trendcell">
-                <div class="cap"><span>수익 (원)</span><span>막대 = 일별 수익</span></div>
-                <svg id="dlRevChart" viewBox="0 0 400 168" role="img" aria-label="일별 수익 추이"></svg>
+                <div class="cap"><span>영상별 조회수 · SNS 비중</span><span id="dlStackMeta">—</span></div>
+                <div class="stacknav">
+                  <div class="chips trendchips" id="dlStackMode" role="group" aria-label="보기 방식">
+                    <button class="chip" type="button" data-mode="abs" aria-pressed="true">조회수</button>
+                    <button class="chip" type="button" data-mode="pct" aria-pressed="false">비중 %</button>
+                    <button class="chip" type="button" data-mode="rate" aria-pressed="false">유지율 %</button>
+                    <button class="chip" type="button" data-mode="react" aria-pressed="false">반응률 %</button>
+                  </div>
+                </div>
+                <svg id="dlStackChart" viewBox="0 0 400 214" role="img" aria-label="날짜별 영상 채널 조회수·유지율·반응률 막대"></svg>
+                <div class="legend legend--stack" id="dlStackLegend"></div>
+                <div class="pointinfo" id="dlStackInfo">막대를 누르면 그 영상의 총 조회수와 채널별 비중이 여기에 나와요.</div>
+                <div class="cvrnote">아래 클릭·전환율, 수익 그래프와 <b>같은 날짜 칸</b>에 그날 올린 영상을 놓았어요 · 확인된 채널 값만 더했고, 캡처가 없는 채널은 0이 아니라 빼고 그렸습니다. 조회수가 큰 영상은 축을 끊어(≈) 위쪽 구간에 따로 그렸습니다. · 유지율 = 유튜브 계속 시청 · 인스타 100−건너뜀 · 틱톡 완료율, 반응률 = (좋아요+댓글+저장+공유) ÷ 조회</div>
               </div>
               <div class="trendcell">
                 <div class="cap"><span>클릭 · 전환율 (%)</span><span>막대 = 클릭 · 선 = CVR</span></div>
                 <svg id="dlClickChart" viewBox="0 0 400 168" role="img" aria-label="일별 클릭수와 전환율 추이"></svg>
               </div>
-            </div>
-            <div class="legend">
-              <span><i style="background:#C2563B"></i>수익</span>
-              <span><i style="background:#8FA6C8"></i>클릭</span>
-              <span><i style="background:#3182f6"></i>전환율</span>
-            </div>
-            <div class="pointinfo" id="dlPointInfo">막대나 점을 누르면 그날 수익·클릭·구매·CVR이 여기에 나와요.</div>
-            <div class="cvrnote">CVR = 당일 구매 ÷ 당일 클릭 × 100 (쿠팡 파트너스 확정치 기준)</div>
-          </div>
-        </section>
-
-        <section class="block">
-          <div class="sec__head">
-            <h2 class="sec__title">영상별 조회수 · SNS 비중</h2>
-            <span class="sec__meta" id="dlStackMeta">—</span>
-          </div>
-          <div class="card" style="padding:13px 14px 14px">
-            <div class="stacknav">
-              <div class="chips trendchips" id="dlStackMode" role="group" aria-label="보기 방식">
-                <button class="chip" type="button" data-mode="abs" aria-pressed="true">조회수</button>
-                <button class="chip" type="button" data-mode="pct" aria-pressed="false">비중 %</button>
-                <button class="chip" type="button" data-mode="rate" aria-pressed="false">유지율 %</button>
-                <button class="chip" type="button" data-mode="react" aria-pressed="false">반응률 %</button>
+              <div class="trendcell">
+                <div class="cap"><span>수익 (원)</span><span>막대 = 일별 수익</span></div>
+                <svg id="dlRevChart" viewBox="0 0 400 168" role="img" aria-label="일별 수익 추이"></svg>
+                <div class="legend">
+                  <span><i style="background:#C2563B"></i>수익</span>
+                  <span><i style="background:#8FA6C8"></i>클릭</span>
+                  <span><i style="background:#3182f6"></i>전환율</span>
+                </div>
+                <div class="pointinfo" id="dlPointInfo">막대나 점을 누르면 그날 수익·클릭·구매·CVR이 여기에 나와요.</div>
+                <div class="cvrnote">CVR = 당일 구매 ÷ 당일 클릭 × 100 (쿠팡 파트너스 확정치 기준)</div>
               </div>
             </div>
-            <svg id="dlStackChart" viewBox="0 0 400 214" role="img" aria-label="날짜별 영상 채널 조회수·유지율·반응률 막대"></svg>
-            <div class="legend legend--stack" id="dlStackLegend"></div>
-            <div class="pointinfo" id="dlStackInfo">막대를 누르면 그 영상의 총 조회수와 채널별 비중이 여기에 나와요.</div>
-            <div class="cvrnote">위 수익·전환율 추이와 <b>같은 날짜 칸</b>에 그날 올린 영상을 놓았어요 · 확인된 채널 값만 더했고, 캡처가 없는 채널은 0이 아니라 빼고 그렸습니다. 조회수가 큰 영상은 축을 끊어(≈) 위쪽 구간에 따로 그렸습니다. · 유지율 = 유튜브 계속 시청 · 인스타 100−건너뜀 · 틱톡 완료율, 반응률 = (좋아요+댓글+저장+공유) ÷ 조회</div>
           </div>
         </section>
 
@@ -1962,7 +1943,7 @@
     list.forEach(function (x) { if (x.no === dlStackPick) found = true; });
     if (!dlStackUser || !found) dlStackPick = list.length ? list[list.length - 1].no : null;
 
-    var W = 400, H = 214, L = 32, R = 10, T = 22, B = 50;
+    var W = DLPLOT.W, H = 214, L = DLPLOT.L, R = DLPLOT.R, T = 22, B = 50;
     var iw = W - L - R, ih = H - T - B, plotBottom = T + ih;
     var slot = iw / dates.length;
     var every = Math.max(1, Math.ceil(dates.length / 7));   /* 날짜 글자는 위 추이 그래프와 같은 간격으로 */
@@ -2175,9 +2156,11 @@
     }
   }
 
-  function dlChartBase(n, right) {
-    var R = right || 10;
-    return { W: 400, H: 168, L: 32, R: R, T: 24, B: 26, slot: (400 - 32 - R) / n };
+  /* 세 그래프가 같은 날짜 칸을 쓰도록 폭·좌우 여백을 하나로 고정한다 (막대 중심 X 1:1 정렬)
+     viewBox 폭 400 · 왼쪽 32 · 오른쪽 32 → 날짜 칸 x = 32 + 336/n × (i+0.5) 로 세 그래프가 동일 */
+  var DLPLOT = { W: 400, L: 32, R: 32 };
+  function dlChartBase(n) {
+    return { W: DLPLOT.W, H: 168, L: DLPLOT.L, R: DLPLOT.R, T: 24, B: 26, slot: (DLPLOT.W - DLPLOT.L - DLPLOT.R) / n };
   }
 
   function renderDLRevChart(dates, map) {
@@ -2220,7 +2203,7 @@
     var svg = $("dlClickChart");
     if (!svg) return;
     if (!dates.length) { svg.innerHTML = '<text x="200" y="84" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.45">아직 기록이 없어요</text>'; return; }
-    var g = dlChartBase(dates.length, 34);
+    var g = dlChartBase(dates.length);
     var iw = g.W - g.L - g.R, ih = g.H - g.T - g.B;
     var clicks = dates.map(function (k) { return Math.max(0, (map[k] && map[k].click) || 0); });
     var cvrs = dates.map(function (k) { return (map[k] && map[k].cvr !== null) ? map[k].cvr : null; });
@@ -3187,15 +3170,6 @@
     box.appendChild(el("span", "arrow", "→"));
     box.appendChild(el("span", "num", "[041]~"));
 
-    var kbox = $("dlKpis");
-    kbox.textContent = "";
-    DL.kpis.forEach(function (k) {
-      var d = el("div", "kpi");
-      d.appendChild(el("div", "k", k.k));
-      d.appendChild(el("div", "v", k.v));
-      d.appendChild(el("div", "s", k.s));
-      kbox.appendChild(d);
-    });
 
     var live = 0, ready = 0, hold = 0;
     DL.items.forEach(function (it) {
@@ -3616,6 +3590,9 @@
       var p = $("dl-" + k);
       if (p) p.hidden = (k !== name);
     });
+    /* 지표 탭은 스토어 카드 없이 기간 선택 바부터 바로 보이게 (상품·오늘 체크에서는 그대로) */
+    var top = $("dlTop");
+    if (top) top.hidden = (name === "metrics");
     Array.prototype.forEach.call(document.querySelectorAll("[data-dl]"), function (b) {
       var on = b.getAttribute("data-dl") === name;
       b.setAttribute("aria-selected", on ? "true" : "false");
