@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><title>390px 확인</title>
+<style>
+  html,body{margin:0;background:#DDE1E6;font:12px/1.4 -apple-system,sans-serif}
+  .wrap{display:flex;gap:10px;justify-content:center;padding:0}
+  iframe{width:390px;height:560px;border:0;display:block;background:#fff}
+  #tag{position:fixed;right:6px;top:4px;font:11px monospace;color:#333;z-index:9}
+</style>
+<div class="wrap"><iframe id="f" src="about:blank"></iframe></div>
+<div id="tag">390</div>
+<script>
+  var q = new URLSearchParams(location.search);
+  var sub = q.get("sub") || "own";
+  var y = Number(q.get("y") || 0);
+  var fr = document.getElementById("f");
+  fr.src = "./index.html?tab=cards&sub=" + sub + "&e=1";
+  fr.addEventListener("load", function () {
+    setTimeout(function () {
+      try { fr.contentWindow.scrollTo(0, y); } catch (e) {}
+    }, 400);
+  });
+  document.getElementById("tag").textContent = "390 / " + sub + " / y" + y;
+</script>
+</html>
