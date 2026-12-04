@@ -660,8 +660,8 @@
   .bu__left{font-size:10.5px; font-weight:750; color:var(--ok); margin-top:1px}
   .bu__left--hit{color:var(--rose)}
   .bu__ctl{display:flex; gap:6px; margin-top:6px}
-  .bu__in{flex:1 1 auto; min-width:0; font:inherit; font-size:12px; color:var(--ink); background:var(--paper); border:1px solid var(--field-line); border-radius:10px; padding:7px 10px; outline:none; font-variant-numeric:tabular-nums}
-  .bu__in:focus{border-color:var(--blue); outline:2px solid var(--blue); outline-offset:-2px}
+  .bu .bu__in{flex:1 1 auto; min-width:0; font:inherit; font-size:12px; color:var(--ink); background:var(--paper); border:1px solid var(--field-line); border-radius:10px; padding:7px 10px; outline:none; font-variant-numeric:tabular-nums}
+  .bu .bu__in:focus{border-color:var(--blue); outline:2px solid var(--blue); outline-offset:-2px}
   .bu__add{flex:none; appearance:none; cursor:pointer; border:1px solid var(--blue); background:var(--blue); color:#fff; border-radius:10px; font-size:11.5px; font-weight:800; padding:7px 11px; min-height:32px}
   .bu__add:active{transform:translateY(1px)}
   .bu__undo{flex:none; appearance:none; cursor:pointer; border:1px solid #DCE3EA; background:var(--paper); color:var(--ink2); border-radius:10px; font-size:12px; font-weight:800; padding:7px 10px; min-height:32px}
@@ -3755,9 +3755,9 @@
     },
     bc_green_check: {
       "전기·수소차 충전": ["월 5,000P", "60만 구간 10,000P", null, null, "bc", null],
-      "공유 모빌리티": ["월 5,000P", "통합", null, null, "bc", null],
-      "카페": ["월 5,000P", "통합", null, null, "bc", null],
-      "전 가맹점": ["월 5,000P", "통합", null, null, "bc", null]
+      "공유 모빌리티": ["월 5,000P", "그린체크 통합 한도", null, null, "bc", null],
+      "카페": ["월 5,000P", "그린체크 통합 한도", null, null, "bc", null],
+      "전 가맹점": ["월 5,000P", "그린체크 통합 한도", null, null, "bc", null]
     }
   };
   /* 통합 한도: 이름 + 이번 달 기준 한도(다미 님 실적 구간 기준, 바뀌면 이 숫자만 고치면 된다) */
