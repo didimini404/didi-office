@@ -328,25 +328,19 @@
   .fill{height:100%; border-radius:999px; min-width:2px}
   .scale{display:flex; justify-content:space-between; font-size:10px; color:var(--muted); margin-top:4px}
 
-  /* ── 디어리빙: 날짜별 성적표 ── */
-  #dl-score{scroll-margin-top:70px}
+  /* ── 디어리빙: 수익·전환율 추이 (날짜 구간 선택) ── */
   .icon-btn:disabled{opacity:.32; cursor:default; box-shadow:none; background:var(--paper)}
-  .scorehead{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin-top:13px; padding-top:12px; border-top:1px solid var(--line)}
-  .scorehead .lab{font-size:10.5px; color:var(--muted); font-weight:700}
-  .scorehead .big{font-size:23px; font-weight:800; letter-spacing:-.035em; line-height:1.15; font-variant-numeric:tabular-nums; margin-top:1px}
-  .scorehead .big small{font-size:12px; font-weight:700; color:var(--muted); margin-left:2px}
-  .scorehead .side{text-align:right; font-size:10.5px; color:var(--muted); font-weight:650; line-height:1.45; padding-bottom:2px}
-  .scorehead .side b{display:block; font-size:11.5px; color:var(--acc-ink); font-weight:800}
-  .sgrid{display:grid; grid-template-columns:1fr 1fr; margin-top:12px; border-top:1px solid var(--line)}
-  .sgrid .cell{padding:9px 0 2px; min-width:0}
-  .sgrid .cell:nth-child(even){border-left:1px solid var(--line); padding-left:13px}
-  .sgrid .cell:nth-child(n+3){border-top:1px solid var(--line)}
-  .sgrid .k{font-size:10.5px; color:var(--muted); font-weight:650}
-  .sgrid .v{font-size:15.5px; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; margin-top:1px}
-  .sgrid .v small{font-size:10.5px; font-weight:650; color:var(--muted); margin-left:1px}
-  .sgrid .s{font-size:10px; color:var(--muted); font-weight:600; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .snote{margin-top:11px; padding-top:9px; border-top:1px dashed var(--line2); font-size:11.5px; color:var(--ink2); font-weight:600; line-height:1.5}
-  .sempty{padding:18px 4px 8px; text-align:center; font-size:12px; color:var(--muted); font-weight:650; line-height:1.6}
+  .trendnav{display:flex; flex-direction:column; gap:7px; margin-bottom:8px}
+  .trendnav .chips{margin-bottom:0}
+  .trendchips .chip{padding:6px 11px; font-size:12px}
+  .daterow--range{margin-bottom:0}
+  .daterow--range input[type="date"]{flex:1 1 auto; padding:8px 10px; font-size:13px; text-align:center; font-weight:700}
+  .daterow--range input[type="date"]:disabled{opacity:.5}
+  .rangelabel{font-size:11.5px; font-weight:750; color:var(--ink2); margin:0 1px 10px; font-variant-numeric:tabular-nums}
+  .pointinfo{margin-top:10px; padding:9px 11px; border-radius:12px; background:var(--field); font-size:11.5px; font-weight:650; color:var(--ink2); line-height:1.5; font-variant-numeric:tabular-nums}
+  .pointinfo b{color:var(--acc-ink); font-weight:800}
+  .pointinfo .pi-date{color:var(--ink); font-weight:800}
+  .cvrnote{margin-top:7px; font-size:10.5px; color:var(--muted); font-weight:650; line-height:1.4}
   .trendgrid{display:grid; grid-template-columns:1fr; gap:14px}
   @media (min-width:620px){ .trendgrid{grid-template-columns:1fr 1fr} }
   .trendcell .cap{display:flex; justify-content:space-between; gap:8px; font-size:10.5px; color:var(--muted); font-weight:700; margin-bottom:2px}
@@ -772,29 +766,26 @@
 
       <section class="block" id="dl-metrics" hidden>
 
-        <section class="block" id="dl-score">
-          <div class="sec__head">
-            <h2 class="sec__title">지표 성적표</h2>
-            <span class="sec__meta" id="dlScoreMeta">쿠팡 파트너스 일별</span>
-          </div>
-          <div class="card" style="padding:14px 15px">
-            <div class="daterow">
-              <button class="icon-btn" type="button" id="dlPrevDay" aria-label="이전 날짜">‹</button>
-              <input type="date" id="dlDate" aria-label="성적표 날짜">
-              <button class="icon-btn" type="button" id="dlNextDay" aria-label="다음 날짜">›</button>
-              <button class="btn btn--ghost" type="button" id="dlLatest">최신</button>
-            </div>
-            <div id="dlScoreBody"></div>
-          </div>
-          <div class="callout muted">‹ › 로 날짜를 넘기거나 아래 그래프의 막대를 누르면 그날 성적표로 이동합니다.</div>
-        </section>
-
         <section class="block">
           <div class="sec__head">
             <h2 class="sec__title">수익·전환율 추이</h2>
             <span class="sec__meta" id="dlTrendMeta">—</span>
           </div>
           <div class="card" style="padding:13px 14px 14px">
+            <div class="trendnav">
+              <div class="chips trendchips" id="dlRangeChips" role="group" aria-label="그래프 기간">
+                <button class="chip" type="button" data-range="7" aria-pressed="true">7일</button>
+                <button class="chip" type="button" data-range="14" aria-pressed="false">14일</button>
+                <button class="chip" type="button" data-range="30" aria-pressed="false">30일</button>
+                <button class="chip" type="button" data-range="all" aria-pressed="false">전체</button>
+              </div>
+              <div class="daterow daterow--range">
+                <button class="icon-btn" type="button" id="dlRangePrev" aria-label="이전 날짜 구간">‹</button>
+                <input type="date" id="dlRangeEnd" aria-label="그래프 마지막 날짜">
+                <button class="icon-btn" type="button" id="dlRangeNext" aria-label="다음 날짜 구간">›</button>
+              </div>
+            </div>
+            <div class="rangelabel" id="dlRangeLabel">—</div>
             <div class="trendgrid">
               <div class="trendcell">
                 <div class="cap"><span>수익 (원)</span><span>막대 = 일별 수익</span></div>
@@ -810,6 +801,8 @@
               <span><i style="background:#8FA6C8"></i>클릭</span>
               <span><i style="background:#3182f6"></i>전환율</span>
             </div>
+            <div class="pointinfo" id="dlPointInfo">막대나 점을 누르면 그날 수익·클릭·구매·D+1 CVR이 여기에 나와요.</div>
+            <div class="cvrnote">CVR = 당일 구매 ÷ 전날 클릭 × 100 (전날 클릭이 없으면 —)</div>
           </div>
         </section>
 
@@ -864,7 +857,7 @@
         </div>
         <div class="card tblwrap" id="dlRankDay"></div>
         <div class="callout muted">
-          <b>9% vs 5%</b> — 인플루언서 링크에서 마지막에 클릭한 <b>그 상품</b>을 그대로 사면 9%, 스토어에서 다른 상품으로 넘어가면 5%. 12/1은 33건 모두 5%(9% 0건).
+          <b>CVR = 당일 구매 ÷ 전날 클릭</b>(D+1). 전날 클릭 기록이 없으면 —입니다. · <b>9% vs 5%</b> — 인플루언서 링크에서 마지막에 클릭한 <b>그 상품</b>을 그대로 사면 9%, 스토어에서 다른 상품으로 넘어가면 5%. 12/1은 33건 모두 5%(9% 0건).
         </div>
       </section>
 
@@ -1217,7 +1210,7 @@
     store: "https://influencers.coupang.com/s/dearliving",
     order: ["046", "047", "045", "048", "044", "043"],
     kpis: [
-      { k: "12/2 클릭", v: "843", s: "구매 88건 · CVR 10.44%" },
+      { k: "12/2 클릭", v: "843", s: "구매 88건 · CVR(D+1) 9.40%" },
       { k: "12/2 수익", v: "108,059원", s: "합산 2,160,660원 · 5.0%" },
       { k: "본품 9% / 5%", v: "0% / 100%", s: "9% 적용 0건" },
       { k: "공개 / 대기", v: "8 / 5개", s: "보류 2개 · 041~055" }
@@ -1483,7 +1476,8 @@
     /* 날짜별 쿠팡 파트너스 확정 실적(파트너스 일별 리포트 · 주문/클릭 CSV 대조).
        확인된 날만 넣는다 — 없는 날은 추정해서 채우지 않는다.
        click·buy = 대시보드 값, amount = 합산 금액(취소 반영), revenue = 수익,
-       cvr·p9·p5·cancel = %, note = 원인 메모, c = 그날 올린 콘텐츠 */
+       cvr·p9·p5·cancel = %, note = 원인 메모, c = 그날 올린 콘텐츠
+       ※ cvr은 기록용일 뿐 화면에는 쓰지 않는다 — 앱이 당일 구매 ÷ 전날 클릭(D+1)으로 다시 계산한다 */
     daily: {
       "2026-11-28": { c: "스레드 1·2호", click: 5, buy: 0, amount: 0, revenue: 0, cvr: 0, p9: null, p5: null, cancel: 0,
         note: "스레드 글 링크로만 5클릭 · 구매 0건" },
@@ -1566,7 +1560,7 @@
      ══════════════════════════════════════════════════════════ */
   var dlRemoteDaily = {};
   var dlLastDaily = null;
-  var dlCur = null;
+  /* 보고 있는 날짜는 dlRangeEnd(구간 끝) · dlPoint(요약 줄)로 관리한다 */
 
   function dpctn(v) {
     var n = dnum(v);
@@ -1585,9 +1579,8 @@
       amount: dnum(o.amount != null ? o.amount : o.purchaseAmount),
       revenue: dnum(o.revenue), note: dtext(o.note) || ""
     };
-    out.cvr = dnum(o.cvr);
-    if (out.cvr === null && out.click && out.buy !== null) out.cvr = out.buy / out.click * 100;
-    if (out.cvr !== null && out.cvr > 0 && out.cvr <= 1) out.cvr = out.cvr * 100;
+    /* cvr는 기록값을 쓰지 않는다 — 전날 클릭 대비(D+1)로 dlDailyMap에서 계산한다 */
+    out.cvr = null;
     out.p9 = dpctn(o.p9);
     out.p5 = dpctn(o.p5);
     if (out.p9 === null && out.p5 === null) {
@@ -1621,6 +1614,15 @@
         if (r[f] !== null && r[f] !== "") out[k][f] = r[f];
       });
     }
+    /* CVR = 당일 구매 ÷ 전날 클릭 (D+1). 전날 기록이나 클릭이 없으면 null → 화면에 — */
+    var keys = Object.keys(out).sort();
+    keys.forEach(function (k, i) {
+      var d = out[k], prev = i > 0 ? out[keys[i - 1]] : null;
+      d.prevDate = prev ? keys[i - 1] : null;
+      d.prevClick = prev ? prev.click : null;
+      d.cvr = (prev && prev.click !== null && prev.click > 0 && d.buy !== null)
+        ? Math.round(d.buy / prev.click * 10000) / 100 : null;
+    });
     return out;
   }
   function dlDailyDates() {
@@ -1644,87 +1646,95 @@
     return m * p;
   }
 
-  function renderDLScore() {
-    var map = dlDailyMap();
-    var dates = Object.keys(map).sort();
-    var inp = $("dlDate");
-    if (inp) {
-      if (dates.length) { inp.min = dates[0]; inp.max = dates[dates.length - 1]; }
-      if (!dlCur || !/^\d{4}-\d{2}-\d{2}$/.test(dlCur)) dlCur = dates.length ? dates[dates.length - 1] : todayKey();
-      if (document.activeElement !== inp) inp.value = dlCur;
-    }
-    var pv = $("dlPrevDay"), nx = $("dlNextDay");
-    var idx = dates.indexOf(dlCur);
-    if (pv) pv.disabled = !dates.length || idx === 0;
-    if (nx) nx.disabled = !dates.length || idx === dates.length - 1;
-    var meta = $("dlScoreMeta");
-    if (meta) {
-      meta.textContent = dates.length
-        ? dates.length + "일 기록 · " + md(dates[0]) + "~" + md(dates[dates.length - 1])
-        : "기록 없음";
-    }
+  /* ── 그래프 날짜 구간: 7/14/30일 또는 전체 · 끝 날짜를 옮겨 가며 본다 ── */
+  var dlRangeSize = 7;     /* 7 | 14 | 30 | 0 = 전체 */
+  var dlRangeEnd = null;   /* 보고 있는 구간의 마지막 날짜 */
+  var dlPoint = null;      /* 요약 줄에 띄운 날짜 */
 
-    var box = $("dlScoreBody");
-    if (!box) return;
-    var d = map[dlCur];
-    if (!d) {
-      box.innerHTML = '<div class="sempty">' + esc(md(dlCur)) + ' 성적표 기록이 없어요.<br>‹ › 로 기록이 있는 날짜로 넘겨 주세요.</div>';
-      return;
-    }
-    var day = parseYMD(dlCur);
-    var wd = day ? MON[day.getDay()] : "";
-    var rev = d.revenue;
-    var h = "";
-    h += '<div class="scorehead"><div>';
-    h += '<div class="lab">수익 · ' + esc(md(dlCur)) + ' (' + wd + ')</div>';
-    h += '<div class="big">' + (rev === null ? "—" : fmt(Math.round(rev)) + '<small>원</small>') + '</div>';
-    h += '</div><div class="side">' + (d.c ? '<b>' + esc(d.c) + '</b>' : '') + '그날 전체 쿠팡 합계</div></div>';
-
-    var cells = [
-      { k: "클릭", v: d.click === null ? "—" : fmt(Math.round(d.click)) },
-      { k: "구매", v: d.buy === null ? "—" : fmt(Math.round(d.buy)) + '<small>건</small>' },
-      { k: "전환율 (CVR)", v: d.cvr === null ? "—" : dNum2(d.cvr) + '<small>%</small>' },
-      { k: "합산 금액", v: d.amount === null ? "—" : fmt(Math.round(d.amount)) + '<small>원</small>' },
-      { k: "본품 9%", v: d.p9 === null ? "—" : dNum2(d.p9) + '<small>%</small>' },
-      { k: "타상품 5%", v: d.p5 === null ? "—" : dNum2(d.p5) + '<small>%</small>' },
-      { k: "취소율", v: d.cancel === null ? "—" : dNum2(d.cancel) + '<small>%</small>' },
-      { k: "수익률", v: (rev === null || !d.amount) ? "—" : (Math.round(rev / d.amount * 1000) / 10) + '<small>%</small>' }
-    ];
-    h += '<div class="sgrid">';
-    cells.forEach(function (c) {
-      h += '<div class="cell"><div class="k">' + esc(c.k) + '</div><div class="v">' + c.v + '</div></div>';
-    });
-    h += '</div>';
-    if (d.note) h += '<div class="snote">' + esc(d.note) + '</div>';
-    box.innerHTML = h;
+  function dCvr2(v) {
+    return (v === null || v === undefined) ? "—" : (Math.round(v * 100) / 100).toFixed(2) + "%";
   }
-
-  function dlSelect(date, scroll) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) return;
-    dlCur = date;
-    renderDLScore();
-    renderDLTrend();
-    if (scroll) {
-      var box = $("dl-score");
-      if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+  /* 막대·점을 누르거나 마우스를 올리면 보이는 한 줄 요약 */
+  function dlTip(d, k) {
+    if (!d) return md(k);
+    var day = parseYMD(k);
+    var wd = day ? " (" + MON[day.getDay()] + ")" : "";
+    return md(k) + wd + " · 수익 " + (d.revenue === null ? "—" : fmt(Math.round(d.revenue)) + "원") +
+      " · 클릭 " + (d.click === null ? "—" : fmt(Math.round(d.click))) +
+      " · 구매 " + (d.buy === null ? "—" : fmt(Math.round(d.buy)) + "건") +
+      " · CVR " + dCvr2(d.cvr);
   }
-  function dlStep(dir) {
+  /* 기록이 있는 날짜 중 고른 날짜와 같거나 바로 앞 날짜로 맞춘다 */
+  function dlClampEnd(dates, want) {
+    if (!dates.length) return null;
+    if (dates.indexOf(want) >= 0) return want;
+    var pick = dates[0];
+    dates.forEach(function (k) { if (k <= want) pick = k; });
+    return pick;
+  }
+  function dlWindow(dates) {
+    if (!dates.length) return { list: [], startIdx: 0, endIdx: -1 };
+    if (!dlRangeEnd) dlRangeEnd = dates[dates.length - 1];
+    dlRangeEnd = dlClampEnd(dates, dlRangeEnd) || dates[dates.length - 1];
+    var endIdx = dates.indexOf(dlRangeEnd);
+    if (endIdx < 0) { endIdx = dates.length - 1; dlRangeEnd = dates[endIdx]; }
+    var n = dlRangeSize > 0 ? dlRangeSize : dates.length;
+    var startIdx = Math.max(0, endIdx - n + 1);
+    return { list: dates.slice(startIdx, endIdx + 1), startIdx: startIdx, endIdx: endIdx };
+  }
+  function dlShiftRange(dir) {
     var dates = dlDailyDates();
-    if (!dates.length) return;
-    var i = dates.indexOf(dlCur);
-    if (i < 0) {
-      var target = null;
-      dates.forEach(function (d) {
-        if (dir < 0 ? d < dlCur : d > dlCur) {
-          if (!target || (dir < 0 ? d > target : d < target)) target = d;
-        }
-      });
-      dlSelect(target || (dir < 0 ? dates[0] : dates[dates.length - 1]));
+    if (!dates.length || dlRangeSize <= 0) return;
+    var w = dlWindow(dates);
+    var endIdx = Math.max(0, Math.min(dates.length - 1, w.endIdx + dir * dlRangeSize));
+    if (endIdx === w.endIdx) return;
+    dlRangeEnd = dates[endIdx];
+    renderDLTrend();
+  }
+  function renderDLRangeUI(all, w) {
+    var chips = $("dlRangeChips");
+    if (chips) {
+      var btns = chips.querySelectorAll("[data-range]");
+      for (var i = 0; i < btns.length; i++) {
+        var v = btns[i].getAttribute("data-range");
+        var on = (v === "all") ? dlRangeSize === 0 : (+v === dlRangeSize);
+        btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+    }
+    var lab = $("dlRangeLabel");
+    if (lab) {
+      if (!w.list.length) lab.textContent = "기록 없음";
+      else {
+        var more = all.length > w.list.length ? " · 전체 " + all.length + "일 중" : "";
+        lab.textContent = md(w.list[0]) + " ~ " + md(w.list[w.list.length - 1]) + " · " + w.list.length + "일" + more;
+      }
+    }
+    var inp = $("dlRangeEnd");
+    if (inp) {
+      if (all.length) { inp.min = all[0]; inp.max = all[all.length - 1]; }
+      inp.disabled = !all.length || dlRangeSize === 0;
+      if (document.activeElement !== inp && dlRangeEnd) inp.value = dlRangeEnd;
+    }
+    var pv = $("dlRangePrev"), nx = $("dlRangeNext");
+    if (pv) pv.disabled = !all.length || dlRangeSize === 0 || w.startIdx <= 0;
+    if (nx) nx.disabled = !all.length || dlRangeSize === 0 || w.endIdx >= all.length - 1;
+  }
+  function renderDLPointInfo(map, pick) {
+    var box = $("dlPointInfo");
+    if (!box) return;
+    var k = pick || dlPoint;
+    var d = k ? map[k] : null;
+    if (!d) {
+      box.innerHTML = "막대나 점을 누르면 그날 수익·클릭·구매·D+1 CVR이 여기에 나와요.";
       return;
     }
-    var j = Math.max(0, Math.min(dates.length - 1, i + dir));
-    if (j !== i) dlSelect(dates[j]);
+    var day = parseYMD(k);
+    var wd = day ? " (" + MON[day.getDay()] + ")" : "";
+    box.innerHTML = '<span class="pi-date">' + esc(md(k) + wd) + "</span>" +
+      " · 수익 " + (d.revenue === null ? "—" : fmt(Math.round(d.revenue)) + "원") +
+      " · 클릭 " + (d.click === null ? "—" : fmt(Math.round(d.click))) +
+      " · 구매 " + (d.buy === null ? "—" : fmt(Math.round(d.buy)) + "건") +
+      " · <b>CVR " + dCvr2(d.cvr) + "</b>";
   }
 
   function dlChartBase(n, right) {
@@ -1740,6 +1750,8 @@
     var iw = g.W - g.L - g.R, ih = g.H - g.T - g.B;
     var vals = dates.map(function (k) { return Math.max(0, (map[k] && map[k].revenue) || 0); });
     var hi = niceCeil(Math.max.apply(null, vals.concat([1])));
+    var every = Math.max(1, Math.ceil(dates.length / 7));
+    var showVal = g.slot >= 34;
     function yOf(v) { return g.T + ih - (v / hi) * ih; }
     function xc(i) { return g.L + g.slot * (i + 0.5); }
     var s = [];
@@ -1748,8 +1760,8 @@
       s.push('<line x1="' + g.L + '" y1="' + y.toFixed(1) + '" x2="' + (g.W - g.R) + '" y2="' + y.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.10" stroke-width="1"/>');
       s.push('<text x="' + (g.L - 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9" fill="currentColor" fill-opacity="0.5">' + wonShort(hi * r) + '</text>');
     });
-    var bw = Math.min(30, g.slot * 0.46);
-    var selIdx = dates.indexOf(dlCur);
+    var bw = Math.min(30, g.slot * 0.58);
+    var selIdx = dates.indexOf(dlPoint);
     if (selIdx >= 0) {
       s.push('<line x1="' + xc(selIdx).toFixed(1) + '" y1="' + (g.T - 8) + '" x2="' + xc(selIdx).toFixed(1) + '" y2="' + (g.T + ih) + '" stroke="#3182f6" stroke-opacity="0.18" stroke-width="1"/>');
     }
@@ -1758,9 +1770,9 @@
       var x = xc(i), sel = i === selIdx;
       var y = yOf(v), hgt = Math.max(v > 0 ? 3 : 1.5, g.T + ih - y);
       s.push('<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + (g.T + ih - hgt).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hgt.toFixed(1) + '" rx="4" fill="#C2563B" fill-opacity="' + (sel ? 1 : 0.34) + '"/>');
-      s.push('<text x="' + x.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="' + (sel ? 800 : 700) + '" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '">' + wonShort(v) + '</text>');
-      s.push('<text x="' + x.toFixed(1) + '" y="' + (g.H - 9) + '" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '" font-weight="' + (sel ? 800 : 600) + '">' + md(k) + '</text>');
-      s.push('<rect class="hit" data-d="' + k + '" x="' + (x - g.slot / 2).toFixed(1) + '" y="' + (g.T - 10) + '" width="' + g.slot.toFixed(1) + '" height="' + (ih + 12) + '" fill="transparent"/>');
+      if (showVal || sel) s.push('<text x="' + x.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="' + (sel ? 800 : 700) + '" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '">' + wonShort(v) + '</text>');
+      if (showVal || sel || i % every === 0 || i === dates.length - 1) s.push('<text x="' + x.toFixed(1) + '" y="' + (g.H - 9) + '" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '" font-weight="' + (sel ? 800 : 600) + '">' + md(k) + '</text>');
+      s.push('<rect class="hit" data-d="' + k + '" x="' + (x - g.slot / 2).toFixed(1) + '" y="' + (g.T - 10) + '" width="' + g.slot.toFixed(1) + '" height="' + (ih + 12) + '" fill="transparent"><title>' + esc(dlTip(map[k], k)) + '</title></rect>');
     });
     svg.innerHTML = s.join("");
     bindDLChartHits(svg);
@@ -1776,6 +1788,8 @@
     var cvrs = dates.map(function (k) { return (map[k] && map[k].cvr !== null) ? map[k].cvr : null; });
     var hi = niceCeil(Math.max.apply(null, clicks.concat([1])));
     var cMax = niceCeil(Math.max(1, Math.max.apply(null, cvrs.filter(function (v) { return v !== null; }).concat([0.5])) * 1.2));
+    var every = Math.max(1, Math.ceil(dates.length / 7));
+    var showVal = g.slot >= 34;
     function yOf(v) { return g.T + ih - (v / hi) * ih; }
     function yCvr(v) { return g.T + ih - (v / cMax) * ih; }
     function xc(i) { return g.L + g.slot * (i + 0.5); }
@@ -1787,8 +1801,8 @@
       /* 오른쪽 축 = 전환율(%) */
       s.push('<text x="' + (g.W - g.R + 5) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="start" font-size="9" fill="#1B64DA" fill-opacity="0.55">' + Math.round(cMax * r) + '%</text>');
     });
-    var bw = Math.min(30, g.slot * 0.46);
-    var selIdx = dates.indexOf(dlCur);
+    var bw = Math.min(30, g.slot * 0.58);
+    var selIdx = dates.indexOf(dlPoint);
     if (selIdx >= 0) {
       s.push('<line x1="' + xc(selIdx).toFixed(1) + '" y1="' + (g.T - 8) + '" x2="' + xc(selIdx).toFixed(1) + '" y2="' + (g.T + ih) + '" stroke="#3182f6" stroke-opacity="0.18" stroke-width="1"/>');
     }
@@ -1797,9 +1811,9 @@
       var x = xc(i), sel = i === selIdx;
       var y = yOf(v), hgt = Math.max(v > 0 ? 3 : 1.5, g.T + ih - y);
       s.push('<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + (g.T + ih - hgt).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hgt.toFixed(1) + '" rx="4" fill="#8FA6C8" fill-opacity="' + (sel ? 0.95 : 0.4) + '"/>');
-      s.push('<text x="' + x.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="' + (sel ? 800 : 700) + '" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '">' + fmt(v) + '</text>');
-      s.push('<text x="' + x.toFixed(1) + '" y="' + (g.H - 9) + '" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '" font-weight="' + (sel ? 800 : 600) + '">' + md(k) + '</text>');
-      s.push('<rect class="hit" data-d="' + k + '" x="' + (x - g.slot / 2).toFixed(1) + '" y="' + (g.T - 10) + '" width="' + g.slot.toFixed(1) + '" height="' + (ih + 12) + '" fill="transparent"/>');
+      if (showVal || sel) s.push('<text x="' + x.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="' + (sel ? 800 : 700) + '" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '">' + fmt(v) + '</text>');
+      if (showVal || sel || i % every === 0 || i === dates.length - 1) s.push('<text x="' + x.toFixed(1) + '" y="' + (g.H - 9) + '" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '" font-weight="' + (sel ? 800 : 600) + '">' + md(k) + '</text>');
+      s.push('<rect class="hit" data-d="' + k + '" x="' + (x - g.slot / 2).toFixed(1) + '" y="' + (g.T - 10) + '" width="' + g.slot.toFixed(1) + '" height="' + (ih + 12) + '" fill="transparent"><title>' + esc(dlTip(map[k], k)) + '</title></rect>');
     });
     /* 전환율 선 — 막대 위에 흰 테두리를 두고 그린다 */
     var pts = [];
@@ -1813,13 +1827,13 @@
       s.push('<path d="' + dd + '" fill="none" stroke="#3182f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>');
     }
     pts.forEach(function (p) {
-      s.push('<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (p.k === dlCur ? 4.2 : 3.2) + '" fill="#FFFFFF" stroke="#3182f6" stroke-width="2"/>');
+      s.push('<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (p.k === dlPoint ? 4.2 : 3.2) + '" fill="#FFFFFF" stroke="#3182f6" stroke-width="2"/>');
     });
     /* 숫자는 지금 보고 있는 날짜의 점에만 — 막대 숫자와 겹치지 않게 */
     pts.forEach(function (p) {
-      if (p.k !== dlCur) return;
+      if (p.k !== dlPoint) return;
       var below = p.y > g.T + ih - 24;
-      s.push('<text x="' + p.x.toFixed(1) + '" y="' + (below ? p.y + 13 : p.y - 9).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#1B64DA" stroke="#FFFFFF" stroke-width="2.8" stroke-opacity="0.95" paint-order="stroke" style="paint-order:stroke">' + dNum2(p.v) + '%</text>');
+      s.push('<text x="' + p.x.toFixed(1) + '" y="' + (below ? p.y + 13 : p.y - 9).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#1B64DA" stroke="#FFFFFF" stroke-width="2.8" stroke-opacity="0.95" paint-order="stroke" style="paint-order:stroke">' + dCvr2(p.v) + '</text>');
     });
     svg.innerHTML = s.join("");
     bindDLChartHits(svg);
@@ -1827,22 +1841,34 @@
 
   function bindDLChartHits(svg) {
     var hits = svg.querySelectorAll(".hit");
+    var pick = function (el) {
+      var k = el.getAttribute("data-d");
+      if (!k) return;
+      dlPoint = k;
+      renderDLTrend();
+    };
     for (var i = 0; i < hits.length; i++) {
-      hits[i].addEventListener("click", function () {
-        dlSelect(this.getAttribute("data-d"), true);
+      hits[i].addEventListener("click", function () { pick(this); });
+      hits[i].addEventListener("mouseenter", function () {
+        renderDLPointInfo(dlDailyMap(), this.getAttribute("data-d"));
       });
     }
   }
 
+  /* 그래프는 고른 구간(dlWindow)만 그린다 */
   function renderDLTrend() {
     var map = dlDailyMap();
-    var dates = Object.keys(map).sort();
-    renderDLRevChart(dates, map);
-    renderDLClickChart(dates, map);
+    var all = Object.keys(map).sort();
+    var w = dlWindow(all);
+    if (!dlPoint || w.list.indexOf(dlPoint) < 0) dlPoint = w.list.length ? w.list[w.list.length - 1] : null;
+    renderDLRevChart(w.list, map);
+    renderDLClickChart(w.list, map);
+    renderDLRangeUI(all, w);
+    renderDLPointInfo(map);
     var meta = $("dlTrendMeta");
     if (meta) {
-      meta.textContent = dates.length
-        ? dates.length + "일 · " + md(dates[0]) + "~" + md(dates[dates.length - 1])
+      meta.textContent = w.list.length
+        ? w.list.length + "일 · " + md(w.list[0]) + "~" + md(w.list[w.list.length - 1])
         : "기록 없음";
     }
   }
@@ -2155,17 +2181,16 @@
         var sig = stableFn(v);
         if (sig === dlLastDaily) return;
         dlLastDaily = sig;
-        /* 최신 날짜를 보고 있었다면 새로 들어온 날짜로 따라간다(과거를 보고 있으면 그대로) */
+        /* 최신 날짜를 보고 있었다면 새로 들어온 날짜로 따라간다(과거 구간을 보고 있으면 그대로) */
         var wasLatest = (function () {
           var ds = dlDailyDates();
-          return ds.length > 0 && ds[ds.length - 1] === dlCur;
+          return ds.length > 0 && (!dlRangeEnd || ds[ds.length - 1] === dlRangeEnd);
         })();
         dlRemoteDaily = (v && typeof v === "object") ? v : {};
         if (wasLatest) {
           var nd = dlDailyDates();
-          if (nd.length) dlCur = nd[nd.length - 1];
+          if (nd.length) dlRangeEnd = nd[nd.length - 1];
         }
-        renderDLScore();
         renderDLTrend();
         renderDLRanks();
       }, function (err) {
@@ -3026,7 +3051,7 @@
           (d.c ? "<span class=\"dsub\">" + esc(d.c) + "</span>" : "") + "</td><td>" +
           (d.click === null ? "—" : esc(fmt(Math.round(d.click)))) + "</td><td>" +
           (d.buy === null ? "—" : esc(fmt(Math.round(d.buy)))) + "</td><td>" +
-          (d.cvr === null ? "—" : esc(dNum2(d.cvr) + "%")) + "</td><td class=\"strong\">" +
+          esc(dCvr2(d.cvr)) + "</td><td class=\"strong\">" +
           (d.revenue === null ? "—" : esc(fmt(Math.round(d.revenue)))) + "</td></tr>";
       });
       h2 += "<tr><td></td><td><b>확인된 " + dates.length + "일 합계</b></td><td>" + esc(fmt(tClick)) + "</td><td>" +
@@ -3034,15 +3059,14 @@
       h2 += "</tbody></table>";
       box2.innerHTML = h2;
       var m2 = $("dlRankDayMeta");
-      if (m2) m2.textContent = "그날 전체 합계 · 수익 높은 순";
+      if (m2) m2.textContent = "수익 높은 순 · CVR D+1";
     }
   }
 
   function renderDLMetrics() {
     renderDLVideo();
 
-    /* 날짜별 성적표 · 추이 그래프 · 순위표 */
-    renderDLScore();
+    /* 추이 그래프(구간 선택) · 순위표 */
     renderDLTrend();
     renderDLRanks();
   }
@@ -3093,16 +3117,26 @@
     if (document.activeElement !== ta) ta.value = stored.memo || "";
   }
 
-  function bindDLScore() {
-    var pv = $("dlPrevDay"), nx = $("dlNextDay"), inp = $("dlDate"), last = $("dlLatest");
-    if (pv) pv.addEventListener("click", function () { dlStep(-1); });
-    if (nx) nx.addEventListener("click", function () { dlStep(1); });
+  function bindDLTrend() {
+    var chips = $("dlRangeChips");
+    if (chips) {
+      var btns = chips.querySelectorAll("[data-range]");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", function () {
+          var v = this.getAttribute("data-range");
+          dlRangeSize = (v === "all") ? 0 : (parseInt(v, 10) || 7);
+          renderDLTrend();
+        });
+      }
+    }
+    var pv = $("dlRangePrev"), nx = $("dlRangeNext"), inp = $("dlRangeEnd");
+    if (pv) pv.addEventListener("click", function () { dlShiftRange(-1); });
+    if (nx) nx.addEventListener("click", function () { dlShiftRange(1); });
     if (inp) inp.addEventListener("change", function () {
-      if (/^\d{4}-\d{2}-\d{2}$/.test(this.value)) dlSelect(this.value);
-    });
-    if (last) last.addEventListener("click", function () {
-      var dates = dlDailyDates();
-      if (dates.length) dlSelect(dates[dates.length - 1], true);
+      var v = this.value;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
+      dlRangeEnd = dlClampEnd(dlDailyDates(), v);
+      renderDLTrend();
     });
   }
 
@@ -4664,7 +4698,7 @@
   bindWeight();
   bindCard();
   bindDLMemo();
-  bindDLScore();
+  bindDLTrend();
   bindDLVideo();
   wCurrent = todayKey();
   var bootPts = wSeries();
