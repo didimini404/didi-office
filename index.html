@@ -828,7 +828,7 @@
             <svg id="dlStackChart" viewBox="0 0 400 190" role="img" aria-label="영상별 채널 조회수 누적 막대"></svg>
             <div class="legend legend--stack" id="dlStackLegend"></div>
             <div class="pointinfo" id="dlStackInfo">막대를 누르면 그 영상의 총 조회수와 채널별 비중이 여기에 나와요.</div>
-            <div class="cvrnote">확인된 채널 값만 더했어요 · 캡처가 없는 채널은 0이 아니라 빼고 그렸습니다. 조회수가 큰 영상은 축을 끊어(≈) 위쪽 구간에 따로 그렸습니다.</div>
+            <div class="cvrnote">위 수익·전환율 추이에서 고른 기간에 올라간 영상만 나와요 · 확인된 채널 값만 더했고, 캡처가 없는 채널은 0이 아니라 빼고 그렸습니다. 조회수가 큰 영상은 축을 끊어(≈) 위쪽 구간에 따로 그렸습니다.</div>
           </div>
         </section>
 
@@ -1340,7 +1340,7 @@
        확인 안 된 칸은 — 로 둔다. Firebase metrics/{번호}/{채널} 이 있으면 그 값이 덮어쓴다. */
     videos: [
       {
-        no: "044", name: "압축봉 바구니", title: "첫 영상 · 18.3초",
+        no: "044", date: "2026-11-29", name: "압축봉 바구니", title: "첫 영상 · 18.3초",
         when: "11/29 18:26 공개 · 6개 채널 · 인스타는 12/4 19:00, 유튜브·스레드·틱톡은 12/1 이전 확인값",
         cards: [
           { ch: "인스타", k: "ig", color: "#C13584", big: "3,102", bigsub: "조회 · 12/4 19:00 확인",
@@ -1365,7 +1365,7 @@
           note: "11/29에 [044]·[045]가 같이 올라가 그날 클릭(43)을 영상별로 나눌 수 없어요. 쿠팡 파트너스는 링크별 클릭만 주고 구매 귀속은 주지 않습니다." }
       },
       {
-        no: "045", name: "틈새 바람막이", title: "보일러 24도인데 발 시린 이유 · 17.83초",
+        no: "045", date: "2026-11-29", name: "틈새 바람막이", title: "보일러 24도인데 발 시린 이유 · 17.83초",
         when: "11/29 18:26 공개 · 6개 채널(틱톡은 직접) · 인스타는 12/4 19:00 확인",
         cards: [
           { ch: "인스타", k: "ig", color: "#C13584", big: "585", bigsub: "조회 · 12/4 19:00 확인",
@@ -1382,7 +1382,7 @@
           note: "11/29에 [044]와 같이 올라가 그날 클릭을 영상별로 나눌 수 없어요." }
       },
       {
-        no: "046", name: "이동식 데스크", title: "이동식 높이조절 데스크 · 15.47초",
+        no: "046", date: "2026-11-30", name: "이동식 데스크", title: "이동식 높이조절 데스크 · 15.47초",
         when: "11/30 18:00 공개 · 6개 채널 · 인스타 12/3(PT) 96시간 · 유튜브 12/4 19:08",
         cards: [
           { ch: "인스타", k: "ig", color: "#C13584", big: "216,767", bigsub: "조회 · 도달 173,180 · 96시간 (12/3 PT)",
@@ -1410,7 +1410,7 @@
           note: "12/2 아우스 사이드테이블 498 · 노스바유 모니터암 155 등 3종이 779클릭, 12/3에 232클릭. 그 상품들은 구매 0건이고, 팔린 88·27건은 전부 다른 상품(5%)이라 영상 몫 수익으로 쪼갤 수 없어요." }
       },
       {
-        no: "047", name: "양치컵걸이", title: "양치컵을 수납장 밑에 붙여봤더니 · 14.14초",
+        no: "047", date: "2026-12-02", name: "양치컵걸이", title: "양치컵을 수납장 밑에 붙여봤더니 · 14.14초",
         when: "12/2 18:30 공개 · 6개 채널(페북은 12/4 10:00) · 12/4 19:00~19:12 확인",
         cards: [
           { ch: "인스타 (에디츠)", k: "ig", color: "#C13584", big: "419", bigsub: "조회 · 도달 320 · 12/4 19:00",
@@ -1445,7 +1445,7 @@
           note: "12/2 전체 843클릭 중 779가 [046] 3종이라 [047] 몫은 떼어낼 수 없어요. 9%가 0건이라 클릭한 그 상품을 산 사람은 아직 0명입니다." }
       },
       {
-        no: "048", name: "침대 난방텐트", title: "아이만의 아늑한 아지트 · 14.14초",
+        no: "048", date: "2026-12-03", name: "침대 난방텐트", title: "아이만의 아늑한 아지트 · 14.14초",
         when: "12/3 18:00 공개 · 6개 채널 · 12/4 19:07~19:22 확인",
         cards: [
           { ch: "인스타", k: "ig", color: "#C13584", big: "663", bigsub: "조회 · 도달 597 · 12/4 19:22",
@@ -1795,7 +1795,7 @@
       if (!any) return;
       DLCH_ORDER.forEach(function (k) { total += ch[k]; });
       if (!total) return;
-      out.push({ no: vid.no, name: vid.name, ch: ch, total: total });
+      out.push({ no: vid.no, name: vid.name, date: vid.date || "", ch: ch, total: total });
     });
     return out;
   }
@@ -1825,7 +1825,14 @@
   function renderDLVideoStack() {
     var svg = $("dlStackChart");
     if (!svg) return;
-    var list = dlVideoViews();
+    /* 위 수익·전환율 추이에서 고른 날짜 구간에 올라간 영상만 — 기간을 옮기면 같이 따라간다 */
+    var w = dlWindow(dlDailyDates());
+    var from = w.list.length ? w.list[0] : null;
+    var to = w.list.length ? w.list[w.list.length - 1] : null;
+    var list = dlVideoViews().filter(function (x) {
+      if (!from || !to || !x.date) return true;
+      return x.date >= from && x.date <= to;
+    });
     var modeBox = $("dlStackMode");
     if (modeBox) {
       var mb = modeBox.querySelectorAll("[data-mode]");
@@ -1834,10 +1841,19 @@
       }
     }
     var meta = $("dlStackMeta");
-    if (meta) meta.textContent = list.length ? list.length + "개 영상 · 확인된 조회" : "기록 없음";
+    if (meta) {
+      meta.textContent = !from
+        ? (list.length ? list.length + "개 영상 · 확인된 조회" : "기록 없음")
+        : (list.length ? md(from) + "~" + md(to) + " · " + list.length + "개 영상" : md(from) + "~" + md(to) + " · 영상 없음");
+    }
     if (!list.length) {
-      svg.innerHTML = '<text x="200" y="96" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.45">아직 영상별 조회 기록이 없어요</text>';
-      renderDLStackInfo(list);
+      var msg = from ? "선택한 기간에 등록된 영상이 없어요" : "아직 영상별 조회 기록이 없어요";
+      svg.innerHTML = '<text x="200" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor" fill-opacity="0.45">' + esc(msg) + '</text>' +
+        (from ? '<text x="200" y="110" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity="0.38">위 그래프의 기간을 넓히거나 ‹ › 로 옮겨 보세요</text>' : "");
+      var infoEmpty = $("dlStackInfo");
+      if (infoEmpty) infoEmpty.innerHTML = esc(msg) + (from ? " · " + md(from) + "~" + md(to) : "");
+      var lgEmpty = $("dlStackLegend");
+      if (lgEmpty) lgEmpty.innerHTML = "";
       return;
     }
     var found = false;
@@ -2082,6 +2098,7 @@
     renderDLClickChart(w.list, map);
     renderDLRangeUI(all, w);
     renderDLPointInfo(map);
+    renderDLVideoStack();   /* 고른 기간에 올라간 영상만 다시 */
     var meta = $("dlTrendMeta");
     if (meta) {
       meta.textContent = w.list.length
@@ -3290,8 +3307,7 @@
     renderDLVideo();
 
     /* 추이 그래프(구간 선택) · 영상별 누적 막대 · 순위표 */
-    renderDLTrend();
-    renderDLVideoStack();
+    renderDLTrend();      /* 안에서 renderDLVideoStack 까지 */
     renderDLRanks();
   }
   function dlDay() {
