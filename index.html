@@ -1856,7 +1856,7 @@
     var broken = dlStackMode === "abs" && secondMax > 0 && maxTotal > secondMax * 5;
     var bottomMax = broken ? niceCeil(secondMax) : niceCeil(maxTotal || 1);
     var topZoneH = broken ? Math.min(40, ih * 0.3) : 0;
-    var gapH = broken ? 9 : 0;
+    var gapH = broken ? 13 : 0;
     var bottomH = ih - topZoneH - gapH;
     var bottomTop = plotBottom - bottomH;
     var topZoneBottom = bottomTop - gapH;
@@ -1881,9 +1881,10 @@
     if (broken) {
       s.push('<line x1="' + L + '" y1="' + T.toFixed(1) + '" x2="' + (W - R) + '" y2="' + T.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.10" stroke-width="1"/>');
       s.push('<line x1="' + L + '" y1="' + bottomTop.toFixed(1) + '" x2="' + (W - R) + '" y2="' + bottomTop.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.10" stroke-width="1"/>');
-      s.push('<path d="M' + (L - 14) + ' ' + (bottomTop - 3).toFixed(1) + ' l5 5 l4 -5 l4 5" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>');
-      s.push('<path d="M' + L + ' ' + (bottomTop - 2).toFixed(1) + ' l6 4 l-6 4" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>');
-      s.push('<path d="M' + (W - R) + ' ' + (bottomTop - 2).toFixed(1) + ' l-6 4 l6 4" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>');
+      var gy = (bottomTop + topZoneBottom) / 2;
+      s.push('<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 3"/>');
+      s.push('<text x="' + ((L + W - R) / 2).toFixed(1) + '" y="' + (gy + 4.2).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" stroke="currentColor" stroke-opacity="0.30" stroke-width="3" paint-order="stroke" style="paint-order:stroke">≈</text>');
+      s.push('<text x="' + (L - 6) + '" y="' + (bottomTop - 1).toFixed(1) + '" text-anchor="end" font-size="9" fill="currentColor" fill-opacity="0.5">≈</text>');
     }
     var bw = Math.min(54, slot * 0.56);
     list.forEach(function (v, i) {
@@ -1986,7 +1987,7 @@
       var x = xc(i), sel = i === selIdx;
       var y = yOf(v), hgt = Math.max(v > 0 ? 3 : 1.5, g.T + ih - y);
       s.push('<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + (g.T + ih - hgt).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hgt.toFixed(1) + '" rx="4" fill="#C2563B" fill-opacity="' + (sel ? 1 : 0.34) + '"/>');
-      if (showVal || sel) s.push('<text x="' + x.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="' + (sel ? 800 : 700) + '" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '">' + wonShort(v) + '</text>');
+      if (showVal || sel) s.push('<text x="' + x.toFixed(1) + '" y="' + Math.max(g.T + 9, y - 6).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="' + (sel ? 800 : 700) + '" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '">' + wonShort(v) + '</text>');
       if (showVal || sel || i % every === 0 || i === dates.length - 1) s.push('<text x="' + x.toFixed(1) + '" y="' + (g.H - 9) + '" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '" font-weight="' + (sel ? 800 : 600) + '">' + md(k) + '</text>');
       s.push('<rect class="hit" data-d="' + k + '" x="' + (x - g.slot / 2).toFixed(1) + '" y="' + (g.T - 10) + '" width="' + g.slot.toFixed(1) + '" height="' + (ih + 12) + '" fill="transparent"><title>' + esc(dlTip(map[k], k)) + '</title></rect>');
     });
@@ -2027,7 +2028,7 @@
       var x = xc(i), sel = i === selIdx;
       var y = yOf(v), hgt = Math.max(v > 0 ? 3 : 1.5, g.T + ih - y);
       s.push('<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + (g.T + ih - hgt).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hgt.toFixed(1) + '" rx="4" fill="#8FA6C8" fill-opacity="' + (sel ? 0.95 : 0.4) + '"/>');
-      if (showVal || sel) s.push('<text x="' + x.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="' + (sel ? 800 : 700) + '" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '">' + fmt(v) + '</text>');
+      if (showVal || sel) s.push('<text x="' + x.toFixed(1) + '" y="' + Math.max(g.T + 9, y - 6).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="' + (sel ? 800 : 700) + '" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '">' + fmt(v) + '</text>');
       if (showVal || sel || i % every === 0 || i === dates.length - 1) s.push('<text x="' + x.toFixed(1) + '" y="' + (g.H - 9) + '" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '" font-weight="' + (sel ? 800 : 600) + '">' + md(k) + '</text>');
       s.push('<rect class="hit" data-d="' + k + '" x="' + (x - g.slot / 2).toFixed(1) + '" y="' + (g.T - 10) + '" width="' + g.slot.toFixed(1) + '" height="' + (ih + 12) + '" fill="transparent"><title>' + esc(dlTip(map[k], k)) + '</title></rect>');
     });
@@ -2048,7 +2049,7 @@
     /* 숫자는 지금 보고 있는 날짜의 점에만 — 막대 숫자와 겹치지 않게 */
     pts.forEach(function (p) {
       if (p.k !== dlPoint) return;
-      var below = p.y > g.T + ih - 24;
+      var below = p.y > g.T + ih - 24 && p.y + 13 < g.H - 20;
       s.push('<text x="' + p.x.toFixed(1) + '" y="' + (below ? p.y + 13 : p.y - 9).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#1B64DA" stroke="#FFFFFF" stroke-width="2.8" stroke-opacity="0.95" paint-order="stroke" style="paint-order:stroke">' + dCvr2(p.v) + '</text>');
     });
     svg.innerHTML = s.join("");
