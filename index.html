@@ -608,7 +608,8 @@
   .bc{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md); padding:12px 13px; box-shadow:none; min-width:0}
   .bc__hd{display:flex; align-items:flex-start; justify-content:space-between; gap:8px}
   .bc__nm{font-size:13.5px; font-weight:800; letter-spacing:-.02em; line-height:1.35; word-break:keep-all}
-  .bc__type{flex:none; font-size:10.5px; font-weight:800; color:var(--acc-ink); background:var(--acc-soft); border-radius:999px; padding:2px 8px}
+  .bc__type{font-size:10.5px; font-weight:800; color:var(--muted); background:none; border-radius:0; padding:0; white-space:nowrap}
+  .bc__type::before{content:"· "; font-weight:700}
   .bc__iss{font-size:11px; color:var(--muted); font-weight:650; margin-top:2px}
   .bc__cond{font-size:11.5px; color:var(--ink2); font-weight:650; margin-top:6px; line-height:1.45}
   .bc__cond b{font-weight:800; color:var(--ink)}
@@ -3432,8 +3433,7 @@
   }
   function cBenCardHTML(card, hits) {
     return '<article class="bc">' +
-      '<div class="bc__hd"><div class="bc__nm">' + esc(card.name) + '</div>' +
-      '<span class="bc__type">' + esc(card.type) + '</span></div>' +
+      '<div class="bc__hd"><div class="bc__nm">' + esc(card.name) + ' <span class="bc__type">' + esc(card.type) + '</span></div></div>' +
       '<div class="bc__iss">' + esc(card.issuer) + '</div>' +
       '<div class="bc__cond"><b>' + esc(card.spend) + '</b><br>' + esc(card.cap) + '</div>' +
       '<ul class="blist">' + hits.map(function (b) { return cBenRowHTML(card, b); }).join("") + '</ul>' +
@@ -3443,8 +3443,7 @@
   function cBenSummaryHTML() {
     return '<div class="bsum">' + CBEN.map(function (card) {
       return '<div class="bsum__row">' +
-        '<div class="bsum__hd"><span class="bsum__nm">' + esc(card.name) + '</span>' +
-        '<span class="bc__type">' + esc(card.type) + '</span></div>' +
+        '<div class="bsum__hd"><span class="bsum__nm">' + esc(card.name) + ' <span class="bc__type">' + esc(card.type) + '</span></span></div>' +
         '<div class="bsum__meta">' + esc(card.spend) + ' · ' + esc(card.cap) + '</div>' +
         '<div class="bsum__key">' + esc(card.key) + '</div>' +
         '</div>';
