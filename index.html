@@ -363,6 +363,31 @@
   td.strong{font-weight:800; color:var(--acc-ink)}
   tr.note-row td{white-space:normal; font-size:11px; color:var(--muted); padding:0 10px 9px; text-align:left; border-bottom:1px solid var(--line2)}
 
+  /* ── 순위표 2개(영상별 확인 클릭 · 일별 쿠팡 수익) ──
+     360~390px 폰에서도 오른쪽 끝 숫자까지 잘리지 않고 한 화면에 들어오게 열 폭을 고정한다. */
+  #dlRankClick table, #dlRankDay table{table-layout:fixed}
+  #dlRankClick th, #dlRankClick td, #dlRankDay th, #dlRankDay td{padding:9px 4px; font-size:11px}
+  #dlRankClick th:first-child, #dlRankClick td:first-child{padding-left:10px; width:30px}
+  #dlRankClick th:last-child, #dlRankClick td:last-child{padding-right:10px; width:58px}
+  #dlRankClick td:nth-child(2){white-space:normal; line-height:1.3}
+  #dlRankClick th:nth-child(3), #dlRankClick td:nth-child(3),
+  #dlRankClick th:nth-child(4), #dlRankClick td:nth-child(4){width:50px}
+  #dlRankDay th:first-child, #dlRankDay td:first-child{padding-left:10px; width:26px}
+  #dlRankDay th:nth-child(2), #dlRankDay td:nth-child(2){white-space:normal; line-height:1.3}
+  #dlRankDay th:nth-child(3), #dlRankDay td:nth-child(3){width:40px}
+  #dlRankDay th:nth-child(4), #dlRankDay td:nth-child(4){width:30px}
+  #dlRankDay th:nth-child(5), #dlRankDay td:nth-child(5){width:42px}
+  #dlRankDay th:nth-child(6), #dlRankDay td:nth-child(6){width:62px; padding-right:10px}
+  #dlRankDay .dsub{display:block; font-size:10px; color:var(--muted); font-weight:650; margin-top:1px; white-space:normal}
+  @media (max-width:359px){
+    #dlRankClick th, #dlRankClick td, #dlRankDay th, #dlRankDay td{padding:8px 3px; font-size:10.5px}
+    #dlRankClick th:first-child, #dlRankClick td:first-child{width:26px}
+    #dlRankClick th:last-child, #dlRankClick td:last-child{width:54px}
+    #dlRankClick th:nth-child(3), #dlRankClick td:nth-child(3),
+    #dlRankClick th:nth-child(4), #dlRankClick td:nth-child(4){width:46px}
+    #dlRankDay th:nth-child(6), #dlRankDay td:nth-child(6){width:58px}
+  }
+
   /* ── 체크리스트 ── */
   .clgroup{margin-top:13px}
   .clgroup .gh{display:flex; align-items:center; gap:8px; margin:0 4px 6px; font-size:11px; font-weight:800; letter-spacing:.05em; color:var(--muted)}
@@ -823,12 +848,12 @@
         <div class="callout" id="dlAnalysis"></div>
 
         <div class="sec__head" style="padding-top:18px">
-          <h2 class="sec__title">영상·상품별 확인 클릭 순위</h2>
-          <span class="sec__meta" id="dlRankClickMeta">링크별 클릭</span>
+          <h2 class="sec__title">영상별 확인 클릭 순위</h2>
+          <span class="sec__meta" id="dlRankClickMeta">12/2·12/3 클릭 합산</span>
         </div>
         <div class="card tblwrap" id="dlRankClick"></div>
         <div class="callout muted">
-          쿠팡 파트너스는 <b>마지막에 클릭한 그 상품</b>만 세요. 그래서 이 표는 “그 상품 링크가 몇 번 눌렸는지”만 보여주고, 구매·수익은 <b>그날 전체 합계</b>로만 확인됩니다.
+          쿠팡 파트너스는 <b>마지막에 클릭한 그 상품</b>만 세요. 그래서 이 표는 “영상 상품 링크가 몇 번 눌렸는지”만 보여주고, 구매·수익은 <b>그날 전체 합계</b>로만 확인됩니다.
         </div>
 
         <div class="sec__head" style="padding-top:18px">
@@ -836,20 +861,6 @@
           <span class="sec__meta" id="dlRankDayMeta">그날 전체 합계</span>
         </div>
         <div class="card tblwrap" id="dlRankDay"></div>
-
-        <div class="sec__head" style="padding-top:18px">
-          <h2 class="sec__title">다른 영상 참고치</h2>
-        </div>
-        <div class="card tblwrap" id="dlOther"></div>
-
-        <div class="sec__head" style="padding-top:18px">
-          <h2 class="sec__title">쿠팡 파트너스 — 날짜별</h2>
-          <span class="sec__meta" id="dlCoupangMeta">최신순</span>
-        </div>
-        <div class="card tblwrap" id="dlCoupang"></div>
-        <div class="callout muted">
-          이 표의 클릭·구매·수익은 모두 <b>그날 전체 쿠팡 합계</b>예요. 영상 하나의 몫이 아니에요. 위 [영상] 섹션의 쿠팡 카드가 그 영상 상품의 클릭만 보여줍니다.
-        </div>
         <div class="callout muted">
           <b>9% vs 5%</b> — 인플루언서 링크에서 마지막에 클릭한 <b>그 상품</b>을 그대로 사면 9%, 스토어에서 다른 상품으로 넘어가면 5%. 12/1은 33건 모두 5%(9% 0건).
         </div>
@@ -1450,19 +1461,14 @@
       }
     ],
 
-    /* 영상·상품별 '확인된 클릭' 순위 — 링크별 클릭만 센다. 구매·수익 귀속은 쿠팡이 주지 않는다. */
-    rankClicks: [
-      { no: "046", name: "아우스 유압식 사이드테이블", d2: "498", d3: "177", sum: "675",
-        note: "12/3 232클릭 중 177(57%) · 이 상품 구매는 0건" },
-      { no: "046", name: "노스바유 모니터암", d2: "155", d3: "55", sum: "210",
-        note: "이 상품 구매는 0건" },
-      { no: "046", name: "모션데스크 세트 3번 상품", d2: "126*", d3: "0", sum: "126*",
-        note: "* 12/2 779클릭에서 498·155를 뺀 역산값 · 12/3 개별 수치는 확인 안 됨" },
-      { no: "048", name: "침대 난방텐트 5종 (합산)", d2: "—", d3: "8", sum: "8",
-        note: "5종 개별 클릭은 쪼갤 수 없음 · 이 상품 구매는 0건" }
+    /* 영상별 '확인된 클릭' 순위 — 링크별 클릭을 영상 단위로 합산한다. 구매·수익 귀속은 쿠팡이 주지 않는다.
+       [046] 12/2 779 = 사이드테이블 498 + 모니터암 155 + 모션데스크 126(역산) · 12/3 232 = 177 + 55 + 0 */
+    rankVideos: [
+      { no: "046", name: "이동식 데스크", d2: "779", d3: "232", sum: "1,011" },
+      { no: "048", name: "침대 난방텐트", d2: "—", d3: "8", sum: "8" }
     ],
-    rankClickMeta: "12/2·12/3 확인값 · 구매 귀속은 확인 불가",
-    rankClickNote: "12/3에 정체 미확인 링크 24클릭, 12/2 나머지 64클릭은 어느 상품인지 특정할 수 없어 표에서 뺐어요. [047]·[044]·[045]는 링크별 클릭 기록이 없습니다.",
+    rankClickMeta: "12/2·12/3 클릭 합산",
+    rankClickNote: "12/3 정체 미확인 링크 24클릭, 12/2 나머지 64클릭은 어느 영상인지 특정할 수 없어 합산에서 뺐어요. [047]·[044]·[045]는 링크별 클릭 기록이 없습니다.",
 
     otherVideos: [
       { no: "044", name: "압축봉 바구니", ig: "3,102", yt: "1,206", th: "416", tt: "2" },
@@ -1839,43 +1845,6 @@
     }
   }
 
-  /* 쿠팡 파트너스 날짜별 표 — 날짜별 성적표와 같은 데이터로 그린다 */
-  function renderDLCoupangTable() {
-    var box = $("dlCoupang");
-    if (!box) return;
-    var map = dlDailyMap();
-    var dates = Object.keys(map).sort().reverse();
-    if (!dates.length) {
-      box.innerHTML = '<div class="empty" style="border:0">아직 날짜별 기록이 없어요.</div>';
-      return;
-    }
-    var html = "<table><thead><tr><th>날짜</th><th>콘텐츠</th><th>클릭</th><th>구매</th><th>CVR</th><th>수익</th><th>9%</th><th>5%</th><th>취소</th></tr></thead><tbody>";
-    dates.forEach(function (k) {
-      var d = map[k];
-      html += "<tr><td><b>" + esc(md(k)) + "</b></td><td>" + esc(d.c || "—") + "</td><td>" +
-        (d.click === null ? "—" : esc(fmt(Math.round(d.click)))) + "</td><td>" +
-        (d.buy === null ? "—" : esc(fmt(Math.round(d.buy)))) + "</td><td class=\"strong\">" +
-        (d.cvr === null ? "—" : esc(dNum2(d.cvr) + "%")) + "</td><td>" +
-        (d.revenue === null ? "—" : esc(fmt(Math.round(d.revenue)))) + "</td><td>" +
-        (d.p9 === null ? "—" : esc(dNum2(d.p9) + "%")) + "</td><td>" +
-        (d.p5 === null ? "—" : esc(dNum2(d.p5) + "%")) + "</td><td>" +
-        (d.cancel === null ? "—" : esc(dNum2(d.cancel) + "%")) + "</td></tr>";
-      if (d.note) html += "<tr class=\"note-row\"><td colspan=\"9\">" + esc(d.note) + "</td></tr>";
-    });
-    html += "</tbody></table>";
-    box.innerHTML = html;
-
-    /* 라벨: 낡은 '11월 마감' 문구 대신 최신 날짜 기준으로 다시 계산 */
-    var meta = $("dlCoupangMeta");
-    if (meta) {
-      var latest = map[dates[0]];
-      meta.textContent = "최신순 · " + md(dates[0]) + " " +
-        (latest.click === null ? "—" : fmt(Math.round(latest.click)) + "클릭") + " · " +
-        (latest.buy === null ? "—" : fmt(Math.round(latest.buy)) + "건") + " · " +
-        (latest.revenue === null ? "—" : fmt(Math.round(latest.revenue)) + "원");
-    }
-  }
-
   var DTRAFFIC = { story: "스토리", reelsTab: "릴스탭", explore: "탐색", profile: "프로필",
                    feed: "피드", search: "검색", home: "홈", suggested: "추천", other: "기타" };
   function dtraffic(ts) {
@@ -2196,7 +2165,7 @@
         }
         renderDLScore();
         renderDLTrend();
-        renderDLCoupangTable();
+        renderDLRanks();
       }, function (err) {
         console.warn("daily metrics live fail", err);
       });
@@ -3012,18 +2981,17 @@
     if (an) an.innerHTML = v.analysis || "";
   }
 
-  /* ── 순위표: 영상·상품별 확인 클릭 / 일별 쿠팡 수익 ── */
+  /* ── 순위표: 영상별 확인 클릭 / 일별 쿠팡 수익 ── */
   function renderDLRanks() {
     var box = $("dlRankClick");
     if (box) {
-      var rows = (DL.rankClicks || []);
-      var html = "<table><thead><tr><th>순위</th><th>영상</th><th>상품</th><th>12/2</th><th>12/3</th><th>확인 합계</th></tr></thead><tbody>";
+      var rows = (DL.rankVideos || []);
+      var html = "<table><thead><tr><th>순위</th><th>영상</th><th>12/2</th><th>12/3</th><th>합계</th></tr></thead><tbody>";
       rows.forEach(function (r, i) {
-        html += "<tr><td><b>" + (i + 1) + "</b></td><td>[" + esc(r.no) + "]</td><td>" + esc(r.name) + "</td><td>" +
+        html += "<tr><td><b>" + (i + 1) + "</b></td><td class=\"lbl\">[" + esc(r.no) + "] " + esc(r.name) + "</td><td>" +
           esc(r.d2) + "</td><td>" + esc(r.d3) + "</td><td class=\"strong\">" + esc(r.sum) + "</td></tr>";
-        if (r.note) html += "<tr class=\"note-row\"><td colspan=\"6\">" + esc(r.note) + "</td></tr>";
       });
-      if (DL.rankClickNote) html += "<tr class=\"note-row\"><td colspan=\"6\">" + esc(DL.rankClickNote) + "</td></tr>";
+      if (DL.rankClickNote) html += "<tr class=\"note-row\"><td colspan=\"5\">" + esc(DL.rankClickNote) + "</td></tr>";
       html += "</tbody></table>";
       box.innerHTML = html;
       var m1 = $("dlRankClickMeta");
@@ -3052,7 +3020,8 @@
       var h2 = "<table><thead><tr><th>순위</th><th>날짜</th><th>클릭</th><th>구매</th><th>CVR</th><th>수익</th></tr></thead><tbody>";
       dates.forEach(function (k, i) {
         var d = map[k];
-        h2 += "<tr><td><b>" + (i + 1) + "</b></td><td><b>" + esc(md(k)) + "</b> " + esc(d.c || "") + "</td><td>" +
+        h2 += "<tr><td><b>" + (i + 1) + "</b></td><td><b>" + esc(md(k)) + "</b>" +
+          (d.c ? "<span class=\"dsub\">" + esc(d.c) + "</span>" : "") + "</td><td>" +
           (d.click === null ? "—" : esc(fmt(Math.round(d.click)))) + "</td><td>" +
           (d.buy === null ? "—" : esc(fmt(Math.round(d.buy)))) + "</td><td>" +
           (d.cvr === null ? "—" : esc(dNum2(d.cvr) + "%")) + "</td><td class=\"strong\">" +
@@ -3070,19 +3039,9 @@
   function renderDLMetrics() {
     renderDLVideo();
 
-    /* 다른 영상 표 — 영상별 조회 한눈에 */
-    var html = "<table><thead><tr><th>번호</th><th>상품</th><th>인스타</th><th>유튜브</th><th>스레드</th><th>틱톡</th></tr></thead><tbody>";
-    (DL.otherVideos || []).forEach(function (v) {
-      html += "<tr><td><b>[" + esc(v.no) + "]</b></td><td>" + esc(v.name) + "</td><td>" +
-        esc(v.ig) + "</td><td>" + esc(v.yt) + "</td><td>" + esc(v.th) + "</td><td>" + esc(v.tt) + "</td></tr>";
-    });
-    html += "</tbody></table>";
-    $("dlOther").innerHTML = html;
-
-    /* 날짜별 성적표 · 추이 그래프 · 쿠팡 표 · 순위표 */
+    /* 날짜별 성적표 · 추이 그래프 · 순위표 */
     renderDLScore();
     renderDLTrend();
-    renderDLCoupangTable();
     renderDLRanks();
   }
   function dlDay() {
