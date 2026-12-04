@@ -620,10 +620,15 @@
   .blist{list-style:none; margin:9px 0 0; padding:0; display:grid}
   .bli{padding:8px 0 1px; border-top:1px dashed var(--line2)}
   .bli:first-child{border-top:0; padding-top:2px}
-  .bli__h{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+  .bli__h{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+  .bli__l{min-width:0}
   .bli__cat{font-size:10.5px; font-weight:750; color:var(--muted); letter-spacing:.02em}
-  .bli__val{font-size:13px; font-weight:800; color:var(--acc-ink); white-space:nowrap; font-variant-numeric:tabular-nums}
-  .bli__m{font-size:12px; font-weight:700; color:var(--ink); margin-top:1px; word-break:keep-all; overflow-wrap:anywhere}
+  .bli__val{font-size:11px; font-weight:750; color:var(--muted); margin-left:5px; white-space:nowrap}
+  /* 한도(최대 할인 금액) = 행에서 가장 크게 */
+  .bli__max{flex:none; display:flex; flex-direction:column; align-items:flex-end; text-align:right}
+  .bli__max b{font-size:15.5px; font-weight:900; color:var(--acc-ink); letter-spacing:-.03em; line-height:1.2; white-space:nowrap; font-variant-numeric:tabular-nums}
+  .bli__max i{font-style:normal; font-size:10px; font-weight:700; color:var(--muted); margin-top:1px; line-height:1.3; text-align:right}
+  .bli__m{font-size:12px; font-weight:700; color:var(--ink); margin-top:2px; word-break:keep-all; overflow-wrap:anywhere}
   .bli__meta{font-size:11px; color:var(--ink2); font-weight:650; margin-top:2px; line-height:1.45}
   .bli__note{font-size:11px; color:var(--muted); font-weight:600; line-height:1.45; margin-top:1px; word-break:keep-all}
   .bc__warn{font-size:11px; color:var(--ink2); font-weight:600; line-height:1.45; margin-top:10px; padding:1px 0 1px 9px; border-left:2px solid var(--line)}
@@ -636,6 +641,31 @@
   .bsum__nm{font-size:12.5px; font-weight:800; letter-spacing:-.015em; word-break:keep-all}
   .bsum__meta{font-size:11px; color:var(--ink2); font-weight:700; margin-top:2px; line-height:1.45}
   .bsum__key{font-size:11px; color:var(--muted); font-weight:600; margin-top:1px; line-height:1.45; word-break:keep-all}
+  /* 카드 상태·만든 달 = 읽는 글씨 (버튼 아님: 배경 없이 점 + 글씨) */
+  .bc__meta{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 6px; margin-top:4px}
+  .bc__st{display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:850; color:var(--muted); letter-spacing:-.01em}
+  .bc__st::before{content:""; flex:none; width:6px; height:6px; border-radius:50%; background:currentColor; transform:translateY(-.5px)}
+  .bc__st--ok{color:var(--ok)}
+  .bc__st--warn{color:var(--warn)}
+  .bc__dt{font-size:11px; font-weight:700; color:var(--ink2)}
+  .bc__sep{font-size:11px; color:var(--muted); opacity:.5}
+  .bc__isu{font-size:11px; font-weight:700; color:var(--muted); white-space:nowrap}
+  .bc__isu b{font-weight:800; color:var(--ink2); font-variant-numeric:tabular-nums}
+  .bc__use{font-size:11px; font-weight:750; color:var(--ink2); margin-top:5px}
+  /* 이번 달 혜택 사용 기록 */
+  .bu{margin-top:7px; padding:7px 9px 8px; background:#FBFAF7; border:1px solid var(--line); border-radius:11px}
+  .bu__row{display:flex; align-items:baseline; gap:4px; flex-wrap:wrap; font-size:11px; font-weight:700; color:var(--muted)}
+  .bu__row b{font-size:12.5px; font-weight:850; color:var(--ink); font-variant-numeric:tabular-nums}
+  .bu__of{font-weight:700; color:var(--muted)}
+  .bu__left{font-size:10.5px; font-weight:750; color:var(--ok); margin-top:1px}
+  .bu__left--hit{color:var(--rose)}
+  .bu__ctl{display:flex; gap:6px; margin-top:6px}
+  .bu__in{flex:1 1 auto; min-width:0; font:inherit; font-size:12px; color:var(--ink); background:var(--paper); border:1px solid var(--field-line); border-radius:10px; padding:7px 10px; outline:none; font-variant-numeric:tabular-nums}
+  .bu__in:focus{border-color:var(--blue); outline:2px solid var(--blue); outline-offset:-2px}
+  .bu__add{flex:none; appearance:none; cursor:pointer; border:1px solid var(--blue); background:var(--blue); color:#fff; border-radius:10px; font-size:11.5px; font-weight:800; padding:7px 11px; min-height:32px}
+  .bu__add:active{transform:translateY(1px)}
+  .bu__undo{flex:none; appearance:none; cursor:pointer; border:1px solid #DCE3EA; background:var(--paper); color:var(--ink2); border-radius:10px; font-size:12px; font-weight:800; padding:7px 10px; min-height:32px}
+  .bu__undo:active{background:#EEF2F6}
   #cBenEmpty{margin:9px 2px 0}
 
   /* ── footer ── */
@@ -988,6 +1018,7 @@
         <div class="bencards" id="cBenList"></div>
         <p class="hint" id="cBenEmpty" hidden>해당하는 혜택이 없어요. 다른 가맹점이나 업종으로 찾아보세요.</p>
         <p class="hint" style="margin-top:9px">2026-12-04 카드사 공시 기준이에요. 실제 적용은 가맹점 업종 등록과 결제수단(간편결제 포함)에 따라 달라질 수 있어요. BC 그린체크는 상품명 미확인, 하나 MG+는 S 기준으로 정리했어요.</p>
+        <p class="hint" style="margin-top:5px">지금 실적 걱정 없이 혜택 받을 수 있는 카드를 위에 두고, 그 안에서 <b>만든 달이 최신인 순서</b>로 놓았어요. 혜택마다 <b>이번 달 쓴 금액·횟수</b>를 적으면 남은 한도를 계산해요(기기·서버에 같이 저장). 금액을 비우고 <b>+1회</b>를 누르면 1회 기준 금액으로 잡힙니다.</p>
       </section>
 
       <section class="block">
@@ -2520,7 +2551,8 @@
     return {
       dearliving: { checks: {}, day: {} },
       weight: {},
-      card: { ck: {}, amt: {}, note: {}, custom: {} }
+      card: { ck: {}, amt: {}, note: {}, custom: {} },
+      cardUsage: {}
     };
   }
   function normalize(v) {
@@ -2538,7 +2570,9 @@
         amt: (c.amt && typeof c.amt === "object") ? c.amt : {},
         note: (c.note && typeof c.note === "object") ? c.note : {},
         custom: (c.custom && typeof c.custom === "object") ? c.custom : {}
-      }
+      },
+      /* 이번 달 혜택 사용 기록: /cardUsage/{YYYY-MM}/{cardId}/{혜택이름} = {a:금액, n:횟수, h:[기록]} */
+      cardUsage: (v.cardUsage && typeof v.cardUsage === "object") ? v.cardUsage : {}
     };
   }
 
@@ -3637,6 +3671,129 @@
       ]
     }
   ];
+  /* ══════ 만든 달(발급월) · 지금 혜택 가능한지 ══════
+     ready:true = 지금 실적 걱정 없이 혜택 가능(신규 유예·전월 충족·실적 무관) → 맨 위
+     그 안에서 만든 달 최신순 정렬. 발급월 미확인은 그룹 안 맨 뒤. */
+  var CBEN_ISS = {
+    nh_flex:            { issue: "26.11", key: 202611, sub: "2026-11-28 최초신규", ready: true,  stat: "바로 혜택 가능", detail: "신규 유예 ~12월" },
+    kb_nori2_global:    { issue: "",      key: 0,      sub: "25.12 발급 이력",     ready: false, stat: "전월 실적 확인", detail: "20만 · 커피 10%는 실적 무관" },
+    kakaobank_the:      { issue: "",      key: 0,      sub: "발급월 미확인",       ready: true,  stat: "바로 혜택 가능", detail: "실적 무관" },
+    hana_mgplus_s:      { issue: "25.09", key: 202509, sub: "2025-09부터 명세서 수신", ready: true,  stat: "바로 혜택 가능", detail: "전월 실적 충족 · 60만 구간" },
+    woori_ohacheck:     { issue: "26.10", key: 202610, sub: "10-17 발급(기억)",    ready: false, stat: "전월 실적 확인", detail: "20만 · 구간 한도" },
+    woori_shopping_plus:{ issue: "",      key: 0,      sub: "1년 이상 미사용",     ready: false, stat: "전월 실적 확인", detail: "30만 · 미사용" },
+    bc_green_check:     { issue: "",      key: 0,      sub: "발급월 미확인",       ready: false, stat: "보유·실적 확인", detail: "30만 · 상품명 미확인" }
+  };
+
+  /* 혜택 한 줄에 붙는 값: [큰 글씨 한도, 작은 글씨 조건, 월 한도(원), 월 횟수, 통합 한도 이름, 1회 기준금액]
+     통합 한도가 있는 혜택은 월 한도를 비우고 pool로 묶어 계산한다. */
+  var CBEN_LIM = {
+    nh_flex: {
+      "카페": ["월 10,000원", "1회 5,000원", 10000, 2, null, 5000],
+      "스트리밍": ["월 5,000원", "배달과 합쳐서", null, null, "nh_sd", null],
+      "배달": ["월 5,000원", "스트리밍과 합쳐서", null, null, "nh_sd", null],
+      "영화": ["월 5,000원", "", 5000, null, null, null],
+      "대중교통": ["월 5,000원", "통신과 합쳐서", null, null, "nh_tt", null],
+      "이동통신": ["월 5,000원", "교통과 합쳐서", null, null, "nh_tt", null],
+      "온라인쇼핑": ["월 5,000원", "편의점과 합쳐서", null, null, "nh_sc", null],
+      "편의점": ["월 5,000원", "쇼핑과 합쳐서", null, null, "nh_sc", null],
+      "간편결제": ["월 2,000원", "1회 1,000원", 2000, 2, null, 1000],
+      "공항라운지": ["연 1회 무료", "본인 1명", null, null, null, null]
+    },
+    kb_nori2_global: {
+      "카페": ["월 3,000원", "실적 무관", 3000, null, null, null],
+      "모바일": ["월 5,000원", "", 5000, null, null, null],
+      "문화": ["월 7,000원", "", 7000, null, null, null],
+      "뷰티": ["월 2,000원", "", 2000, null, null, null],
+      "편의점": ["월 2,000원", "", 2000, null, null, null],
+      "구독": ["월 2,000원", "1회 1,000원", 2000, 2, null, 1000],
+      "배달": ["월 1,000원", "1회 1,000원", 1000, 1, null, 1000],
+      "이동통신": ["월 2,500원", "", 2500, 1, null, 2500],
+      "영화": ["월 8,000원", "1회 4,000원", 8000, 2, null, 4000],
+      "놀이공원": ["월 15,000원", "1회 15,000원", 15000, 1, null, 15000],
+      "해외": ["월 5,000원", "전월 30만", 5000, null, null, null],
+      "공항라운지": ["연 1회 무료", "전월 30만", null, null, null, null]
+    },
+    kakaobank_the: {
+      "전 가맹점": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", null],
+      "편의점": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", 1000],
+      "카페": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", 1000],
+      "멤버십": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", 1000],
+      "쇼핑": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", 1000],
+      "알뜰폰": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", 1000],
+      "전통시장": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", 1000],
+      "안경점": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", 1000],
+      "헬스장": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", 1000],
+      "병원·약국": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", 1000],
+      "학원": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", 1000],
+      "문화비": ["월 20,000원", "3팩 통합 · 하루 1,000원", null, null, "ka", 1000],
+      "대중교통": ["월 4,000원", "팩 한도와 별도", 4000, 1, null, 4000]
+    },
+    hana_mgplus_s: {
+      "간편결제": ["통합 30,000원", "60만 구간 · 15,000~60,000원", null, null, "ha", null],
+      "영상 스트리밍": ["통합 30,000원", "60만 구간 · 15,000~60,000원", null, null, "ha", null],
+      "디지털 멤버십": ["통합 30,000원", "60만 구간 · 15,000~60,000원", null, null, "ha", null]
+    },
+    woori_ohacheck: {
+      "온라인쇼핑": ["건당 1,000원", "SHOPPING 월 2,000~6,000원", null, null, "wo_shop", 1000],
+      "안경점": ["건당 1,000원", "SHOPPING 월 2,000~6,000원", null, null, "wo_shop", 1000],
+      "간편결제": ["건당 1,000원", "SHOPPING 월 2,000~6,000원", null, null, "wo_shop", 1000],
+      "카페": ["건당 1,000원", "EAT 월 2,000~6,000원", null, null, "wo_eat", 1000],
+      "배달": ["건당 1,000원", "EAT 월 2,000~6,000원", null, null, "wo_eat", 1000],
+      "OTT": ["건당 1,000원", "PLAY 월 3,000~9,000원", null, null, "wo_play", 1000],
+      "공연티켓": ["건당 1,000원", "PLAY 월 3,000~9,000원", null, null, "wo_play", 1000],
+      "대중교통": ["건당 1,000원", "LIFE 월 3,000~9,000원", null, null, "wo_life", 1000],
+      "이동통신": ["건당 1,000원", "LIFE 월 3,000~9,000원", null, null, "wo_life", 1000],
+      "해외": ["건당 1,000원", "LIFE 월 3,000~9,000원", null, null, "wo_life", 1000],
+      "어학시험": ["건당 1,000원", "LIFE 월 3,000~9,000원", null, null, "wo_life", 1000]
+    },
+    woori_shopping_plus: {
+      "온라인쇼핑": ["월 4,000원", "30만 구간 · 70만 8,000원", null, null, "ws_on", null],
+      "온라인 간편결제": ["월 4,000원", "30만 구간 · 70만 8,000원", null, null, "ws_on", null],
+      "오프라인쇼핑": ["월 6,000원", "30만 구간 · 70만 12,000원", null, null, "ws_off", null],
+      "주유": ["월 300,000원", "건당 100,000원", 300000, null, null, null],
+      "카페": ["월 5,000원", "1회 1,000원", 5000, null, null, 1000]
+    },
+    bc_green_check: {
+      "전기·수소차 충전": ["월 5,000P", "60만 구간 10,000P", null, null, "bc", null],
+      "공유 모빌리티": ["월 5,000P", "통합", null, null, "bc", null],
+      "카페": ["월 5,000P", "통합", null, null, "bc", null],
+      "전 가맹점": ["월 5,000P", "통합", null, null, "bc", null]
+    }
+  };
+  /* 통합 한도: 이름 + 이번 달 기준 한도(다미 님 실적 구간 기준, 바뀌면 이 숫자만 고치면 된다) */
+  var CBEN_POOL = {
+    nh_sd: { lim: 5000, name: "스트리밍+배달" },
+    nh_tt: { lim: 5000, name: "교통+통신" },
+    nh_sc: { lim: 5000, name: "쇼핑+편의점" },
+    ka: { lim: 20000, name: "3팩" },
+    ha: { lim: 30000, name: "하나 통합" },
+    wo_shop: { lim: 2000, name: "SHOPPING(20만 구간)" },
+    wo_eat: { lim: 2000, name: "EAT(20만 구간)" },
+    wo_play: { lim: 3000, name: "PLAY(20만 구간)" },
+    wo_life: { lim: 3000, name: "LIFE(20만 구간)" },
+    ws_on: { lim: 4000, name: "온라인(30만 구간)" },
+    ws_off: { lim: 6000, name: "오프라인(30만 구간)" },
+    bc: { lim: 5000, name: "그린체크 통합" }
+  };
+  CBEN.forEach(function (card) {
+    var m = CBEN_ISS[card.id] || { issue: "", key: 0, sub: "발급월 미확인", ready: false, stat: "전월 실적 확인", detail: "" };
+    card.issue = m.issue; card.issueKey = m.key; card.issueSub = m.sub;
+    card.ready = !!m.ready; card.stat = m.stat; card.statDetail = m.detail;
+    var tbl = CBEN_LIM[card.id] || {};
+    card.benefits.forEach(function (b) {
+      var v = tbl[b.cat];
+      if (v) {
+        b.max = v[0]; b.maxSub = v[1]; b.lim = v[2]; b.cnt = v[3]; b.pool = v[4]; b.per1 = v[5];
+      }
+    });
+  });
+  /* 정렬: 1) 지금 바로 혜택 가능한 카드 2) 만든 달 최신순 3) 원래 순서 */
+  var CBEN_SORTED = CBEN.map(function (c, i) { return { c: c, i: i }; }).sort(function (a, b) {
+    if (a.c.ready !== b.c.ready) return a.c.ready ? -1 : 1;
+    if (a.c.issueKey !== b.c.issueKey) return b.c.issueKey - a.c.issueKey;
+    return a.i - b.i;
+  }).map(function (o) { return o.c; });
+
   var CBEN_TOTAL = CBEN.reduce(function (n, c) { return n + c.benefits.length; }, 0);
   var CBEN_CHIPS = [
     { label: "스타벅스", terms: ["스타벅스"] },
@@ -3731,35 +3888,153 @@
     }
     return true;
   }
+  /* ══════ 이번 달 혜택 사용 기록 ══════ */
+  function cMonth() { return todayKey().slice(0, 7); }
+  function cUseOf(cardId, cat) {
+    var m = (S.cardUsage && S.cardUsage[cMonth()]) || {};
+    var c = m[cardId] || {};
+    var o = c[cat] || {};
+    return {
+      a: Number(o.a || 0),
+      n: Number(o.n || 0),
+      h: (o.h && o.h.length !== undefined) ? o.h : (o.h && typeof o.h === "object" ? Object.keys(o.h).sort(function (x, y) { return x - y; }).map(function (k) { return Number(o.h[k]); }) : [])
+    };
+  }
+  function cUseState(card, b) {
+    var me = cUseOf(card.id, b.cat);
+    var st = { a: me.a, n: me.n, lim: b.lim || null, cnt: b.cnt || null, pool: b.pool || null, poolName: "" };
+    st.limA = st.a; st.limN = st.n;
+    if (b.pool) {
+      var p = CBEN_POOL[b.pool] || {};
+      var sa = 0, sn = 0;
+      card.benefits.forEach(function (x) {
+        if (x.pool !== b.pool) return;
+        var u = cUseOf(card.id, x.cat);
+        sa += u.a; sn += u.n;
+      });
+      st.limA = sa; st.limN = sn;
+      st.lim = (p.lim !== undefined ? p.lim : null);
+      st.poolName = p.name || "";
+    }
+    return st;
+  }
+  function cUseHTML(card, b) {
+    if (!b.lim && !b.pool) return "";
+    var st = cUseState(card, b);
+    var key = card.id + "|" + b.cat;
+    var out = '<div class="bu">';
+    out += '<div class="bu__row"><span>이번 달</span><b>' + nf(st.a) + '원</b>';
+    if (!st.pool && st.lim) out += '<span class="bu__of">/ ' + nf(st.lim) + '원</span>';
+    if (st.n) out += '<span class="bu__of">· ' + st.n + (st.cnt ? "/" + st.cnt : "") + '회</span>';
+    out += '</div>';
+    if (st.lim !== null || st.cnt !== null) {
+      var remA = st.lim === null ? null : Math.max(0, st.lim - st.limA);
+      var remN = st.cnt === null ? null : Math.max(0, st.cnt - st.limN);
+      var over = (st.lim !== null && st.limA > st.lim) || (st.cnt !== null && st.limN > st.cnt);
+      var hit = (remA === 0 && st.lim !== null) || (remN === 0 && st.cnt !== null);
+      var bits = [];
+      if (remA !== null) bits.push(nf(remA) + "원");
+      if (remN !== null) bits.push(remN + "회");
+      out += '<div class="bu__left' + (hit ? " bu__left--hit" : "") + '">' +
+        (st.pool ? (esc(st.poolName) + " " ) : "") + '남은 ' + bits.join(" · ") +
+        (over ? " · 한도 넘었어요" : "") + '</div>';
+    }
+    out += '<div class="bu__ctl">' +
+      '<input class="bu__in" type="text" inputmode="numeric" autocomplete="off" data-uin="' + esc(key) + '" placeholder="금액" aria-label="이번 달 사용 금액">' +
+      '<button class="bu__add" type="button" data-uadd="' + esc(key) + '">+1회</button>' +
+      '<button class="bu__undo" type="button" data-uundo="' + esc(key) + '">−</button>' +
+      '</div>';
+    out += '</div>';
+    return out;
+  }
+  function cCardUse(card) {
+    var a = 0, n = 0;
+    card.benefits.forEach(function (b) {
+      if (!b.lim && !b.pool) return;
+      var u = cUseOf(card.id, b.cat);
+      a += u.a; n += u.n;
+    });
+    return { a: a, n: n };
+  }
+  function cBenFind(id, cat) {
+    for (var i = 0; i < CBEN.length; i++) {
+      if (CBEN[i].id !== id) continue;
+      for (var j = 0; j < CBEN[i].benefits.length; j++) {
+        if (CBEN[i].benefits[j].cat === cat) return { card: CBEN[i], b: CBEN[i].benefits[j] };
+      }
+    }
+    return null;
+  }
+  function cUseAdd(key) {
+    var p = key.split("|"), f = cBenFind(p[0], p[1]);
+    if (!f) return;
+    var input = document.querySelector('.bu__in[data-uin="' + key + '"]');
+    var typed = input ? Number(digits(input.value) || 0) : 0;
+    var amt = typed > 0 ? typed : Number(f.b.per1 || 0);
+    var u = cUseOf(p[0], p[1]);
+    var h = u.h.slice(-19); h.push(amt);
+    store("cardUsage/" + cMonth() + "/" + p[0] + "/" + p[1], { a: u.a + amt, n: u.n + 1, h: h });
+    renderCBen();
+    toast(p[1] + " " + nf(amt) + "원 · 1회 기록했어요");
+  }
+  function cUseUndo(key) {
+    var p = key.split("|");
+    var u = cUseOf(p[0], p[1]);
+    if (!u.n) { toast("지울 기록이 없어요"); return; }
+    var h = u.h.slice();
+    var last = h.length ? Number(h.pop() || 0) : 0;
+    var a = Math.max(0, u.a - last), n = Math.max(0, u.n - 1);
+    var path = "cardUsage/" + cMonth() + "/" + p[0] + "/" + p[1];
+    store(path, (a === 0 && n === 0) ? null : { a: a, n: n, h: h });
+    renderCBen();
+    toast("마지막 기록을 지웠어요");
+  }
+
+  /* 카드 헤더의 만든 달 · 혜택 가능 구분 = 읽는 글씨 */
+  function cMetaHTML(card) {
+    var out = '<span class="bc__st ' + (card.ready ? "bc__st--ok" : "bc__st--warn") + '">' + esc(card.stat) + '</span>';
+    if (card.statDetail) out += '<span class="bc__sep">·</span><span class="bc__dt">' + esc(card.statDetail) + '</span>';
+    out += '<span class="bc__sep">·</span><span class="bc__isu">' + (card.issue ? '<b>' + esc(card.issue) + '</b> 발급' : "발급월 미확인") + '</span>';
+    return out;
+  }
   function cBenRowHTML(card, b) {
     var meta = [];
     if (b.min) meta.push("건당 " + nf(b.min) + "원 이상");
     if (b.per) meta.push(b.per);
-    if (b.cap && b.cap !== "—") meta.push(b.cap);
+    var maxTxt = b.max || (b.cap && b.cap !== "—" ? b.cap : "");
     return '<li class="bli">' +
-      '<div class="bli__h"><span class="bli__cat">' + esc(b.cat) + '</span>' +
+      '<div class="bli__h"><div class="bli__l"><span class="bli__cat">' + esc(b.cat) + '</span>' +
       '<span class="bli__val">' + esc(cBenValue(card, b)) + '</span></div>' +
+      (maxTxt ? '<span class="bli__max"><b>' + esc(maxTxt) + '</b>' + (b.maxSub ? '<i>' + esc(b.maxSub) + '</i>' : "") + '</span>' : "") +
+      '</div>' +
       '<div class="bli__m">' + esc(b.merchants) + '</div>' +
       (meta.length ? '<div class="bli__meta">' + esc(meta.join(" · ")) + '</div>' : "") +
       (b.note ? '<div class="bli__note">' + esc(b.note) + '</div>' : "") +
+      cUseHTML(card, b) +
       '</li>';
   }
   function cBenCardHTML(card, hits) {
+    var tot = cCardUse(card);
     return '<article class="bc">' +
       '<div class="bc__hd"><div class="bc__nm">' + esc(card.name) + ' <span class="bc__type">' + esc(card.type) + '</span></div></div>' +
-      '<div class="bc__iss">' + esc(card.issuer) + '</div>' +
+      '<div class="bc__meta">' + cMetaHTML(card) + '</div>' +
+      '<div class="bc__iss">' + esc(card.issuer) + (card.issueSub ? ' · ' + esc(card.issueSub) : '') + '</div>' +
       '<div class="bc__cond"><b>' + esc(card.spend) + '</b><br>' + esc(card.cap) + '</div>' +
+      (tot.n ? '<div class="bc__use">이번 달 혜택 ' + nf(tot.a) + '원 · ' + tot.n + '회</div>' : '') +
       '<ul class="blist">' + hits.map(function (b) { return cBenRowHTML(card, b); }).join("") + '</ul>' +
       '<div class="bc__warn">' + esc(card.warn) + '</div>' +
       (card.excl ? '<div class="bc__excl"><b>실적·할인 제외</b> ' + esc(card.excl) + '</div>' : "") +
       '</article>';
   }
   function cBenSummaryHTML() {
-    return '<div class="bsum">' + CBEN.map(function (card) {
+    return '<div class="bsum">' + CBEN_SORTED.map(function (card) {
+      var tot = cCardUse(card);
       return '<div class="bsum__row">' +
         '<div class="bsum__hd"><span class="bsum__nm">' + esc(card.name) + ' <span class="bc__type">' + esc(card.type) + '</span></span></div>' +
+        '<div class="bc__meta">' + cMetaHTML(card) + '</div>' +
         '<div class="bsum__meta">' + esc(card.spend) + ' · ' + esc(card.cap) + '</div>' +
         '<div class="bsum__key">' + esc(card.key) + '</div>' +
+        (tot.n ? '<div class="bc__use">이번 달 혜택 ' + nf(tot.a) + '원 · ' + tot.n + '회</div>' : '') +
         '</div>';
     }).join("") + '</div>';
   }
@@ -3782,12 +4057,12 @@
     var empty = $("cBenEmpty");
     if (!cBen.q && !cBen.chip) {
       box.innerHTML = cBenSummaryHTML();
-      if (cnt) cnt.textContent = CBEN.length + "종 카드 · 혜택 " + CBEN_TOTAL + "개";
+      if (cnt) cnt.textContent = CBEN.length + "종 카드 · 혜택 " + CBEN_TOTAL + "개 · 바로 가능 " + CBEN.filter(function (c) { return c.ready; }).length + "종";
       if (empty) empty.hidden = true;
       return;
     }
     var out = [], cards = 0, n = 0;
-    CBEN.forEach(function (card) {
+    CBEN_SORTED.forEach(function (card) {
       var hits = card.benefits.filter(function (b) { return cBenHit(card, b); });
       if (!hits.length) return;
       cards++; n += hits.length;
@@ -4167,7 +4442,7 @@
     if (!isRemote || !wDirty) fillWForm();
 
     renderCStats();
-    renderCBen();
+    if (!isRemote || !inFocus("#cBenList")) renderCBen();
     if (!isRemote || !inFocus("#cHero")) renderCHero();
     renderCFocus();
     renderCTimeline();
@@ -4264,6 +4539,15 @@
       }
     });
 
+    document.addEventListener("keydown", function (e) {
+      var t = e.target;
+      if (!t || !t.closest || e.key !== "Enter") return;
+      var uin = t.closest(".bu__in[data-uin]");
+      if (!uin) return;
+      e.preventDefault();
+      cUseAdd(uin.getAttribute("data-uin"));
+    });
+
     var memoTimer = null;
     document.addEventListener("input", function (e) {
       var t = e.target;
@@ -4304,10 +4588,15 @@
         return;
       }
 
+      var uadd = t.closest("[data-uadd]");
+      if (uadd) { cUseAdd(uadd.getAttribute("data-uadd")); return; }
+
+      var uundo = t.closest("[data-uundo]");
+      if (uundo) { cUseUndo(uundo.getAttribute("data-uundo")); return; }
+
       var benchip = t.closest(".chip[data-benchip]");
       if (benchip) {
-        var bi = Number(benchip.getAttribute("data-benchip"));
-        var bc = CBEN_CHIPS[bi];
+        var bi = Number(benchip.getAttribute("data-benchip"));        var bc = CBEN_CHIPS[bi];
         if (!bc) return;
         if (cBen.chip && cBen.chip.label === bc.label) {
           cBen.chip = null;
