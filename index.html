@@ -3332,6 +3332,10 @@
       tasks: [{ id: "chk", t: "별별통장2 보유·참여 상태 확인" }] }
   ];
   var CEV_LABEL = { todo: "참여 예정", done: "참여 완료", skip: "미참여" };
+  /* 이벤트 관리 카드에 사진을 붙인 건은 보유 현황 이력에서 빼서 같은 사진이 두 번 나오지 않게 */
+  CEVX.forEach(function (x) {
+    CEV.forEach(function (e) { if (e.id === x.id) e.eventOnly = true; });
+  });
 
   var cevView = { filter: "all" };
 
@@ -4915,7 +4919,7 @@
   /* ══════ 카드사별 보유 현황 ══════ */
   /* 카드사(또는 기타·증권) 하나에 붙는 참여 이력 · 사진 (접힘) */
   function ownHistHTML(ownerId, label) {
-    var items = CEV.filter(function (e) { return e.owner === ownerId; })
+    var items = CEV.filter(function (e) { return e.owner === ownerId && !e.eventOnly; })
       .sort(function (a, b) { return (b.ord || 0) - (a.ord || 0); });
     if (!items.length) return "";
     var nph = items.reduce(function (n, e) { return n + ((e.photos && e.photos.length) || 0); }, 0);
@@ -4946,14 +4950,15 @@
       else if (o.status === "off") off++;
       else chk++;
     });
+    var hist = CEV.filter(function (e) { return !e.eventOnly; });
     var sum = $("cOwnSum");
     if (sum) sum.innerHTML =
       '<span class="hold"><i></i>보유중 ' + hold + '곳</span>' +
       '<span class="off"><i></i>미보유·해지 ' + off + '곳</span>' +
       '<span class="chk"><i></i>확인 필요 ' + chk + '곳</span>' +
-      '<span>사진 ' + CEV.length + '건 · ' + CEV.reduce(function (n, e) { return n + ((e.photos && e.photos.length) || 0); }, 0) + '장</span>';
+      '<span>참여 사진 ' + hist.length + '건 · ' + hist.reduce(function (n, e) { return n + ((e.photos && e.photos.length) || 0); }, 0) + '장</span>';
     if ($("cOwnCount")) $("cOwnCount").textContent = String(OWN.length);
-    var etc = CEV.filter(function (e) { return e.owner === "etc"; });
+    var etc = hist.filter(function (e) { return e.owner === "etc"; });
     var etcPh = etc.reduce(function (n, e) { return n + ((e.photos && e.photos.length) || 0); }, 0);
     var etcHTML = '<article class="own own__etc">' +
       '<div class="own__hd"><span class="own__iss">기타·증권</span>' +
