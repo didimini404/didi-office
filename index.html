@@ -1955,6 +1955,7 @@
     var W = 400, H = 214, L = 32, R = 10, T = 22, B = 50;
     var iw = W - L - R, ih = H - T - B, plotBottom = T + ih;
     var slot = iw / dates.length;
+    var every = Math.max(1, Math.ceil(dates.length / 7));   /* 날짜 글자는 위 추이 그래프와 같은 간격으로 */
 
     /* ── 세로축: 조회수(축 끊기) · 비중 % · 유지율 % · 반응률 % ── */
     var s = [];
@@ -2110,9 +2111,11 @@
         }
       }
 
-      /* 날짜 — 위 추이 그래프와 같은 세로줄 */
+      /* 날짜 — 위 추이 그래프와 같은 세로줄 (칸이 많으면 위 그래프처럼 솎아 쓴다) */
       var selD = k === dlPoint;
-      s.push('<text x="' + xc.toFixed(1) + '" y="' + (H - 30) + '" text-anchor="middle" font-size="9.5" font-weight="' + (selD ? 800 : 600) + '" fill="currentColor" fill-opacity="' + (selD ? 0.95 : 0.5) + '">' + md(k) + '</text>');
+      if (selD || dates.length <= 7 || i % every === 0 || i === dates.length - 1) {
+        s.push('<text x="' + xc.toFixed(1) + '" y="' + (H - 30) + '" text-anchor="middle" font-size="9.5" font-weight="' + (selD ? 800 : 600) + '" fill="currentColor" fill-opacity="' + (selD ? 0.95 : 0.5) + '">' + md(k) + '</text>');
+      }
     });
 
     svg.innerHTML = s.join("");
