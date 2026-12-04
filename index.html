@@ -731,7 +731,7 @@
   .own__hist{margin-top:8px; border-top:1px dashed var(--line2); padding-top:7px}
   .own__hist>summary{cursor:pointer; list-style:none; display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800; color:var(--ink2)}
   .own__hist>summary::-webkit-details-marker{display:none}
-  .own__hist>summary::after{content:"▾"; margin-left:auto; font-size:10px; color:var(--muted); transition:transform .15s ease}
+  .own__hist>summary::after{content:"▾"; margin-left:auto; font-size:12px; line-height:1; color:var(--ink2); opacity:.7; transition:transform .15s ease}
   .own__hist[open]>summary::after{transform:rotate(180deg)}
   .own__hist>summary .n{font-weight:700; color:var(--muted); font-size:11px}
   .own__hist ul{list-style:none; margin:8px 0 0; padding:0; display:grid; gap:8px}
@@ -4996,7 +4996,7 @@
     var payDday = daysTo("2027-04-01");
 
     $("cStats").innerHTML =
-      '<div class="kstat"><div class="k">진행중</div><div class="v">' + active + '<small>건</small></div></div>' +
+      '<div class="kstat"><div class="k">진행 중</div><div class="v">' + active + '<small>건</small></div></div>' +
       '<div class="kstat hot"><div class="k">12월 마감</div><div class="v">' + dec + '<small>건</small></div></div>' +
       '<div class="kstat acc"><div class="k">12월 입금 예정</div><div class="v" style="font-size:15px">' + moneyShort(payouts) + '</div></div>' +
       '<div class="kstat"><div class="k">신한 급여 이벤트</div><div class="v">D-' + (payDday === null ? "-" : payDday) + '</div><div class="s">2027.04.01 재확인</div></div>';
