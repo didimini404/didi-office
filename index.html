@@ -2043,6 +2043,7 @@
     var byDate = {};
     list.forEach(function (v) { (byDate[v.date] || (byDate[v.date] = [])).push(v); });
     var dlPctX = {};   /* 조회수 모드에서 막대 중심 X — 그 위에 % 선 점을 얹는다 */
+    var barLabels = [];   /* 막대 위 총조회 숫자 — % 선이 숫자를 가리지 않게 선을 그린 뒤 다시 얹는다 */
     var maxBars = 1;
     Object.keys(byDate).forEach(function (k) { if (byDate[k].length > maxBars) maxBars = byDate[k].length; });
     var gapB = maxBars > 1 ? 3 : 0;
@@ -2127,7 +2128,8 @@
           if (lastLabY !== null && Math.abs(ly - lastLabY) < 9) ly = lastLabY - 9;
           if (ly < 8) ly = 8;   /* 같은 날 영상이 많아도 숫자가 카드 위로 나가지 않게 */
           lastLabY = ly;
-          s.push('<text x="' + x.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="8.6" font-weight="800" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.55) + '">' + cntShort(v.total) + '</text>');
+          s.push('<text x="' + x.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="8.6" font-weight="800" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.55) + '" stroke="#FFFFFF" stroke-width="2.2" stroke-opacity="0.85" style="paint-order:stroke">' + cntShort(v.total) + '</text>');
+          if (dlStackMode === "abs") barLabels.push('<text x="' + x.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="8.6" font-weight="800" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.62) + '" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity="0.95" style="paint-order:stroke">' + cntShort(v.total) + '</text>');
           s.push('<rect class="hit" data-v="' + v.no + '" x="' + (x - bwB / 2).toFixed(1) + '" y="' + T + '" width="' + bwB.toFixed(1) + '" height="' + ih + '" fill="transparent"><title>' + esc(dlStackTip(v)) + '</title></rect>');
         });
         /* 영상 번호는 날짜 칸 아래에 한 번 — 같은 날 두 편이면 "044·045" 로 묶는다 */
@@ -2197,6 +2199,8 @@
           }
         });
         s.push('<g pointer-events="none">' + ov.join("") + '</g>');
+        /* 총조회 숫자를 선 위에 다시 — 선이 숫자를 가로지르면 읽기 어려워서 */
+        if (barLabels.length) s.push('<g pointer-events="none">' + barLabels.join("") + '</g>');
       }
     }
 
