@@ -2141,13 +2141,15 @@
       s.push('<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.10" stroke-width="1"/>');
       s.push('<text x="' + (L - 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9" fill="currentColor" fill-opacity="0.5">' + lab + '</text>');
     });
-    /* 목표선 — 유지율은 유튜브 계속 시청 40%, 저장·공유는 1.0%. 축 위쪽에 얇게 점선으로 깔아 달성 여부가 바로 보이게 */
+    /* 목표선 — 유지율은 유튜브 계속 시청 40%, 저장·공유는 1.0%. 축 위쪽에 얇게 점선으로 깔아 달성 여부가 바로 보이게
+       (점선은 막대 뒤에, 라벨은 막대를 다 그린 뒤에 얹어 막대에 글씨가 가리지 않게 한다) */
+    var tgtLab = "";
     if (rateMode) {
       var tgt = dlStackMode === "rate" ? { v: 40, t: "유튜브 목표 40%", c: "#6D4AFF" } : { v: 1, t: "목표 1.0%+", c: "#0E8F6E" };
       if (tgt.v <= bottomMax) {
         var ty = plotBottom - (tgt.v / bottomMax) * ih;
         s.push('<line x1="' + L + '" y1="' + ty.toFixed(1) + '" x2="' + (W - R) + '" y2="' + ty.toFixed(1) + '" stroke="' + tgt.c + '" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="5 3"/>');
-        s.push('<text x="' + (W - R - 1) + '" y="' + Math.max(T + 8, ty - 3.4).toFixed(1) + '" text-anchor="end" font-size="8.4" font-weight="800" fill="' + tgt.c + '" fill-opacity="0.9">' + tgt.t + '</text>');
+        tgtLab = '<text x="' + (W - R - 1) + '" y="' + Math.max(T + 8, ty - 3.4).toFixed(1) + '" text-anchor="end" font-size="8.4" font-weight="800" fill="' + tgt.c + '" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity="0.95" style="paint-order:stroke">' + tgt.t + '</text>';
       }
     }
     /* 위 구간 윗선 + 끊긴 축 표시 */
@@ -2266,6 +2268,9 @@
         s.push('<text x="' + xc.toFixed(1) + '" y="' + (H - 30) + '" text-anchor="middle" font-size="9.5" font-weight="' + (selD ? 800 : 600) + '" fill="currentColor" fill-opacity="' + (selD ? 0.95 : 0.5) + '">' + md(k) + '</text>');
       }
     });
+
+    /* 목표선 라벨은 막대를 다 그린 뒤 맨 위에 — 굵은 막대가 글자를 가리지 않게 */
+    if (tgtLab) s.push('<g pointer-events="none">' + tgtLab + '</g>');
 
     /* ── 조회수 모드: 누적 막대 위에 고른 선 하나(평균 유지율 또는 저장·공유율)를 오른쪽 % 축에 맞춰 겹친다
        유지율(15~45%)과 저장·공유율(0~2%)은 눈금이 100배 넘게 차이라 두 선을 한 축에 같이 그리면 하나가 납작해진다. ── */
