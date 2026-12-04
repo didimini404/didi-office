@@ -345,6 +345,7 @@
   #dlRank th.ret .thch i,
   #dlRank td.ret .rr-l i{display:block; font-style:normal; text-align:center}
   #dlRank td.ret .rr-l{font-variant-numeric:tabular-nums}
+  #dlRank td.ret .rr-l i.nul{color:var(--muted); font-weight:600}
   #dlRank td.ret .l2.rr-l{margin-top:1px}
   #dlRank td .dot{opacity:.3; margin:0}
   #dlRank th.sortable{cursor:pointer; user-select:none; -webkit-user-select:none}
@@ -3776,13 +3777,19 @@
       retTh() + th("react", "반응률") + "</tr></thead><tbody>";
     rows.forEach(function (r, i) {
       /* 유지율 칸 = 3칸 세로줄. 윗줄 유지율 %, 아랫줄 평균 시청 초 — 글자(유·인·틱)는 머리글에만 */
-      var retCell = '<td class="ret"><span class="l1 rr-l">' + DLRATE_SHOW.map(function (k) {
+      var retP = DLRATE_SHOW.map(function (k) {
         var v = r.ret[k];
-        return '<i>' + (v === undefined || v === null ? "—" : pnum(Math.round(v * 10) / 10)) + "</i>";
-      }).join("") + '</span><span class="l2 rr-l">' + DLRATE_SHOW.map(function (k) {
+        return (v === undefined || v === null) ? null : pnum(Math.round(v * 10) / 10);
+      });
+      var retS = DLRATE_SHOW.map(function (k) {
         var s = dlAvgWatch(r.no, k);
-        return '<i>' + (s === null ? "—" : pnum(Math.round(s * 10) / 10) + "초") + "</i>";
-      }).join("") + "</span></td>";
+        return s === null ? null : pnum(Math.round(s * 10) / 10) + "초";
+      });
+      function rrCell(v) { return '<i' + (v === null ? ' class="nul"' : "") + '>' + (v === null ? "—" : v) + "</i>"; }
+      var retCell = (retP.every(function (v) { return v === null; }) && retS.every(function (v) { return v === null; }))
+        ? '<td class="ret">—</td>'
+        : '<td class="ret"><span class="l1 rr-l">' + retP.map(rrCell).join("") +
+          '</span><span class="l2 rr-l">' + retS.map(rrCell).join("") + "</span></td>";
       var clickCell = (r.h24 === null && r.sum === null)
         ? "—"
         : '<span class="l1">' + (r.h24 === null ? "—" : fmt(Math.round(r.h24))) + '</span><span class="l2">' + (r.sum === null ? "—" : fmt(Math.round(r.sum))) + "</span>";
