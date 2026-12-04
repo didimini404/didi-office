@@ -820,10 +820,6 @@
           </div>
           <div class="card" style="padding:13px 14px 14px">
             <div class="stacknav">
-              <div class="chips trendchips" id="dlStackScope" role="group" aria-label="영상 범위">
-                <button class="chip" type="button" data-scope="no046" aria-pressed="true">[046] 제외</button>
-                <button class="chip" type="button" data-scope="all" aria-pressed="false">전체</button>
-              </div>
               <div class="chips trendchips" id="dlStackMode" role="group" aria-label="보기 방식">
                 <button class="chip" type="button" data-mode="abs" aria-pressed="true">조회수</button>
                 <button class="chip" type="button" data-mode="pct" aria-pressed="false">비중 %</button>
@@ -832,7 +828,7 @@
             <svg id="dlStackChart" viewBox="0 0 400 190" role="img" aria-label="영상별 채널 조회수 누적 막대"></svg>
             <div class="legend legend--stack" id="dlStackLegend"></div>
             <div class="pointinfo" id="dlStackInfo">막대를 누르면 그 영상의 총 조회수와 채널별 비중이 여기에 나와요.</div>
-            <div class="cvrnote">확인된 채널 값만 더했어요 · 캡처가 없는 채널은 0이 아니라 빼고 그렸습니다.</div>
+            <div class="cvrnote">확인된 채널 값만 더했어요 · 캡처가 없는 채널은 0이 아니라 빼고 그렸습니다. 조회수가 큰 영상은 축을 끊어(≈) 위쪽 구간에 따로 그렸습니다.</div>
           </div>
         </section>
 
@@ -1768,7 +1764,6 @@
   }
 
   /* ── 영상별 조회수 · SNS 비중 (채널별 누적 막대) ── */
-  var dlStackScope = "no046";   /* no046 | all */
   var dlStackMode = "abs";      /* abs | pct */
   var dlStackPick = null;       /* 선택한 영상 번호 */
 
@@ -1830,20 +1825,7 @@
   function renderDLVideoStack() {
     var svg = $("dlStackChart");
     if (!svg) return;
-    var all = dlVideoViews();
-    var list = all;
-    if (dlStackScope === "no046") {
-      list = all.filter(function (x) { return x.no !== "046"; });
-      if (!list.length) list = all;
-    }
-    var scopeBox = $("dlStackScope");
-    if (scopeBox) {
-      var sb = scopeBox.querySelectorAll("[data-scope]");
-      for (var i = 0; i < sb.length; i++) {
-        var on = sb[i].getAttribute("data-scope") === (dlStackScope === "all" ? "all" : "no046");
-        sb[i].setAttribute("aria-pressed", on ? "true" : "false");
-      }
-    }
+    var list = dlVideoViews();
     var modeBox = $("dlStackMode");
     if (modeBox) {
       var mb = modeBox.querySelectorAll("[data-mode]");
@@ -1862,40 +1844,81 @@
     list.forEach(function (x) { if (x.no === dlStackPick) found = true; });
     if (!found) dlStackPick = list[list.length - 1].no;
 
-    var W = 400, H = 190, L = 42, R = 10, T = 16, B = 34;
+    var W = 400, H = 196, L = 42, R = 10, T = 18, B = 34;
     var iw = W - L - R, ih = H - T - B;
     var n = list.length, slot = iw / n;
-    var hi = 100;
-    if (dlStackMode === "abs") {
-      var mx = 0;
-      list.forEach(function (x) { if (x.total > mx) mx = x.total; });
-      hi = niceCeil(mx || 1);
+    var plotBottom = T + ih;
+
+    /* 위로 튀는 영상(예: [046] 21만)이 있으면 축을 끊는다 — 아래는 일반 영상 스케일, 위는 큰 값 구간 */
+    var totals = list.map(function (x) { return x.total; }).sort(function (a, b) { return b - a; });
+    var maxTotal = totals[0];
+    var secondMax = totals.length > 1 ? totals[1] : 0;
+    var broken = dlStackMode === "abs" && secondMax > 0 && maxTotal > secondMax * 5;
+    var bottomMax = broken ? niceCeil(secondMax) : niceCeil(maxTotal || 1);
+    var topZoneH = broken ? Math.min(40, ih * 0.3) : 0;
+    var gapH = broken ? 9 : 0;
+    var bottomH = ih - topZoneH - gapH;
+    var bottomTop = plotBottom - bottomH;
+    var topZoneBottom = bottomTop - gapH;
+    var topMax = broken ? bottomMax + (maxTotal - bottomMax) * 1.12 : bottomMax;
+    function yOf(v) {
+      if (!broken || v <= bottomMax) return plotBottom - (v / bottomMax) * bottomH;
+      var f = (v - bottomMax) / (topMax - bottomMax);
+      return topZoneBottom - Math.min(1, f) * topZoneH;
     }
+
     var s = [];
+    /* 아래 구간 눈금 */
     [0, 0.5, 1].forEach(function (r) {
-      var y = T + ih - r * ih;
+      var y = plotBottom - r * bottomH;
       s.push('<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.10" stroke-width="1"/>');
-      var lab = (dlStackMode === "pct") ? Math.round(hi * r) + "%" : cntShort(hi * r);
+      var lab;
+      if (dlStackMode === "pct") lab = Math.round(100 * r) + "%";
+      else lab = cntShort(bottomMax * r);
       s.push('<text x="' + (L - 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9" fill="currentColor" fill-opacity="0.5">' + lab + '</text>');
     });
+    /* 위 구간 윗선 + 끊긴 축 표시 */
+    if (broken) {
+      s.push('<line x1="' + L + '" y1="' + T.toFixed(1) + '" x2="' + (W - R) + '" y2="' + T.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.10" stroke-width="1"/>');
+      s.push('<line x1="' + L + '" y1="' + bottomTop.toFixed(1) + '" x2="' + (W - R) + '" y2="' + bottomTop.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.10" stroke-width="1"/>');
+      s.push('<path d="M' + (L - 14) + ' ' + (bottomTop - 3).toFixed(1) + ' l5 5 l4 -5 l4 5" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>');
+      s.push('<path d="M' + L + ' ' + (bottomTop - 2).toFixed(1) + ' l6 4 l-6 4" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>');
+      s.push('<path d="M' + (W - R) + ' ' + (bottomTop - 2).toFixed(1) + ' l-6 4 l6 4" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>');
+    }
     var bw = Math.min(54, slot * 0.56);
     list.forEach(function (v, i) {
       var x = L + slot * (i + 0.5);
       var sel = v.no === dlStackPick;
-      var base = (dlStackMode === "pct") ? v.total : hi;
+      var base = (dlStackMode === "pct") ? v.total : bottomMax;
       var acc = 0;
       DLCH_ORDER.forEach(function (k) {
         var val = v.ch[k] || 0;
         if (!val) return;
-        var hgt = (val / base) * ih;
-        var y = T + ih - ((acc + val) / base) * ih;
-        s.push('<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, hgt).toFixed(1) + '" fill="' + DLCH_COLOR[k] + '" fill-opacity="' + (sel ? 1 : 0.82) + '"><title>' + esc(DLCH_NAME[k] + " " + fmt(Math.round(val)) + "회 (" + (val / v.total * 100).toFixed(1) + "%)") + '</title></rect>');
-        if (dlStackMode === "pct" && (val / v.total) >= 0.12) {
-          s.push('<text x="' + x.toFixed(1) + '" y="' + (y + hgt / 2 + 3.4).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">' + Math.round(val / v.total * 100) + '%</text>');
+        var c0 = acc, c1 = acc + val;
+        function seg(yTop, yBot) {
+          var hgt = Math.max(1, yBot - yTop);
+          s.push('<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hgt.toFixed(1) + '" fill="' + DLCH_COLOR[k] + '" fill-opacity="' + (sel ? 1 : 0.82) + '"><title>' + esc(DLCH_NAME[k] + " " + fmt(Math.round(val)) + "회 (" + (val / v.total * 100).toFixed(1) + "%)") + '</title></rect>');
         }
-        acc += val;
+        if (dlStackMode === "pct") {
+          var hgt = (val / base) * ih;
+          seg(plotBottom - ((c1) / base) * ih, plotBottom - (c0 / base) * ih);
+          if (val / v.total >= 0.12) {
+            s.push('<text x="' + x.toFixed(1) + '" y="' + (plotBottom - ((c0 + val / 2) / base) * ih + 3.4).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">' + Math.round(val / v.total * 100) + '%</text>');
+          }
+        } else if (!broken || c1 <= bottomMax) {
+          seg(yOf(c1), yOf(c0));
+        } else if (c0 >= bottomMax) {
+          seg(yOf(c1), yOf(c0));
+        } else {
+          /* 물결을 걸친 조각은 아래·위 두 토막으로 나눠 그린다 */
+          seg(bottomTop, yOf(c0));
+          s.push('<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + topZoneBottom.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, topZoneBottom - yOf(c1)).toFixed(1) + '" fill="' + DLCH_COLOR[k] + '" fill-opacity="' + (sel ? 1 : 0.82) + '"/>');
+        }
+        acc = c1;
       });
-      s.push('<text x="' + x.toFixed(1) + '" y="' + (T - 4) + '" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.55) + '">' + cntShort(v.total) + '</text>');
+      var barTop = (dlStackMode === "pct") ? T : yOf(v.total);
+      var ly = Math.max(T - 5, barTop - 5);
+      s.push('<text x="' + x.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.55) + '">' + cntShort(v.total) + '</text>');
       s.push('<text x="' + x.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10" font-weight="' + (sel ? 800 : 650) + '" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.55) + '">[' + v.no + ']</text>');
       s.push('<rect class="hit" data-v="' + v.no + '" x="' + (L + slot * i).toFixed(1) + '" y="' + T + '" width="' + slot.toFixed(1) + '" height="' + ih + '" fill="transparent"><title>' + esc(dlStackTip(v)) + '</title></rect>');
     });
@@ -1919,25 +1942,14 @@
     renderDLStackInfo(list);
   }
   function bindDLVideoStack() {
-    var scope = $("dlStackScope"), mode = $("dlStackMode");
-    var i;
-    if (scope) {
-      var sb = scope.querySelectorAll("[data-scope]");
-      for (i = 0; i < sb.length; i++) {
-        sb[i].addEventListener("click", function () {
-          dlStackScope = this.getAttribute("data-scope");
-          renderDLVideoStack();
-        });
-      }
-    }
-    if (mode) {
-      var mb = mode.querySelectorAll("[data-mode]");
-      for (i = 0; i < mb.length; i++) {
-        mb[i].addEventListener("click", function () {
-          dlStackMode = this.getAttribute("data-mode");
-          renderDLVideoStack();
-        });
-      }
+    var mode = $("dlStackMode");
+    if (!mode) return;
+    var mb = mode.querySelectorAll("[data-mode]");
+    for (var i = 0; i < mb.length; i++) {
+      mb[i].addEventListener("click", function () {
+        dlStackMode = this.getAttribute("data-mode");
+        renderDLVideoStack();
+      });
     }
   }
 
