@@ -224,28 +224,6 @@
   .mini:hover{background:#F7F9FB}
   .mini:active{background:#EEF2F6}
 
-  /* ── 디어리빙: summary ── */
-  .storebar{display:flex; flex-wrap:wrap; gap:9px; align-items:center; justify-content:space-between; padding:13px 14px 11px; border-bottom:1px dashed var(--line)}
-  .store-link{
-    display:inline-flex; align-items:center; gap:7px; text-decoration:none;
-    background:var(--blue); color:#fff; border:1px solid var(--blue); border-radius:999px;
-    padding:8px 13px; font-size:13px; font-weight:800;
-  }
-  .store-link:hover{background:#2A74E4}
-  .store-count{font-size:11.5px; color:var(--muted); font-weight:650}
-  .orderline{padding:11px 14px 4px}
-  .orderline .lb{font-size:11px; font-weight:750; color:var(--muted); letter-spacing:.04em}
-  /* 스토어 노출 순서 = 보는 정보 → 박스 없이 글씨로만 */
-  .order{display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-top:6px}
-  .order .num{
-    display:inline-flex; align-items:center; justify-content:center;
-    min-width:0; padding:0; border-radius:0;
-    background:none; border:0;
-    font-size:13px; font-weight:800; color:var(--ink2); font-variant-numeric:tabular-nums;
-  }
-  .order .num.top{background:none; color:var(--ink); border:0}
-  .order .arrow{color:var(--muted); font-size:10.5px}
-
   /* ── 디어리빙: items ── */
   .items{display:grid; grid-template-columns:1fr; gap:9px}
   @media (min-width:700px){ .items{grid-template-columns:1fr 1fr} }
@@ -359,11 +337,20 @@
   #dlRank th:nth-child(6), #dlRank td:nth-child(6){width:42px; padding-right:7px}
   #dlRank td .l1{display:block; font-weight:800; font-size:9.6px; line-height:1.3; white-space:nowrap}
   #dlRank td .l2{display:block; font-size:8.8px; color:var(--muted); font-weight:700; line-height:1.3; white-space:nowrap}
+  /* 유지율 칸 — 머리글 "유 | 인 | 틱"과 데이터 3칸을 같은 X 위치로 세로 정렬
+     (표 머리글 th와 데이터 td의 가로 패딩·폭이 같으므로 같은 grid면 줄이 딱 맞는다) */
+  #dlRank th.ret .thch,
+  #dlRank td.ret .rr-l{display:grid; grid-template-columns:repeat(3,1fr); align-items:baseline; width:100%}
+  #dlRank th.ret .thch{margin-top:2px; font-weight:800; letter-spacing:0}
+  #dlRank th.ret .thch i,
+  #dlRank td.ret .rr-l i{display:block; font-style:normal; text-align:center}
+  #dlRank td.ret .rr-l{font-variant-numeric:tabular-nums}
+  #dlRank td.ret .l2.rr-l{margin-top:1px}
   #dlRank td .dot{opacity:.3; margin:0}
   #dlRank th.sortable{cursor:pointer; user-select:none; -webkit-user-select:none}
   #dlRank th.sortable:active{opacity:.6}
   #dlRank th.on{color:var(--blue-ink)}
-  #dlRank th.on .thsub{color:var(--blue-ink); opacity:.7}
+  #dlRank th.on .thsub:not(.thch){color:var(--blue-ink); opacity:.7}
   #dlRank th .sortmark{font-size:7.5px; margin-left:1px; vertical-align:1px}
   #dlRank tr:last-child td{border-bottom:0}
   /* PC 폭에서는 숫자 칸이 오른쪽 끝으로 밀리지 않게 비율로 나눈다 */
@@ -789,22 +776,6 @@
     <!-- ══════════════ 📦 디어리빙 ══════════════ -->
     <section class="panel" id="panel-dearliving" role="tabpanel" aria-labelledby="tab-dearliving">
 
-      <section class="block" id="dlTop">
-        <div class="card">
-          <div class="storebar">
-            <a class="store-link" href="https://influencers.coupang.com/s/dearliving" target="_blank" rel="noopener noreferrer">쿠팡 스토어 열기 ↗</a>
-            <span class="store-count" id="dlStoreCount">—</span>
-          </div>
-          <div class="orderline">
-            <div class="lb">스토어 노출 순서</div>
-            <div class="order" id="dlOrder"></div>
-          </div>
-        </div>
-        <div class="sec__head" style="padding-top:10px">
-          <span class="sec__meta" id="dlStamp">기준 —</span>
-        </div>
-      </section>
-
       <div class="chips" role="tablist" aria-label="디어리빙 보기">
         <button class="chip chip--acc" type="button" role="tab" data-dl="pipeline" aria-selected="true" aria-pressed="true">상품 <span class="c" id="dlCount">0</span></button>
         <button class="chip chip--acc" type="button" role="tab" data-dl="metrics" aria-selected="false" aria-pressed="false">지표</button>
@@ -899,7 +870,7 @@
           <span class="sec__meta" id="dlRankMeta">총조회 높은 순</span>
         </div>
         <div class="card tblwrap" id="dlRank"></div>
-        <div class="cvrnote" style="padding:0 4px">머리글을 누르면 그 항목 기준으로 다시 줄 세워요(한 번 더 누르면 반대 순서) · <b>조회 24h</b> = 업로드 뒤 약 24시간 시점에 확인된 채널 조회 합(048 12/4 19시 · 047 12/3 20시, 그전 영상은 기록이 없어 —) · 총 = 확인된 채널 조회 합 · <b>클릭 24h</b> = 링크별 클릭이 처음 잡힌 날의 값(046 12/2 · 048 12/3) · 총 = 확인된 링크 클릭 누적 · 유지율 = 유튜브 계속 시청 · 인스타 100−건너뛰기 · 틱톡 완료율(아래 초 = 평균 시청) · 유지율 정렬은 확인된 채널 값의 평균 · 반응률 = (좋아요+댓글+저장+공유) ÷ 총조회</div>
+        <div class="cvrnote" style="padding:0 4px">머리글을 누르면 그 항목 기준으로 다시 줄 세워요(한 번 더 누르면 반대 순서) · <b>조회 24h</b> = 업로드 뒤 약 24시간 시점에 확인된 채널 조회 합(048 12/4 19시 · 047 12/3 20시, 그전 영상은 기록이 없어 —) · 총 = 확인된 채널 조회 합 · <b>클릭 24h</b> = 링크별 클릭이 처음 잡힌 날의 값(046 12/2 · 048 12/3) · 총 = 확인된 링크 클릭 누적 · 유지율 = 유튜브 계속 시청 · 인스타 100−건너뛰기 · 틱톡 완료율 (아래 칸 = 평균 시청 초) · 유지율 정렬은 확인된 채널 값의 평균 · 반응률 = (좋아요+댓글+저장+공유) ÷ 총조회</div>
         <div class="callout muted">
           쿠팡 파트너스는 <b>마지막에 클릭한 그 상품</b>만 세요. 그래서 이 표는 “영상 상품 링크가 몇 번 눌렸는지”만 보여주고, 구매·수익은 <b>그날 전체 합계</b>로만 확인됩니다.
         </div>
@@ -3534,26 +3505,9 @@
   }
 
   function renderDLHeader() {
-    var box = $("dlOrder");
-    box.textContent = "";
-    DL.order.forEach(function (no, i) {
-      if (i) box.appendChild(el("span", "arrow", "→"));
-      box.appendChild(el("span", "num" + (i === 0 ? " top" : ""), "[" + no + "]"));
-    });
-    box.appendChild(el("span", "arrow", "→"));
-    box.appendChild(el("span", "num", "[041]~"));
-
-
-    var live = 0, ready = 0, hold = 0;
-    DL.items.forEach(function (it) {
-      if (it.status === "live") live++;
-      else if (it.status === "ready") ready++;
-      else hold++;
-    });
-    $("dlStoreCount").textContent = "공개 " + live + " · 대기 " + ready + " · 보류 " + hold;
-    $("dlCount").textContent = DL.items.length;
-    var st = $("dlStamp");
-    if (st) st.textContent = "기준 " + DL.updated + " · 6개 채널" + (dlLive ? " · 실시간" : "");
+    /* 위쪽 스토어 고정박스(#dlTop)를 없애 상품 수만 소탭 배지에 적는다 */
+    var cnt = $("dlCount");
+    if (cnt) cnt.textContent = DL.items.length;
   }
 
   function renderDLFilters() {
@@ -3807,18 +3761,28 @@
         (sub ? '<span class="thsub">' + sub + "</span>" : "") +
         (on ? '<span class="sortmark">' + (dlRankDesc ? "▼" : "▲") + "</span>" : "") + "</th>";
     }
+    /* 유지율 머리글 — 아래 데이터 3칸과 같은 grid로 '유 | 인 | 틱'만 나란히 */
+    function retTh() {
+      var on = dlRankSort === "ret";
+      return '<th class="sortable ret' + (on ? " on" : "") + '" data-sort="ret" tabindex="0" role="button" aria-sort="' +
+        (on ? (dlRankDesc ? "descending" : "ascending") : "none") + '">유지율' +
+        (on ? '<span class="sortmark">' + (dlRankDesc ? "▼" : "▲") + "</span>" : "") +
+        '<span class="thsub thch">' + DLRATE_SHOW.map(function (k) {
+          return '<i style="color:' + DLCH_COLOR[k] + '">' + DLCH_SHORT[k] + "</i>";
+        }).join("") + "</span></th>";
+    }
     var html = '<table><thead><tr><th class="rk">순위</th><th>영상</th>' +
       th("views", "조회", "24h / 총") + th("click", "클릭", "24h / 총") +
-      th("ret", "유지율", "유·인·틱") + th("react", "반응률") + "</tr></thead><tbody>";
+      retTh() + th("react", "반응률") + "</tr></thead><tbody>";
     rows.forEach(function (r, i) {
-      var rets = DLRATE_SHOW.filter(function (k) { return r.ret[k] !== undefined && r.ret[k] !== null; });
-      var retLine = rets.length ? rets.map(function (k) {
-        return '<span style="color:' + DLCH_COLOR[k] + '">' + DLCH_SHORT[k] + pnum(Math.round(r.ret[k] * 10) / 10) + "</span>";
-      }).join('<span class="dot">·</span>') : "—";
-      var secs = rets.map(function (k) { return dlAvgWatch(r.no, k); });
-      var secLine = (rets.length && secs.some(function (x) { return x !== null; }))
-        ? secs.map(function (x) { return x === null ? "—" : pnum(Math.round(x * 10) / 10); }).join("·") + "초"
-        : "";
+      /* 유지율 칸 = 3칸 세로줄. 윗줄 유지율 %, 아랫줄 평균 시청 초 — 글자(유·인·틱)는 머리글에만 */
+      var retCell = '<td class="ret"><span class="l1 rr-l">' + DLRATE_SHOW.map(function (k) {
+        var v = r.ret[k];
+        return '<i>' + (v === undefined || v === null ? "—" : pnum(Math.round(v * 10) / 10)) + "</i>";
+      }).join("") + '</span><span class="l2 rr-l">' + DLRATE_SHOW.map(function (k) {
+        var s = dlAvgWatch(r.no, k);
+        return '<i>' + (s === null ? "—" : pnum(Math.round(s * 10) / 10) + "초") + "</i>";
+      }).join("") + "</span></td>";
       var clickCell = (r.h24 === null && r.sum === null)
         ? "—"
         : '<span class="l1">' + (r.h24 === null ? "—" : fmt(Math.round(r.h24))) + '</span><span class="l2">' + (r.sum === null ? "—" : fmt(Math.round(r.sum))) + "</span>";
@@ -3829,7 +3793,7 @@
         '<td class="nm2"><span class="nm-no">[' + esc(r.no) + ']</span><span class="nm-name">' + esc(r.name) + "</span></td>" +
         "<td>" + viewsCell + "</td>" +
         "<td>" + clickCell + "</td>" +
-        '<td><span class="l1">' + retLine + "</span>" + (secLine ? '<span class="l2">' + secLine + "</span>" : "") + "</td>" +
+        retCell +
         "<td><b>" + (r.react === null ? "—" : pnum(r.react) + "%") + "</b></td>" +
         "</tr>";
     });
@@ -3956,9 +3920,6 @@
       var p = $("dl-" + k);
       if (p) p.hidden = (k !== name);
     });
-    /* 지표 탭은 스토어 카드 없이 기간 선택 바부터 바로 보이게 (상품·오늘 체크에서는 그대로) */
-    var top = $("dlTop");
-    if (top) top.hidden = (name === "metrics");
     Array.prototype.forEach.call(document.querySelectorAll("[data-dl]"), function (b) {
       var on = b.getAttribute("data-dl") === name;
       b.setAttribute("aria-selected", on ? "true" : "false");
