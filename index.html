@@ -2080,21 +2080,23 @@
         vs.forEach(function (v, j) {
           var x = xc - tw2 / 2 + bwB / 2 + j * (bwB + gapB);
           var sel = v.no === dlStackPick;
-          var base = (dlStackMode === "pct") ? 100 : bottomMax;
+          var pb = v.total > 0 ? v.total : 1;   /* 비중 % 는 영상 총조회를 100% 로 놓는다 */
           var acc = 0;
           DLCH_ORDER.forEach(function (kk) {
             var val = v.ch[kk] || 0;
             if (!val) return;
             var c0 = acc, c1 = acc + val;
             function seg(yTop, yBot) {
+              /* 어떤 계산으로도 카드 위/아래로 새지 않게 축 안으로 가둔다 */
+              yTop = Math.max(T, Math.min(plotBottom, yTop));
+              yBot = Math.max(T, Math.min(plotBottom, yBot));
               var hgt = Math.max(1, yBot - yTop);
               s.push('<rect x="' + (x - bwB / 2).toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + bwB.toFixed(1) + '" height="' + hgt.toFixed(1) + '" fill="' + DLCH_COLOR[kk] + '" fill-opacity="' + (sel ? 1 : 0.82) + '"><title>' + esc(DLCH_NAME[kk] + " " + fmt(Math.round(val)) + "회 (" + (val / v.total * 100).toFixed(1) + "%)") + '</title></rect>');
             }
             if (dlStackMode === "pct") {
-              var hgt = (val / base) * ih;
-              seg(plotBottom - ((c1) / base) * ih, plotBottom - (c0 / base) * ih);
-              if (val / v.total >= 0.12) {
-                s.push('<text x="' + x.toFixed(1) + '" y="' + (plotBottom - ((c0 + val / 2) / base) * ih + 3.4).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">' + Math.round(val / v.total * 100) + '%</text>');
+              seg(plotBottom - (c1 / pb) * ih, plotBottom - (c0 / pb) * ih);
+              if (val / pb >= 0.12) {
+                s.push('<text x="' + x.toFixed(1) + '" y="' + (plotBottom - ((c0 + val / 2) / pb) * ih + 3.4).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">' + Math.round(val / pb * 100) + '%</text>');
               }
             } else if (!broken || c1 <= bottomMax) {
               seg(yOf(c1), yOf(c0));
@@ -2108,8 +2110,9 @@
             acc = c1;
           });
           var barTop = (dlStackMode === "pct") ? T : yOf(v.total);
-          var ly = Math.max(T - 3, barTop - 4);
+          var ly = Math.max(9, Math.max(T - 3, barTop - 4));
           if (lastLabY !== null && Math.abs(ly - lastLabY) < 9) ly = lastLabY - 9;
+          if (ly < 8) ly = 8;   /* 같은 날 영상이 많아도 숫자가 카드 위로 나가지 않게 */
           lastLabY = ly;
           s.push('<text x="' + x.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="8.6" font-weight="800" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.55) + '">' + cntShort(v.total) + '</text>');
           s.push('<rect class="hit" data-v="' + v.no + '" x="' + (x - bwB / 2).toFixed(1) + '" y="' + T + '" width="' + bwB.toFixed(1) + '" height="' + ih + '" fill="transparent"><title>' + esc(dlStackTip(v)) + '</title></rect>');
