@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><title>390px 확인</title>
+<style>
+  html,body{margin:0;background:#DDE1E6;font:12px/1.4 -apple-system,sans-serif}
+  .wrap{display:flex;gap:10px;justify-content:flex-start;padding:0}
+  iframe{width:390px;height:844px;border:0;display:block;background:#fff}
+  #tag{position:fixed;right:6px;top:4px;font:11px monospace;color:#333;z-index:9}
+</style>
+<div class="wrap"><iframe id="f" src="about:blank"></iframe></div>
+<div id="tag">390</div>
+<script>
+  var q = new URLSearchParams(location.search);
+  var mode = q.get("mode") || "abs";     /* abs | pct | rate | ss */
+  var ov = q.get("ov") || "ret";         /* ret | ss */
+  var el = q.get("el") || "";            /* 스크롤해 올릴 요소 */
+  var vid = q.get("vid") || "";
+  var fr = document.getElementById("f");
+  fr.src = "./index.html?tab=dearliving";
+  fr.addEventListener("load", function () {
+    setTimeout(function () {
+      try {
+        var d = fr.contentDocument;
+        var tabs = d.querySelectorAll("[role=tab]");
+        for (var i = 0; i < tabs.length; i++) {
+          if ((tabs[i].textContent || "").indexOf("지표") >= 0) { tabs[i].click(); break; }
+        }
+        var b = d.querySelector('#dlStackMode [data-mode="' + mode + '"]');
+        if (b) b.click();
+        var o = d.querySelector('#dlLinePick [data-ov="' + ov + '"]');
+        if (o) o.click();
+        if (vid) {
+          var sel = d.getElementById("dlVidPick");
+          if (sel) { sel.value = vid; sel.dispatchEvent(new Event("change", {bubbles:true})); }
+        }
+        setTimeout(function () {
+          try {
+            if (el) {
+              var t = d.querySelector(el);
+              if (t) t.scrollIntoView({block: "start"});
+            }
+          } catch (e) {}
+        }, 600);
+      } catch (e) {}
+    }, 2500);
+  });
+  document.getElementById("tag").textContent = "390 / " + mode + (mode === "abs" ? " / " + ov : "") + (el ? " / " + el : "");
+</script>
+</html>
