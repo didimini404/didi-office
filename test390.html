@@ -33,14 +33,16 @@
           var sel = d.getElementById("dlVidPick");
           if (sel) { sel.value = vid; sel.dispatchEvent(new Event("change", {bubbles:true})); }
         }
-        setTimeout(function () {
+        function go() {
           try {
             if (el) {
               var t = d.querySelector(el);
               if (t) { t.scrollIntoView({block: "start"}); fr.contentWindow.scrollBy(0, -pad); }
             }
           } catch (e) {}
-        }, 600);
+        }
+        setTimeout(go, 600);
+        setTimeout(go, 11000);   /* Firebase 값이 늦게 붙어 화면이 다시 그려진 뒤 한 번 더 */
       } catch (e) {}
     }, 2500);
   });
