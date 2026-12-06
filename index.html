@@ -783,12 +783,55 @@
   }
   .toast.show{opacity:1; transform:translate(-50%,0)}
 
+  /* ── 로그인 ── */
+  body[data-auth="checking"] .wrap,
+  body[data-auth="out"] .wrap{display:none}
+  .auth{
+    position:fixed; inset:0; z-index:70; overflow:auto;
+    display:flex; align-items:center; justify-content:center;
+    padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+    background:var(--cream);
+    background-image:radial-gradient(120% 55% at 50% 0%, #FCF8F0 0%, var(--cream) 55%, #F1EADC 100%);
+  }
+  .auth[hidden]{display:none}
+  .auth__boot{font-size:12px; color:var(--muted); font-weight:700; letter-spacing:0}
+  .auth__card{
+    width:100%; max-width:340px;
+    background:var(--paper); border:1px solid var(--line); border-radius:var(--r-lg);
+    padding:24px 20px 18px;
+  }
+  .auth__card[hidden]{display:none}
+  .auth__mark{
+    width:44px; height:44px; border-radius:14px; margin:0 0 13px;
+    background:var(--warn-soft); color:#3A2F12;
+    display:grid; place-items:center; font-size:21px;
+    box-shadow:inset 0 0 0 1px rgba(138,106,23,.10);
+  }
+  .auth__title{margin:0; font-size:19px; font-weight:800; letter-spacing:-.035em}
+  .auth__sub{margin:5px 0 0; font-size:12.5px; color:var(--muted); font-weight:600; line-height:1.5}
+  .auth__form{margin-top:17px; display:grid; gap:11px}
+  .auth__field label{display:block; margin-bottom:4px; font-size:11px; font-weight:750; color:var(--muted)}
+  .auth__field input{
+    font:inherit; font-size:14px; color:var(--ink); width:100%;
+    background-color:var(--field); border:1px solid var(--field-line); border-radius:12px;
+    padding:11px 12px; outline:none; min-width:0;
+  }
+  .auth__field input:focus{border-color:var(--blue); background-color:var(--paper); outline:2px solid var(--blue); outline-offset:-2px}
+  .auth__err{min-height:16px; margin:0; font-size:12px; font-weight:700; color:var(--rose); line-height:1.4}
+  .auth__foot{margin:13px 0 0; font-size:10.5px; color:#A79E92; line-height:1.6; text-align:center}
+  .logout{
+    display:block; margin:18px auto 0; padding:8px 14px;
+    appearance:none; border:0; background:none; cursor:pointer;
+    font-size:11px; font-weight:700; color:#A79E92; letter-spacing:0;
+  }
+  .logout:hover{color:var(--ink2); text-decoration:underline}
+
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important; animation:none !important; scroll-behavior:auto !important}
   }
 </style>
 </head>
-<body data-tab="dearliving">
+<body data-tab="dearliving" data-auth="checking">
 <div class="wrap">
 
   <div style="display:flex;justify-content:flex-end;margin-bottom:6px">
@@ -1167,6 +1210,30 @@
     </section>
 
   </main>
+
+  <button class="logout" id="logoutBtn" type="button">로그아웃</button>
+</div>
+
+<div class="auth" id="authScreen" hidden>
+  <p class="auth__boot" id="authBoot">여는 중…</p>
+  <form class="auth__card" id="authForm" novalidate hidden>
+    <div class="auth__mark" aria-hidden="true">🔐</div>
+    <h1 class="auth__title">디디 비서실</h1>
+    <p class="auth__sub">다미 님 전용이에요. 가입한 이메일과 비밀번호로 들어와 주세요.</p>
+    <div class="auth__form">
+      <div class="auth__field">
+        <label for="authEmail">이메일</label>
+        <input id="authEmail" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="name@example.com">
+      </div>
+      <div class="auth__field">
+        <label for="authPw">비밀번호</label>
+        <input id="authPw" type="password" autocomplete="current-password" placeholder="비밀번호">
+      </div>
+      <p class="auth__err" id="authErr" role="alert" aria-live="polite"></p>
+      <button class="btn" id="authSubmit" type="submit">로그인</button>
+    </div>
+    <p class="auth__foot">한 번 로그인하면 이 기기에서는 다음부터 바로 열려요.<br>비밀번호는 앱에 저장하지 않아요.</p>
+  </form>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -3391,7 +3458,14 @@
      ══════════════════════════════════════════════════════════ */
   var LS_KEY = "didi.office.v3";
   var FB_BASE = "board/dami_v2";
-  var FB_CONFIG = { databaseURL: "https://didi-office-default-rtdb.firebaseio.com" };
+  var FB_CONFIG = {
+    apiKey: "AIzaSyCl5MCaos3jHzC6btNlMbdlPloWZtuQ694",
+    authDomain: "didi-office.firebaseapp.com",
+    projectId: "didi-office",
+    databaseURL: "https://didi-office-default-rtdb.firebaseio.com"
+  };
+  /* 이 앱을 쓸 수 있는 계정(다미 님) — 다른 계정으로 로그인하면 바로 내보낸다 */
+  var FB_UID = "QyzIiT2P0LPWMQoVHl6POsTf7hG2";
 
   function blankState() {
     return {
@@ -3464,6 +3538,8 @@
   }
 
   var fb = null; /* { db, ref, update, set, onValue } */
+  var dbAuthFlush = null; /* 로그아웃할 때 DB 구독을 끊는다 */
+  var dbAuthRetry = 0;
 
   function fbPush(path, value) {
     if (!fb) return;
@@ -3487,14 +3563,18 @@
     $("syncTxt").textContent = text;
   }
 
-  function bootFirebase() {
+  function bootFirebase(app) {
     Promise.all([
-      import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js"),
       import("https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js")
     ]).then(function (mods) {
-      var appMod = mods[0], dbMod = mods[1];
-      var app = appMod.initializeApp(FB_CONFIG);
+      var dbMod = mods[0];
       var db = dbMod.getDatabase(app);
+      /* 같은 app의 로그인 세션을 그대로 쓰므로 모든 DB 요청에 토큰이 붙는다 */
+      dbAuthFlush = function () {
+        [FB_BASE, FB_BASE + "/dearliving/metrics", FB_BASE + "/dearliving/dailyMetrics"].forEach(function (p) {
+          try { dbMod.off(dbMod.ref(db, p)); } catch (e) {}
+        });
+      };
       fb = { db: db, ref: dbMod.ref, update: dbMod.update, set: dbMod.set, onValue: dbMod.onValue };
 
       dbMod.onValue(dbMod.ref(db, ".info/connected"), function (snap) {
@@ -3505,6 +3585,7 @@
       dbMod.onValue(dbMod.ref(db, FB_BASE), function (snap) {
         var v = snap.val();
         var server = normalize(v);
+        dbAuthRetry = 0;
 
         if (!remoteSeen) {
           remoteSeen = true;
@@ -3532,6 +3613,7 @@
       }, function (err) {
         paintSync("off", "기기에만 저장 중");
         console.warn(err);
+        if (dbAuthError(err)) dbAuthRecover();
       });
 
       /* 디어리빙 지표는 별도 경로를 구독해 수치만 덮어쓴다 */
@@ -5625,7 +5707,170 @@
   }
 
   /* ══════════════════════════════════════════════════════════
-     10. 시작
+     10. 로그인 — Firebase 이메일·비밀번호
+     ══════════════════════════════════════════════════════════ */
+  var fbApp = null, fbAuthMod = null, fbAuth = null;
+  var dbBooted = false;
+
+  /* 화면 상태: checking(로그인 확인 중) / out(로그인 화면) / in(앱) */
+  function authPaint(state) {
+    document.body.setAttribute("data-auth", state);
+    var scr = $("authScreen"), boot = $("authBoot"), form = $("authForm");
+    if (!scr) return;
+    if (state === "in") { scr.hidden = true; return; }
+    scr.hidden = false;
+    if (boot) boot.hidden = (state !== "checking");
+    if (form) form.hidden = (state !== "out");
+  }
+
+  function authErr(text) {
+    var el = $("authErr");
+    if (el) el.textContent = text || "";
+  }
+
+  /* 실패 사유를 한국어 짧은 문장으로 */
+  function authMsg(code) {
+    switch (String(code || "")) {
+      case "auth/invalid-email":
+        return "이메일 형식이 맞지 않아요.";
+      case "auth/missing-password":
+        return "비밀번호를 입력해 주세요.";
+      case "auth/user-not-found":
+      case "auth/wrong-password":
+      case "auth/invalid-credential":
+      case "auth/invalid-login-credentials":
+        return "이메일 또는 비밀번호가 맞지 않아요.";
+      case "auth/user-disabled":
+        return "이 계정은 사용할 수 없어요.";
+      case "auth/too-many-requests":
+        return "시도가 너무 많아요. 잠시 뒤에 다시 해 주세요.";
+      case "auth/network-request-failed":
+        return "인터넷 연결을 확인해 주세요.";
+      case "auth/operation-not-allowed":
+        return "이 앱에서는 이메일 로그인이 꺼져 있어요.";
+      default:
+        return "로그인하지 못했어요. 잠시 뒤에 다시 해 보세요.";
+    }
+  }
+
+  /* 저장된 세션 토큰을 지운다 (Firebase SDK는 IndexedDB의 세션을 signOut()으로 지움) */
+  function clearTokens() {
+    try {
+      Object.keys(localStorage).forEach(function (k) {
+        if (k.indexOf("didi.auth.") === 0) localStorage.removeItem(k);
+      });
+    } catch (e) {}
+  }
+
+  function doLogout() {
+    authPaint("checking");
+    var done = function () {
+      clearTokens();
+      if (dbAuthFlush) { try { dbAuthFlush(); } catch (e) {} }
+      /* 화면을 깨끗한 상태로 처음부터 */
+      location.reload();
+    };
+    if (!fbAuthMod || !fbAuth) { done(); return; }
+    fbAuthMod.signOut(fbAuth).then(done).catch(done);
+  }
+
+  /* 401/403(권한 없음) → 토큰을 강제로 한 번 갱신해 같은 구독을 다시 건다.
+     갱신도 안 되면 로그인이 끝난 것으로 보고 로그인 화면으로 돌려놓는다. */
+  function dbAuthError(err) {
+    var s = String((err && (err.code || err.name || "")) + " " + (err && err.message || ""));
+    return /permission|denied|unauthor|401|403/i.test(s);
+  }
+
+  function dbAuthRecover() {
+    var u = fbAuth && fbAuth.currentUser;
+    if (!u) { authPaint("out"); return; }
+    if (dbAuthRetry >= 1) {
+      fbAuthMod.signOut(fbAuth).catch(function () {});
+      clearTokens();
+      authPaint("out");
+      authErr("데이터에 접근할 수 없어요. 다시 로그인해 주세요.");
+      return;
+    }
+    dbAuthRetry++;
+    u.getIdToken(true).then(function () {
+      /* 새 토큰이 붙으면 SDK가 구독을 스스로 다시 건다 */
+      authErr("");
+    }).catch(function () {
+      fbAuthMod.signOut(fbAuth).catch(function () {});
+      clearTokens();
+      authPaint("out");
+      authErr("로그인이 만료됐어요. 다시 로그인해 주세요.");
+    });
+  }
+
+  function bindAuth() {
+    var form = $("authForm");
+    var lo = $("logoutBtn");
+    if (lo) lo.addEventListener("click", doLogout);
+    if (!form) return;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      authErr("");
+      var em = $("authEmail"), pw = $("authPw"), btn = $("authSubmit");
+      var email = (em.value || "").trim();
+      var pass = pw.value || "";
+      if (!email) { authErr("이메일을 입력해 주세요."); em.focus(); return; }
+      if (!pass) { authErr("비밀번호를 입력해 주세요."); pw.focus(); return; }
+      if (!fbAuth || !fbAuthMod) { authErr("아직 연결 중이에요. 잠시 뒤 다시 눌러 주세요."); return; }
+      btn.disabled = true;
+      btn.textContent = "로그인 중…";
+      fbAuthMod.signInWithEmailAndPassword(fbAuth, email, pass).then(function () {
+        pw.value = ""; /* 비밀번호는 화면에 남기지 않는다 */
+      }, function (err) {
+        authErr(authMsg(err && err.code));
+        pw.value = "";
+        pw.focus();
+      }).then(function () {
+        btn.disabled = false;
+        btn.textContent = "로그인";
+      });
+    });
+  }
+
+  function bootAuth() {
+    authPaint("checking");
+    Promise.all([
+      import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js")
+    ]).then(function (mods) {
+      var appMod = mods[0];
+      fbAuthMod = mods[1];
+      fbApp = appMod.initializeApp(FB_CONFIG);
+      fbAuth = fbAuthMod.getAuth(fbApp);
+      /* 이 기기에서 로그인 유지 (새로고침·앱 재실행에도 그대로) */
+      return fbAuthMod.setPersistence(fbAuth, fbAuthMod.browserLocalPersistence).catch(function () {});
+    }).then(function () {
+      fbAuthMod.onAuthStateChanged(fbAuth, function (user) {
+        if (user && user.uid === FB_UID) {
+          authErr("");
+          authPaint("in");
+          if (!dbBooted) { dbBooted = true; bootFirebase(fbApp); }
+          return;
+        }
+        if (user) {
+          /* 허용된 계정이 아니면 바로 내보낸다 */
+          fbAuthMod.signOut(fbAuth).catch(function () {});
+          clearTokens();
+          authPaint("out");
+          authErr("이 계정으로는 들어올 수 없어요.");
+          return;
+        }
+        authPaint("out");
+      });
+    }).catch(function (err) {
+      console.warn("auth load fail", err);
+      authPaint("out");
+      authErr("연결하지 못했어요. 인터넷을 확인하고 다시 열어 주세요.");
+    });
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     11. 시작
      ══════════════════════════════════════════════════════════ */
   bindGreet();
   bindTabs();
@@ -5644,7 +5889,8 @@
   }
 
   renderAll(false);
-  bootFirebase();
+  bindAuth();
+  bootAuth();
 
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     window.addEventListener("load", function () {
