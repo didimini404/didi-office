@@ -2260,9 +2260,11 @@
   }
   function dlStackParts(v) {
     var parts = [];
+    var one = dlChOn();
     DLCH_ORDER.forEach(function (k) {
       if (!v.ch[k]) return;
-      parts.push(DLCH_NAME[k] + " " + fmt(Math.round(v.ch[k])) + " (" + (v.ch[k] / v.total * 100).toFixed(1) + "%)");
+      parts.push(DLCH_NAME[k] + " " + fmt(Math.round(v.ch[k])) +
+        (one ? "" : " (" + (v.ch[k] / v.total * 100).toFixed(1) + "%)"));
     });
     return parts;
   }
@@ -4152,9 +4154,12 @@
     var avgT = dtext(m.avgWatch) || dsec(m.avgWatchSec);
     if (avgT) chips.push(dlChip(avgT, "평균 시청"));
     var ag = dtext(m.ageTop);
+    var ssCh = dlSaveShare(no, vr).ch[k];
     if (ag) {
       var ash = dpct(m.ageTopShare);
       chips.push(dlChip(ag + (ash ? " " + ash : ""), "주 연령"));
+    } else if (ssCh !== undefined && ssCh !== null) {
+      chips.push(dlChip(pnum(ssCh) + "%", "저장·공유"));
     } else if (dnum(m.genderFemale) !== null && dnum(m.genderFemale) !== 0) {
       chips.push(dlChip("여 " + dpct(m.genderFemale), "시청자"));
     }
