@@ -477,6 +477,27 @@
   .detail .d-w{font-size:18px; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
   .detail .d-delta{font-size:11.5px; font-weight:750; margin-left:6px; font-variant-numeric:tabular-nums}
   .detail .d-note{font-size:11px; color:var(--muted); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .detail .d-health{font-size:11px; font-weight:700; color:var(--acc-ink); margin-top:3px; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+  /* ── 건강 기록(걸음·수면·운동·활동 칼로리): didi-steps 앱이 채우는 칸 ── */
+  .hbox{margin-top:4px; padding-top:13px; border-top:1px solid var(--line2)}
+  .hbox__head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:9px}
+  .hbox__head .lbl{margin:0}
+  .hgrid{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+  .hgrid .field{margin-bottom:0}
+  .hgrid .wrow input{font-size:15px; padding-right:46px; background-position:right 32px center}
+  #wHealthTable{table-layout:fixed}
+  #wHealthTable th, #wHealthTable td{padding:7px 5px; font-size:10.5px; white-space:normal; line-height:1.25}
+  #wHealthTable th{font-size:9.5px; padding:7px 5px}
+  #wHealthTable th:first-child, #wHealthTable td:first-child{width:52px; padding-left:9px; text-align:left}
+  #wHealthTable th:nth-child(2), #wHealthTable td:nth-child(2){width:74px; text-align:left}
+  #wHealthTable th:nth-child(3), #wHealthTable td:nth-child(3){width:80px; text-align:left}
+  #wHealthTable th:nth-child(4), #wHealthTable td:nth-child(4){text-align:left; padding-right:9px}
+  #wHealthTable .hm{color:var(--muted); font-weight:700; font-size:9.5px}
+  #wHealthTable .h1{display:block; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap}
+  #wHealthTable .h2{display:block; font-size:9px; color:var(--muted); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  #wHealthTable tr.today td{background:var(--acc-soft)}
+  #wHealthTable tr.today td:first-child{font-weight:800; color:var(--acc-ink)}
 
   /* ── 카드: stats / banner ── */
   /* 요약 4칸 = 흰 카드 안에 얇은 구분선만 */
@@ -1026,6 +1047,7 @@
               <div class="d-date" id="wDDate">–</div>
               <div><span class="d-w" id="wDWeight">–</span><span class="d-delta" id="wDDelta"></span></div>
               <div class="d-note" id="wDNote"></div>
+              <div class="d-health" id="wDHealth"></div>
             </div>
             <button class="btn btn--ghost" type="button" id="wOpenDay">기록 열기</button>
           </div>
@@ -1066,7 +1088,38 @@
             <span class="hint" style="display:block;margin-top:5px">1컵 ≈ 250ml · 라브 먹는 날은 1.5~2L</span>
           </div>
 
-          <div class="meals">
+          <div class="hbox">
+            <div class="hbox__head">
+              <span class="lbl">건강 기록</span>
+              <span class="sub" id="wHealthTag">didi-steps 앱에서 자동</span>
+            </div>
+            <div class="hgrid">
+              <label class="field">
+                <span class="lbl">걸음 수</span>
+                <div class="wrow">
+                  <input type="text" id="wSteps" inputmode="numeric" autocomplete="off" placeholder="8,240" aria-label="걸음 수">
+                  <span class="unit">보</span>
+                </div>
+              </label>
+              <label class="field">
+                <span class="lbl">활동 칼로리</span>
+                <div class="wrow">
+                  <input type="text" id="wKcal" inputmode="numeric" autocomplete="off" placeholder="320" aria-label="활동 칼로리">
+                  <span class="unit">kcal</span>
+                </div>
+              </label>
+            </div>
+            <label class="field" style="margin-top:9px">
+              <span class="lbl">수면</span>
+              <input type="text" id="wSleepText" autocomplete="off" placeholder="6시간 40분 (00:30~07:10)" aria-label="수면">
+            </label>
+            <label class="field" style="margin-top:9px; margin-bottom:0">
+              <span class="lbl">운동</span>
+              <input type="text" id="wWorkouts" autocomplete="off" placeholder="걷기 35분, 골프 60분" aria-label="운동">
+            </label>
+          </div>
+
+          <div class="meals" style="margin-top:13px">
             <label class="field"><span class="lbl">아침</span><textarea id="wB" rows="2" placeholder="예: 두유 1개, 구운계란 1개"></textarea></label>
             <label class="field"><span class="lbl">점심</span><textarea id="wL" rows="2" placeholder="예: 구운계란, 삼각김밥, 라브"></textarea></label>
             <label class="field"><span class="lbl">간식</span><textarea id="wS" rows="2" placeholder="간식·음료"></textarea></label>
@@ -1077,6 +1130,17 @@
           <button class="btn" type="button" id="wSave" style="width:100%; margin-top:14px">저장</button>
           <div class="savehint" id="wSaveHint">이 기기에 날짜별로 저장되고, 연결되면 자동으로 맞춰져요</div>
         </div>
+      </section>
+
+      <section class="block">
+        <div class="sec__head">
+          <h2 class="sec__title">최근 7일 건강</h2>
+          <span class="sec__meta" id="wHealthMeta">—</span>
+        </div>
+        <div class="card tblwrap">
+          <table id="wHealthTable"></table>
+        </div>
+        <p class="note" style="margin-top:8px">didi-steps 앱에서 동기화한 걸음 수·수면·운동·활동 칼로리예요. 앱을 열어 저장하면 자동으로 채워져요.</p>
       </section>
 
       <section class="block card excl" style="padding:13px 14px">
@@ -4114,7 +4178,18 @@
   var wDirty = false;
   var wSelected = null;
 
-  function wBlank() { return { w: null, water: 0, b: "", l: "", s: "", d: "", note: "" }; }
+  function wBlank() {
+    return {
+      w: null, water: 0, b: "", l: "", s: "", d: "", note: "",
+      steps: null, activeKcal: null, sleepMinutes: null, sleepText: "", workouts: ""
+    };
+  }
+  function wNumOrNull(v) {
+    if (v === null || v === undefined || v === "") return null;
+    var n = Number(v);
+    if (!isFinite(n) || n < 0) return null;
+    return Math.round(n);
+  }
   function wNorm(o) {
     var out = wBlank();
     if (!o || typeof o !== "object") return out;
@@ -4126,6 +4201,11 @@
     ["b", "l", "s", "d", "note"].forEach(function (k) {
       out[k] = typeof o[k] === "string" ? o[k] : "";
     });
+    out.steps = wNumOrNull(o.steps);
+    out.activeKcal = wNumOrNull(o.activeKcal);
+    out.sleepMinutes = wNumOrNull(o.sleepMinutes);
+    out.sleepText = typeof o.sleepText === "string" ? o.sleepText : "";
+    out.workouts = typeof o.workouts === "string" ? o.workouts : "";
     return out;
   }
   function wGetDay(date) {
@@ -4327,6 +4407,14 @@
       dl.style.color = "#93897D";
     }
     $("wDNote").textContent = wGetDay(p.date).note || "메모 없음";
+    var hd = wGetDay(p.date);
+    var bits = [];
+    if (typeof hd.steps === "number") bits.push(hd.steps.toLocaleString("ko-KR") + "보");
+    if (typeof hd.activeKcal === "number") bits.push(hd.activeKcal.toLocaleString("ko-KR") + "kcal");
+    if (hd.sleepText) bits.push("수면 " + hd.sleepText);
+    if (hd.workouts) bits.push(hd.workouts);
+    $("wDHealth").textContent = bits.join(" · ");
+    $("wDHealth").style.display = bits.length ? "block" : "none";
     $("wOpenDay").onclick = function () { wSelectDate(p.date); };
   }
 
@@ -4335,6 +4423,40 @@
     if (n < 1) return "시작 전";
     if (n > W.total) return "8주 완료";
     return (Math.floor((n - 1) / 7) + 1) + "주차 " + (((n - 1) % 7) + 1) + "일차";
+  }
+
+  /* 최근 7일 걸음·수면·운동 표 */
+  function renderWHealthTable() {
+    var el = $("wHealthTable");
+    if (!el) return;
+    var today = todayKey();
+    var rows = [], have = 0;
+    for (var i = 0; i <= 6; i++) {
+      var d = addDays(today, -i);
+      var o = wGetDay(d);
+      var hasSteps = typeof o.steps === "number";
+      var hasKcal = typeof o.activeKcal === "number";
+      if (hasSteps || hasKcal || o.sleepText || o.workouts) have++;
+      var dd = parseYMD(d);
+      var sleepMain = "—", sleepSub = "";
+      if (o.sleepText) {
+        var mm = /^([^(]+?)\s*(\(.*\))?$/.exec(o.sleepText);
+        sleepMain = (mm && mm[1]) ? mm[1].trim() : o.sleepText;
+        sleepSub = (mm && mm[2]) ? mm[2] : "";
+      }
+      rows.push(
+        "<tr" + (d === today ? ' class="today"' : "") + ">" +
+        "<td>" + (dd.getMonth() + 1) + "/" + dd.getDate() + ' <span class="hm">' + MON[dd.getDay()] + "</span></td>" +
+        '<td><span class="h1">' + (hasSteps ? o.steps.toLocaleString("ko-KR") + "보" : "—") + "</span>" +
+        (hasKcal ? '<span class="h2">' + o.activeKcal.toLocaleString("ko-KR") + "kcal</span>" : "") + "</td>" +
+        '<td><span class="h1">' + esc(sleepMain) + "</span>" +
+        (sleepSub ? '<span class="h2">' + esc(sleepSub) + "</span>" : "") + "</td>" +
+        "<td>" + (o.workouts ? esc(o.workouts) : '<span class="h2">—</span>') + "</td>" +
+        "</tr>"
+      );
+    }
+    el.innerHTML = '<thead><tr><th>날짜</th><th>걸음</th><th>수면</th><th>운동</th></tr></thead><tbody>' + rows.join("") + "</tbody>";
+    $("wHealthMeta").textContent = have ? have + "일 기록" : "아직 없음";
   }
 
   function renderWWater() {
@@ -4354,6 +4476,11 @@
   function fillWForm() {
     var d = wGetDay(wCurrent);
     $("wWeight").value = (typeof d.w === "number") ? String(d.w) : "";
+    $("wSteps").value = (typeof d.steps === "number") ? d.steps.toLocaleString("ko-KR") : "";
+    $("wKcal").value = (typeof d.activeKcal === "number") ? String(d.activeKcal) : "";
+    $("wSleepText").value = d.sleepText || "";
+    $("wWorkouts").value = d.workouts || "";
+    $("wHealthTag").textContent = (typeof d.steps === "number" || d.sleepText) ? "앱에서 받은 값" : "didi-steps 앱에서 자동";
     wWater = d.water || 0;
     $("wB").value = d.b || "";
     $("wL").value = d.l || "";
@@ -4368,6 +4495,23 @@
     wDirty = false;
   }
 
+  function wHealthNum(id, max) {
+    var raw = $(id).value.replace(/[,\s]/g, "");
+    if (raw === "") return null;
+    var n = Number(raw);
+    if (!isFinite(n) || n < 0 || n > max) return NaN;
+    return Math.round(n);
+  }
+  /* "6시간 40분 (00:30~07:10)" 같은 수면 문구에서 분을 다시 계산한다 */
+  function wParseSleepText(t) {
+    var s = String(t || "");
+    var m = /(\d+)\s*시간\s*(\d+)?\s*분?/.exec(s);
+    if (m) return Number(m[1]) * 60 + Number(m[2] || 0);
+    m = /(\d+)\s*분/.exec(s);
+    if (m) return Number(m[1]);
+    return null;
+  }
+
   function readWForm() {
     var raw = $("wWeight").value.trim().replace(/,/g, ".");
     var w = null;
@@ -4376,23 +4520,36 @@
       if (!isFinite(n) || n <= 0 || n > 300) return null;
       w = Math.round(n * 100) / 100;
     }
+    var steps = wHealthNum("wSteps", 200000);
+    var kcal = wHealthNum("wKcal", 20000);
+    if (isNaN(steps) || isNaN(kcal)) return { err: "걸음 수·활동 칼로리는 숫자로 적어 주세요" };
+    var sleepText = $("wSleepText").value.trim();
+    var workouts = $("wWorkouts").value.trim();
+    var prev = wGetDay(wCurrent);
+    var sleepMinutes = sleepText ? wParseSleepText(sleepText) : null;
+    if (sleepMinutes === null && sleepText) sleepMinutes = prev.sleepMinutes;
     return {
       w: w, water: wWater,
       b: $("wB").value.trim(), l: $("wL").value.trim(),
       s: $("wS").value.trim(), d: $("wD").value.trim(),
-      note: $("wNote").value.trim()
+      note: $("wNote").value.trim(),
+      steps: steps, activeKcal: kcal, sleepMinutes: sleepMinutes,
+      sleepText: sleepText, workouts: workouts
     };
   }
 
   function saveWDay(silent) {
     var o = readWForm();
     if (!o) { toast("체중은 숫자로 적어 주세요 (예: 53.25)"); return false; }
+    if (o.err) { toast(o.err); return false; }
     store("weight/" + wCurrent, o);
     $("wWeight").value = (typeof o.w === "number") ? String(o.w) : "";
+    $("wSteps").value = (typeof o.steps === "number") ? o.steps.toLocaleString("ko-KR") : "";
     wDirty = false;
     renderWSummary();
     renderWChart();
     renderWDetail();
+    renderWHealthTable();
     $("wDayTag").textContent = wDayTag();
     if (!silent) toast("저장했어요 · " + md(wCurrent));
     return true;
@@ -5425,6 +5582,7 @@
     renderWSummary();
     renderWChart();
     renderWDetail();
+    renderWHealthTable();
     if (!isRemote || !wDirty) fillWForm();
 
     renderCStats();
@@ -5491,6 +5649,9 @@
     $("wToday").addEventListener("click", function () { wSelectDate(todayKey()); });
 
     $("wWeight").addEventListener("input", function () { wDirty = true; });
+    ["wSteps", "wKcal", "wSleepText", "wWorkouts"].forEach(function (id) {
+      $(id).addEventListener("input", function () { wDirty = true; });
+    });
     ["wB", "wL", "wS", "wD", "wNote"].forEach(function (id) {
       $(id).addEventListener("input", function () { wDirty = true; autoGrow(this); });
     });
