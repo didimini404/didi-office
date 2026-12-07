@@ -4138,6 +4138,21 @@
       dlAnLine("📊 수치 포인트", cmp.length ? esc(cmp.join(" · ")) : "확인된 수치 없음") +
       dlAnLine("💡 다음 액션", act);
   }
+  /* 코드에 돌아 둔 마지막 카드 값 — Firebase에 그 항목이 없을 때만 꺼내 쓴다 */
+  function dlSeedCard(no, k, label) {
+    var out = null;
+    (DLBASE.videos || []).forEach(function (v) {
+      if (v.no !== no) return;
+      (v.cards || []).forEach(function (c) {
+        if (c.k !== k || !Array.isArray(c.rows)) return;
+        c.rows.forEach(function (row) {
+          if (String(row[0]).indexOf(label) !== 0) return;
+          out = String(row[1]);
+        });
+      });
+    });
+    return out;
+  }
   /* 고른 채널의 핵심 수치 2~4칸 */
   function dlChStatChips(no, k) {
     var m = dlChMet(no, k) || {};
@@ -4151,8 +4166,13 @@
     }
     else if (k === "tt") { ret = dpct(m.completionRate); lab = "완료율"; }
     if (ret === null) { ret = dpct(m.retentionRate); lab = "지속률"; }
+    if (ret === null) {
+      var sd = dlSeedCard(no, k, k === "tt" ? "완료율" : k === "yt" ? "계속 시청률" : "지속률");
+      if (sd) { ret = sd; lab = k === "tt" ? "완료율" : k === "yt" ? "계속 시청" : "지속률"; }
+    }
     if (ret) chips.push(dlChip(ret, lab));
     var avgT = dtext(m.avgWatch) || dsec(m.avgWatchSec);
+    if (!avgT) { var aw = dlAvgWatch(no, k); if (aw !== null) avgT = pnum(aw) + "초"; }
     if (avgT) chips.push(dlChip(avgT, "평균 시청"));
     var ag = dtext(m.ageTop);
     var ssCh = dlSaveShare(no, vr).ch[k];
