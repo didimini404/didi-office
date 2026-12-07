@@ -279,7 +279,7 @@
 
   /* 채널 필터 — 같은 틀 안에서 채널만 바꿔 본다(누르는 칩) */
   .chfilter{margin:0 0 2px}
-  .chfilter .chips{margin-bottom:7px}
+  .chfilter .chips{margin-bottom:7px; flex-wrap:wrap; overflow:visible; row-gap:6px}
   .chfilter .chip{display:inline-flex; align-items:center; gap:5px}
   .chfilter .chip .cdot{flex:none; width:7px; height:7px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
   .chfilter .chip[aria-pressed="true"] .cdot{box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
