@@ -326,10 +326,6 @@
   .pointinfo b{color:var(--acc-ink); font-weight:800}
   .pointinfo .pi-date{color:var(--ink); font-weight:800}
   .cvrnote{margin-top:7px; font-size:10.5px; color:var(--muted); font-weight:650; line-height:1.4}
-  /* 목표 기준 한 줄 — 표 아래에 붙는 다미 님 계정 목표 */
-  .goalnote{display:flex; flex-wrap:wrap; align-items:center; gap:3px 6px; margin-top:8px; padding:7px 10px; border-radius:10px;
-    background:var(--blue-soft); color:var(--blue-ink); font-size:10.5px; font-weight:800; line-height:1.4}
-  .goalnote b{font-weight:850}
   .stacknav{display:flex; flex-wrap:wrap; gap:6px 8px; margin-bottom:10px}
   .stacknav .chips{margin-bottom:0}
   #dlStackChart{display:block; width:100%; height:auto; overflow:visible}
@@ -1018,7 +1014,6 @@
         <div class="card tblwrap" id="dlRank"></div>
         <div class="cvrnote" id="dlRankNote" style="padding:0 4px">머리글을 누르면 그 항목 기준으로 다시 줄 세워요(한 번 더 누르면 반대 순서) · <b>조회 24h</b> = 업로드 뒤 약 24시간 시점에 확인된 채널 조회 합(048 12/4 19시 · 047 12/3 20시, 그전 영상은 기록이 없어 —) · 총 = 확인된 채널 조회 합 · <b>클릭 24h</b> = 링크별 클릭이 처음 잡힌 날의 값(046 12/2 · 048 12/3) · 총 = 확인된 링크 클릭 누적 · 유지율 = 유튜브 계속 시청 · 인스타 100−건너뛰기 · 틱톡 완료율 (아래 칸 = 평균 시청 초) · 유지율 정렬은 확인된 채널 값의 평균 · 저장·공유 = (저장+공유) ÷ 총조회 (기록 있는 채널만, 없으면 —)</div>
         <div class="cvrnote" id="dlRankNoteCh" style="padding:0 4px" hidden>채널을 고르면 <b>그 채널의 조회·유지율·저장·공유</b> 기준으로 줄을 세워요 · 채널별 24시간 시점 조회는 아직 기록이 없어 — 로 두고, 총조회는 그 채널 값이에요 · <b>클릭</b>은 쿠팡 상품 링크 클릭이라 채널과 상관없이 그대로 보여줍니다 · 기록이 없는 채널은 0이 아니라 —</div>
-        <div class="goalnote">🎯 목표 <b>유튜브 계속시청 40%+</b> · <b>인스타 평균 7초+(50%+)</b> · <b>저장·공유 1.0%+</b></div>
         <div class="callout muted">
           쿠팡 파트너스는 <b>마지막에 클릭한 그 상품</b>만 세요. 그래서 이 표는 “영상 상품 링크가 몇 번 눌렸는지”만 보여주고, 구매·수익은 <b>그날 전체 합계</b>로만 확인됩니다.
         </div>
@@ -1579,7 +1574,7 @@
           + '<div class="anline"><span class="ank">📊 수치 포인트</span><span class="antx">인스타 저장·공유 <b>1.75%</b>(목표 1.0%+) · 유튜브 계속 시청 <b>25.2%</b> · 틱톡 0:02 이탈</span></div>'
           + '<div class="anline"><span class="ank">💡 다음 액션</span><span class="antx">인스타에서 먹힌 첫 문장을 유튜브·틱톡 첫 2초 자막으로 그대로 옮기기.</span></div>',
         analysisByCh: {
-          yt: { c: '1,210에서 멈췄어요. 계속 시청 <b>25.2%</b>로 목표 40%에 못 미쳐요.',
+          yt: { c: '1,210에서 멈췄어요. 계속 시청 <b>25.2%</b>로 기준 60%에 못 미쳐요.',
                 n: '평균 <b>0:22</b>(118.6% 반복) · 25-34 46% · 남 61% · KR 94%',
                 a: '수납 전→후를 첫 2초에 붙여 끊김을 줄이세요.' },
           ig: { c: '혼자 터졌어요 — 저장·공유 <b>1.75%</b>로 목표 초과.',
@@ -1655,7 +1650,7 @@
           + '<div class="anline"><span class="ank">📊 수치 포인트</span><span class="antx">인스타 저장·공유 <b>1.77%</b> · 댓글 1,773 · 유튜브 40.9% · 틱톡 완주 15%</span></div>'
           + '<div class="anline"><span class="ank">💡 다음 액션</span><span class="antx">댓글 키워드(‘책상’) 유도는 유지하고, 유튜브는 같은 문구를 고정댓글에.</span></div>',
         analysisByCh: {
-          yt: { c: '40.9%로 목표를 겨우 넘겼지만 노출이 끊겼어요.',
+          yt: { c: '계속 시청 <b>40.9%</b>로 기준 60%에 못 미친 채 노출이 끊겼어요.',
                 n: '<b>1,485</b> · 평균 0:16(100%) · 남 84% · 구독 +1',
                 a: '데스크 위 사용 장면을 3초에 한 번 더 넣어 반복 시청을.' },
           ig: { c: '인스타가 전부예요 — 227,646 · 저장·공유 <b>1.77%</b>.',
@@ -2084,6 +2079,7 @@
   var DLRATE_SHOW = ["yt", "ig", "tt"];  /* 표·범례에 보여주는 순서 (유 · 인 · 틱) */
   var DLCH_SHORT = { ig: "인", yt: "유", tt: "틱", fb: "페", th: "스", nc: "클" };
   var DLPCT_COLOR = { ret: "#6D4AFF", ss: "#0E8F6E" };   /* 조회수 그래프 위 % 선 색 */
+  var DLYT_GOAL = 60;            /* 유튜브 계속 시청 목표 % — 신호등 초록불(dlSigClass 의 yt·ret 60)과 같은 값 */
 
   /* ══ 채널 필터 ══
      전체(all) 또는 한 채널만 골라 같은 틀에서 본다. 고른 값은 이 기기에 남긴다. */
@@ -2416,7 +2412,8 @@
         var arr = dlStackArr(v, qmap, ssmap);
         DLCH_ORDER.forEach(function (k) { if (arr[k] !== undefined && arr[k] !== null) vals.push(arr[k]); });
       });
-      hiQ = dlStackMode === "ss" ? niceSmall(Math.max.apply(null, vals.concat([1])) * 1.05) : Math.max(50, niceCeil(Math.max.apply(null, vals.concat([1]))));
+      /* 유지율 축은 최소 DLYT_GOAL+10 까지 열어 목표선이 축 꼭대기에 붙지 않고 조금 아래에 보이게 한다 */
+      hiQ = dlStackMode === "ss" ? niceSmall(Math.max.apply(null, vals.concat([1])) * 1.05) : Math.max(DLYT_GOAL + 10, niceCeil(Math.max.apply(null, vals.concat([1]))));
       bottomMax = hiQ;
     } else if (dlStackMode === "pct") {
       bottomMax = 100;
@@ -2456,11 +2453,11 @@
       s.push('<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.10" stroke-width="1"/>');
       s.push('<text x="' + (L - 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9" fill="currentColor" fill-opacity="0.5">' + lab + '</text>');
     });
-    /* 목표선 — 유지율은 유튜브 계속 시청 40%, 저장·공유는 1.0%. 축 위쪽에 얇게 점선으로 깔아 달성 여부가 바로 보이게
+    /* 목표선 — 유지율은 유튜브 계속 시청 DLYT_GOAL(60%), 저장·공유는 1.0%. 축 위쪽에 얇게 점선으로 깔아 달성 여부가 바로 보이게
        (점선은 막대 뒤에, 라벨은 막대를 다 그린 뒤에 얹어 막대에 글씨가 가리지 않게 한다) */
     var tgtLab = "";
     if (rateMode) {
-      var tgt = dlStackMode === "rate" ? { v: 40, t: "유튜브 목표 40%", c: "#6D4AFF" } : { v: 1, t: "목표 1.0%+", c: "#0E8F6E" };
+      var tgt = dlStackMode === "rate" ? { v: DLYT_GOAL, t: "유튜브 목표 " + DLYT_GOAL + "%", c: "#6D4AFF" } : { v: 1, t: "목표 1.0%+", c: "#0E8F6E" };
       if (tgt.v <= bottomMax) {
         var ty = plotBottom - (tgt.v / bottomMax) * ih;
         s.push('<line x1="' + L + '" y1="' + ty.toFixed(1) + '" x2="' + (W - R) + '" y2="' + ty.toFixed(1) + '" stroke="' + tgt.c + '" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="5 3"/>');
@@ -2656,7 +2653,7 @@
         lg.innerHTML = DLCH_ORDER.filter(function (k) { return used[k]; }).map(function (k) {
           return '<span><i style="background:' + DLCH_COLOR[k] + '"></i>' + DLCH_NAME[k] + '</span>';
         }).join("") + (dlStackMode === "rate"
-          ? '<span><i style="border-top:1.5px dashed #6D4AFF; background:none; height:0; width:14px"></i>목표 40%</span>'
+          ? '<span><i style="border-top:1.5px dashed #6D4AFF; background:none; height:0; width:14px"></i>목표 ' + DLYT_GOAL + '%</span>'
           : '<span><i style="border-top:1.5px dashed #0E8F6E; background:none; height:0; width:14px"></i>목표 1.0%</span>');
       } else {
         list.forEach(function (v) { DLCH_ORDER.forEach(function (k) { if (v.ch[k]) used[k] = 1; }); });
