@@ -277,6 +277,30 @@
 
   /* ── 디어리빙: metrics ── */
 
+  /* 채널 필터 — 같은 틀 안에서 채널만 바꿔 본다(누르는 칩) */
+  .chfilter{margin:0 0 2px}
+  .chfilter .chips{margin-bottom:7px}
+  .chfilter .chip{display:inline-flex; align-items:center; gap:5px}
+  .chfilter .chip .cdot{flex:none; width:7px; height:7px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+  .chfilter .chip[aria-pressed="true"] .cdot{box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
+  .chfilter__note{margin:0 4px 10px; font-size:10.8px; color:var(--muted); font-weight:650; line-height:1.45}
+  .chfilter__note[hidden]{display:none}
+  .chfilter__note b{color:var(--ink2); font-weight:800}
+  /* 해석 카드 — 핵심 요약형 오답 노트(3줄) + 핵심 수치 칩 */
+  #dlAnalysis .anhead{font-size:11.5px; font-weight:800; color:var(--muted); margin-bottom:6px}
+  #dlAnalysis .anhead b{color:var(--ink); font-weight:850}
+  #dlAnalysis .anline{display:flex; gap:8px; padding:2px 0; line-height:1.5}
+  #dlAnalysis .anline .ank{flex:0 0 78px; font-size:11px; font-weight:800; color:var(--ink2); white-space:nowrap}
+  #dlAnalysis .anline .antx{flex:1 1 auto; min-width:0}
+  #dlAnalysis .anstats{display:grid; grid-template-columns:repeat(auto-fit,minmax(74px,1fr)); gap:5px; margin-top:9px}
+  #dlAnalysis .anstat{padding:6px 7px; border:1px solid var(--line); border-radius:10px; background:var(--paper); min-width:0}
+  #dlAnalysis .anstat b{display:block; font-size:11.5px; font-weight:800; color:var(--ink); letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  #dlAnalysis .anstat span{display:block; margin-top:1px; font-size:9px; font-weight:700; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  @media (max-width:420px){
+    #dlAnalysis .anline{flex-direction:column; gap:0; padding:4px 0}
+    #dlAnalysis .anline .ank{flex:none}
+  }
+
   /* ── 디어리빙: 지표 추이 3단(조회수 → 클릭·전환율 → 수익)의 날짜 구간 선택 ── */
   .icon-btn:disabled{opacity:.32; cursor:default; box-shadow:none; background:var(--paper)}
   .trendnav{display:flex; flex-direction:column; gap:7px; margin-bottom:8px}
@@ -351,6 +375,9 @@
   #dlRank td.ret .rr-l{font-variant-numeric:tabular-nums}
   #dlRank td.ret .rr-l i.nul{color:var(--muted); font-weight:600}
   #dlRank td.ret .l2.rr-l{margin-top:1px}
+  /* 채널을 고르면 유지율 칸은 그 채널 한 칸만 */
+  #dlRank th.ret.one .thch,
+  #dlRank td.ret.one .rr-l{grid-template-columns:1fr}
   #dlRank td .dot{opacity:.3; margin:0}
   #dlRank th.sortable{cursor:pointer; user-select:none; -webkit-user-select:none}
   #dlRank th.sortable:active{opacity:.6}
@@ -884,6 +911,19 @@
 
       <section class="block" id="dl-metrics" hidden>
 
+        <div class="chfilter">
+          <div class="chips" id="dlChChips" role="group" aria-label="채널 필터">
+            <button class="chip" type="button" data-ch="all" aria-pressed="true">전체</button>
+            <button class="chip" type="button" data-ch="yt" aria-pressed="false"><i class="cdot" style="background:#D0322C"></i>유튜브</button>
+            <button class="chip" type="button" data-ch="ig" aria-pressed="false"><i class="cdot" style="background:#C13584"></i>인스타</button>
+            <button class="chip" type="button" data-ch="tt" aria-pressed="false"><i class="cdot" style="background:#111111"></i>틱톡</button>
+            <button class="chip" type="button" data-ch="fb" aria-pressed="false"><i class="cdot" style="background:#1877F2"></i>페북</button>
+            <button class="chip" type="button" data-ch="th" aria-pressed="false"><i class="cdot" style="background:#4B5563"></i>스레드</button>
+            <button class="chip" type="button" data-ch="nc" aria-pressed="false"><i class="cdot" style="background:#03C75A"></i>클립</button>
+          </div>
+          <p class="chfilter__note" id="dlChNote" hidden></p>
+        </div>
+
         <section class="block">
           <div class="sec__head">
             <h2 class="sec__title">지표 추이</h2>
@@ -906,7 +946,7 @@
             <div class="rangelabel" id="dlRangeLabel">—</div>
             <div class="trendstack">
               <div class="trendcell">
-                <div class="cap"><span>영상별 조회수 · SNS 비중</span><span id="dlStackMeta">—</span></div>
+                <div class="cap"><span id="dlStackCapt">영상별 조회수 · SNS 비중</span><span id="dlStackMeta">—</span></div>
                 <div class="stacknav">
                   <div class="chips trendchips" id="dlStackMode" role="group" aria-label="보기 방식">
                     <button class="chip" type="button" data-mode="abs" aria-pressed="true">조회수</button>
@@ -964,7 +1004,8 @@
           <span class="sec__meta" id="dlRankMeta">총조회 높은 순</span>
         </div>
         <div class="card tblwrap" id="dlRank"></div>
-        <div class="cvrnote" style="padding:0 4px">머리글을 누르면 그 항목 기준으로 다시 줄 세워요(한 번 더 누르면 반대 순서) · <b>조회 24h</b> = 업로드 뒤 약 24시간 시점에 확인된 채널 조회 합(048 12/4 19시 · 047 12/3 20시, 그전 영상은 기록이 없어 —) · 총 = 확인된 채널 조회 합 · <b>클릭 24h</b> = 링크별 클릭이 처음 잡힌 날의 값(046 12/2 · 048 12/3) · 총 = 확인된 링크 클릭 누적 · 유지율 = 유튜브 계속 시청 · 인스타 100−건너뛰기 · 틱톡 완료율 (아래 칸 = 평균 시청 초) · 유지율 정렬은 확인된 채널 값의 평균 · 저장·공유 = (저장+공유) ÷ 총조회 (기록 있는 채널만, 없으면 —)</div>
+        <div class="cvrnote" id="dlRankNote" style="padding:0 4px">머리글을 누르면 그 항목 기준으로 다시 줄 세워요(한 번 더 누르면 반대 순서) · <b>조회 24h</b> = 업로드 뒤 약 24시간 시점에 확인된 채널 조회 합(048 12/4 19시 · 047 12/3 20시, 그전 영상은 기록이 없어 —) · 총 = 확인된 채널 조회 합 · <b>클릭 24h</b> = 링크별 클릭이 처음 잡힌 날의 값(046 12/2 · 048 12/3) · 총 = 확인된 링크 클릭 누적 · 유지율 = 유튜브 계속 시청 · 인스타 100−건너뛰기 · 틱톡 완료율 (아래 칸 = 평균 시청 초) · 유지율 정렬은 확인된 채널 값의 평균 · 저장·공유 = (저장+공유) ÷ 총조회 (기록 있는 채널만, 없으면 —)</div>
+        <div class="cvrnote" id="dlRankNoteCh" style="padding:0 4px" hidden>채널을 고르면 <b>그 채널의 조회·유지율·저장·공유</b> 기준으로 줄을 세워요 · 채널별 24시간 시점 조회는 아직 기록이 없어 — 로 두고, 총조회는 그 채널 값이에요 · <b>클릭</b>은 쿠팡 상품 링크 클릭이라 채널과 상관없이 그대로 보여줍니다 · 기록이 없는 채널은 0이 아니라 —</div>
         <div class="goalnote">🎯 목표 <b>유튜브 계속시청 40%+</b> · <b>인스타 평균 7초+(50%+)</b> · <b>저장·공유 1.0%+</b></div>
         <div class="callout muted">
           쿠팡 파트너스는 <b>마지막에 클릭한 그 상품</b>만 세요. 그래서 이 표는 “영상 상품 링크가 몇 번 눌렸는지”만 보여주고, 구매·수익은 <b>그날 전체 합계</b>로만 확인됩니다.
@@ -1522,7 +1563,20 @@
                     { l: "틱톡", v: 8.87, c: "#111111", k: "tt", f: "completionRate" }],
         react: [{ l: "인스타", v: 2.0, c: "#C13584", k: "ig" }, { l: "유튜브", v: 0.08, c: "#D0322C", k: "yt" },
                 { l: "틱톡", v: 0.6, c: "#111111", k: "tt" }],
-        analysis: "<b>[044]는 인스타가 혼자 끌었습니다.</b> 6채널 합계 <b>5,286</b> 중 인스타가 3,143(59.5%) — 저장 38·공유 17(인스타 기준 저장·공유율 <b>1.75%</b>, 6채널 합산 1.06%) · 평균 재생 7초 · 도달 2,663. 유튜브는 1,210에 계속 시청 <b>25.2%</b>(목표 40% 미달) · 평균 0:22(118.6%). 틱톡은 166으로 평균 6.1초(33%)·0:02 이탈, 시청자 45-54가 38%. 스레드 417 · 페북 303 · 클립 47. → 인스타는 저장·공유가 목표를 넘었고, 유튜브·틱톡은 첫 2초에서 끊깁니다.",
+        analysis: '<div class="anline"><span class="ank">🎯 핵심 원인</span><span class="antx">인스타가 혼자 끌었어요 — 6채널 5,286 중 <b>3,143(59%)</b>.</span></div>'
+          + '<div class="anline"><span class="ank">📊 수치 포인트</span><span class="antx">인스타 저장·공유 <b>1.75%</b>(목표 1.0%+) · 유튜브 계속 시청 <b>25.2%</b> · 틱톡 0:02 이탈</span></div>'
+          + '<div class="anline"><span class="ank">💡 다음 액션</span><span class="antx">인스타에서 먹힌 첫 문장을 유튜브·틱톡 첫 2초 자막으로 그대로 옮기기.</span></div>',
+        analysisByCh: {
+          yt: { c: '1,210에서 멈췄어요. 계속 시청 <b>25.2%</b>로 목표 40%에 못 미쳐요.',
+                n: '평균 <b>0:22</b>(118.6% 반복) · 25-34 46% · 남 61% · KR 94%',
+                a: '수납 전→후를 첫 2초에 붙여 끊김을 줄이세요.' },
+          ig: { c: '혼자 터졌어요 — 저장·공유 <b>1.75%</b>로 목표 초과.',
+                n: '<b>3,143</b> · 도달 2,663 · 저장 38 · 공유 17 · 평균 7초',
+                a: '저장을 만든 ‘압축봉 하나로’ 문장을 자막 첫 줄로.' },
+          tt: { c: '166에서 끝났어요 — <b>0:02</b> 이탈, 완주 8.87%.',
+                n: '평균 6.1초(33%) · 45-54 38% · 여 66%',
+                a: '0.5초 안에 완성된 수납장을 보여주고 시작하세요.' }
+        },
         cou: { click: "—", sub: "[044] 링크별 클릭 기록 없음",
           rows: [["확인된 클릭", "—"], ["영상 몫 수익", "확인 불가"]],
           note: "11/29에 [044]·[045]가 같이 올라가 그날 클릭(43)을 영상별로 나눌 수 없어요. 쿠팡 파트너스는 링크별 클릭만 주고 구매 귀속은 주지 않습니다." }
@@ -1543,7 +1597,20 @@
                     { l: "틱톡", v: 10.67, c: "#111111", k: "tt", f: "completionRate" }],
         react: [{ l: "인스타", v: 0.81, c: "#C13584", k: "ig" }, { l: "유튜브", v: 0.17, c: "#D0322C", k: "yt" },
                 { l: "틱톡", v: 1.13, c: "#111111", k: "tt" }],
-        analysis: "<b>[045]는 전 채널이 약합니다.</b> 6채널 합계 <b>2,457</b> — 유튜브 1,210(계속 시청 <b>27.1%</b> · 평균 0:10 · 순 시청자 328)이 가장 크고, 인스타 614(평균 5초 · 저장 0 · 공유 0 · 도달 539), 틱톡 266(평균 6.5초 · 완주 10.67% · 시청자 55+ 40% · 검색어 '문풍지'), 페북 270 · 스레드 77 · 클립 20. → 유튜브도 계속 시청 27.1%로 목표 40%에 못 미치고, 틱톡은 0:02에서 끊기며, 인스타는 저장·공유가 0입니다.",
+        analysis: '<div class="anline"><span class="ank">🎯 핵심 원인</span><span class="antx">전 채널이 약해요 — 가장 큰 유튜브도 <b>27.1%</b>로 목표 미달.</span></div>'
+          + '<div class="anline"><span class="ank">📊 수치 포인트</span><span class="antx">유튜브 1,210(평균 0:10) · 인스타 614(저장·공유 0) · 틱톡 55+ 40%</span></div>'
+          + '<div class="anline"><span class="ank">💡 다음 액션</span><span class="antx">‘따뜻해진 발’ 결과를 맨 앞에 두고 문제 제기를 뒤로.</span></div>',
+        analysisByCh: {
+          yt: { c: '가장 큰 채널인데 <b>27.1%</b>로 목표 미달이에요.',
+                n: '<b>1,210</b> · 평균 0:10(60.8%) · 25-34 41.6% · 남 70%',
+                a: '문제 제기 대신 ‘따뜻해진 발’ 결과를 첫 컷에.' },
+          ig: { c: '614로 약해요 — 저장·공유 <b>0</b>.',
+                n: '도달 539 · 평균 5초 · 좋아요 1',
+                a: '문틈으로 바람 들어오는 1초 장면부터.' },
+          tt: { c: '완주 10.67% · 시청자 55+ 40%로 타겟이 위로 쏠렸어요.',
+                n: '평균 6.5초(36%) · 0:02 이탈 · 검색 ‘문풍지’ 100%',
+                a: '30~40대가 바로 반응할 ‘관리비’ 숫자를 자막에.' }
+        },
         cou: { click: "—", sub: "[045] 링크별 클릭 기록 없음",
           rows: [["확인된 클릭", "—"], ["영상 몫 수익", "확인 불가"]],
           note: "11/29에 [044]와 같이 올라가 그날 클릭을 영상별로 나눌 수 없어요." }
@@ -1572,7 +1639,20 @@
                     { l: "틱톡", v: 15.0, c: "#111111", k: "tt", f: "completionRate" }],
         react: [{ l: "인스타", v: 2.99, c: "#C13584", k: "ig" }, { l: "유튜브", v: 0.41, c: "#D0322C", k: "yt" },
                 { l: "틱톡", v: 0, c: "#111111", k: "tt" }],
-        analysis: "<b>[046]은 인스타 한 채널이 전부입니다.</b> 6채널 합계 <b>229,407</b> 중 인스타 227,646(도달 180,949 · 저장 2,436 · 공유 1,589 = 인스타 기준 저장·공유율 1.77% · 평균 8초 · 댓글 1,773). 유튜브 1,485(계속 시청 <b>40.9%</b> · 평균 0:16(100%) · 구독 +1), 틱톡은 12/3 확인값 103(완주 15% · 0~2초 이탈), 클립 104 · 스레드 37 · 페북 32. → 같은 영상도 인스타는 댓글·DM 유도가 먹혔고, 유튜브는 목표(40%+)를 겨우 넘는 수준입니다.",
+        analysis: '<div class="anline"><span class="ank">🎯 핵심 원인</span><span class="antx">인스타 한 채널이 전부예요 — 6채널 229,407 중 <b>99.2%</b>.</span></div>'
+          + '<div class="anline"><span class="ank">📊 수치 포인트</span><span class="antx">인스타 저장·공유 <b>1.77%</b> · 댓글 1,773 · 유튜브 40.9% · 틱톡 완주 15%</span></div>'
+          + '<div class="anline"><span class="ank">💡 다음 액션</span><span class="antx">댓글 키워드(‘책상’) 유도는 유지하고, 유튜브는 같은 문구를 고정댓글에.</span></div>',
+        analysisByCh: {
+          yt: { c: '40.9%로 목표를 겨우 넘겼지만 노출이 끊겼어요.',
+                n: '<b>1,485</b> · 평균 0:16(100%) · 남 84% · 구독 +1',
+                a: '데스크 위 사용 장면을 3초에 한 번 더 넣어 반복 시청을.' },
+          ig: { c: '인스타가 전부예요 — 227,646 · 저장·공유 <b>1.77%</b>.',
+                n: '댓글 1,773 · 팔로우 +606 · 도달 180,949 · 평균 8초',
+                a: '키워드(‘책상’) 유도를 그대로, 답글도 같은 문장으로.' },
+          tt: { c: '103으로 거의 안 떴어요 — 완주 15%.',
+                n: '평균 5.5초 · 0~2초 이탈 · 저장·공유 0',
+                a: '틱톡은 책상 조립 완성 컷을 맨 앞에.' }
+        },
         cou: { click: "1,011", sub: "12/2 779 + 12/3 232 클릭 · 그날 전체의 92%·74%",
           rows: [["클릭한 상품 구매", "0건"], ["본품 9% / 타상품 5%", "0% / 100%"], ["영상 몫 수익", "확인 불가"]],
           note: "12/2 아우스 사이드테이블 498 · 노스바유 모니터암 155 등 3종이 779클릭, 12/3에 232클릭. 그 상품들은 구매 0건이고, 팔린 88·27건은 전부 다른 상품(5%)이라 영상 몫 수익으로 쪼갤 수 없어요." }
@@ -1609,7 +1689,20 @@
                 { l: "틱톡", v: 4.71, c: "#111111", k: "tt" }],
         /* 업로드(12/2 18:30) 뒤 약 24시간 시점(12/3 20:18 캡처)의 확인된 채널 조회 합 = 398+798+191+26+14 */
         h24views: 1427, h24at: "12/3 20:18",
-        analysis: "<b>[047]은 419·798에서 멈췄습니다.</b> 인스타 419(도달 320·평균 3초·저장 1), 유튜브 798(계속 시청 16.5%), 틱톡은 12/3 캡처 191, 스레드 30, 클립 18, 페북은 12/4 10:00 공개 후 15. 인스타 건너뛰기 83.71%·틱톡 이탈 0:02로 <b>첫 2~3초에서 끝난 영상</b>입니다.",
+        analysis: '<div class="anline"><span class="ank">🎯 핵심 원인</span><span class="antx">첫 2~3초에서 끝났어요 — 인스타 건너뛰기 <b>83.7%</b>.</span></div>'
+          + '<div class="anline"><span class="ank">📊 수치 포인트</span><span class="antx">유튜브 계속 시청 <b>16.5%</b>(최저) · 인스타 467(평균 4초) · 유튜브 KR 43.4%</span></div>'
+          + '<div class="anline"><span class="ank">💡 다음 액션</span><span class="antx">‘붙는 순간’을 첫 컷에 두고 한국어 자막을 키우기.</span></div>',
+        analysisByCh: {
+          yt: { c: '16.5%로 최저예요 — 시청자 절반이 한국 밖이에요.',
+                n: '<b>798</b> · 평균 0:12(86%) · KR 43.4% · 인도네시아 24.3% · 인도 15.8%',
+                a: '한국어 자막을 키우고 제품명을 0.5초에 노출하세요.' },
+          ig: { c: '건너뛰기 <b>83.71%</b> — 첫 3초에서 다 나갔어요.',
+                n: '467 · 도달 353 · 평균 4초 · 5초 잔류 12% · 저장 2',
+                a: '‘붙이는 순간’을 첫 컷으로, 스토리 유입(36.5%)용 세로 자막.' },
+          tt: { c: '완주 18.3% · 0:02 이탈, 추천 피드 93.9%.',
+                n: '191 · 평균 8.7초(62%) · 좋아요 4',
+                a: '컵이 붙는 손맛 컷과 소리를 앞으로.' }
+        },
         cou: { click: "—", sub: "[047] 링크별 클릭은 따로 확인된 값이 없어요",
           rows: [["클릭한 상품 구매", "0건"], ["본품 9% / 타상품 5%", "0% / 100%"], ["영상 몫 수익", "확인 불가"]],
           note: "12/2 전체 843클릭 중 779가 [046] 3종이라 [047] 몫은 떼어낼 수 없어요. 9%가 0건이라 클릭한 그 상품을 산 사람은 아직 0명입니다." }
@@ -1647,7 +1740,20 @@
                 { l: "틱톡", v: 4.65, c: "#111111", k: "tt" }],
         /* 업로드(12/3 18:00) 뒤 25시간 시점(12/4 19:07~19:22 캡처)의 확인된 채널 조회 합 = 663+1,603+86+29+141+18 */
         h24views: 2540, h24at: "12/4 19:07",
-        analysis: "<b>[048]은 유튜브가 끌었습니다.</b> 25시간에 조회 1,603 — 046이 나흘 만에 모은 1,474보다 많고, 계속 시청률 <b>45.1%</b>(046 40.7% · 047 16.5%)에 15초 영상 평균 시청이 <b>0:21(1.4회 반복)</b>입니다. 유입은 Shorts 피드 <b>94.7%</b>, 구독 <b>+6</b>. 반면 인스타는 <b>663</b>으로 046(216,767)의 0.3% — 평균 시청 <b>4초</b>로 첫 3초에서 끊기고 저장 0·좋아요 0. 스레드는 밤 재게시로 <b>141</b>(직전 16), 클립은 18로 그대로입니다. → <b>같은 영상도 인스타는 첫 컷, 유튜브는 루프</b>가 갈렸습니다.",
+        analysis: '<div class="anline"><span class="ank">🎯 핵심 원인</span><span class="antx">같은 영상인데 <b>유튜브만 살았어요</b> — 인스타는 첫 3초에서 끊겼어요.</span></div>'
+          + '<div class="anline"><span class="ank">📊 수치 포인트</span><span class="antx">유튜브 <b>1,641</b> · 계속 시청 <b>45.7%</b> · 21초 시청(1.5회 반복) / 인스타 716 · 저장 0</span></div>'
+          + '<div class="anline"><span class="ank">💡 다음 액션</span><span class="antx">아지트가 완성되고 아이가 들어가는 컷을 첫 2초로, 그 장면을 인스타 첫 프레임으로.</span></div>',
+        analysisByCh: {
+          yt: { c: '유튜브가 끝까지 봤어요 — <b>45.7%</b> · 1.5회 반복.',
+                n: '<b>1,641</b> · 평균 0:21(147%) · 여 71.4% · 35-44 40.1% · 구독 +6 · KR 84.9%',
+                a: '아지트 완성 엔딩은 유지하고, 첫 1초에 텐트 안쪽을.' },
+          ig: { c: '건너뛰기 78% · 저장 0 — 인스타는 첫 3초에서 끊겼어요.',
+                n: '716 · 평균 5초 · 공유 4(0.56%) · 비팔로워 91.2% · 25-34 45.6%',
+                a: '3초 안에 아이 방 완성 컷, 저장 유도 자막 한 줄.' },
+          tt: { c: '완주 12.95%로 짧아요 — 0:02 이탈.',
+                n: '339 · 평균 5.7초(40%) · 여 74% · 35-44 39% · 검색 ‘사각난방텐트’ 50%',
+                a: '제품 전체 모양을 첫 컷에 보여주세요.' }
+        },
         cou: { click: "8", sub: "텐트 5종 합산 · 12/3 (개별 상품 분해 불가)",
           rows: [["클릭한 상품 구매", "0건"], ["본품 9% / 타상품 5%", "0% / 100%"], ["영상 몫 수익", "확인 불가"]],
           note: "12/3 전체 312클릭 중 [048] 텐트 5종은 8클릭(2.6%)이에요. 나머지는 [046] 3종 232클릭 등이고, 팔린 27건은 전부 다른 상품(5%)이라 어느 영상에서 났는지 쪼갤 수 없어요." }
@@ -1766,6 +1872,8 @@
   /* 영상번호 → 업로드 뒤 24시간 시점 총조회 — 확인된 값만 넣는다(없으면 null → —)
      Firebase metrics 를 읽기 전 첫 화면에서도 코드에 박아 둔 값이 바로 보이게 미리 채운다 */
   var dlViews24 = dlViews24FromDL();
+  /* 영상·채널별 24시간 조회 — metrics/{번호}/{채널}.views24h 가 있으면 채워지고, 없으면 — */
+  var dlViews24Ch = {};
   function dlViews24FromDL() {
     var out = {};
     ((DL && DL.videos) || []).forEach(function (v) {
@@ -1965,6 +2073,35 @@
   var DLCH_SHORT = { ig: "인", yt: "유", tt: "틱", fb: "페", th: "스", nc: "클" };
   var DLPCT_COLOR = { ret: "#6D4AFF", ss: "#0E8F6E" };   /* 조회수 그래프 위 % 선 색 */
 
+  /* ══ 채널 필터 ══
+     전체(all) 또는 한 채널만 골라 같은 틀에서 본다. 고른 값은 이 기기에 남긴다. */
+  var dlCh = "all";
+  try {
+    var _dlchSaved = localStorage.getItem("didi.dlch");
+    if (_dlchSaved && (_dlchSaved === "all" || DLCH_NAME[_dlchSaved])) dlCh = _dlchSaved;
+  } catch (e) { dlCh = "all"; }
+  function dlChOn() { return (dlCh && dlCh !== "all") ? dlCh : null; }
+  function dlChLabel() { var k = dlChOn(); return k ? DLCH_NAME[k] : "전체"; }
+  /* Firebase metrics/{번호}/{채널} 원본 — 채널 카드·핵심 수치·오답노트가 같이 쓴다 */
+  function dlChMet(no, k) {
+    var vm = no ? dlRawMetrics[no] : null;
+    var m = vm ? vm[k] : null;
+    return (m && typeof m === "object") ? m : null;
+  }
+  /* 영상 한 편의 채널별 조회수(코드 시드 + Firebase 병합값) */
+  function dlChViews1(no) {
+    var out = {};
+    (DL.videos || []).forEach(function (vid) {
+      if (vid.no !== no) return;
+      (vid.views || []).forEach(function (x) {
+        if (!x || !x.k) return;
+        var v = dnum(x.v);
+        if (v !== null && v > 0) out[x.k] = v;
+      });
+    });
+    return out;
+  }
+
   function cntShort(n) {
     if (n === null || n === undefined) return "—";
     if (n >= 10000) {
@@ -1978,23 +2115,34 @@
     var n = Math.round(v * 100) / 100;
     return String(n).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "");
   }
-  /* 영상별 채널 조회수 — 앱이 이미 병합해 둔 DL.videos[].views 를 그대로 쓴다 */
+  /* 영상별 채널 조회수 — 앱이 이미 병합해 둔 DL.videos[].views 를 그대로 쓴다.
+     채널을 고르면 그 채널 값만 담고, 기록이 없는 영상은 0이 아니라 빼고 그린다. */
   function dlVideoViews() {
+    var one = dlChOn();
     var out = [];
     (DL.videos || []).forEach(function (vid) {
-      var ch = {}, any = false, total = 0;
+      var ch = {}, any = false, total = 0, full = 0;
       DLCH_ORDER.forEach(function (k) { ch[k] = 0; });
       (vid.views || []).forEach(function (x) {
         if (!x || !x.k) return;
         var v = dnum(x.v);
         if (v === null || v <= 0) return;
         ch[x.k] = (ch[x.k] || 0) + v;
+        full += v;
         any = true;
       });
       if (!any) return;
+      if (one) {
+        var cv = ch[one] || 0;
+        if (!cv) return;
+        var only = {};
+        only[one] = cv;
+        out.push({ no: vid.no, name: vid.name, date: vid.date || "", ch: only, total: cv, allTotal: full });
+        return;
+      }
       DLCH_ORDER.forEach(function (k) { total += ch[k]; });
       if (!total) return;
-      out.push({ no: vid.no, name: vid.name, date: vid.date || "", ch: ch, total: total });
+      out.push({ no: vid.no, name: vid.name, date: vid.date || "", ch: ch, total: total, allTotal: total });
     });
     return out;
   }
@@ -2022,6 +2170,15 @@
         ret.ig = dnum(DL.igStay[vid.no]);
       }
       if (!Object.keys(ret).length && !Object.keys(rea).length) return;
+      /* 채널을 고르면 그 채널 값만 남긴다 — 기록이 없으면 목록에서 빼고 표에 — 로 둔다 */
+      var one = dlChOn();
+      if (one) {
+        var r1 = {}, a1 = {};
+        if (ret[one] !== undefined) r1[one] = ret[one];
+        if (rea[one] !== undefined) a1[one] = rea[one];
+        ret = r1; rea = a1;
+        if (!Object.keys(ret).length && !Object.keys(rea).length) return;
+      }
       out.push({ no: vid.no, name: vid.name, date: vid.date || "", ret: ret, react: rea });
     });
     return out;
@@ -2030,10 +2187,12 @@
      048 유튜브처럼 저장 기록 없이 공유만 있는 채널은 공유만 넣는다. */
   function dlSaveShare(no, total) {
     var vm = no ? dlRawMetrics[no] : null;
+    var one = dlChOn();
     var out = { ch: {}, total: null };
     if (!vm) return out;
     var sum = 0, sumViews = 0, any = false;
     Object.keys(vm).forEach(function (k) {
+      if (one && k !== one) return;
       var met = vm[k];
       if (!met || typeof met !== "object") return;
       var sv = dnum(met.saves), sh = dnum(met.shares);
@@ -2168,8 +2327,9 @@
       if (!q || q.ret[k] === undefined || q.ret[k] === null) return;
       parts.push(DLCH_SHORT[k] + " " + pnum(q.ret[k]) + "%");
     });
-    return "<br>평균 유지율 <b>" + (a === null ? "—" : pnum(Math.round(a * 10) / 10) + "%") + "</b>" +
-      (parts.length ? ' <span style="opacity:.75">(' + esc(parts.join(" · ")) + ')</span>' : "") +
+    var one = dlChOn();
+    return "<br>" + (one ? DLCH_NAME[one] + " 유지율" : "평균 유지율") + " <b>" + (a === null ? "—" : pnum(Math.round(a * 10) / 10) + "%") + "</b>" +
+      (!one && parts.length ? ' <span style="opacity:.75">(' + esc(parts.join(" · ")) + ')</span>' : "") +
       " · 저장·공유 <b>" + (ss === null ? "—" : pnum(ss) + "%") + "</b>";
   }
 
@@ -2191,6 +2351,7 @@
     var ssmap = {};
     dlVideoViews().forEach(function (v) { ssmap[v.no] = dlSaveShare(v.no, v.total); });
     var rateMode = dlStackMode === "rate" || dlStackMode === "ss";
+    var one = dlChOn();
 
     var modeBox = $("dlStackMode");
     if (modeBox) {
@@ -2209,12 +2370,13 @@
     }
     var meta = $("dlStackMeta");
     if (meta) {
-      meta.textContent = !from
+      var pre = one ? DLCH_NAME[one] + " · " : "";
+      meta.textContent = pre + (!from
         ? (list.length ? list.length + "개 영상 · 확인된 조회" : "기록 없음")
-        : (list.length ? md(from) + "~" + md(to) + " · " + list.length + "개 영상" : md(from) + "~" + md(to) + " · 영상 없음");
+        : (list.length ? md(from) + "~" + md(to) + " · " + list.length + "개 영상" : md(from) + "~" + md(to) + " · 영상 없음"));
     }
     if (!dates.length) {
-      svg.innerHTML = '<text x="200" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor" fill-opacity="0.45">아직 영상별 기록이 없어요</text>';
+      svg.innerHTML = '<text x="200" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor" fill-opacity="0.45">' + (one ? "이 채널은 아직 확인된 기록이 없어요" : "아직 영상별 기록이 없어요") + '</text>';
       var info0 = $("dlStackInfo");
       if (info0) info0.innerHTML = "아직 영상별 기록이 없어요";
       var lg0 = $("dlStackLegend");
@@ -2354,7 +2516,7 @@
           var x = xc - tw2 / 2 + bwB / 2 + j * (bwB + gapB);
           var sel = v.no === dlStackPick;
           if (dlStackMode === "abs") dlPctX[v.no] = x;
-          var pb = v.total > 0 ? v.total : 1;   /* 비중 % 는 영상 총조회를 100% 로 놓는다 */
+          var pb = (one && v.allTotal) ? v.allTotal : (v.total > 0 ? v.total : 1);   /* 비중 % 는 영상 총조회를 100% 로 본다(채널을 고르면 그 채널의 비중) */
           var acc = 0;
           DLCH_ORDER.forEach(function (kk) {
             var val = v.ch[kk] || 0;
@@ -2910,6 +3072,7 @@
     dlRawMetrics = {};
     /* 코드에 박아 둔 마지막 24시간 확인값 — Firebase metrics/{번호}/views24h 가 있으면 아래에서 덮어쓴다 */
     dlViews24 = {};
+    dlViews24Ch = {};
     (base.videos || []).forEach(function (v) {
       var hv = dnum(v.h24views);
       if (hv !== null) dlViews24[v.no] = hv;
@@ -2926,9 +3089,13 @@
           if (direct !== null) { dlViews24[k] = direct; return; }
           var sum = 0, any = false;
           Object.keys(o).forEach(function (ch) {
-            if (!o[ch] || typeof o[ch] !== "object") return;
+            if (!DLCH_NAME[ch] || !o[ch] || typeof o[ch] !== "object") return;
             var cv = dnum(o[ch].views24h);
-            if (cv !== null) { sum += cv; any = true; }
+            if (cv !== null) {
+              sum += cv; any = true;
+              dlViews24Ch[k] = dlViews24Ch[k] || {};
+              dlViews24Ch[k][ch] = cv;
+            }
           });
           if (any) dlViews24[k] = sum;
         });
@@ -2942,6 +3109,7 @@
       base.items = ditems(base, m.items);
 
       var an = (m.analysis && typeof m.analysis === "object") ? m.analysis : {};
+      var anCh = (m.analysisByCh && typeof m.analysisByCh === "object") ? m.analysisByCh : {};
       var fo = (m.focus && typeof m.focus === "object") ? m.focus : {};
       var byVideo = (m.byVideo && typeof m.byVideo === "object") ? m.byVideo : {};
 
@@ -2960,6 +3128,14 @@
         if (!dtext(a) && fo.compare === v.no) a = an.compare;
         if (!dtext(a) && v.no === "047") a = an.compare47;
         if (dtext(a)) v.analysis = a;
+        /* 채널별 오답노트 — analysisByCh/{번호}/{채널} 이 있으면 그 채널만 덮어쓴다 */
+        var ac = anCh[v.no];
+        if (ac && typeof ac === "object") {
+          var merged = {};
+          Object.keys(v.analysisByCh || {}).forEach(function (k) { merged[k] = v.analysisByCh[k]; });
+          Object.keys(ac).forEach(function (k) { if (ac[k] && typeof ac[k] === "object") merged[k] = ac[k]; });
+          v.analysisByCh = merged;
+        }
         /* 영상별 쿠팡 클릭도 Firebase로 갱신 가능(byVideo/{번호}) */
         var bv = byVideo[v.no];
         if (bv && typeof bv === "object") {
@@ -3904,7 +4080,7 @@
     dlVidNo = v.no;
 
     var t = $("dlVidTitle");
-    if (t) t.textContent = "[" + v.no + "] " + v.name + " — 해석";
+    if (t) t.textContent = "[" + v.no + "] " + v.name + " — " + (dlChOn() ? DLCH_NAME[dlCh] + " 해석" : "해석");
     var when = $("dlVidWhen");
     if (when) when.textContent = v.when || "";
 
@@ -3924,7 +4100,110 @@
     if (nx) nx.disabled = i >= vs.length - 1;
 
     var an = $("dlAnalysis");
-    if (an) an.innerHTML = v.analysis || "";
+    if (an) an.innerHTML = dlAnalysisHTML(v);
+  }
+
+  /* ── 해석 카드 — 핵심 요약형 오답 노트(3줄) + 핵심 수치 칩 ──
+     전체면 모든 채널을 합친 요약, 채널을 고르면 그 채널의 원인·수치·다음 액션만 보여준다. */
+  function dlAnLine(k, txt) {
+    return '<div class="anline"><span class="ank">' + k + '</span><span class="antx">' + txt + '</span></div>';
+  }
+  function dlChip(val, lab) {
+    return '<div class="anstat"><b>' + esc(val) + '</b><span>' + esc(lab) + '</span></div>';
+  }
+  /* 채널별 오답노트가 없으면 Firebase 수치로 2~3줄을 만든다 */
+  function dlAutoChNote(v, k) {
+    var m = dlChMet(v.no, k) || {};
+    var vw = dfmt(m.views), avg = dtext(m.avgWatch) || dsec(m.avgWatchSec), note = dtext(m.note);
+    var cmp = [];
+    if (vw) cmp.push("조회 " + vw);
+    if (avg) cmp.push("평균 " + avg);
+    if (dfmt(m.likes)) cmp.push("좋아요 " + dfmt(m.likes));
+    if (dfmt(m.comments)) cmp.push("댓글 " + dfmt(m.comments));
+    if (dfmt(m.shares)) cmp.push("공유 " + dfmt(m.shares));
+    var n = dnum(m.views);
+    var why = n === null
+      ? "이 채널 기록이 아직 없어요. 캐치를 받으면 여기에 원인을 적어 둘게요."
+      : n < 100
+        ? DLCH_NAME[k] + "에서는 노출 자체가 적어 거의 퍼지지 못했어요."
+        : DLCH_NAME[k] + "에서는 조회는 잡혔지만 반응(좋아요·댓글)이 적어 더 퍼지지 못했어요.";
+    var act = k === "fb" ? "본문 첫 줄을 결과 문장으로 바꿔 다시 올리고, 링크는 댓글로 빼 두세요."
+      : k === "th" ? "첫 줄을 결과 문장으로 바꾸고, 밤 재게시 타이밍은 그대로 가져가세요."
+      : k === "nc" ? "13개 해시태그와 PICK 댓글은 유지하고 첫 컷 자막을 키워 보세요."
+      : "같은 영상을 첫 문장만 결과로 바꿔 한 번 더 올려 보세요.";
+    return dlAnLine("🎯 핵심 원인", why + (note ? " " + esc(note) : "")) +
+      dlAnLine("📊 수치 포인트", cmp.length ? esc(cmp.join(" · ")) : "확인된 수치 없음") +
+      dlAnLine("💡 다음 액션", act);
+  }
+  /* 고른 채널의 핵심 수치 2~4칸 */
+  function dlChStatChips(no, k) {
+    var m = dlChMet(no, k) || {};
+    var vr = dlChViews1(no)[k];
+    var chips = [dlChip(vr ? cntShort(vr) : (dfmt(m.views) || "—"), "조회")];
+    var ret = null, lab = "유지율";
+    if (k === "yt") { ret = dpct(m.continueRate); lab = "계속 시청"; }
+    else if (k === "ig") {
+      var sk = dpct(m.skipRate);
+      if (sk !== null) { ret = pnum(100 - dnum(sk)) + "%"; lab = "안 건너뜀"; }
+    }
+    else if (k === "tt") { ret = dpct(m.completionRate); lab = "완료율"; }
+    if (ret === null) { ret = dpct(m.retentionRate); lab = "지속률"; }
+    if (ret) chips.push(dlChip(ret, lab));
+    var avgT = dtext(m.avgWatch) || dsec(m.avgWatchSec);
+    if (avgT) chips.push(dlChip(avgT, "평균 시청"));
+    var ag = dtext(m.ageTop);
+    if (ag) {
+      var ash = dpct(m.ageTopShare);
+      chips.push(dlChip(ag + (ash ? " " + ash : ""), "주 연령"));
+    } else if (dnum(m.genderFemale) !== null && dnum(m.genderFemale) !== 0) {
+      chips.push(dlChip("여 " + dpct(m.genderFemale), "시청자"));
+    }
+    while (chips.length > 4) chips.pop();
+    return chips.join("");
+  }
+  /* 전체모드 핵심 수치 — 총 조회·1위 채널·평균 유지율·저장·공유율 */
+  function dlAllStatChips(no) {
+    var chv = dlChViews1(no), tot = 0, top = null;
+    DLCH_ORDER.forEach(function (k) {
+      if (!chv[k]) return;
+      tot += chv[k];
+      if (!top || chv[k] > chv[top]) top = k;
+    });
+    var chips = [];
+    if (tot) chips.push(dlChip(cntShort(tot), "총 조회"));
+    if (top) chips.push(dlChip(DLCH_NAME[top] + " " + Math.round(chv[top] / tot * 100) + "%", "1위 채널"));
+    var rets = [];
+    DLRATE_CH.forEach(function (k) {
+      var m = dlChMet(no, k);
+      if (!m) return;
+      if (k === "yt") { var a = dnum(m.continueRate); if (a !== null) rets.push(a); }
+      else if (k === "tt") { var b = dnum(m.completionRate); if (b !== null) rets.push(b > 0 && b <= 1 ? b * 100 : b); }
+      else if (k === "ig") { var c = dnum(m.skipRate); if (c !== null) rets.push(100 - (c > 0 && c <= 1 ? c * 100 : c)); }
+    });
+    if (rets.length) {
+      var avg = rets.reduce(function (s, x) { return s + x; }, 0) / rets.length;
+      chips.push(dlChip(pnum(Math.round(avg * 10) / 10) + "%", "평균 유지율"));
+    }
+    var ss = dlSaveShare(no, tot).total;
+    if (ss !== null) chips.push(dlChip(pnum(ss) + "%", "저장·공유"));
+    while (chips.length > 4) chips.pop();
+    return chips.join("");
+  }
+  function dlAnalysisHTML(v) {
+    var one = dlChOn();
+    var head = '<div class="anhead">[' + esc(v.no) + "] " + esc(v.name) + " · <b>" +
+      esc(one ? DLCH_NAME[one] : "전체 6채널") + "</b></div>";
+    var stats = one ? dlChStatChips(v.no, one) : dlAllStatChips(v.no);
+    var body;
+    if (one) {
+      var by = v.analysisByCh && v.analysisByCh[one];
+      body = (by && typeof by === "object")
+        ? (dlAnLine("🎯 핵심 원인", by.c || "") + dlAnLine("📊 수치 포인트", by.n || "") + dlAnLine("💡 다음 액션", by.a || ""))
+        : (typeof by === "string" && by ? by : dlAutoChNote(v, one));
+    } else {
+      body = v.analysis || "";
+    }
+    return head + body + (stats ? '<div class="anstats">' + stats + "</div>" : "");
   }
 
   /* ── 영상별 종합 순위 — 확인 클릭 + 퀄리티(유지율·저장·공유)를 한 표로. 머리글을 누르면 그 항목으로 다시 줄 세운다 ── */
@@ -3944,12 +4223,16 @@
       var q = qmap[v.no] || { ret: {}, react: {} };
       var tot = vv ? vv.total : null;
       var c = click[v.no] || { h24: null, sum: null, day: "" };
+      var one = dlChOn();
+      var h24v = one
+        ? ((dlViews24Ch[v.no] && dlViews24Ch[v.no][one] !== undefined) ? dlViews24Ch[v.no][one] : null)
+        : (dlViews24[v.no] !== undefined ? dlViews24[v.no] : null);
       return {
         no: v.no, name: v.name, total: tot, ch: vv ? vv.ch : {},
         ret: q.ret, avgRet: dlRetAvg(q),
         ss: dlSaveShare(v.no, tot).total,
         h24: c.h24, sum: c.sum, day: c.day,
-        h24v: dlViews24[v.no] !== undefined ? dlViews24[v.no] : null
+        h24v: h24v
       };
     });
   }
@@ -3968,6 +4251,7 @@
       return;
     }
     var key = dlRankSort;
+    var one = dlChOn();
     rows.sort(function (a, b) {
       var va = dlRankVal(a, key), vb = dlRankVal(b, key);
       if (va === null && vb === null) return (b.total || 0) - (a.total || 0);
@@ -3986,30 +4270,33 @@
     /* 유지율 머리글 — 아래 데이터 3칸과 같은 grid로 '유 | 인 | 틱'만 나란히 */
     function retTh() {
       var on = dlRankSort === "ret";
-      return '<th class="sortable ret' + (on ? " on" : "") + '" data-sort="ret" tabindex="0" role="button" aria-sort="' +
+      var chs = one ? [one] : DLRATE_SHOW;
+      return '<th class="sortable ret' + (one ? " one" : "") + (on ? " on" : "") + '" data-sort="ret" tabindex="0" role="button" aria-sort="' +
         (on ? (dlRankDesc ? "descending" : "ascending") : "none") + '">유지율' +
         (on ? '<span class="sortmark">' + (dlRankDesc ? "▼" : "▲") + "</span>" : "") +
-        '<span class="thsub thch">' + DLRATE_SHOW.map(function (k) {
+        '<span class="thsub thch">' + chs.map(function (k) {
           return '<i style="color:' + DLCH_COLOR[k] + '">' + DLCH_SHORT[k] + "</i>";
         }).join("") + "</span></th>";
     }
     var html = '<table><thead><tr><th class="rk">순위</th><th>영상</th>' +
-      th("views", "조회", "24h / 총") + th("click", "클릭", "24h / 총") +
+      th("views", "조회", one ? "24h / " + DLCH_SHORT[one] + " 조회" : "24h / 총") + th("click", "클릭", "24h / 총") +
       retTh() + th("ss", "저장·공유") + "</tr></thead><tbody>";
     rows.forEach(function (r, i) {
-      /* 유지율 칸 = 3칸 세로줄. 윗줄 유지율 %, 아랫줄 평균 시청 초 — 글자(유·인·틱)는 머리글에만 */
-      var retP = DLRATE_SHOW.map(function (k) {
+      /* 유지율 칸 = 3칸 세로줄. 윗줄 유지율 %, 아랫줄 평균 시청 초 — 글자(유·인·틱)는 머리글에만
+         채널을 고르면 그 채널 한 칸만 */
+      var chs = one ? [one] : DLRATE_SHOW;
+      var retP = chs.map(function (k) {
         var v = r.ret[k];
         return (v === undefined || v === null) ? null : pnum(Math.round(v * 10) / 10) + "%";
       });
-      var retS = DLRATE_SHOW.map(function (k) {
+      var retS = chs.map(function (k) {
         var s = dlAvgWatch(r.no, k);
         return s === null ? null : pnum(Math.round(s * 10) / 10) + "초";
       });
       function rrCell(v) { return '<i' + (v === null ? ' class="nul"' : "") + '>' + (v === null ? "—" : v) + "</i>"; }
       var retCell = (retP.every(function (v) { return v === null; }) && retS.every(function (v) { return v === null; }))
-        ? '<td class="ret">—</td>'
-        : '<td class="ret"><span class="l1 rr-l">' + retP.map(rrCell).join("") +
+        ? '<td class="ret' + (one ? " one" : "") + '">—</td>'
+        : '<td class="ret' + (one ? " one" : "") + '"><span class="l1 rr-l">' + retP.map(rrCell).join("") +
           '</span><span class="l2 rr-l">' + retS.map(rrCell).join("") + "</span></td>";
       var clickCell = (r.h24 === null && r.sum === null)
         ? "—"
@@ -4029,7 +4316,7 @@
     box.innerHTML = html;
 
     var m = $("dlRankMeta");
-    if (m) m.textContent = ({ views: "총조회", click: "클릭", ret: "유지율", ss: "저장·공유" })[key] + (dlRankDesc ? " 높은 순" : " 낮은 순");
+    if (m) m.textContent = (one ? DLCH_NAME[one] + " · " : "") + ({ views: one ? "조회" : "총조회", click: "클릭", ret: "유지율", ss: "저장·공유" })[key] + (dlRankDesc ? " 높은 순" : " 낮은 순");
     var ths = box.querySelectorAll("th[data-sort]");
     for (var t = 0; t < ths.length; t++) {
       ths[t].addEventListener("click", function () {
@@ -4045,11 +4332,51 @@
   }
 
   function renderDLMetrics() {
+    renderDLChUI();
     renderDLVideo();
 
     /* 추이 그래프(구간 선택) · 영상별 누적 막대 · 순위표 */
     renderDLTrend();      /* 안에서 renderDLVideoStack 까지 */
     renderDLRank();
+  }
+
+  /* 채널 필터 칩·안내·순위표 주석을 고른 채널에 맞춰 */
+  function renderDLChUI() {
+    var box = $("dlChChips");
+    if (box) {
+      var btns = box.querySelectorAll("[data-ch]");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-ch") === dlCh ? "true" : "false");
+      }
+    }
+    var note = $("dlChNote");
+    if (note) {
+      note.hidden = !dlChOn();
+      note.innerHTML = dlChOn()
+        ? esc(DLCH_NAME[dlCh]) + "만 보는 중 · 아래 <b>클릭·전환율</b>과 <b>수익</b>은 쿠팡 파트너스 전체 합계라 채널과 상관없어요."
+        : "";
+    }
+    var capt = $("dlStackCapt");
+    if (capt) capt.textContent = dlChOn() ? "영상별 " + DLCH_NAME[dlCh] + " 조회수" : "영상별 조회수 · SNS 비중";
+    var rn = $("dlRankNote"), rc = $("dlRankNoteCh");
+    if (rn) rn.hidden = !!dlChOn();
+    if (rc) rc.hidden = !dlChOn();
+  }
+
+  function bindDLChFilter() {
+    var box = $("dlChChips");
+    if (!box) return;
+    var btns = box.querySelectorAll("[data-ch]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function () {
+        var v = this.getAttribute("data-ch");
+        if (!v || v === dlCh) return;
+        dlCh = v;
+        try { localStorage.setItem("didi.dlch", v); } catch (e) {}
+        dlStackUser = false;   /* 채널을 바꾸면 막대 선택은 최신 영상으로 되돌린다 */
+        renderDLMetrics();
+      });
+    }
   }
   function dlDay() {
     var key = todayKey();
@@ -6041,6 +6368,7 @@
   bindDLTrend();
   bindDLVideoStack();
   bindDLVideo();
+  bindDLChFilter();
   wCurrent = todayKey();
   var bootPts = wSeries();
   if (bootPts.length) {
