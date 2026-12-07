@@ -2100,6 +2100,12 @@
   }
   var DLPCT_COLOR = { ret: "#6D4AFF", ss: "#0E8F6E" };   /* 조회수 그래프 위 % 선 색 */
   var DLYT_GOAL = 60;            /* 유튜브 계속 시청 목표 % — 신호등 초록불(dlSigClass 의 yt·ret 60)과 같은 값 */
+  /* 채널을 고르면 그 채널 신호등 초록불 기준을 목표선으로 쓴다(인스타 45% · 틱톡 15%) — 전체 모드는 유튜브 60% 하나 */
+  var DLCH_RETGOAL = { yt: 60, ig: 45, tt: 15 };
+  function dlRetGoal() {
+    var k = dlChOn();
+    return (k && DLCH_RETGOAL[k]) || DLYT_GOAL;
+  }
 
   /* ══ 채널 필터 ══
      전체(all) 또는 한 채널만 골라 같은 틀에서 본다. 고른 값은 이 기기에 남긴다. */
@@ -2449,8 +2455,8 @@
         var arr = dlStackArr(v, qmap, ssmap);
         DLCH_ORDER.forEach(function (k) { if (arr[k] !== undefined && arr[k] !== null) vals.push(arr[k]); });
       });
-      /* 유지율 축은 최소 DLYT_GOAL+10 까지 열어 목표선이 축 꼭대기에 붙지 않고 조금 아래에 보이게 한다 */
-      hiQ = dlStackMode === "ss" ? niceSmall(Math.max.apply(null, vals.concat([1])) * 1.05) : Math.max(DLYT_GOAL + 10, niceCeil(Math.max.apply(null, vals.concat([1]))));
+      /* 유지율 축은 최소 목표+10 까지 열어 목표선이 축 꼭대기에 붙지 않고 조금 아래에 보이게 한다 */
+      hiQ = dlStackMode === "ss" ? niceSmall(Math.max.apply(null, vals.concat([1])) * 1.05) : Math.max(dlRetGoal() + 10, niceCeil(Math.max.apply(null, vals.concat([1]))));
       bottomMax = hiQ;
     } else if (dlStackMode === "pct") {
       bottomMax = 100;
@@ -2494,7 +2500,9 @@
        (점선은 막대 뒤에, 라벨은 막대를 다 그린 뒤에 얹어 막대에 글씨가 가리지 않게 한다) */
     var tgtLab = "";
     if (rateMode) {
-      var tgt = dlStackMode === "rate" ? { v: DLYT_GOAL, t: "유튜브 목표 " + DLYT_GOAL + "%", c: "#6D4AFF" } : { v: 1, t: "목표 1.0%+", c: "#0E8F6E" };
+      var tgt = dlStackMode === "rate"
+        ? { v: dlRetGoal(), t: (dlChOn() ? DLCH_NAME[dlCh] : "유튜브") + " 목표 " + dlRetGoal() + "%", c: "#6D4AFF" }
+        : { v: 1, t: "목표 1.0%+", c: "#0E8F6E" };
       if (tgt.v <= bottomMax) {
         var ty = plotBottom - (tgt.v / bottomMax) * ih;
         s.push('<line x1="' + L + '" y1="' + ty.toFixed(1) + '" x2="' + (W - R) + '" y2="' + ty.toFixed(1) + '" stroke="' + tgt.c + '" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="5 3"/>');
@@ -2690,7 +2698,7 @@
         lg.innerHTML = DLCH_ORDER.filter(function (k) { return used[k]; }).map(function (k) {
           return '<span><i style="background:' + DLCH_COLOR[k] + '"></i>' + DLCH_NAME[k] + '</span>';
         }).join("") + (dlStackMode === "rate"
-          ? '<span><i style="border-top:1.5px dashed #6D4AFF; background:none; height:0; width:14px"></i>목표 ' + DLYT_GOAL + '%</span>'
+          ? '<span><i style="border-top:1.5px dashed #6D4AFF; background:none; height:0; width:14px"></i>목표 ' + dlRetGoal() + '%</span>'
           : '<span><i style="border-top:1.5px dashed #0E8F6E; background:none; height:0; width:14px"></i>목표 1.0%</span>');
       } else {
         list.forEach(function (v) { DLCH_ORDER.forEach(function (k) { if (v.ch[k]) used[k] = 1; }); });
