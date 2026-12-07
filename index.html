@@ -6106,6 +6106,12 @@
       if (b) b.setAttribute("aria-selected", k === name ? "true" : "false");
     });
     try { localStorage.setItem("didi.tab", name); } catch (e) {}
+    if (name === "weight") {
+      /* 숨겨진 채로 그린 입력칸은 높이가 0으로 잡혀 글자가 잘리므로 보이는 순간 다시 맞춘다 */
+      ["wB", "wL", "wS", "wD", "wNote"].forEach(function (id) {
+        if ($(id)) autoGrow($(id));
+      });
+    }
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
