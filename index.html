@@ -336,6 +336,8 @@
   .linepick .lp-lab{font-size:10px; font-weight:800; color:var(--muted); margin-right:1px}
   .linepick button{font:inherit; font-size:10.5px; font-weight:800; padding:4px 9px; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--muted); cursor:pointer}
   .linepick button[aria-pressed="true"]{background:var(--blue-soft); border-color:var(--blue-soft); color:var(--blue-ink)}
+  /* 그 채널에 없는 지표 버튼은 아예 감춘다 */
+  .stacknav .chip[hidden], .linepick button[hidden]{display:none}
   .legend--stack{flex-wrap:wrap; row-gap:5px}
   .legend--stack span{font-size:10.5px}
   .legend--stack i{width:9px; height:9px; border-radius:3px; margin-right:5px}
@@ -2078,6 +2080,24 @@
   var DLRATE_CH = ["ig", "yt", "tt"];   /* 유지율·반응률을 재는 세 채널 */
   var DLRATE_SHOW = ["yt", "ig", "tt"];  /* 표·범례에 보여주는 순서 (유 · 인 · 틱) */
   var DLCH_SHORT = { ig: "인", yt: "유", tt: "틱", fb: "페", th: "스", nc: "클" };
+  /* 채널별로 실제 기록이 있는 지표 — 없는 지표는 차트 모드·겹칠 선·순위표 칸·정렬·안내에서 아예 감춘다.
+     ret(유지율) = 유튜브 계속 시청 · 인스타 100−건너뜀 · 틱톡 완료율만 잡는다.
+     ss(저장·공유) = 저장/공유 횟수가 오는 채널(유튜브는 공유만, 스레드는 044·045만 공유 기록).
+     클립은 조회·좋아요·댓글만 받아 유지율·저장·공유가 없다. (2026-12-07 지표 전수 점검) */
+  var DLCH_HAS = {
+    yt: { ret: 1, ss: 1 },
+    ig: { ret: 1, ss: 1 },
+    tt: { ret: 1, ss: 1 },
+    fb: { ss: 1 },
+    th: { ss: 1 },
+    nc: {}
+  };
+  /* 지금 고른 채널에 그 지표가 있는지 — 전체(all) 모드에서는 늘 있다 */
+  function dlHasMet(metric) {
+    var k = dlChOn();
+    if (!k) return true;
+    return !!(DLCH_HAS[k] && DLCH_HAS[k][metric]);
+  }
   var DLPCT_COLOR = { ret: "#6D4AFF", ss: "#0E8F6E" };   /* 조회수 그래프 위 % 선 색 */
   var DLYT_GOAL = 60;            /* 유튜브 계속 시청 목표 % — 신호등 초록불(dlSigClass 의 yt·ret 60)과 같은 값 */
 
@@ -2305,7 +2325,8 @@
     if (!v) {
       box.innerHTML = rateMode
         ? "막대를 누르면 그 영상의 " + DLQMODE[dlStackMode] + "이 여기에 나와요."
-        : "막대를 누르면 그 영상의 총 조회수·채널별 비중·유지율·저장·공유율이 여기에 나와요.";
+        : "막대를 누르면 그 영상의 총 조회수·채널별 비중" +
+          (dlHasMet("ret") ? "·유지율" : "") + (dlHasMet("ss") ? "·저장·공유율" : "") + "이 여기에 나와요.";
       return;
     }
     if (rateMode) {
@@ -2326,21 +2347,27 @@
     box.innerHTML = '<span class="pi-date">[' + esc(v.no) + "] " + esc(v.name) + "</span> · 총 " +
       fmt(Math.round(v.total)) + "회<br>" + esc(dlStackParts(v).join(" · ")) + dlQualLine(v);
   }
-  /* 막대 아래 요약 줄에 붙는 '유지율 · 저장·공유' 한 줄 */
+  /* 막대 아래 요약 줄에 붙는 '유지율 · 저장·공유' 한 줄 — 채널에 없는 지표는 빼고 쓴다 */
   function dlQualLine(v) {
     var q = null;
     dlVideoQual().forEach(function (x) { if (x.no === v.no) q = x; });
-    var a = dlRetAvg(q);
-    var ss = dlSaveShare(v.no, v.total).total;
-    var parts = [];
-    DLRATE_SHOW.forEach(function (k) {
-      if (!q || q.ret[k] === undefined || q.ret[k] === null) return;
-      parts.push(DLCH_SHORT[k] + " " + pnum(q.ret[k]) + "%");
-    });
     var one = dlChOn();
-    return "<br>" + (one ? DLCH_NAME[one] + " 유지율" : "평균 유지율") + " <b>" + (a === null ? "—" : pnum(Math.round(a * 10) / 10) + "%") + "</b>" +
-      (!one && parts.length ? ' <span style="opacity:.75">(' + esc(parts.join(" · ")) + ')</span>' : "") +
-      " · 저장·공유 <b>" + (ss === null ? "—" : pnum(ss) + "%") + "</b>";
+    var seg = [];
+    if (dlHasMet("ret")) {
+      var a = dlRetAvg(q);
+      var parts = [];
+      DLRATE_SHOW.forEach(function (k) {
+        if (!q || q.ret[k] === undefined || q.ret[k] === null) return;
+        parts.push(DLCH_SHORT[k] + " " + pnum(q.ret[k]) + "%");
+      });
+      seg.push((one ? DLCH_NAME[one] + " 유지율" : "평균 유지율") + " <b>" + (a === null ? "—" : pnum(Math.round(a * 10) / 10) + "%") + "</b>" +
+        (one ? "" : ' <span style="opacity:.75">(' + esc(parts.join(" · ")) + ')</span>'));
+    }
+    if (dlHasMet("ss")) {
+      var ss = dlSaveShare(v.no, v.total).total;
+      seg.push("저장·공유 <b>" + (ss === null ? "—" : pnum(ss) + "%") + "</b>");
+    }
+    return seg.length ? "<br>" + seg.join(" · ") : "";
   }
 
   function renderDLVideoStack() {
@@ -2360,6 +2387,11 @@
     /* 저장·공유율은 영상·채널마다 따로 — 막대를 그릴 때도 같은 값을 쓴다 */
     var ssmap = {};
     dlVideoViews().forEach(function (v) { ssmap[v.no] = dlSaveShare(v.no, v.total); });
+    var canRet = dlHasMet("ret"), canSS = dlHasMet("ss");
+    /* 고른 채널에 없는 모드면 조회수로 되돌린다 (예: 페북에서 유지율 %) */
+    if ((dlStackMode === "rate" && !canRet) || (dlStackMode === "ss" && !canSS)) dlStackMode = "abs";
+    /* 겹칠 선도 없는 것이면 있는 쪽으로 — 둘 다 없으면 선을 긋지 않는다(클립) */
+    if (!(dlOverlayLine === "ss" ? canSS : canRet)) dlOverlayLine = canRet ? "ret" : canSS ? "ss" : "ret";
     var rateMode = dlStackMode === "rate" || dlStackMode === "ss";
     var one = dlChOn();
 
@@ -2367,14 +2399,19 @@
     if (modeBox) {
       var mb = modeBox.querySelectorAll("[data-mode]");
       for (var j = 0; j < mb.length; j++) {
-        mb[j].setAttribute("aria-pressed", mb[j].getAttribute("data-mode") === dlStackMode ? "true" : "false");
+        var mk = mb[j].getAttribute("data-mode");
+        /* 그 채널에 없는 지표(유지율·저장·공유)는 버튼을 감춘다 */
+        mb[j].hidden = (mk === "rate" && !canRet) || (mk === "ss" && !canSS);
+        mb[j].setAttribute("aria-pressed", mk === dlStackMode ? "true" : "false");
       }
     }
     var lp = $("dlLinePick");
     if (lp) {
-      lp.hidden = dlStackMode !== "abs";   /* 선은 조회수 모드에서만 */
+      lp.hidden = dlStackMode !== "abs" || !(canRet || canSS);   /* 선은 조회수 모드에서만, 그 지표가 있는 채널만 */
       var lbs = lp.querySelectorAll("[data-ov]");
       for (var li = 0; li < lbs.length; li++) {
+        var okOv = lbs[li].getAttribute("data-ov") === "ss" ? canSS : canRet;
+        lbs[li].hidden = !okOv;
         lbs[li].setAttribute("aria-pressed", lbs[li].getAttribute("data-ov") === dlOverlayLine ? "true" : "false");
       }
     }
@@ -2659,7 +2696,7 @@
         list.forEach(function (v) { DLCH_ORDER.forEach(function (k) { if (v.ch[k]) used[k] = 1; }); });
         lg.innerHTML = DLCH_ORDER.filter(function (k) { return used[k]; }).map(function (k) {
           return '<span><i style="background:' + DLCH_COLOR[k] + '"></i>' + DLCH_NAME[k] + '</span>';
-        }).join("") + (dlStackMode === "abs"
+        }).join("") + (dlStackMode === "abs" && (dlOverlayLine === "ss" ? canSS : canRet)
           ? '<span><i style="background:' + DLPCT_COLOR[dlOverlayLine] + '; width:14px; height:2px; border-radius:2px"></i>' +
             (dlOverlayLine === "ss" ? "저장·공유율 %" : "평균 유지율 %") + "</span>"
           : "");
@@ -4359,6 +4396,9 @@
     }
     var key = dlRankSort;
     var one = dlChOn();
+    var canRet = dlHasMet("ret"), canSS = dlHasMet("ss");
+    /* 고른 채널에 없는 기준으로 정렬돼 있으면 조회 순으로 되돌린다 */
+    if ((key === "ret" && !canRet) || (key === "ss" && !canSS)) { key = dlRankSort = "views"; dlRankDesc = true; }
     rows.sort(function (a, b) {
       var va = dlRankVal(a, key), vb = dlRankVal(b, key);
       if (va === null && vb === null) return (b.total || 0) - (a.total || 0);
@@ -4387,7 +4427,7 @@
     }
     var html = '<table><thead><tr><th class="rk">순위</th><th>영상</th>' +
       th("views", "조회", one ? "24h / " + DLCH_SHORT[one] + " 조회" : "24h / 총") + th("click", "클릭", "24h / 총") +
-      retTh() + th("ss", "저장·공유") + "</tr></thead><tbody>";
+      (canRet ? retTh() : "") + (canSS ? th("ss", "저장·공유") : "") + "</tr></thead><tbody>";
     rows.forEach(function (r, i) {
       /* 유지율 칸 = 3칸 세로줄. 윗줄 유지율 %, 아랫줄 평균 시청 초 — 글자(유·인·틱)는 머리글에만
          채널을 고르면 그 채널 한 칸만 */
@@ -4417,8 +4457,8 @@
         '<td class="nm2"><span class="nm-no">[' + esc(r.no) + ']</span><span class="nm-name">' + esc(r.name) + "</span></td>" +
         "<td>" + viewsCell + "</td>" +
         "<td>" + clickCell + "</td>" +
-        retCell +
-        "<td><b>" + (one ? sigDot(dlSigClass(one, "ss", r.ss)) : "") + (r.ss === null ? "—" : pnum(r.ss) + "%") + "</b></td>" +
+        (canRet ? retCell : "") +
+        (canSS ? "<td><b>" + (one ? sigDot(dlSigClass(one, "ss", r.ss)) : "") + (r.ss === null ? "—" : pnum(r.ss) + "%") + "</b></td>" : "") +
         "</tr>";
     });
     html += "</tbody></table>";
@@ -4469,7 +4509,18 @@
     if (capt) capt.textContent = dlChOn() ? "영상별 " + DLCH_NAME[dlCh] + " 조회수" : "영상별 조회수 · SNS 비중";
     var rn = $("dlRankNote"), rc = $("dlRankNoteCh");
     if (rn) rn.hidden = !!dlChOn();
-    if (rc) rc.hidden = !dlChOn();
+    if (rc) {
+      rc.hidden = !dlChOn();
+      if (dlChOn()) {
+        /* 그 채널에 실제 있는 지표만 안내한다 (페북·스레드·클립은 유지율이 없다) */
+        var sorts = ["조회"];
+        if (dlHasMet("ret")) sorts.push("유지율");
+        if (dlHasMet("ss")) sorts.push("저장·공유");
+        rc.innerHTML = "채널을 고르면 <b>그 채널의 " + sorts.join("·") + "</b> 기준으로 줄을 세워요 · " +
+          "채널별 24시간 시점 조회는 아직 기록이 없어 — 로 두고, 총조회는 그 채널 값이에요 · " +
+          "<b>클릭</b>은 쿠팡 상품 링크 클릭이라 채널과 상관없이 그대로 보여줍니다 · 기록이 없는 채널은 0이 아니라 —";
+      }
+    }
   }
 
   function bindDLChFilter() {
