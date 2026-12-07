@@ -299,6 +299,7 @@
   @media (max-width:420px){
     #dlAnalysis .anline{flex-direction:column; gap:0; padding:4px 0}
     #dlAnalysis .anline .ank{flex:none}
+    #dlAnalysis .anstats{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
 
   /* ── 디어리빙: 지표 추이 3단(조회수 → 클릭·전환율 → 수익)의 날짜 구간 선택 ── */
@@ -2529,7 +2530,7 @@
               yTop = Math.max(T, Math.min(plotBottom, yTop));
               yBot = Math.max(T, Math.min(plotBottom, yBot));
               var hgt = Math.max(1, yBot - yTop);
-              s.push('<rect x="' + (x - bwB / 2).toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + bwB.toFixed(1) + '" height="' + hgt.toFixed(1) + '" fill="' + DLCH_COLOR[kk] + '" fill-opacity="' + (sel ? 1 : 0.82) + '"><title>' + esc(DLCH_NAME[kk] + " " + fmt(Math.round(val)) + "회 (" + (val / v.total * 100).toFixed(1) + "%)") + '</title></rect>');
+              s.push('<rect x="' + (x - bwB / 2).toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + bwB.toFixed(1) + '" height="' + hgt.toFixed(1) + '" fill="' + DLCH_COLOR[kk] + '" fill-opacity="' + (sel ? 1 : 0.82) + '"><title>' + esc(DLCH_NAME[kk] + " " + fmt(Math.round(val)) + "회" + (one ? "" : " (" + (val / v.total * 100).toFixed(1) + "%)")) + '</title></rect>');
             }
             if (dlStackMode === "pct") {
               seg(plotBottom - (c1 / pb) * ih, plotBottom - (c0 / pb) * ih);
