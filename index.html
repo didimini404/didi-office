@@ -5001,8 +5001,9 @@
 
   function autoGrow(t) {
     if (!t) return;
+    var border = Math.max(0, t.offsetHeight - t.clientHeight);
     t.style.height = "auto";
-    t.style.height = Math.max(44, t.scrollHeight) + "px";
+    t.style.height = Math.max(44, t.scrollHeight + border) + "px";
   }
 
   function fillWForm() {
