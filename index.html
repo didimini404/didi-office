@@ -4412,7 +4412,8 @@
         ? "—"
         : '<span class="l1">' + (r.h24 === null ? "—" : fmt(Math.round(r.h24))) + '</span><span class="l2">' + (r.sum === null ? "—" : fmt(Math.round(r.sum))) + "</span>";
       /* 조회 칸도 클릭 칸과 같은 2줄 — 위 24시간 시점, 아래 누적 총조회 */
-      var viewsCell = '<span class="l1">' + (one ? sigDot(dlSigClass(one, "views", r.total)) : "") + (r.h24v === null ? "—" : fmt(Math.round(r.h24v))) + '</span><span class="l2">' + (r.total ? fmt(Math.round(r.total)) : "—") + "</span>";
+      var viewsCell = '<span class="l1">' + (r.h24v === null ? "—" : fmt(Math.round(r.h24v))) + '</span><span class="l2">' +
+        (one ? sigDot(dlSigClass(one, "views", r.total)) : "") + (r.total ? fmt(Math.round(r.total)) : "—") + "</span>";
       html += "<tr>" +
         '<td class="rk"><b>' + (i + 1) + "</b></td>" +
         '<td class="nm2"><span class="nm-no">[' + esc(r.no) + ']</span><span class="nm-name">' + esc(r.name) + "</span></td>" +
