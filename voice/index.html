@@ -1643,8 +1643,10 @@
     var clamped = !!(view && view.clamped && offset < 0);
     if (clamped) {
       note.hidden = false;
-      note.textContent = '0초 아래로는 못 가서 0에서 멈췄어요 — 실제로는 ' +
-        (Math.round(view.applied * 10) / 10).toFixed(1) + '초만 밀렸어요.';
+      var done = Math.round(Math.abs(view.applied) * 10) / 10;
+      note.textContent = done > 0
+        ? '0초 아래로는 못 가서 0에서 멈췄어요 — 실제로는 ' + done.toFixed(1) + '초만 당겨졌어요.'
+        : '맨 앞 줄이 이미 0초예요 — 더는 당길 수 없어요.';
     } else if (offset < 0) {
       note.hidden = false;
       note.textContent = '자막이 ' + Math.abs(offset).toFixed(1) + '초 앞으로 당겨졌어요.';
