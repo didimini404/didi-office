@@ -253,6 +253,7 @@
   .dl{margin-top:12px; padding-top:12px; border-top:1px solid var(--line2)}
   .dl__row{display:flex; gap:7px; flex-wrap:wrap}
   .dl__row .btn{flex:1 1 0; min-width:104px}
+  .dl__row .dlbtn{white-space:normal; line-height:1.22; font-size:13px; padding:6px 9px}
 
   /* ── srt list ── */
   .srt-head{display:flex; align-items:baseline; flex-wrap:wrap; gap:8px; margin:16px 0 8px}
@@ -267,6 +268,45 @@
   .srt-head .sw__label{font-size:12px; font-weight:700; color:var(--ink2); letter-spacing:-0.01em}
   .rule{display:inline-block; margin:0 0 9px; padding:4px 9px; font-size:11.5px; font-weight:650;
     color:var(--ink2); background:var(--card2); border:1px solid var(--line); border-radius:9px}
+
+  /* ── 자막 전체 밀기 ── */
+  .srt-off{
+    margin:0 0 10px; padding:9px 10px 10px;
+    border:1px solid var(--line2); border-radius:var(--r-md); background:var(--card2);
+  }
+  .srt-off__top{display:flex; align-items:center; gap:8px; margin-bottom:7px}
+  .srt-off__t{font-size:12px; font-weight:700; color:var(--ink2)}
+  .srt-off__v{
+    margin-left:auto; font-size:12.5px; font-weight:750; color:var(--ink2);
+    font-variant-numeric:tabular-nums;
+  }
+  .srt-off__v.on{color:var(--blue-ink)}
+  .srt-off .linkbtn{font-size:11.5px}
+  .srt-off__row{display:flex; align-items:center; gap:7px}
+  .srt-off__b{flex:0 0 auto; min-width:46px; padding:0 8px; font-variant-numeric:tabular-nums}
+  .srt-off__row input[type=range]{
+    -webkit-appearance:none; appearance:none;
+    flex:1 1 auto; min-width:0; height:28px; margin:0; padding:0;
+    background:transparent;
+  }
+  .srt-off__row input[type=range]::-webkit-slider-runnable-track{
+    height:4px; border-radius:99px; background:#E2DACB;
+  }
+  .srt-off__row input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; appearance:none;
+    width:22px; height:22px; margin-top:-9px; border-radius:50%;
+    background:#fff; border:1px solid #D9D0C0; box-shadow:0 1px 3px rgba(0,0,0,.16);
+  }
+  .srt-off__row input[type=range]::-moz-range-track{height:4px; border-radius:99px; background:#E2DACB}
+  .srt-off__row input[type=range]::-moz-range-thumb{
+    width:20px; height:20px; border-radius:50%; background:#fff;
+    border:1px solid #D9D0C0; box-shadow:0 1px 3px rgba(0,0,0,.16);
+  }
+  .srt-off .note{margin-top:6px}
+  @media (max-width:420px){
+    .srt-off{padding:8px 9px 9px}
+    .srt-off__b{min-width:44px; font-size:12.5px}
+  }
   #srtList{display:grid; gap:6px}
   .srow{
     display:grid; grid-template-columns:32px 1fr; gap:8px;
@@ -495,15 +535,16 @@
   <details class="card" id="trimCard" open>
     <summary>
       <span class="step">4</span>
-      <span class="card__t">무음 자동 자르기</span>
-      <span class="sum-note" id="trimState">켜짐</span>
+      <span class="card__t">무음 처리</span>
+      <span class="sum-note" id="trimState">무음 유지</span>
       <svg class="chev" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 1.5 6 6.5 11 1.5"/></svg>
     </summary>
     <label class="sw">
-      <input type="checkbox" id="trimOn" checked>
+      <input type="checkbox" id="trimOn">
       <span class="sw__track"></span>
-      <span class="sw__label">생성할 때 빈 곳을 잘라내기</span>
+      <span class="sw__label">무음 제거 (빈 곳 잘라내기)</span>
     </label>
+    <p class="note">기본은 <b>무음 유지</b>예요. 음성은 원본 그대로 두고, 자막 시간도 원본 파일 기준으로 맞춰요. 켜면 빈 곳을 잘라 붙이고, 자막도 잘린 파일 기준으로 다시 계산해요.</p>
     <div class="grid3 mt10" id="trimOpts">
       <div>
         <label for="thresholdDb">무음 기준</label>
@@ -544,17 +585,17 @@
 
     <div class="stats">
       <div class="stat"><span>원본</span><b id="statOrig">–</b></div>
-      <div class="stat"><span>무음 제거</span><b id="statTrim">–</b></div>
-      <div class="stat"><span>단축</span><b id="statCut" class="cut">–</b></div>
+      <div class="stat"><span id="statTrimLabel">내보낼 파일</span><b id="statTrim">–</b></div>
+      <div class="stat"><span id="statCutLabel">단축</span><b id="statCut" class="cut">–</b></div>
     </div>
 
     <div class="players">
-      <div class="player">
+      <div class="player" id="playerOrig">
         <div class="player__t">원본 (자르기 전)</div>
         <audio id="audioOrig" controls preload="metadata"></audio>
       </div>
       <div class="player">
-        <div class="player__t">무음 제거본 (이걸 씁니다)</div>
+        <div class="player__t" id="playerTrimT">무음 유지본 (이걸 씁니다)</div>
         <audio id="audioTrim" controls preload="metadata"></audio>
       </div>
     </div>
@@ -567,13 +608,14 @@
     <div class="dl">
       <input type="text" id="fname" placeholder="파일 이름" style="font-size:13px; padding:9px 11px">
       <div class="dl__row mt8">
-        <button type="button" class="btn btn--tint" id="dlWav">WAV 받기 ↓</button>
-        <button type="button" class="btn btn--quiet" id="dlSrt">SRT 받기 ↓</button>
+        <button type="button" class="btn btn--tint dlbtn" id="dlWav">WAV 받기 · 무음 유지</button>
+        <button type="button" class="btn btn--quiet dlbtn" id="dlSrt">SRT 받기 ↓</button>
       </div>
       <div class="dl__row mt8">
         <button type="button" class="btn btn--quiet btn--sm" id="copySrt">SRT 복사 (제미나이용)</button>
-        <button type="button" class="btn btn--quiet btn--sm" id="dlWavOrig">원본 WAV</button>
+        <button type="button" class="btn btn--quiet btn--sm dlbtn" id="dlWavOrig">무음 제거분 WAV</button>
       </div>
+      <p class="note" id="dlNote">WAV와 자막이 <b>같은 파일</b> 기준이에요 — 지금은 <b>무음 유지본</b>이에요.</p>
     </div>
 
     <div class="srt-head">
@@ -587,7 +629,20 @@
       <span class="spacer"></span>
       <span class="cnt" id="srtFit"></span>
     </div>
-    <div class="rule">한 줄 12자 · 의미 단위로 나눔</div>
+    <div class="srt-off">
+      <div class="srt-off__top">
+        <span class="srt-off__t">자막 전체 밀기</span>
+        <span class="srt-off__v" id="offVal">0.0초</span>
+        <button type="button" class="linkbtn" id="offReset">0으로</button>
+      </div>
+      <div class="srt-off__row">
+        <button type="button" class="btn btn--quiet btn--sm srt-off__b" id="offMinus" aria-label="자막을 0.1초 앞으로">−0.1</button>
+        <input type="range" id="offRange" min="-0.5" max="0.5" step="0.1" value="0" aria-label="자막 전체 시간 밀기">
+        <button type="button" class="btn btn--quiet btn--sm srt-off__b" id="offPlus" aria-label="자막을 0.1초 뒤로">+0.1</button>
+      </div>
+      <p class="note" id="offNote" hidden></p>
+    </div>
+    <div class="rule">한 줄 12자 · 의미 단위로 나눔 · 목록과 SRT에 같이 적용</div>
     <div id="srtList"></div>
     <p class="note">번호(▶)를 누르면 그 줄부터 재생돼요. 시간은 <b>0:00.00</b> 형식으로 고칠 수 있어요.</p>
 
@@ -632,6 +687,7 @@
     voice: 'didi-voice:voice',
     fav: 'didi-voice:favVoices',
     trim: 'didi-voice:trim',
+    offset: 'didi-voice:offset',
     count: 'didi-voice:todayCount',
     strip: 'didi-voice:stripPunct'      // 문장부호 빼기 (기본 켜짐)
   };
@@ -648,6 +704,20 @@
     try { localStorage.setItem(LS.strip, stripMode ? '1' : '0'); } catch (e) {}
   }
   var stripMode = loadStripMode();      // 켜면 자막에서 문장부호를 뺀다
+
+  /* ── 자막 전체 밀기 (초) ── */
+  var OFF_MIN = -0.5, OFF_MAX = 0.5, OFF_STEP = 0.1;
+  function loadOffset() {
+    try {
+      var v = parseFloat(localStorage.getItem(LS.offset));
+      if (isFinite(v)) return clamp(Math.round(v * 10) / 10, OFF_MIN, OFF_MAX);
+    } catch (e) {}
+    return 0;
+  }
+  function saveOffset() {
+    try { localStorage.setItem(LS.offset, String(offset)); } catch (e) {}
+  }
+  var offset = loadOffset();            // 자막 전체를 앞/뒤로 미는 값
 
   var DEFAULT_PROMPT = [
     '[System Directives: Ultimate Voice Director Mode]',
@@ -932,20 +1002,25 @@
   }
 
   /* ══════════════════════════════════════════
-     무음 자르기
+     무음 분석 · 자르기
+     ─ 항상 발화 구간을 찾아 둔다(자막 앵커).
+     ─ 기본(무음 유지)은 오디오를 그대로 두고, 찾은 구간은 자막이 앉을 수 있는
+       자리로만 쓴다. 무음 제거를 켜면 그 구간만 이어 붙이고 자막은 붙인 파일 기준.
      ══════════════════════════════════════════ */
   function trimSilence(input, sampleRate, opt) {
-    var o = Object.assign({ enabled: true, thresholdDb: -38, minSilenceMs: 160, keepMs: 60, fadeMs: 5 }, opt || {});
+    var o = Object.assign({ enabled: false, thresholdDb: -38, minSilenceMs: 160, keepMs: 60, fadeMs: 5 }, opt || {});
     var n = input.length;
     var dur = n / sampleRate;
-    if (!o.enabled || n === 0) {
+
+    if (n === 0) {
       return {
         samples: input, sampleRate: sampleRate,
-        segments: [{ start: 0, end: dur, srcStart: 0, srcEnd: dur }],
-        stats: { orig: dur, trimmed: dur, cut: 0, removed: 0, enabled: !!o.enabled }
+        segments: [{ start: 0, end: 0, srcStart: 0, srcEnd: 0 }], analysis: [],
+        stats: { orig: 0, trimmed: 0, cut: 0, removed: 0, silenced: 0, spots: 0, enabled: !!o.enabled, allSilent: true }
       };
     }
 
+    /* ── 1) 발화 구간 찾기 — 무음 제거 여부와 상관없이 늘 돌린다 ── */
     var frame = Math.max(1, Math.round(sampleRate * 0.02));   // 20ms
     var frames = Math.ceil(n / frame);
     var runs = [];
@@ -963,14 +1038,6 @@
     }
     if (inRun) runs.push([runStart, frames]);
 
-    if (!runs.length) {
-      return {
-        samples: input, sampleRate: sampleRate,
-        segments: [{ start: 0, end: dur, srcStart: 0, srcEnd: dur }],
-        stats: { orig: dur, trimmed: dur, cut: 0, removed: 0, enabled: true, allSilent: true }
-      };
-    }
-
     var segs = runs.map(function (r) {
       return { s: r[0] * frame, e: Math.min(n, r[1] * frame) };
     });
@@ -984,15 +1051,52 @@
       else merged.push({ s: seg.s, e: seg.e });
     });
 
-    // 숨 여백
+    // 발화 구간(원본 좌표, 여백 없음) — 자막 앵커
+    var analysis = merged.map(function (seg) {
+      return { start: seg.s / sampleRate, end: seg.e / sampleRate };
+    });
+    var speech = analysis.reduce(function (a, s) { return a + (s.end - s.start); }, 0);
+    var spots = 0;
+    if (analysis.length) {
+      if (analysis[0].start > 0.02) spots++;
+      for (var g = 1; g < analysis.length; g++) {
+        if (analysis[g].start - analysis[g - 1].end > 0.02) spots++;
+      }
+      if (dur - analysis[analysis.length - 1].end > 0.02) spots++;
+    }
+
+    if (!analysis.length) {                      // 거의 전부 무음
+      return {
+        samples: input, sampleRate: sampleRate,
+        segments: [{ start: 0, end: dur, srcStart: 0, srcEnd: dur }], analysis: [],
+        stats: { orig: dur, trimmed: dur, cut: 0, removed: 0, silenced: dur, spots: 0, enabled: !!o.enabled, allSilent: true }
+      };
+    }
+
+    /* ── 2) 무음 유지(기본): 오디오는 원본 그대로, 자막은 찾은 구간 안에서만 ── */
+    if (!o.enabled) {
+      return {
+        samples: input, sampleRate: sampleRate,
+        segments: analysis.map(function (s) {
+          return { start: s.start, end: s.end, srcStart: s.start, srcEnd: s.end };
+        }),
+        analysis: analysis,
+        stats: {
+          orig: dur, trimmed: dur, cut: 0, removed: 0,
+          silenced: Math.max(0, dur - speech), spots: spots,
+          enabled: false, allSilent: false, analyzed: true
+        }
+      };
+    }
+
+    /* ── 3) 무음 제거: 구간만 이어 붙인다(숨 여백 + 5ms 페이드) ── */
     var keep = Math.round(o.keepMs / 1000 * sampleRate);
-    merged.forEach(function (seg) {
-      seg.s = Math.max(0, seg.s - keep);
-      seg.e = Math.min(n, seg.e + keep);
+    var padded = merged.map(function (seg) {
+      return { s: Math.max(0, seg.s - keep), e: Math.min(n, seg.e + keep) };
     });
 
     var fin = [];
-    merged.forEach(function (seg) {
+    padded.forEach(function (seg) {
       var last = fin[fin.length - 1];
       if (last && seg.s <= last.e) last.e = Math.max(last.e, seg.e);
       else fin.push({ s: seg.s, e: seg.e });
@@ -1010,9 +1114,9 @@
       out.set(input.subarray(seg.s, seg.e), w);
       var fd = Math.min(fade, Math.floor(len / 2));
       for (var i = 0; i < fd; i++) {
-        var g = i / fd;
-        out[w + i] *= g;
-        out[w + len - 1 - i] *= g;
+        var gain = i / fd;
+        out[w + i] *= gain;
+        out[w + len - 1 - i] *= gain;
       }
       segments.push({
         start: w / sampleRate,
@@ -1025,10 +1129,11 @@
 
     var trimmed = total / sampleRate;
     return {
-      samples: out, sampleRate: sampleRate, segments: segments,
+      samples: out, sampleRate: sampleRate, segments: segments, analysis: analysis,
       stats: {
         orig: dur, trimmed: trimmed, cut: Math.max(0, dur - trimmed),
-        removed: fin.length, enabled: true
+        removed: fin.length, silenced: Math.max(0, dur - speech), spots: spots,
+        enabled: true, allSilent: false, analyzed: true
       }
     };
   }
@@ -1038,7 +1143,8 @@
      ══════════════════════════════════════════ */
   // 자막 한 줄 = 최대 12자. 의미가 끊기는 자리(쉼표·마침표·문장 끝)를 먼저 고른다.
   var MAX_SUB = 12;        // 한 줄 최대 글자 수 (공백 포함, 바이트 아님)
-  var MIN_SUB_DUR = 0.5;   // 한 줄 최소 노출 시간(초)
+  var MIN_SUB_DUR = 0.4;   // 한 줄 최소 노출 시간(초)
+  var DRIFT_TOL = 0.15;    // 글자 비율과 누적 발화 시각이 이만큼 어긋나면 누적 쪽을 쓴다
 
   function isPunctEnd(u) { return /[,、·:;~.!?…]$/.test(u); }      // 끊기 좋은 자리
   function isSentenceEnd(u) { return /[.!?…]$/.test(u); }          // 문장 끝
@@ -1093,7 +1199,8 @@
 
     var segs = state.trim ? state.trim.segments : null;
     var dur = state.trim ? state.trim.stats.trimmed : 0;
-    return alignLines(shown, segs, dur);
+    var keepSil = state.trim ? !state.trim.stats.enabled : true;
+    return alignLines(shown, segs, dur, { keepSilence: keepSil });
   }
 
   // 띄어쓰기(어절) 단위로 나눈다. 12자를 넘는 낱말만 음절로 쪼갠다(낱말 중간은 자르지 않음)
@@ -1153,8 +1260,13 @@
     return lines;
   }
 
-  /* 대본 줄 ↔ 발화 구간 정렬 */
-  function alignLines(lines, segments, totalDur) {
+  /* 대본 줄 ↔ 발화 구간 정렬
+     opt.keepSilence = true(무음 유지)이면 자막은 찾은 발화 구간 안에만 앉고,
+     무음은 화면에서도 시간축에서도 그대로 남는다. false(무음 제거)면 지금처럼
+     잘린 파일의 이어진 구간을 쓴다. */
+  function alignLines(lines, segments, totalDur, opt) {
+    opt = opt || {};
+    var keepSil = !!opt.keepSilence;
     var res = [];
     var n = lines.length;
     if (!n) return res;
@@ -1166,6 +1278,7 @@
     var segs = (segments || []).filter(function (s) { return s.end > s.start; });
     if (!segs.length) segs = [{ start: 0, end: Math.max(totalDur || 0, 0.1) }];
     var speechTotal = segs.reduce(function (a, s) { return a + (s.end - s.start); }, 0) || 1;
+    var hardEnd = segs[segs.length - 1].end;              // 자막이 넘어가면 안 되는 끝
 
     // 글자 누적 위치 → 실제 발화 시각 (사이에 낀 무음은 건너뛴다)
     function timeAt(chars) {
@@ -1179,22 +1292,65 @@
         }
         accC += segC;
       }
-      return segs[segs.length - 1].end;
+      return hardEnd;
     }
 
-    // 글자 수에 비례해 시간을 나눈다
-    var t = [timeAt(0)], acc = 0;
-    for (var k = 0; k < n; k++) { acc += weights[k]; t.push(timeAt(acc)); }
-    if ((totalDur || 0) > t[n]) t[n] = totalDur;   // 마지막 줄은 끝까지 보여 준다
-
-    // 한 줄 최소 노출 시간(0.5초) 확보 — 뒤 줄 몫을 조금 떼어 온다
-    for (var b = 1; b < n; b++) {
-      var need = t[b - 1] + MIN_SUB_DUR;
-      var cap = Math.max(t[b], (totalDur || t[n]) - (n - b) * 0.15);
-      if (t[b] < need) t[b] = Math.min(need, cap);
-      if (t[b] <= t[b - 1] + 0.02) t[b] = t[b - 1] + 0.02;
+    // 어떤 시각이 발화 구간 안인지 / 무음이면 가장 가까운 발화 경계로 붙인다
+    function insideSpeech(x) {
+      for (var i = 0; i < segs.length; i++) {
+        if (x >= segs[i].start - 1e-6 && x <= segs[i].end + 1e-6) return true;
+      }
+      return false;
     }
-    t[n] = Math.max(t[n], t[n - 1] + 0.1);
+    function snapSpeech(x) {
+      if (insideSpeech(x)) return x;
+      var best = x, bd = Infinity;
+      for (var i = 0; i < segs.length; i++) {
+        var d1 = Math.abs(segs[i].start - x), d2 = Math.abs(segs[i].end - x);
+        if (d1 < bd) { bd = d1; best = segs[i].start; }
+        if (d2 < bd) { bd = d2; best = segs[i].end; }
+      }
+      return best;
+    }
+    // t 이후에 끝나는 첫 발화 구간의 끝 (한 줄이 무음 너머로 늘어나지 않게)
+    function spanEndFrom(t0) {
+      for (var i = 0; i < segs.length; i++) {
+        if (segs[i].end > t0 + 1e-6) return segs[i].end;
+      }
+      return hardEnd;
+    }
+
+    /* 경계 잡기 — 글자 수 비례로 잡되, 앞 줄 끝(누적 발화 시각)에서 이 줄 글자 몫만큼
+       진행한 시각과 0.15초 넘게 벌어지면 누적 쪽을 쓴다. 한 줄이 조금 짧/길게 잡혀도
+       그 오차가 다음 줄로 굴러가지 않게 하는 장치다. */
+    var t = [timeAt(0)];
+    var cum = 0;
+    for (var k = 0; k < n - 1; k++) {
+      cum += weights[k];
+      var ratioT = timeAt(cum);
+      var share = weights[k] / sumW * speechTotal;      // 이 줄이 말해지는 시간(비례)
+      var chainT = t[k] + share;                        // 앞 줄 끝에서 이어 간 누적 시각
+      var v = (Math.abs(ratioT - chainT) > DRIFT_TOL) ? chainT : ratioT;
+      t.push(v);
+    }
+    t.push(hardEnd);                                    // 마지막 줄은 발화 끝까지
+
+    // 경계를 발화 구간 안으로 (무음 한가운데에 걸치면 가까운 발화 경계로)
+    for (var q1 = 1; q1 < n; q1++) t[q1] = snapSpeech(t[q1]);
+
+    // 순서 보장(뒤로 가지 않게)
+    for (var q2 = 1; q2 <= n; q2++) {
+      if (t[q2] < t[q2 - 1] + 0.02) t[q2] = Math.min(hardEnd, t[q2 - 1] + 0.02);
+    }
+
+    // 짧은 줄은 최소 0.4초 — 발화 구간이 허락하는 만큼만 늘린다
+    for (var b = 0; b < n; b++) {
+      if (t[b + 1] - t[b] >= MIN_SUB_DUR) continue;
+      var cap = keepSil ? spanEndFrom(t[b]) : hardEnd;   // 이 줄이 앉은 발화 구간의 끝
+      var want = Math.min(t[b] + MIN_SUB_DUR, Math.max(cap, t[b + 1]));
+      t[b + 1] = Math.min(want, hardEnd);
+      if (t[b + 1] <= t[b] + 0.02) t[b + 1] = Math.min(hardEnd, t[b] + 0.02);
+    }
 
     // 경계가 무음에 딱 맞은 곳 세기 (화면 문구용)
     var snapped = 0;
@@ -1206,7 +1362,22 @@
 
     for (var m = 0; m < n; m++) res.push({ text: lines[m], start: t[m], end: t[m + 1] });
     res.snapped = snapped;
+    res.speechEnd = hardEnd;
     return res;
+  }
+
+  /* 자막 전체 밀기 적용 — 0초 아래로는 내려가지 않게 붙잡는다 */
+  function shiftedRows(rows, off) {
+    if (off == null) off = offset;
+    var clamped = false;
+    var out = rows.map(function (r) {
+      var s = r.start + off, e = r.end + off;
+      if (s < 0) { s = 0; clamped = true; }             // 0초에 붙고, 남은 만큼만 보인다
+      if (e < s + 0.05) e = s + 0.05;
+      return { text: r.text, start: s, end: e };
+    });
+    out.clamped = clamped;
+    return out;
   }
 
   function buildSrt(rows) {
@@ -1282,15 +1453,20 @@
     };
   }
   function saveTrimOpts() {
-    try { localStorage.setItem(LS.trim, JSON.stringify(getTrimOpts())); } catch (e) {}
-    $('#trimState').textContent = $('#trimOn').checked ? '켜짐' : '꺼짐';
-    $('#trimOpts').style.opacity = $('#trimOn').checked ? '1' : '.45';
+    var o = getTrimOpts();
+    o.v = 2;                             // v2: 무음 유지가 기본
+    try { localStorage.setItem(LS.trim, JSON.stringify(o)); } catch (e) {}
+    var on = $('#trimOn').checked;
+    $('#trimState').textContent = on ? '무음 제거' : '무음 유지';
+    $('#trimOpts').style.opacity = on ? '1' : '.45';
+    $('#trimOpts').style.pointerEvents = 'auto';
   }
   function loadTrimOpts() {
     var o = null;
     try { o = JSON.parse(localStorage.getItem(LS.trim) || 'null'); } catch (e) {}
     if (o) {
-      if (typeof o.enabled === 'boolean') $('#trimOn').checked = o.enabled;
+      // 예전 버전(v1)은 무음 제거가 기본이었다 — v2부터 저장된 값이 없으면 무음 유지
+      if (o.v === 2 && typeof o.enabled === 'boolean') $('#trimOn').checked = o.enabled;
       if (o.thresholdDb != null) $('#thresholdDb').value = o.thresholdDb;
       if (o.minSilenceMs != null) $('#minSil').value = o.minSilenceMs;
       if (o.keepMs != null) $('#keepPad').value = o.keepMs;
@@ -1311,13 +1487,25 @@
   function renderResult() {
     if (!state.trim || !state.orig) return;
     var st = state.trim.stats;
+    var keep = !st.enabled;                       // 무음 유지 모드
 
     $('#resultCard').classList.add('on');
     $('#statOrig').textContent = dur1(st.orig);
+    $('#statTrimLabel').textContent = '내보낼 파일';
     $('#statTrim').textContent = dur1(st.trimmed);
 
     var cutEl = $('#statCut');
-    if (st.cut > 0.05) {
+    $('#statCutLabel').textContent = keep ? '무음 남김' : '단축';
+    if (keep) {
+      if (st.silenced > 0.05) {
+        cutEl.textContent = (Math.round(st.silenced * 10) / 10).toFixed(1) + '초' +
+          (st.spots ? ' (' + st.spots + '곳)' : '');
+        cutEl.className = '';
+      } else {
+        cutEl.textContent = '없음';
+        cutEl.className = '';
+      }
+    } else if (st.cut > 0.05) {
       var pct = Math.round(st.cut / st.orig * 100);
       cutEl.textContent = '-' + (Math.round(st.cut * 10) / 10).toFixed(1) + '초 (' + pct + '%)';
       cutEl.className = 'cut';
@@ -1325,15 +1513,26 @@
       cutEl.textContent = '없음';
       cutEl.className = '';
     }
-    $('#resultMeta').textContent = (state.isTest ? '테스트 음성' : '') + (state.isTest ? ' · ' : '') +
+    $('#resultMeta').textContent = (state.isTest ? '테스트 음성 · ' : '') +
+      (keep ? '무음 유지' : '무음 제거') + ' · ' +
       Math.round(state.orig.sampleRate / 1000) + 'kHz';
 
+    // 지금 모드의 파일과 원본을 플레이어에 물린다(무음 유지면 둘이 같은 파일)
     revokeUrls();
     var u1 = URL.createObjectURL(wavBlob(state.orig.samples, state.orig.sampleRate));
-    var u2 = URL.createObjectURL(wavBlob(state.trim.samples, state.trim.sampleRate));
+    var u2 = keep ? u1 : URL.createObjectURL(wavBlob(state.trim.samples, state.trim.sampleRate));
     state.urls.push(u1, u2);
     $('#audioOrig').src = u1;
     $('#audioTrim').src = u2;
+    $('#playerOrig').style.display = keep ? 'none' : '';
+    $('#playerTrimT').textContent = keep ? '무음 유지본 (이걸 씁니다)' : '무음 제거본 (이걸 씁니다)';
+
+    // 받기 버튼 이름도 지금 모드에 맞춰
+    $('#dlWav').textContent = keep ? 'WAV 받기 · 무음 유지' : 'WAV 받기 · 무음 제거분';
+    $('#dlWavOrig').textContent = keep ? '무음 제거분 WAV' : '원본 WAV';
+    $('#dlNote').innerHTML = keep
+      ? 'WAV와 자막이 <b>같은 파일</b> 기준이에요 — 지금은 <b>무음 유지본</b>이에요. 빈 곳은 잘리지 않고 그대로 남아요.'
+      : 'WAV와 자막이 <b>같은 파일</b> 기준이에요 — 지금은 <b>무음 제거본</b>으로 자막 시간을 다시 계산했어요.';
 
     if (!$('#fname').value) $('#fname').value = defaultName();
     renderSrt();
@@ -1349,6 +1548,7 @@
     var list = $('#srtList');
     list.innerHTML = '';
     var frag = document.createDocumentFragment();
+    var view = shiftedRows(state.rows);          // 전체 밀기 값이 적용된 시간
 
     state.rows.forEach(function (row, i) {
       var wrap = el('div', 'srow');
@@ -1359,7 +1559,7 @@
       idx.title = '이 줄부터 재생';
       idx.addEventListener('click', function () {
         var a = $('#audioTrim');
-        a.currentTime = Math.max(0, row.start);
+        a.currentTime = Math.max(0, shiftedRows([row])[0].start);
         var pr = a.play();
         if (pr && pr.catch) pr.catch(function () {});
       });
@@ -1368,22 +1568,23 @@
       var times = el('div', 'srow__times');
 
       var st = el('input');
-      st.type = 'text'; st.value = tcShort(row.start); st.setAttribute('inputmode', 'decimal');
+      st.type = 'text'; st.value = tcShort(view[i].start); st.setAttribute('inputmode', 'decimal');
       st.className = 't-start';
 
       var dash = el('span', 'dash', '~');
 
       var en = el('input');
-      en.type = 'text'; en.value = tcShort(row.end); en.setAttribute('inputmode', 'decimal');
+      en.type = 'text'; en.value = tcShort(view[i].end); en.setAttribute('inputmode', 'decimal');
       en.className = 't-end';
 
       st.addEventListener('change', function () {
-        row.start = clamp(tcParse(st.value), 0, 36000);
-        st.value = tcShort(row.start);
+        // 화면에는 밀기 값이 더해진 시각이 보인다 — 고치면 원래 값으로 되돌려 넣는다
+        row.start = clamp(tcParse(st.value) - offset, 0, 36000);
+        st.value = tcShort(Math.max(0, row.start + offset));
       });
       en.addEventListener('change', function () {
-        row.end = clamp(tcParse(en.value), 0, 36000);
-        en.value = tcShort(row.end);
+        row.end = clamp(tcParse(en.value) - offset, 0, 36000);
+        en.value = tcShort(Math.max(0, row.end + offset));
       });
 
       times.appendChild(st); times.appendChild(dash); times.appendChild(en);
@@ -1412,6 +1613,45 @@
         : '글자 수 비율로 배분';
     }
     $('#srtFit').textContent = fit;
+    paintOffset(view);
+  }
+
+  /* 자막 전체 밀기 — 화면 표시·안내 */
+  function paintOffset(view) {
+    var v = $('#offVal'), note = $('#offNote');
+    if (!v) return;
+    var t = (offset > 0 ? '+' : '') + offset.toFixed(1) + '초';
+    v.textContent = offset === 0 ? '0.0초' : t;
+    v.classList.toggle('on', offset !== 0);
+    var clamped = !!(view && view.clamped && offset < 0);
+    if (clamped) {
+      note.hidden = false;
+      note.textContent = '0초 아래로는 못 내려가요 — 0에 닿는 줄은 0초에 붙여 뒀어요.';
+    } else if (offset < 0) {
+      note.hidden = false;
+      note.textContent = '자막이 ' + Math.abs(offset).toFixed(1) + '초 앞으로 당겨졌어요.';
+    } else if (offset > 0) {
+      note.hidden = false;
+      note.textContent = '자막이 ' + offset.toFixed(1) + '초 뒤로 밀렸어요.';
+    } else {
+      note.hidden = true;
+      note.textContent = '';
+    }
+    var r = $('#offRange');
+    if (r && Math.abs(parseFloat(r.value) - offset) > 0.001) r.value = String(offset);
+  }
+
+  function setOffset(v) {
+    var nv = clamp(Math.round(parseFloat(v) * 10) / 10, OFF_MIN, OFF_MAX);
+    if (!isFinite(nv)) nv = 0;
+    offset = nv;
+    saveOffset();
+    renderSrt();
+  }
+
+  /* 자막 내려받기·복사에 쓰는 시간 (밀기 적용) */
+  function srtRowsNow() {
+    return shiftedRows(state.rows);
   }
 
   function autosize(ta) {
@@ -1428,7 +1668,7 @@
       for (var i = 0; i < rows.length; i++) {
         var r = state.rows[i];
         if (!r) continue;
-        var on = t >= r.start && t < r.end;
+        var on = t >= Math.max(0, r.start + offset) && t < Math.max(0.05, r.end + offset);
         rows[i].classList.toggle('playing', on);
       }
     });
@@ -1451,7 +1691,9 @@
     renderResult();
 
     if (state.trim.stats.allSilent) {
-      showError('오디오가 거의 무음이라 자를 곳을 찾지 못했어요. 무음 기준(dB)을 낮춰 보세요.');
+      showError(state.trim.stats.enabled
+        ? '오디오가 거의 무음이라 자를 곳을 찾지 못했어요. 무음 기준(dB)을 낮춰 보세요.'
+        : '오디오가 거의 무음이라 발화 구간을 찾지 못했어요. 무음 기준(dB)을 낮춰 보세요. 지금은 전체를 한 구간으로 잡았어요.');
     } else {
       showError('');
     }
@@ -1546,7 +1788,7 @@
       await tick();
       var audio = parseInline(inline);
 
-      setStatus('무음 자르고 자막 만드는 중…');
+      setStatus('무음 분석하고 자막 만드는 중…');
       await tick();
       state.orig = { samples: audio.samples, sampleRate: audio.sampleRate };
       state.isTest = false;
@@ -1623,7 +1865,7 @@
 
   async function copySrt() {
     if (!state.rows.length) return;
-    var txt = buildSrt(state.rows);
+    var txt = buildSrt(srtRowsNow());
     try {
       await navigator.clipboard.writeText(txt);
       toast('SRT 전체를 복사했어요');
@@ -1750,6 +1992,9 @@
         snapped: state.rows.snapped || 0,
         segments: (state.trim.segments || []).map(function (s) { return { start: s.start, end: s.end }; }),
         sampleRate: state.trim.sampleRate,
+        mode: state.trim.stats.enabled ? 'trim' : 'keep',
+        silenced: state.trim.stats.silenced || 0,
+        spots: state.trim.stats.spots || 0,
         origDur: state.trim.stats.orig,
         trimDur: state.trim.stats.trimmed,
         removed: state.trim.stats.removed || 0,
@@ -1853,7 +2098,9 @@
           trimmed: e.trimDur || trimS.length / sr,
           cut: Math.max(0, (e.origDur || 0) - (e.trimDur || 0)),
           removed: e.removed || 0,
-          enabled: true
+          silenced: e.silenced || 0,
+          spots: e.spots || 0,
+          enabled: e.mode ? e.mode === 'trim' : true      // 예전 결과는 무음 제거본
         }
       };
       state.rows = (e.rows || []).map(function (r) { return { text: r.text, start: r.start, end: r.end }; });
@@ -2100,9 +2347,34 @@
 
     /* 무음 설정 */
     loadTrimOpts();
-    ['#trimOn', '#thresholdDb', '#minSil', '#keepPad'].forEach(function (sel) {
+    $('#trimOn').addEventListener('change', function () {
+      saveTrimOpts();
+      // 결과가 이미 있으면 바로 다시 계산해서 보여 준다(모드가 바뀌면 자막 기준도 바뀐다)
+      if (state.orig && !state.busy) {
+        try {
+          processAudio(state.orig, $('#script').value);
+          toast($('#trimOn').checked ? '무음 제거본으로 다시 계산했어요' : '무음 유지본으로 다시 계산했어요');
+        } catch (e) { showError(e.message || String(e)); }
+      }
+    });
+    ['#thresholdDb', '#minSil', '#keepPad'].forEach(function (sel) {
       $(sel).addEventListener('change', saveTrimOpts);
     });
+
+    /* 자막 전체 밀기 */
+    var offRange = $('#offRange');
+    if (offRange) {
+      offRange.value = String(offset);
+      offRange.addEventListener('input', function () { setOffset(offRange.value); });
+      offRange.addEventListener('change', function () { setOffset(offRange.value); });
+    }
+    $('#offMinus').addEventListener('click', function () { setOffset(offset - OFF_STEP); });
+    $('#offPlus').addEventListener('click', function () { setOffset(offset + OFF_STEP); });
+    $('#offReset').addEventListener('click', function () {
+      setOffset(0);
+      toast('자막 시간을 원래대로 돌렸어요');
+    });
+    paintOffset();
 
     /* 생성 */
     $('#go').addEventListener('click', generate);
@@ -2148,18 +2420,28 @@
       toast(stripMode ? '문장부호를 뺐어요' : '문장부호를 다시 넣었어요');
     });
 
-    /* 다운로드 */
+    /* 다운로드 — 지금 고른 파일과 자막이 같은 기준이 된다 */
     $('#dlWav').addEventListener('click', function () {
       if (!state.trim) return;
       downloadBlob(wavBlob(state.trim.samples, state.trim.sampleRate), baseName() + '.wav');
     });
     $('#dlWavOrig').addEventListener('click', function () {
       if (!state.orig) return;
-      downloadBlob(wavBlob(state.orig.samples, state.orig.sampleRate), baseName() + '_원본.wav');
+      var keep = !(state.trim && state.trim.stats.enabled);
+      if (!keep) {                     // 무음 제거 모드에서는 반대편(원본)을 준다
+        downloadBlob(wavBlob(state.orig.samples, state.orig.sampleRate), baseName() + '_원본.wav');
+        return;
+      }
+      // 무음 유지 모드 — 지금 받는 것과 반대인 ‘무음 제거분’을 그때그때 만든다
+      var opts = getTrimOpts();
+      opts.enabled = true;
+      var r = trimSilence(state.orig.samples, state.orig.sampleRate, opts);
+      downloadBlob(wavBlob(r.samples, r.sampleRate), baseName() + '_무음제거.wav');
+      toast('무음 제거분으로 ' + dur1(r.stats.trimmed) + ' · 자막은 이 파일 기준이 아니에요');
     });
     $('#dlSrt').addEventListener('click', function () {
       if (!state.rows.length) return;
-      downloadBlob(new Blob([buildSrt(state.rows)], { type: 'text/plain;charset=utf-8' }), baseName() + '.srt');
+      downloadBlob(new Blob([buildSrt(srtRowsNow())], { type: 'text/plain;charset=utf-8' }), baseName() + '.srt');
     });
     $('#copySrt').addEventListener('click', copySrt);
 
@@ -2180,7 +2462,7 @@
      테스트용 노출
      ══════════════════════════════════════════ */
   window.DV = {
-    version: '1.0.0',
+    version: '2.0.0',
     parseInline: parseInline,
     trimSilence: trimSilence,
     splitScript: splitScript,
@@ -2196,6 +2478,27 @@
     },
     alignLines: alignLines,
     buildSrt: buildSrt,
+    shiftedRows: shiftedRows,
+    offset: function (v) {
+      if (v === undefined) return offset;
+      setOffset(v);
+      return offset;
+    },
+    srtNow: function () { return buildSrt(srtRowsNow()); },
+    loadAudio: function (audio, scriptText, opts) {
+      var o = opts || getTrimOpts();
+      state.orig = { samples: audio.samples, sampleRate: audio.sampleRate };
+      state.isTest = true;
+      state.trim = trimSilence(state.orig.samples, state.orig.sampleRate, o);
+      state.rows = buildSubtitleRows(scriptText);
+      renderResult();
+      return {
+        mode: state.trim.stats.enabled ? 'trim' : 'keep',
+        stats: state.trim.stats,
+        segments: state.trim.segments,
+        rows: state.rows.map(function (r) { return { text: r.text, start: r.start, end: r.end }; })
+      };
+    },
     wavBlob: wavBlob,
     makeTestAudio: makeTestAudio,
     tcFull: tcFull,

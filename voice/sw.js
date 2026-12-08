@@ -1,5 +1,5 @@
 /* didi-voice 전용 서비스 워커 — 이 폴더(scope: ./)만 담당한다 */
-const CACHE = 'didi-voice-v6';
+const CACHE = 'didi-voice-v7';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './icon-180.png'];
 
 self.addEventListener('install', (e) => {
