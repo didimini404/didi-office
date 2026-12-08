@@ -1352,17 +1352,25 @@
       if (rows[m1].end <= rows[m1].start + 0.02) rows[m1].end = rows[m1].start + 0.05;
     }
 
-    // 경계가 무음에 딱 맞은 곳 세기 (화면 문구용)
-    var snapped = 0;
-    for (var q = 0; q < n; q++) {
-      for (var g = 0; g < segs.length; g++) {
-        if (Math.abs(segs[g].end - rows[q].start) < 0.03 || Math.abs(segs[g].start - rows[q].start) < 0.03 ||
-            Math.abs(segs[g].end - rows[q].end) < 0.03 || Math.abs(segs[g].start - rows[q].end) < 0.03) { snapped++; break; }
-      }
+    // 무음에 딱 맞은 곳 세기 (화면 문구용) — 자막이 아에 앉지 않은 빈 구간 수
+    var gaps = [];
+    if (segs[0].start > 0.02) gaps.push([0, segs[0].start]);
+    for (var gi = 1; gi < segs.length; gi++) {
+      if (segs[gi].start - segs[gi - 1].end > 0.02) gaps.push([segs[gi - 1].end, segs[gi].start]);
     }
+    if ((totalDur || 0) - hardEnd > 0.02) gaps.push([hardEnd, totalDur]);
+    var skipped = 0;
+    gaps.forEach(function (g) {
+      var mid = (g[0] + g[1]) / 2;
+      var covered = false;
+      for (var ri = 0; ri < rows.length; ri++) {
+        if (rows[ri].start < mid && rows[ri].end > mid) { covered = true; break; }
+      }
+      if (!covered) skipped++;
+    });
 
     res = rows;
-    res.snapped = snapped;
+    res.gapsSkipped = skipped;
     res.speechEnd = hardEnd;
     return res;
   }
@@ -1614,10 +1622,12 @@
 
     $('#srtCount').textContent = state.rows.length + '줄';
     var fit = '';
-    if (state.rows.snapped != null) {
-      fit = state.rows.snapped > 0
-        ? '무음 ' + state.rows.snapped + '곳에 맞춤'
-        : '글자 수 비율로 배분';
+    if (state.trim && !state.trim.stats.enabled) {
+      fit = state.rows.gapsSkipped
+        ? '무음 ' + state.rows.gapsSkipped + '곳은 자막 없이 비움'
+        : '발화 구간 안에만 맞춤';
+    } else {
+      fit = '잘린 파일 기준으로 배분';
     }
     $('#srtFit').textContent = fit;
     paintOffset(view);
@@ -1997,7 +2007,7 @@
         script: $('#script').value.trim(),
         srt: buildSrt(state.rows),
         rows: state.rows.map(function (r) { return { text: r.text, start: r.start, end: r.end }; }),
-        snapped: state.rows.snapped || 0,
+        gaps: state.rows.gapsSkipped || 0,
         segments: (state.trim.segments || []).map(function (s) { return { start: s.start, end: s.end }; }),
         sampleRate: state.trim.sampleRate,
         mode: state.trim.stats.enabled ? 'trim' : 'keep',
@@ -2112,7 +2122,7 @@
         }
       };
       state.rows = (e.rows || []).map(function (r) { return { text: r.text, start: r.start, end: r.end }; });
-      if (e.snapped != null) state.rows.snapped = e.snapped;
+      if (e.gaps != null) state.rows.gapsSkipped = e.gaps;
       state.isTest = false;
 
       $('#script').value = e.script || '';
