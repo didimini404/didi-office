@@ -1144,7 +1144,6 @@
   // 자막 한 줄 = 최대 12자. 의미가 끊기는 자리(쉼표·마침표·문장 끝)를 먼저 고른다.
   var MAX_SUB = 12;        // 한 줄 최대 글자 수 (공백 포함, 바이트 아님)
   var MIN_SUB_DUR = 0.4;   // 한 줄 최소 노출 시간(초)
-  var DRIFT_TOL = 0.15;    // 글자 비율과 누적 발화 시각이 이만큼 어긋나면 누적 쪽을 쓴다
 
   function isPunctEnd(u) { return /[,、·:;~.!?…]$/.test(u); }      // 끊기 좋은 자리
   function isSentenceEnd(u) { return /[.!?…]$/.test(u); }          // 문장 끝
@@ -1266,7 +1265,6 @@
      잘린 파일의 이어진 구간을 쓴다. */
   function alignLines(lines, segments, totalDur, opt) {
     opt = opt || {};
-    var keepSil = !!opt.keepSilence;
     var res = [];
     var n = lines.length;
     if (!n) return res;
@@ -1294,62 +1292,61 @@
       }
       return hardEnd;
     }
-
-    // 어떤 시각이 발화 구간 안인지 / 무음이면 가장 가까운 발화 경계로 붙인다
-    function insideSpeech(x) {
-      for (var i = 0; i < segs.length; i++) {
-        if (x >= segs[i].start - 1e-6 && x <= segs[i].end + 1e-6) return true;
-      }
-      return false;
-    }
-    function snapSpeech(x) {
-      if (insideSpeech(x)) return x;
-      var best = x, bd = Infinity;
-      for (var i = 0; i < segs.length; i++) {
-        var d1 = Math.abs(segs[i].start - x), d2 = Math.abs(segs[i].end - x);
-        if (d1 < bd) { bd = d1; best = segs[i].start; }
-        if (d2 < bd) { bd = d2; best = segs[i].end; }
-      }
-      return best;
-    }
-    // t 이후에 끝나는 첫 발화 구간의 끝 (한 줄이 무음 너머로 늘어나지 않게)
-    function spanEndFrom(t0) {
-      for (var i = 0; i < segs.length; i++) {
-        if (segs[i].end > t0 + 1e-6) return segs[i].end;
-      }
-      return hardEnd;
+    function spanAt(t0) {
+      for (var i = 0; i < segs.length; i++) if (t0 <= segs[i].end + 1e-6) return i;
+      return segs.length - 1;
     }
 
-    /* 경계 잡기 — 글자 수 비례로 잡되, 앞 줄 끝(누적 발화 시각)에서 이 줄 글자 몫만큼
-       진행한 시각과 0.15초 넘게 벌어지면 누적 쪽을 쓴다. 한 줄이 조금 짧/길게 잡혀도
-       그 오차가 다음 줄로 굴러가지 않게 하는 장치다. */
-    var t = [timeAt(0)];
+    /* 1) 줄마다 — 글자 비례 위치의 중간이 어느 발화 구간에 속하는지 본다.
+       무음 유지 모드에서 줄이 무음 한가운데 앉는 일이 없어진다. */
+    var buckets = segs.map(function () { return []; });
     var cum = 0;
-    for (var k = 0; k < n - 1; k++) {
+    for (var k = 0; k < n; k++) {
+      var midT = timeAt(cum + weights[k] / 2);
+      buckets[spanAt(midT)].push(k);
       cum += weights[k];
-      var ratioT = timeAt(cum);
-      var share = weights[k] / sumW * speechTotal;      // 이 줄이 말해지는 시간(비례)
-      var chainT = t[k] + share;                        // 앞 줄 끝에서 이어 간 누적 시각
-      var v = (Math.abs(ratioT - chainT) > DRIFT_TOL) ? chainT : ratioT;
-      t.push(v);
-    }
-    t.push(hardEnd);                                    // 마지막 줄은 발화 끝까지
-
-    // 경계를 발화 구간 안으로 (무음 한가운데에 걸치면 가까운 발화 경계로)
-    for (var q1 = 1; q1 < n; q1++) t[q1] = snapSpeech(t[q1]);
-
-    // 순서 보장(뒤로 가지 않게)
-    for (var q2 = 1; q2 <= n; q2++) {
-      if (t[q2] < t[q2 - 1] + 0.02) t[q2] = Math.min(hardEnd, t[q2 - 1] + 0.02);
     }
 
-    // 짧은 줄은 최소 0.4초 — 발화 구간이 허락하는 만큼만 늘린다
-    for (var b = 0; b < n; b++) {
-      if (t[b + 1] - t[b] >= MIN_SUB_DUR) continue;
-      var cap = keepSil ? spanEndFrom(t[b]) : hardEnd;   // 이 줄이 앉은 발화 구간의 끝
-      var want = Math.min(t[b] + MIN_SUB_DUR, Math.max(cap, t[b + 1]));
-      t[b + 1] = Math.min(want, hardEnd);
-      if (t[b + 1] <= t[b] + 0.02) t[b + 1] = Math.min(hardEnd, t[b] + 0.02);
+    /* 2) 구간마다 — 그 구간의 시간을 자기 줄들 글자 수로 나눠 깐다.
+       줄 시작은 앞 줄 끝(구간 앞에서부터 누적한 시각)에서 이어 붙인다(누적).
+       글자 비례로 따로 계산하지 않는다. */
+    var t = new Array(n + 1);
+    for (var si = 0; si < segs.length; si++) {
+      var ids = buckets[si];
+      if (!ids.length) continue;
+      var spanDur = segs[si].end - segs[si].start;
+      var wsum = ids.reduce(function (a, k2) { return a + weights[k2]; }, 0) || 1;
+      var durs = ids.map(function (k2) { return spanDur * weights[k2] / wsum; });
+
+      // 짧은 줄은 0.4초까지 — 구간이 허락하는 만큼(minD)만 올리고, 넘치면 비례로 깎는다
+      var minD = Math.min(MIN_SUB_DUR, spanDur / ids.length);
+      var grew = false;
+      for (var d = 0; d < durs.length; d++) {
+        if (durs[d] < minD - 1e-9) { durs[d] = minD; grew = true; }
+      }
+      if (grew) {
+        var sumD = durs.reduce(function (a, b) { return a + b; }, 0);
+        if (sumD > spanDur) {
+          var shrink = spanDur / sumD;
+          durs = durs.map(function (v) { return v * shrink; });
+        }
+      }
+
+      var cur = segs[si].start;
+      for (var i2 = 0; i2 < ids.length; i2++) {
+        t[ids[i2]] = cur;
+        cur += durs[i2];
+        t[ids[i2] + 1] = Math.min(cur, segs[si].end);
+      }
+      t[ids[ids.length - 1] + 1] = segs[si].end;   // 줄이 구간 끝까지 닿게
+    }
+
+    // 안전장치: 어체 줄도 안 잡힌 칸은 바로 앞 시각으로 맞춘다
+    for (var m0 = 0; m0 <= n; m0++) {
+      if (t[m0] == null) t[m0] = m0 === 0 ? segs[0].start : t[m0 - 1];
+    }
+    for (var m1 = 1; m1 <= n; m1++) {
+      if (t[m1] < t[m1 - 1]) t[m1] = t[m1 - 1];
     }
 
     // 경계가 무음에 딱 맞은 곳 세기 (화면 문구용)
