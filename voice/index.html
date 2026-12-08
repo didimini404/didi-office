@@ -259,6 +259,8 @@
   .srt-head h3{font-size:14px; font-weight:750}
   .srt-head .cnt{font-size:12px; color:var(--muted)}
   .srt-head .spacer{flex:1}
+  .rule{display:inline-block; margin:0 0 9px; padding:4px 9px; font-size:11.5px; font-weight:650;
+    color:var(--ink2); background:var(--card2); border:1px solid var(--line); border-radius:9px}
   #srtList{display:grid; gap:6px}
   .srow{
     display:grid; grid-template-columns:32px 1fr; gap:8px;
@@ -536,6 +538,7 @@
       <span class="spacer"></span>
       <span class="cnt" id="srtFit"></span>
     </div>
+    <div class="rule">한 줄 12자 · 의미 단위로 나눔</div>
     <div id="srtList"></div>
     <p class="note">번호(▶)를 누르면 그 줄부터 재생돼요. 시간은 <b>0:00.00</b> 형식으로 고칠 수 있어요.</p>
 
@@ -958,35 +961,65 @@
   /* ══════════════════════════════════════════
      대본 → 자막 줄
      ══════════════════════════════════════════ */
-  // 줄바꿈 = 자막 한 줄. 긴 줄만 문장 → 쉼표 순서로 쪼갠다.
-  var MAX_LINE = 48;
+  // 자막 한 줄 = 최대 12자. 의미가 끊기는 자리(쉼표·마침표·문장 끝)를 먼저 고른다.
+  var MAX_SUB = 12;        // 한 줄 최대 글자 수 (공백 포함, 바이트 아님)
+  var MIN_SUB_DUR = 0.5;   // 한 줄 최소 노출 시간(초)
+
+  function isPunctEnd(u) { return /[,、·:;~.!?…]$/.test(u); }      // 끊기 좋은 자리
+  function isSentenceEnd(u) { return /[.!?…]$/.test(u); }          // 문장 끝
+
+  // 띄어쓰기(어절) 단위로 나눈다. 12자를 넘는 낱말만 음절로 쪼갠다(낱말 중간은 자르지 않음)
+  function subUnits(text) {
+    var out = [];
+    String(text).trim().split(/\s+/).filter(Boolean).forEach(function (w) {
+      while (w.length > MAX_SUB) { out.push(w.slice(0, MAX_SUB)); w = w.slice(MAX_SUB); }
+      if (w) out.push(w);
+    });
+    return out;
+  }
+
+  // 한 어절 줄을 12자 이하 여러 줄로 — 채움·문장 경계를 점수로 두고 가장 좋은 끊기를 고른다
+  function splitSubLine(text) {
+    var units = subUnits(text);
+    var n = units.length;
+    if (!n) return [];
+
+    var INF = 1e9;
+    var best = [], from = [];
+    for (var i = 0; i <= n; i++) { best.push(INF); from.push(-1); }
+    best[0] = 0;
+
+    for (var e = 1; e <= n; e++) {              // e: 줄의 끝(이 줄에 안 들어가는 첫 어절)
+      var len = 0, innerSentence = 0;
+      for (var s = e; s >= 1; s--) {            // s-1: 줄의 시작
+        len += units[s - 1].length + (s < e ? 1 : 0);
+        if (len > MAX_SUB) break;
+
+        var cost = (MAX_SUB - len) * (MAX_SUB - len);   // 줄을 꽉 채우는 쪽을 선호
+        if (isPunctEnd(units[e - 1])) cost -= 8;        // 쉼표·마침표 뒤에서 끊으면 가점
+        cost += innerSentence * 60;                     // 줄 안에서 문장이 끝나는 건 감점
+
+        if (best[s - 1] + cost < best[e]) { best[e] = best[s - 1] + cost; from[e] = s - 1; }
+        if (s - 2 >= 0 && isSentenceEnd(units[s - 2])) innerSentence++;
+      }
+    }
+
+    var out = [], k = n;
+    while (k > 0) {
+      var f = from[k];
+      if (f < 0) f = k - 1;                     // (이론상 올 수 없는 경우의 안전장치)
+      out.unshift(units.slice(f, k).join(' '));
+      k = f;
+    }
+    return out;
+  }
 
   function splitScript(text) {
     var lines = [];
     String(text || '').split(/\r?\n/).forEach(function (lineRaw) {
       var line = lineRaw.trim();
       if (!line) return;
-      if (line.length <= MAX_LINE) { lines.push(line); return; }
-
-      var parts = line.split(/(?<=[.!?…])\s+/)
-        .map(function (s) { return s.trim(); })
-        .filter(Boolean);
-      if (!parts.length) parts = [line];
-
-      parts.forEach(function (p) {
-        if (p.length <= MAX_LINE) { lines.push(p); return; }
-        var chunks = p.split(/(?<=[,·])\s+/);
-        var cur = '';
-        chunks.forEach(function (c) {
-          if (!cur) cur = c;
-          else if ((cur + ' ' + c).length <= MAX_LINE) cur += ' ' + c;
-          else { lines.push(cur); cur = c; }
-        });
-        if (cur) {
-          while (cur.length > MAX_LINE + 8) { lines.push(cur.slice(0, MAX_LINE - 2)); cur = cur.slice(MAX_LINE - 2); }
-          if (cur) lines.push(cur);
-        }
-      });
+      splitSubLine(line).forEach(function (s) { if (s) lines.push(s); });
     });
     return lines;
   }
@@ -1000,74 +1033,49 @@
     var weights = lines.map(function (t) { return Math.max(1, t.replace(/\s/g, '').length); });
     var sumW = weights.reduce(function (a, b) { return a + b; }, 0) || 1;
 
-    function proportional() {
-      var acc = 0;
-      return lines.map(function (t, i) {
-        var d = totalDur * weights[i] / sumW;
-        var row = { text: t, start: acc, end: acc + d };
-        acc += d;
-        return row;
-      });
-    }
+    // 무음을 뺀 실제 발화 구간만 쓴다
+    var segs = (segments || []).filter(function (s) { return s.end > s.start; });
+    if (!segs.length) segs = [{ start: 0, end: Math.max(totalDur || 0, 0.1) }];
+    var speechTotal = segs.reduce(function (a, s) { return a + (s.end - s.start); }, 0) || 1;
 
-    if (n === 1 || !segments || segments.length < 2) {
-      var pr = proportional();
-      pr.snapped = 0;
-      return pr;
-    }
-
-    // 발화 구간 사이 틈
-    var gaps = [];
-    for (var i = 0; i < segments.length - 1; i++) {
-      gaps.push({
-        aEnd: segments[i].end,
-        bStart: segments[i + 1].start,
-        center: (segments[i].end + segments[i + 1].start) / 2
-      });
-    }
-
-    var targets = [], acc = 0;
-    for (var k = 1; k < n; k++) { acc += weights[k - 1]; targets.push(acc / sumW * totalDur); }
-
-    var cuts = [], snapped = 0;
-    if (gaps.length >= n - 1) {
-      var tol = Math.max(0.35, totalDur * 0.12);
-      var gi = 0;
-      for (var b = 0; b < n - 1; b++) {
-        var maxIdx = gaps.length - 1 - ((n - 1) - (b + 1));
-        var best = -1, bestD = Infinity;
-        for (var j = gi; j <= maxIdx; j++) {
-          var d = Math.abs(gaps[j].center - targets[b]);
-          if (d < bestD) { bestD = d; best = j; }
+    // 글자 누적 위치 → 실제 발화 시각 (사이에 낀 무음은 건너뛴다)
+    function timeAt(chars) {
+      var pos = clamp(chars, 0, sumW), accC = 0;
+      for (var i = 0; i < segs.length; i++) {
+        var segDur = segs[i].end - segs[i].start;
+        var segC = segDur / speechTotal * sumW;
+        if (pos <= accC + segC + 1e-9 || i === segs.length - 1) {
+          var r = segC > 0 ? (pos - accC) / segC : 0;
+          return segs[i].start + segDur * clamp(r, 0, 1);
         }
-        if (best >= 0 && bestD <= tol) {
-          cuts.push({ end: gaps[best].aEnd, nextStart: gaps[best].bStart });
-          gi = best + 1; snapped++;
-        } else {
-          var t0 = clamp(targets[b], 0, totalDur);
-          cuts.push({ end: t0, nextStart: t0 });
-        }
+        accC += segC;
       }
-    } else {
-      targets.forEach(function (t) {
-        var t1 = clamp(t, 0, totalDur);
-        cuts.push({ end: t1, nextStart: t1 });
-      });
+      return segs[segs.length - 1].end;
     }
 
-    var cur = segments[0].start;
-    for (var m = 0; m < n; m++) {
-      var startM = cur;
-      var endM = (m < n - 1) ? cuts[m].end : totalDur;
-      res.push({ text: lines[m], start: startM, end: endM });
-      cur = (m < n - 1) ? cuts[m].nextStart : totalDur;
+    // 글자 수에 비례해 시간을 나눈다
+    var t = [timeAt(0)], acc = 0;
+    for (var k = 0; k < n; k++) { acc += weights[k]; t.push(timeAt(acc)); }
+    if ((totalDur || 0) > t[n]) t[n] = totalDur;   // 마지막 줄은 끝까지 보여 준다
+
+    // 한 줄 최소 노출 시간(0.5초) 확보 — 뒤 줄 몫을 조금 떼어 온다
+    for (var b = 1; b < n; b++) {
+      var need = t[b - 1] + MIN_SUB_DUR;
+      var cap = Math.max(t[b], (totalDur || t[n]) - (n - b) * 0.15);
+      if (t[b] < need) t[b] = Math.min(need, cap);
+      if (t[b] <= t[b - 1] + 0.02) t[b] = t[b - 1] + 0.02;
+    }
+    t[n] = Math.max(t[n], t[n - 1] + 0.1);
+
+    // 경계가 무음에 딱 맞은 곳 세기 (화면 문구용)
+    var snapped = 0;
+    for (var q = 1; q < n; q++) {
+      for (var g = 0; g < segs.length; g++) {
+        if (Math.abs(segs[g].end - t[q]) < 0.03 || Math.abs(segs[g].start - t[q]) < 0.03) { snapped++; break; }
+      }
     }
 
-    // 순서·최소 길이 보정
-    for (var q = 0; q < res.length; q++) {
-      if (q > 0 && res[q].start < res[q - 1].end) res[q].start = res[q - 1].end;
-      if (res[q].end < res[q].start + 0.15) res[q].end = res[q].start + 0.15;
-    }
+    for (var m = 0; m < n; m++) res.push({ text: lines[m], start: t[m], end: t[m + 1] });
     res.snapped = snapped;
     return res;
   }
