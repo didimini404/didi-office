@@ -150,6 +150,32 @@
     font-size:12.5px; color:var(--blue-ink); text-decoration:underline; text-underline-offset:3px;
   }
 
+  /* ── 오늘 생성 카운터 · 사용량 바로가기 ── */
+  .usage{display:flex; align-items:center; gap:8px; margin:0 0 10px; flex-wrap:wrap}
+  .usage__count{
+    display:inline-flex; align-items:center; gap:5px;
+    background:var(--blue-soft); border:1px solid #D5E5FD; color:var(--blue-ink);
+    border-radius:99px; padding:5px 9px 5px 11px;
+    font-size:12.5px; font-weight:650; letter-spacing:-0.01em;
+    font-variant-numeric:tabular-nums;
+  }
+  .usage__count b{font-size:14px; font-weight:800; letter-spacing:-0.02em}
+  .usage__reset{
+    -webkit-appearance:none; appearance:none;
+    margin-left:3px; padding:2px 1px 2px 8px;
+    background:none; border:0; border-left:1px solid #C4D9FA;
+    color:var(--blue-ink); opacity:.7;
+    font-size:11.5px; font-weight:600; letter-spacing:-0.01em; cursor:pointer;
+  }
+  .usage__reset:active{opacity:1}
+  .usage__link{
+    display:inline-flex; align-items:center; gap:3px;
+    margin-left:auto; padding-bottom:1px;
+    font-size:12.5px; font-weight:650; color:var(--ink2);
+    text-decoration:none; border-bottom:1px solid var(--line);
+  }
+  .usage__link:active{color:var(--blue-ink); border-bottom-color:#C4D9FA}
+
   /* ── switch ── */
   .sw{display:flex; align-items:center; gap:10px; cursor:pointer; user-select:none}
   .sw input{position:absolute; opacity:0; width:0; height:0}
@@ -323,7 +349,7 @@
       <button type="button" class="peek" id="peekKey">보기</button>
     </div>
     <p class="note">키는 <b>이 브라우저에만</b> 저장되고(localStorage) 어디에도 올리지 않아요. 목소리를 만들 때만 구글 서버로 바로 전송됩니다.</p>
-    <p class="note"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">AI Studio에서 무료 키 발급 ↗</a></p>
+    <p class="note"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">AI Studio에서 무료 키 발급 ↗</a> · <a href="https://aistudio.google.com/usage" target="_blank" rel="noopener">사용량 확인 ↗</a></p>
   </details>
 
   <!-- 1 대본 -->
@@ -418,6 +444,10 @@
 
   <!-- 생성 -->
   <section class="card">
+    <div class="usage">
+      <span class="usage__count">오늘 생성 <b id="todayCount">0</b>회<button type="button" class="usage__reset" id="countReset" title="오늘 생성 횟수를 0으로 초기화">초기화</button></span>
+      <a class="usage__link" href="https://aistudio.google.com/usage" target="_blank" rel="noopener" title="구글 AI Studio에서 오늘 사용량 보기">AI Studio 사용량 확인 ↗</a>
+    </div>
     <button type="button" class="btn btn--full" id="go">목소리 만들기</button>
     <div class="status" id="status"></div>
     <div class="errbox" id="errbox"></div>
@@ -503,7 +533,8 @@
     prompt: 'didi-voice:prompt',
     model: 'didi-voice:model',
     voice: 'didi-voice:voice',
-    trim: 'didi-voice:trim'
+    trim: 'didi-voice:trim',
+    count: 'didi-voice:todayCount'
   };
 
   var DEFAULT_PROMPT = [
@@ -578,6 +609,47 @@
     if (!msg) { b.className = 'errbox'; b.textContent = ''; return; }
     b.className = 'errbox on';
     b.textContent = msg;
+  }
+
+  /* ══════════════════════════════════════════
+     오늘 생성 횟수 (날짜가 바뀌면 자동 0)
+     ══════════════════════════════════════════ */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function todayStr() {                    // 기기 로컬 날짜(한국은 KST)
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function loadCount() {
+    var today = todayStr(), o = null;
+    try { o = JSON.parse(localStorage.getItem(LS.count) || 'null'); } catch (e) {}
+    if (!o || typeof o !== 'object' || o.date !== today || typeof o.count !== 'number' || !isFinite(o.count) || o.count < 0) {
+      o = { date: today, count: 0 };
+      saveCount(o);
+    }
+    return o;
+  }
+  function saveCount(o) {
+    try { localStorage.setItem(LS.count, JSON.stringify({ date: o.date, count: o.count })); } catch (e) {}
+  }
+  function renderCount() {
+    var o = loadCount();
+    var el = $('#todayCount');
+    if (el) el.textContent = String(o.count);
+    return o;
+  }
+  function bumpCount() {                   // 실제 생성이 성공했을 때만 +1
+    var o = loadCount();
+    o.date = todayStr();
+    o.count = o.count + 1;
+    saveCount(o);
+    renderCount();
+    return o;
+  }
+  function resetCount() {
+    var o = { date: todayStr(), count: 0 };
+    saveCount(o);
+    renderCount();
+    return o;
   }
 
   /* ── 시간 표기 ── */
@@ -1254,6 +1326,8 @@
         prompt: $('#prompt').value,
         script: script
       });
+      // 구글 TTS 호출이 실제로 성공한 뒤에만 오늘 횟수를 올린다(테스트 음성은 제외)
+      var made = bumpCount();
 
       setStatus('받은 음성을 푸는 중…');
       await tick();
@@ -1267,7 +1341,7 @@
       processAudio(state.orig, script);
       setStatus('');
       $('#errbox').scrollIntoView({ block: 'center' });
-      toast('완성! ' + dur1(state.trim.stats.trimmed) + ' 음성이에요');
+      toast('완성! ' + dur1(state.trim.stats.trimmed) + ' 음성이에요 · 오늘 ' + made.count + '회');
     } catch (err) {
       setStatus('');
       showError(err && err.message ? err.message : String(err));
@@ -1427,6 +1501,17 @@
     $('#go').addEventListener('click', generate);
     $('#testBtn').addEventListener('click', runTest);
 
+    /* 오늘 생성 카운터 */
+    renderCount();
+    $('#countReset').addEventListener('click', function () {
+      resetCount();
+      toast('오늘 생성을 0회로 초기화했어요');
+    });
+    // 날짜가 바뀔 때(자정 너머로 열어 둔 경우)도 표시를 맞춘다
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) renderCount();
+    });
+
     /* 다시 적용 */
     $('#reTrim').addEventListener('click', function () {
       if (!state.orig) return;
@@ -1475,6 +1560,10 @@
     tcFull: tcFull,
     tcShort: tcShort,
     tcParse: tcParse,
+    todayStr: todayStr,
+    loadCount: loadCount,
+    bumpCount: bumpCount,
+    resetCount: resetCount,
     state: state,
     DEFAULT_PROMPT: DEFAULT_PROMPT
   };
