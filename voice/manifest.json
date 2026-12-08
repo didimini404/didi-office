@@ -1,0 +1,16 @@
+{
+  "name": "didi-voice · AI 목소리 & 자막",
+  "short_name": "didi-voice",
+  "description": "대본으로 AI 목소리와 자막(.srt)을 만드는 개인용 웹앱",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5EFE4",
+  "theme_color": "#F5EFE4",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
