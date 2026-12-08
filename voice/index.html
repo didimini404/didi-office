@@ -121,6 +121,9 @@
   }
   .row{display:flex; gap:8px; align-items:center}
   .row > *{min-width:0}
+  select optgroup{font-weight:700; color:var(--ink2); background:var(--field)}
+  .favbtn{flex:0 0 auto; width:44px; min-height:44px; padding:0; font-size:17px; line-height:1; color:var(--muted)}
+  .favbtn.on{background:var(--warn-soft); border-color:#EBD89A; color:var(--warn)}
   .grow{flex:1}
   .mt8{margin-top:8px}
   .mt10{margin-top:10px}
@@ -383,16 +386,45 @@
     </div>
     <div class="mt8">
       <label for="voice" style="display:block; font-size:12px; color:var(--muted); margin-bottom:5px">보이스</label>
-      <select id="voice">
-        <option value="Charon">Charon · 낮고 안정적인 남성 (30대 초반 추천)</option>
-        <option value="Puck">Puck · 밝고 경쾌한 남성 (에너지 높음)</option>
-        <option value="Fenrir">Fenrir · 힘 있고 거친 남성 (강한 임팩트)</option>
-        <option value="Orus">Orus · 묵직하고 또렷한 남성 (차분한 설명)</option>
-        <option value="Kore">Kore · 단단하고 중성적인 여성</option>
-        <option value="Aoede">Aoede · 부드럽고 산뜻한 여성</option>
-        <option value="Zephyr">Zephyr · 밝고 시원한 여성</option>
-        <option value="Leda">Leda · 어리고 발랄한 여성</option>
-      </select>
+      <div class="row">
+        <select id="voice" class="grow">
+          <optgroup label="남성·중성 톤">
+            <option value="Charon">Charon · 정보형·안정적 (지금 기본)</option>
+            <option value="Puck">Puck · 밝고 경쾌 (에너지 높은 훅)</option>
+            <option value="Fenrir">Fenrir · 힘 있고 거칠게 (강한 임팩트)</option>
+            <option value="Orus">Orus · 묵직하고 단단 (차분한 설명)</option>
+            <option value="Iapetus">Iapetus · 또렷한 중저음 (또박또박 안내)</option>
+            <option value="Algenib">Algenib · 걸걸한 저음 (저음 남성 추천)</option>
+            <option value="Enceladus">Enceladus · 숨결 섞인 낮은 톤 (조용한 리뷰)</option>
+            <option value="Rasalgethi">Rasalgethi · 정보형·차분 (설명형 낭독)</option>
+            <option value="Sadaltager">Sadaltager · 지식인 톤 (정보 전달)</option>
+            <option value="Gacrux">Gacrux · 성숙한 톤 (중년 내레이션)</option>
+            <option value="Schedar">Schedar · 평탄하고 무난 (담백한 전달)</option>
+            <option value="Alnilam">Alnilam · 단단한 발성 (힘 있는 설명)</option>
+            <option value="Achird">Achird · 친근한 톤 (이웃 같은 말투)</option>
+            <option value="Zubenelgenubi">Zubenelgenubi · 편안한 캐주얼 (일상 브이로그)</option>
+            <option value="Umbriel">Umbriel · 여유 있는 톤 (느긋한 설명)</option>
+            <option value="Algieba">Algieba · 매끄러운 톤 (부드러운 연결)</option>
+            <option value="Autonoe">Autonoe · 밝은 톤 (가벼운 리뷰)</option>
+            <option value="Pulcherrima">Pulcherrima · 앞으로 나오는 발성 (선명한 전달)</option>
+          </optgroup>
+          <optgroup label="여성 톤">
+            <option value="Kore">Kore · 단단하고 중성적 (또박또박 안내)</option>
+            <option value="Aoede">Aoede · 부드럽고 가벼운 (산뜻한 리뷰)</option>
+            <option value="Zephyr">Zephyr · 밝고 시원한 (경쾌한 훅)</option>
+            <option value="Leda">Leda · 어리고 발랄한 (트렌디한 대본)</option>
+            <option value="Callirrhoe">Callirrhoe · 편안한 (일상 대화)</option>
+            <option value="Despina">Despina · 매끄러운 (부드러운 설명)</option>
+            <option value="Erinome">Erinome · 또렷한 (깔끔한 전달)</option>
+            <option value="Laomedeia">Laomedeia · 활기찬 (에너지 있는 훅)</option>
+            <option value="Achernar">Achernar · 부드러운 (다정한 안내)</option>
+            <option value="Vindemiatrix">Vindemiatrix · 온순한 (차분한 리뷰)</option>
+            <option value="Sadachbia">Sadachbia · 생기 있는 (발랄한 시작)</option>
+            <option value="Sulafat">Sulafat · 따뜻한 (포근한 마무리)</option>
+          </optgroup>
+        </select>
+        <button type="button" class="btn btn--quiet favbtn" id="favVoice" aria-pressed="false" aria-label="즐겨찾기 표시" title="즐겨찾기">☆</button>
+      </div>
       <p class="note" id="voiceNote"></p>
     </div>
   </section>
@@ -406,8 +438,9 @@
       <svg class="chev" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 1.5 6 6.5 11 1.5"/></svg>
     </summary>
     <textarea id="prompt" spellcheck="false" style="min-height:200px; font-size:12.5px; line-height:1.55"></textarea>
-    <div class="row mt8">
+    <div class="row mt8" style="flex-wrap:wrap">
       <button type="button" class="btn btn--quiet btn--sm" id="resetPrompt">기본값 복원</button>
+      <button type="button" class="btn btn--quiet btn--sm" id="deepPrompt">저음 톤</button>
       <span class="note" style="margin:0">대본 앞에 붙여서 함께 보내요</span>
     </div>
   </details>
@@ -533,6 +566,7 @@
     prompt: 'didi-voice:prompt',
     model: 'didi-voice:model',
     voice: 'didi-voice:voice',
+    fav: 'didi-voice:favVoices',
     trim: 'didi-voice:trim',
     count: 'didi-voice:todayCount'
   };
@@ -558,15 +592,59 @@
     'CTA (Call to Action): Finish with 100% confidence, sounding authoritative yet approachable, leaving no doubt in the listener\'s mind.'
   ].join('\n');
 
+  /* 저음 톤 프리셋 — '저음 톤' 버튼이 textarea에 붙여 넣는 프롬프트 */
+  var DEEP_PROMPT = [
+    '[System Directives: Ultimate Voice Director Mode]',
+    'Act as a top-tier professional voice actor and a highly engaging short-form content creator (TikTok/YouTube Shorts). Read the script below by strictly following these pacing, emotion, and rhythm directives:',
+    '1. Voice Profile',
+    'Persona: A calm Korean man in his late 30s.',
+    'Tone: Deep, low-pitched chest voice, warm and steady. Never raise the pitch at sentence ends; avoid bright or sing-song delivery.',
+    '2. Pacing & Rhythm Control (CRITICAL)',
+    'Speed: Speak 1.2x faster than normal, but keep it grounded — quick and steady, never rushed or hurried.',
+    'Endings: Land flat and low. Let the last syllable settle downward. Absolutely DO NOT drag the ends of sentences, and never let them lift up.',
+    'Pauses: Keep pauses at commas extremely short (micro-pauses), but support the low tone with a quiet chest breath once per sentence.',
+    '3. Articulation & Emotion (The "Trusted Husband" Vibe)',
+    'Hook: Start calm and low with quiet confidence — a man telling the viewer something he already knows works, not a salesman shouting.',
+    'Body: Sound relaxed, warm, and matter-of-fact, like a husband explaining a product he actually uses at home.',
+    '[CRITICAL: Emphasizing Korean Onomatopoeia & Mimetic Words]',
+    'You MUST clearly articulate and dramatize Korean sound/shape words (의성어/의태어) in a low register — the impact comes from precision, not volume. Apply the following vocal techniques based on the type of word:',
+    'Action & Impact (Punchy & Popping): Words like \'착!\' (Chak!), \'톡톡!\' (Tok-tok!), \'싹-\' (Ssak-), \'촥촥!\' (Chwak-chwak!), \'팡팡!\' (Pang-pang!), \'쓱싹!\' (Sseuk-ssak!) -> Short, clean consonant pops from the chest. Crisp, but never high or shrill.',
+    'Texture & Feeling (Chewy & Bouncy): Words like \'쫀득쫀득\' (Jjon-deuk-jjon-deuk), \'탱글탱글\' (Taeng-geul-taeng-geul), \'뽀송뽀송\' (Ppo-song-ppo-song), \'촉촉\' (Chok-chok) -> Give these a slow, rhythmic roll down in the low register.',
+    'Smooth & Melting (Stretching & Soft): Words like \'사르르\' (Sa-reu-reu), \'스르륵\' (Seu-reu-reuk), \'찰떡같이\' (Chal-tteok-ga-chi) -> Read these smoothly by slightly stretching the vowels and letting them sink low.',
+    'CTA (Call to Action): Finish low and certain, authoritative yet kind. No upward inflection, leaving no doubt in the listener\'s mind.'
+  ].join('\n');
+
   var VOICE_NOTES = {
-    Charon:  '가장 안정적인 톤. 신뢰감이 필요한 정보형 대본에 잘 맞아요.',
-    Puck:    '에너지가 제일 높아요. 훅이 짧고 텐션이 센 대본에 좋아요.',
-    Fenrir:  '강하고 거친 톤. 임팩트 위주 대본에 어울려요.',
-    Orus:    '묵직하고 또렷한 발성. 차분한 설명형 대본에 좋아요.',
-    Kore:    '단단하고 중성적. 또박또박 안내하는 느낌이에요.',
-    Aoede:   '부드럽고 가벼운 톤. 산뜻한 리뷰에 어울려요.',
-    Zephyr:  '밝고 시원한 톤. 경쾌하게 넘어가요.',
-    Leda:    '어리고 발랄한 톤. 트렌디한 대본에 좋아요.'
+    Charon:       '정보형·안정적. 지금 쓰는 기본 톤이라 차분한 설명에 무난해요.',
+    Puck:         '밝고 경쾌해요. 훅 텐션이 센 대본에 좋아요.',
+    Fenrir:       '힘 있고 거친 톤. 강한 임팩트가 필요한 훅에 어울려요.',
+    Orus:         '묵직하고 단단한 발성. 기능 설명형 낭독에 잘 맞아요.',
+    Iapetus:      '또렷한 중저음. 또박또박 안내하는 정보형 대본에 좋아요.',
+    Algenib:      '걸걸한 저음. 남편 톤에 가장 가까워요 — 설명형·정보형 둘 다 빛이나요.',
+    Enceladus:    '숨결 섞인 낮은 톤. 감정을 틀어막고 조용히 말하는 리뷰에 좋아요.',
+    Rasalgethi:   '정보형·차분. 감정을 뺀 담담한 설명 낭독에 잘 맞아요.',
+    Sadaltager:   '지식인 톤. 성분·원리처럼 믿음을 줘야 하는 설명에 좋아요.',
+    Gacrux:       '성숙한 톤. 중년 남성 내레이션 느낌이에요.',
+    Schedar:      '평탄하고 무난. 어디에나 무리 없이 붙는 기본형이에요.',
+    Alnilam:      '단단한 발성. 힘있게 밀어주는 설명형 대본에 좋아요.',
+    Achird:       '친근한 톤. 이웃이 말 걸듯 편하게 들려요.',
+    Zubenelgenubi:'편안한 캐주얼. 일상 브이로그 말투에 어울려요.',
+    Umbriel:      '여유 있는 톤. 느긋하게 풀어가는 설명에 좋아요.',
+    Algieba:      '매끄러운 톤. 문장이 부드럽게 이어져요.',
+    Autonoe:      '밝은 톤. 가볍게 넘기는 리뷰에 좋아요.',
+    Pulcherrima:  '앞으로 나오는 발성. 말이 선명하게 꽂혀요.',
+    Kore:         '단단하고 중성적. 또박또박 안내하는 느낌이에요.',
+    Aoede:        '부드럽고 가벼운 톤. 산뜻한 리뷰에 어울려요.',
+    Zephyr:       '밝고 시원한 톤. 경쾌하게 넘어가요.',
+    Leda:         '어리고 발랄한 톤. 트렌디한 대본에 좋아요.',
+    Callirrhoe:   '편안한 톤. 일상 대화처럼 자연스러워요.',
+    Despina:      '매끄러운 톤. 설명이 부드럽게 이어져요.',
+    Erinome:      '또렷한 톤. 깔끔하게 정보를 전달해요.',
+    Laomedeia:    '활기찬 톤. 에너지 있는 훅에 좋아요.',
+    Achernar:     '부드러운 톤. 다정하게 안내하는 느낌이에요.',
+    Vindemiatrix: '온순한 톤. 차분한 리뷰에 어울려요.',
+    Sadachbia:    '생기 있는 톤. 발랄하게 시작하는 대본에 좋아요.',
+    Sulafat:      '따뜻한 톤. 포근하게 마무리해요.'
   };
 
   var SAMPLE_SCRIPT = [
@@ -1472,22 +1550,91 @@
       try { localStorage.removeItem(LS.prompt); } catch (e) {}
       toast('기본 프롬프트로 되돌렸어요');
     });
+    $('#deepPrompt').addEventListener('click', function () {
+      p.value = DEEP_PROMPT;
+      try { localStorage.setItem(LS.prompt, p.value); } catch (e) {}
+      toast('저음 톤 프롬프트를 넣었어요');
+    });
 
     /* 모델·보이스 */
-    var modelSel = $('#model'), voiceSel = $('#voice');
+    var modelSel = $('#model'), voiceSel = $('#voice'), favBtn = $('#favVoice');
+
+    /* 보이스 이름 → 라벨 (즐겨찾기 그룹을 다시 그릴 때 그대로 쓴다) */
+    var VOICE_LABEL = {};
+    var VOICE_ORDER = [];
+    Array.prototype.forEach.call(voiceSel.querySelectorAll('option'), function (o) {
+      VOICE_LABEL[o.value] = o.textContent;
+      VOICE_ORDER.push(o.value);
+    });
+
+    /* 즐겨찾기 보이스 */
+    var favVoices = (function () {
+      var a = null;
+      try { a = JSON.parse(localStorage.getItem(LS.fav) || '[]'); } catch (e) {}
+      if (!Array.isArray(a)) return [];
+      return a.filter(function (v) { return typeof v === 'string' && VOICE_LABEL[v]; });
+    })();
+    function saveFav() {
+      try { localStorage.setItem(LS.fav, JSON.stringify(favVoices)); } catch (e) {}
+    }
+    function paintFavBtn() {
+      var on = favVoices.indexOf(voiceSel.value) !== -1;
+      favBtn.textContent = on ? '★' : '☆';
+      favBtn.classList.toggle('on', on);
+      favBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      favBtn.setAttribute('aria-label', on ? '즐겨찾기 해제' : '즐겨찾기 표시');
+      favBtn.title = on ? '즐겨찾기 해제' : '즐겨찾기';
+    }
+    function rebuildFavGroup(keep) {
+      var cur = keep || voiceSel.value || 'Charon';
+      var old = voiceSel.querySelector('optgroup[data-fav="1"]');
+      if (old) old.parentNode.removeChild(old);
+      if (favVoices.length) {
+        var og = document.createElement('optgroup');
+        og.setAttribute('data-fav', '1');
+        og.label = '★ 즐겨찾기';
+        VOICE_ORDER.forEach(function (name) {          // 기본 목록 순서대로
+          if (favVoices.indexOf(name) === -1) return;
+          var o = document.createElement('option');
+          o.value = name;
+          o.textContent = VOICE_LABEL[name];
+          og.appendChild(o);
+        });
+        voiceSel.insertBefore(og, voiceSel.firstChild);
+      }
+      voiceSel.value = cur;
+      if (!voiceSel.value) voiceSel.value = 'Charon';
+      paintFavBtn();
+    }
+
     try {
       var mv = localStorage.getItem(LS.model);
       if (mv) modelSel.value = mv;
       var vv = localStorage.getItem(LS.voice);
-      if (vv) voiceSel.value = vv;
+      if (vv && VOICE_LABEL[vv]) voiceSel.value = vv;
     } catch (e) {}
     function voiceNote() { $('#voiceNote').textContent = VOICE_NOTES[voiceSel.value] || ''; }
+    rebuildFavGroup();
     voiceNote();
     modelSel.addEventListener('change', function () {
       try { localStorage.setItem(LS.model, modelSel.value); } catch (e) {}
     });
     voiceSel.addEventListener('change', function () {
       try { localStorage.setItem(LS.voice, voiceSel.value); } catch (e) {}
+      voiceNote();
+      paintFavBtn();
+    });
+    favBtn.addEventListener('click', function () {
+      var v = voiceSel.value, i = favVoices.indexOf(v);
+      if (i === -1) {
+        favVoices.push(v);
+        toast('즐겨찾기에 넣었어요');
+      } else {
+        favVoices.splice(i, 1);
+        toast('즐겨찾기에서 뺐어요');
+      }
+      saveFav();
+      rebuildFavGroup(v);
       voiceNote();
     });
 
