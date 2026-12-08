@@ -291,6 +291,44 @@
     resize:vertical; min-height:38px;
   }
 
+  /* ── 최근 결과 ── */
+  .hist-clear{
+    -webkit-appearance:none; appearance:none;
+    margin-left:auto; padding:5px 9px;
+    background:var(--paper); border:1px solid var(--line); border-radius:9px;
+    color:var(--ink2); font-size:11.5px; font-weight:650; letter-spacing:-0.01em;
+    cursor:pointer;
+  }
+  .hist-clear:active{background:var(--danger-soft); border-color:#F0CFC8; color:var(--danger)}
+  #histList{display:grid; gap:8px}
+  .hist-empty{
+    padding:12px; border:1px dashed var(--line); border-radius:var(--r-sm);
+    background:var(--card2); font-size:12.5px; color:var(--muted); line-height:1.55;
+  }
+  .hrow{border:1px solid var(--line2); background:var(--card2); border-radius:var(--r-md); padding:9px 10px 10px}
+  .hrow__top{display:flex; align-items:center; gap:6px}
+  .hrow__time{font-size:12px; font-weight:700; color:var(--ink2); font-variant-numeric:tabular-nums; flex:0 0 auto}
+  .hrow__meta{
+    font-size:11.5px; color:var(--muted); min-width:0;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .hrow__x{
+    margin-left:auto; flex:0 0 auto; width:30px; height:30px; padding:0;
+    display:grid; place-items:center;
+    background:transparent; border:0; border-radius:9px;
+    color:var(--muted); font-size:18px; line-height:1; cursor:pointer;
+  }
+  .hrow__x:active{background:var(--danger-soft); color:var(--danger)}
+  .hrow__prev{
+    font-size:12.5px; color:var(--ink); margin:2px 0 8px;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .hrow__acts{display:flex; gap:6px}
+  .hrow__acts .btn{flex:1 1 0; min-width:0; padding:0 6px; font-size:12px}
+  .hrow__load{margin-top:6px}
+  .hrow__load .btn{width:100%; font-size:12.5px}
+  .hrow.playing{border-color:#CFE0FB; background:var(--blue-soft)}
+
   .tip{
     margin-top:10px; padding:10px 12px; border:1px dashed var(--line);
     border-radius:var(--r-sm); background:var(--card2);
@@ -547,6 +585,18 @@
       WAV + SRT를 제미나이에 올려 컷 배치를 받고, 캡컷에서 영상·음성·자막을 합치면 돼요.
     </div>
   </section>
+
+  <!-- 최근 결과 -->
+  <details class="card" id="histCard">
+    <summary>
+      <span class="card__t">최근 결과</span>
+      <span class="sum-note" id="histCount">없음</span>
+      <button type="button" class="hist-clear" id="histClear" hidden>전체 삭제</button>
+      <svg class="chev" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 1.5 6 6.5 11 1.5"/></svg>
+    </summary>
+    <div id="histList"></div>
+    <p class="note" id="histNote">이 기기·브라우저에만 저장돼요(최대 5개). 사이트 데이터를 지우면 함께 사라져요.</p>
+  </details>
 
   <footer>
     didi-voice · 다미 님 개인용<br>
@@ -1426,6 +1476,7 @@
       state.isTest = false;
       $('#fname').value = defaultName();
       processAudio(state.orig, script);
+      saveHistory();                       // 최근 결과에 남긴다(실패해도 생성은 그대로)
       setStatus('');
       $('#errbox').scrollIntoView({ block: 'center' });
       toast('완성! ' + dur1(state.trim.stats.trimmed) + ' 음성이에요 · 오늘 ' + made.count + '회');
@@ -1510,6 +1561,330 @@
       catch (e2) { toast('복사가 안 됐어요 — SRT 받기로 저장해 주세요'); }
       ta.remove();
     }
+  }
+
+  /* ══════════════════════════════════════════
+     최근 결과 (IndexedDB · 최대 5개)
+     ══════════════════════════════════════════ */
+  var HIST = { db: 'didi-voice', store: 'results', max: 5, opening: null };
+  var histList = [];          // 화면에 그려 둔 목록 (최신순)
+  var histPlayBtns = {};      // id → 듣기 버튼
+  var histAudio = null;       // 미리듣기용 오디오 하나만
+  var histCurId = null;       // 지금 물려 있는 결과 id
+  var histCurUrl = null;      // 지금 물려 있는 objectURL
+
+  function idbOpen() {
+    if (HIST.opening) return HIST.opening;
+    HIST.opening = new Promise(function (res, rej) {
+      if (!window.indexedDB) { rej(new Error('IndexedDB 없음')); return; }
+      var req;
+      try { req = indexedDB.open(HIST.db, 1); } catch (e) { rej(e); return; }
+      req.onupgradeneeded = function () {
+        var db = req.result;
+        if (!db.objectStoreNames.contains(HIST.store)) {
+          var st = db.createObjectStore(HIST.store, { keyPath: 'id', autoIncrement: true });
+          st.createIndex('createdAt', 'createdAt', { unique: false });
+        }
+      };
+      req.onsuccess = function () {
+        var db = req.result;
+        db.onversionchange = function () { try { db.close(); } catch (e) {} HIST.opening = null; };
+        res(db);
+      };
+      req.onerror = function () { rej(req.error || new Error('IndexedDB 열기 실패')); };
+      req.onblocked = function () { rej(new Error('IndexedDB 차단됨')); };
+    });
+    HIST.opening.catch(function () { HIST.opening = null; });
+    return HIST.opening;
+  }
+
+  function idbWrite(fn) {
+    return idbOpen().then(function (db) {
+      return new Promise(function (res, rej) {
+        var tx, req;
+        try {
+          tx = db.transaction(HIST.store, 'readwrite');
+          req = fn(tx.objectStore(HIST.store));
+        } catch (e) { rej(e); return; }
+        tx.oncomplete = function () { res(req ? req.result : null); };
+        tx.onerror = function () { rej(tx.error || (req && req.error) || new Error('저장 실패')); };
+        tx.onabort = function () { rej(tx.error || new Error('저장 취소')); };
+      });
+    });
+  }
+
+  function idbRead(fn) {
+    return idbOpen().then(function (db) {
+      return new Promise(function (res, rej) {
+        var tx, req;
+        try {
+          tx = db.transaction(HIST.store, 'readonly');
+          req = fn(tx.objectStore(HIST.store));
+        } catch (e) { rej(e); return; }
+        req.onsuccess = function () { res(req.result); };
+        req.onerror = function () { rej(req.error); };
+      });
+    });
+  }
+
+  function historyAll() {
+    return idbRead(function (st) { return st.getAll(); }).then(function (list) {
+      return (list || []).filter(function (e) { return e && e.createdAt; })
+        .sort(function (a, b) { return b.createdAt - a.createdAt; });
+    });
+  }
+  function historyGet(id) { return idbRead(function (st) { return st.get(id); }); }
+  function historyDelete(id) { return idbWrite(function (st) { return st.delete(id); }); }
+  function historyClear() { return idbWrite(function (st) { return st.clear(); }); }
+  function historyAdd(entry) { return idbWrite(function (st) { return st.add(entry); }); }
+
+  function isQuotaErr(e) {
+    if (!e) return false;
+    return e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+      e.code === 22 || e.code === 1014 || /quota/i.test(e.message || '');
+  }
+
+  // 오래된 것부터 지워 최대 개수를 유지한다
+  function historyPrune() {
+    return historyAll().then(function (list) {
+      var extra = list.slice(HIST.max);
+      if (!extra.length) return null;
+      return idbWrite(function (st) {
+        extra.forEach(function (e) { st.delete(e.id); });
+        return null;
+      });
+    });
+  }
+
+  // 지금 화면에 있는 결과를 최근 결과에 저장
+  function saveHistory() {
+    if (!state.trim || !state.orig || state.isTest) return Promise.resolve(null);
+
+    var entry;
+    try {
+      var trimmed = wavBlob(state.trim.samples, state.trim.sampleRate);
+      var orig = wavBlob(state.orig.samples, state.orig.sampleRate);
+      entry = {
+        createdAt: Date.now(),
+        voice: $('#voice').value,
+        model: $('#model').value,
+        script: $('#script').value.trim(),
+        srt: buildSrt(state.rows),
+        rows: state.rows.map(function (r) { return { text: r.text, start: r.start, end: r.end }; }),
+        snapped: state.rows.snapped || 0,
+        segments: (state.trim.segments || []).map(function (s) { return { start: s.start, end: s.end }; }),
+        sampleRate: state.trim.sampleRate,
+        origDur: state.trim.stats.orig,
+        trimDur: state.trim.stats.trimmed,
+        removed: state.trim.stats.removed || 0,
+        bytes: trimmed.size + orig.size,
+        trimmed: trimmed,
+        orig: orig
+      };
+    } catch (e) {
+      return Promise.resolve(null);
+    }
+
+    return historyAdd(entry).catch(function (e) {
+      if (!isQuotaErr(e)) throw e;
+      // 자리가 없으면 가장 오래된 것 하나를 지우고 딱 한 번만 다시
+      return historyAll().then(function (list) {
+        var oldest = list[list.length - 1];
+        if (!oldest) throw e;
+        return historyDelete(oldest.id);
+      }).then(function () { return historyAdd(entry); });
+    }).then(function () {
+      return historyPrune();
+    }).then(function () {
+      return renderHistory();
+    }).catch(function () {
+      toast('최근 결과에 저장하지 못했어요 · 지금 화면에서 받아 주세요');
+      return renderHistory();
+    });
+  }
+
+  function histTime(ms) {
+    var d = new Date(ms);
+    return pad2(d.getMonth() + 1) + '/' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function histStamp(ms) {
+    var d = new Date(ms);
+    return 'didi-voice_' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '_' + pad2(d.getHours()) + pad2(d.getMinutes());
+  }
+
+  function stopHist() {
+    if (histAudio && !histAudio.paused) { try { histAudio.pause(); } catch (e) {} }
+  }
+
+  function paintHistBtns() {
+    histList.forEach(function (e) {
+      var b = histPlayBtns[e.id];
+      if (!b) return;
+      var on = histCurId === e.id && histAudio && !histAudio.paused;
+      b.textContent = on ? '■ 멈춤' : '▶ 듣기';
+      var row = b.closest('.hrow');
+      if (row) row.classList.toggle('playing', !!on);
+    });
+  }
+
+  function toggleHistPlay(e) {
+    if (!histAudio) {
+      histAudio = new Audio();
+      histAudio.addEventListener('play', paintHistBtns);
+      histAudio.addEventListener('pause', paintHistBtns);
+      histAudio.addEventListener('ended', paintHistBtns);
+      histAudio.addEventListener('error', function () { toast('이 소리를 재생하지 못했어요'); });
+    }
+    if (histCurId === e.id && !histAudio.paused) { histAudio.pause(); return; }
+    if (histCurId !== e.id) {
+      stopHist();
+      if (histCurUrl) { URL.revokeObjectURL(histCurUrl); histCurUrl = null; }
+      histCurUrl = URL.createObjectURL(e.trimmed);
+      histAudio.src = histCurUrl;
+      histCurId = e.id;
+    }
+    var pr = histAudio.play();
+    if (pr && pr.catch) pr.catch(function () { toast('이 소리를 재생하지 못했어요'); });
+    paintHistBtns();
+  }
+
+  // 저장한 WAV → {samples, sampleRate}
+  function blobToAudio(blob) {
+    if (!blob) return Promise.reject(new Error('no blob'));
+    return blob.arrayBuffer().then(function (buf) {
+      return decodeWav(new Uint8Array(buf), 'audio/wav');
+    });
+  }
+
+  // 최근 결과 하나를 본 화면(플레이어·자막·대본)으로 되살린다
+  function restoreEntry(e, btn) {
+    if (!e) return;
+    stopHist();
+    if (btn) { btn.disabled = true; btn.textContent = '불러오는 중…'; }
+
+    Promise.all([blobToAudio(e.orig || e.trimmed), blobToAudio(e.trimmed)]).then(function (arr) {
+      var origA = arr[0], trimA = arr[1];
+      var origS = origA.samples, trimS = trimA.samples;
+      var sr = trimA.sampleRate || e.sampleRate || 24000;
+
+      state.orig = { samples: origS, sampleRate: origA.sampleRate || sr };
+      state.trim = {
+        samples: trimS,
+        sampleRate: sr,
+        segments: (e.segments || []).map(function (s) { return { start: s.start, end: s.end }; }),
+        stats: {
+          orig: e.origDur || origS.length / sr,
+          trimmed: e.trimDur || trimS.length / sr,
+          cut: Math.max(0, (e.origDur || 0) - (e.trimDur || 0)),
+          removed: e.removed || 0,
+          enabled: true
+        }
+      };
+      state.rows = (e.rows || []).map(function (r) { return { text: r.text, start: r.start, end: r.end }; });
+      if (e.snapped != null) state.rows.snapped = e.snapped;
+      state.isTest = false;
+
+      $('#script').value = e.script || '';
+      saveScript();
+      updateCounts();
+
+      $('#fname').value = histStamp(e.createdAt);
+      renderResult();
+      $('#resultCard').scrollIntoView({ block: 'start' });
+      toast('불러왔어요 · 다시 받거나 고칠 수 있어요');
+    }).catch(function () {
+      toast('불러오지 못했어요 — 파일 받기로 저장해 주세요');
+    }).then(function () {
+      if (btn) { btn.disabled = false; btn.textContent = '이 결과 불러오기'; }
+    });
+  }
+
+  function renderHistory() {
+    var list = $('#histList');
+    var countEl = $('#histCount');
+    var clearBtn = $('#histClear');
+    if (!list || !countEl) return Promise.resolve();
+
+    return historyAll().then(function (items) {
+      histList = items;
+      histPlayBtns = {};
+      list.innerHTML = '';
+      countEl.textContent = items.length ? items.length + '개' : '없음';
+      clearBtn.hidden = !items.length;
+
+      if (!items.length) {
+        list.appendChild(el('p', 'hist-empty',
+          '아직 없어요. 목소리를 만들면 최근 5개가 여기에 남아, 나중에 다시 받을 수 있어요.'));
+        return;
+      }
+
+      var frag = document.createDocumentFragment();
+      items.forEach(function (e) {
+        var row = el('div', 'hrow');
+
+        var top = el('div', 'hrow__top');
+        top.appendChild(el('span', 'hrow__time', histTime(e.createdAt)));
+        top.appendChild(el('span', 'hrow__meta',
+          (e.voice || '—') + (e.trimDur ? ' · ' + dur1(e.trimDur) : '')));
+
+        var x = el('button', 'hrow__x', '\u00d7');
+        x.type = 'button';
+        x.title = '이 결과 지우기';
+        x.setAttribute('aria-label', '이 결과 지우기');
+        x.addEventListener('click', function () {
+          if (histCurId === e.id) stopHist();
+          historyDelete(e.id).then(renderHistory).catch(function () { toast('지우지 못했어요'); });
+        });
+        top.appendChild(x);
+
+        var prev = el('div', 'hrow__prev',
+          (e.rows && e.rows[0] && e.rows[0].text) || (e.script || '').split(/\r?\n/)[0] || '—');
+
+        var acts = el('div', 'hrow__acts');
+        var playB = el('button', 'btn btn--quiet btn--sm', '▶ 듣기');
+        playB.type = 'button';
+        playB.addEventListener('click', function () { toggleHistPlay(e); });
+        histPlayBtns[e.id] = playB;
+
+        var wavB = el('button', 'btn btn--quiet btn--sm', 'WAV 받기');
+        wavB.type = 'button';
+        wavB.addEventListener('click', function () {
+          if (!e.trimmed) { toast('소리가 없어요'); return; }
+          downloadBlob(e.trimmed, histStamp(e.createdAt) + '.wav');
+        });
+
+        var srtB = el('button', 'btn btn--quiet btn--sm', 'SRT 받기');
+        srtB.type = 'button';
+        srtB.addEventListener('click', function () {
+          downloadBlob(new Blob([e.srt || ''], { type: 'text/plain;charset=utf-8' }), histStamp(e.createdAt) + '.srt');
+        });
+
+        acts.appendChild(playB);
+        acts.appendChild(wavB);
+        acts.appendChild(srtB);
+
+        var load = el('div', 'hrow__load');
+        var loadB = el('button', 'btn btn--tint btn--sm', '이 결과 불러오기');
+        loadB.type = 'button';
+        loadB.addEventListener('click', function () { restoreEntry(e, loadB); });
+        load.appendChild(loadB);
+
+        row.appendChild(top);
+        row.appendChild(prev);
+        row.appendChild(acts);
+        row.appendChild(load);
+        frag.appendChild(row);
+      });
+      list.appendChild(frag);
+      paintHistBtns();
+    }).catch(function () {
+      histList = [];
+      histPlayBtns = {};
+      list.innerHTML = '';
+      countEl.textContent = '없음';
+      clearBtn.hidden = true;
+      list.appendChild(el('p', 'hist-empty', '이 브라우저에서는 최근 결과를 저장할 수 없어요.'));
+    });
   }
 
   /* ══════════════════════════════════════════
@@ -1699,6 +2074,18 @@
       downloadBlob(new Blob([buildSrt(state.rows)], { type: 'text/plain;charset=utf-8' }), baseName() + '.srt');
     });
     $('#copySrt').addEventListener('click', copySrt);
+
+    /* 최근 결과 */
+    renderHistory();
+    $('#histClear').addEventListener('click', function (ev) {
+      ev.preventDefault();               // summary가 접히지 않도록
+      ev.stopPropagation();
+      stopHist();
+      historyClear().then(function () {
+        toast('최근 결과를 모두 지웠어요');
+        return renderHistory();
+      }).catch(function () { toast('지우지 못했어요'); });
+    });
   }
 
   /* ══════════════════════════════════════════
@@ -1720,6 +2107,11 @@
     loadCount: loadCount,
     bumpCount: bumpCount,
     resetCount: resetCount,
+    saveHistory: saveHistory,
+    renderHistory: renderHistory,
+    historyAll: historyAll,
+    historyClear: historyClear,
+    HIST: HIST,
     state: state,
     DEFAULT_PROMPT: DEFAULT_PROMPT
   };
