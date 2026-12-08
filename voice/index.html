@@ -255,10 +255,16 @@
   .dl__row .btn{flex:1 1 0; min-width:104px}
 
   /* ── srt list ── */
-  .srt-head{display:flex; align-items:baseline; gap:8px; margin:16px 0 8px}
+  .srt-head{display:flex; align-items:baseline; flex-wrap:wrap; gap:8px; margin:16px 0 8px}
   .srt-head h3{font-size:14px; font-weight:750}
   .srt-head .cnt{font-size:12px; color:var(--muted)}
   .srt-head .spacer{flex:1}
+  /* 자막 머리의 작은 스위치 */
+  .srt-head .sw{gap:6px; align-self:center}
+  .srt-head .sw__track{width:32px; height:19px}
+  .srt-head .sw__track::after{top:2px; left:2px; width:15px; height:15px}
+  .srt-head .sw input:checked + .sw__track::after{transform:translateX(13px)}
+  .srt-head .sw__label{font-size:12px; font-weight:700; color:var(--ink2); letter-spacing:-0.01em}
   .rule{display:inline-block; margin:0 0 9px; padding:4px 9px; font-size:11.5px; font-weight:650;
     color:var(--ink2); background:var(--card2); border:1px solid var(--line); border-radius:9px}
   #srtList{display:grid; gap:6px}
@@ -573,6 +579,11 @@
     <div class="srt-head">
       <h3>자막</h3>
       <span class="cnt" id="srtCount"></span>
+      <label class="sw" title="마침표·쉼표 같은 문장부호를 자막에서 뺍니다">
+        <input type="checkbox" id="stripPunct" checked>
+        <span class="sw__track"></span>
+        <span class="sw__label">문장부호 빼기</span>
+      </label>
       <span class="spacer"></span>
       <span class="cnt" id="srtFit"></span>
     </div>
@@ -621,8 +632,22 @@
     voice: 'didi-voice:voice',
     fav: 'didi-voice:favVoices',
     trim: 'didi-voice:trim',
-    count: 'didi-voice:todayCount'
+    count: 'didi-voice:todayCount',
+    strip: 'didi-voice:stripPunct'      // 문장부호 빼기 (기본 켜짐)
   };
+
+  function loadStripMode() {
+    try {
+      var v = localStorage.getItem(LS.strip);
+      if (v === '0') return false;
+      if (v === '1') return true;
+    } catch (e) {}
+    return true;                        // 기본값: 문장부호 빼기 켜짐
+  }
+  function saveStripMode() {
+    try { localStorage.setItem(LS.strip, stripMode ? '1' : '0'); } catch (e) {}
+  }
+  var stripMode = loadStripMode();      // 켜면 자막에서 문장부호를 뺀다
 
   var DEFAULT_PROMPT = [
     '[System Directives: Ultimate Voice Director Mode]',
@@ -1018,6 +1043,59 @@
   function isPunctEnd(u) { return /[,、·:;~.!?…]$/.test(u); }      // 끊기 좋은 자리
   function isSentenceEnd(u) { return /[.!?…]$/.test(u); }          // 문장 끝
 
+  /* ── 문장부호 빼기 ──
+     자막에 내보이는 글자에서만 뺀다. 끊는 기준(isPunctEnd)은 그대로 부호를 쓴다. */
+  // 빼는 글자: 마침표 · 쉼표 · 물음표 · 느낌표 · 물결 · 말줄임표 · 쌍점 · 세미콜론 · 따옴표 · 괄호 · 가운뎃점
+  // (한국어·전각 표기 포함)
+  var STRIP_CHARS = ['.', ',', '?', '!', '~', '…', ':', ';', '"', "'",
+    '「', '」', '『', '』', '(', ')', '[', ']', '·',
+    '、', '。', '‥', '“', '”', '‘', '’', '《', '》', '〈', '〉', '【', '】', '｢', '｣',
+    '．', '，', '？', '！', '～', '：', '；', '（', '）', '［', '］'].join('');
+
+  function isDigitCh(c) { return c >= '0' && c <= '9'; }
+  function isLatinCh(c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'); }
+
+  // 숫자·단위 안쪽의 기호는 뜻이 있으니 살린다: 1.2미터 · 45~70cm · 3~5분 · 45,000원 · 1:30
+  // 영문 낱말 안의 어퍼스트로피도 살린다: Let's
+  function stripPunct(text) {
+    var s = String(text == null ? '' : text);
+    var out = '';
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if (STRIP_CHARS.indexOf(ch) < 0) { out += ch; continue; }
+      var prev = out ? out.charAt(out.length - 1) : '';
+      var next = s.charAt(i + 1);
+      if (isDigitCh(prev) && isDigitCh(next)) { out += ch; continue; }               // 1.2 · 45~70 · 45,000 · 3~5 · 1:30
+      if ((ch === "'" || ch === '’') && isLatinCh(prev) && isLatinCh(next)) { out += ch; continue; }
+    }
+    return out.replace(/\s+/g, ' ').trim();   // 부호를 뺀 자리에 남는 겹공백 정리
+  }
+
+  // 대본 → 지금 설정(문장부호 빼기)에 맞는 자막 행
+  function buildSubtitleRows(scriptText) {
+    var lines = splitScript(scriptText);          // 부호를 살린 채 의미 단위로 나눈 줄
+    if (!lines.length) lines = ['(대본 없음)'];
+
+    var shown = lines;
+    if (stripMode) {
+      shown = [];
+      lines.forEach(function (raw) {
+        var t = stripPunct(raw);
+        if (!t) return;                             // 부호만 남던 줄은 빼고, 그 시간은 이웃 줄이 나눠 가진다
+        if (t.replace(/\s/g, '').length > MAX_SUB) {  // 빼고 나서도 12자를 넘으면 안전하게 다시 나눈다
+          splitSubLine(t).forEach(function (p) { if (p) shown.push(p); });
+        } else {
+          shown.push(t);
+        }
+      });
+      if (!shown.length) shown = lines;             // 전부 부호뿐이던 대본은 원문 그대로
+    }
+
+    var segs = state.trim ? state.trim.segments : null;
+    var dur = state.trim ? state.trim.stats.trimmed : 0;
+    return alignLines(shown, segs, dur);
+  }
+
   // 띄어쓰기(어절) 단위로 나눈다. 12자를 넘는 낱말만 음절로 쪼갠다(낱말 중간은 자르지 않음)
   function subUnits(text) {
     var out = [];
@@ -1369,9 +1447,7 @@
     var opts = getTrimOpts();
     state.trim = trimSilence(audio.samples, audio.sampleRate, opts);
 
-    var lines = splitScript(scriptText);
-    if (!lines.length) lines = ['(대본 없음)'];
-    state.rows = alignLines(lines, state.trim.segments, state.trim.stats.trimmed);
+    state.rows = buildSubtitleRows(scriptText);
     renderResult();
 
     if (state.trim.stats.allSilent) {
@@ -2054,10 +2130,22 @@
     });
     $('#reSrt').addEventListener('click', function () {
       if (!state.trim) return;
-      state.rows = alignLines(splitScript($('#script').value) || ['(대본 없음)'],
-        state.trim.segments, state.trim.stats.trimmed);
+      state.rows = buildSubtitleRows($('#script').value);
       renderSrt();
       toast('자막을 다시 계산했어요');
+    });
+
+    /* 문장부호 빼기 */
+    var stripBox = $('#stripPunct');
+    stripBox.checked = stripMode;
+    stripBox.addEventListener('change', function () {
+      stripMode = !!stripBox.checked;
+      saveStripMode();
+      if (state.trim && state.orig) {
+        state.rows = buildSubtitleRows($('#script').value);
+        renderSrt();
+      }
+      toast(stripMode ? '문장부호를 뺐어요' : '문장부호를 다시 넣었어요');
     });
 
     /* 다운로드 */
@@ -2096,6 +2184,16 @@
     parseInline: parseInline,
     trimSilence: trimSilence,
     splitScript: splitScript,
+    stripPunct: stripPunct,
+    buildSubtitleRows: buildSubtitleRows,
+    stripMode: function (v) {
+      if (typeof v === 'boolean') {
+        stripMode = v;
+        saveStripMode();
+        if ($('#stripPunct')) $('#stripPunct').checked = v;
+      }
+      return stripMode;
+    },
     alignLines: alignLines,
     buildSrt: buildSrt,
     wavBlob: wavBlob,
