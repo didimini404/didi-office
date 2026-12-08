@@ -996,8 +996,9 @@
         if (len > MAX_SUB) break;
 
         var cost = (MAX_SUB - len) * (MAX_SUB - len);   // 줄을 꽉 채우는 쪽을 선호
-        if (isPunctEnd(units[e - 1])) cost -= 8;        // 쉼표·마침표 뒤에서 끊으면 가점
-        cost += innerSentence * 60;                     // 줄 안에서 문장이 끝나는 건 감점
+        if (isSentenceEnd(units[e - 1])) cost -= 20;    // 문장 끝에서 끊으면 크게 가점
+        else if (isPunctEnd(units[e - 1])) cost -= 12;  // 쉼표·쌍점 뒤에서 끊으면 가점
+        cost += innerSentence * 80;                     // 줄 안에서 문장이 끝나는 건 크게 감점
 
         if (best[s - 1] + cost < best[e]) { best[e] = best[s - 1] + cost; from[e] = s - 1; }
         if (s - 2 >= 0 && isSentenceEnd(units[s - 2])) innerSentence++;
