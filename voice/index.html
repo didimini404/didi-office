@@ -1308,9 +1308,9 @@
     }
 
     /* 2) 구간마다 — 그 구간의 시간을 자기 줄들 글자 수로 나눠 깐다.
-       줄 시작은 앞 줄 끝(구간 앞에서부터 누적한 시각)에서 이어 붙인다(누적).
-       글자 비례로 따로 계산하지 않는다. */
-    var t = new Array(n + 1);
+       줄 시작은 그 구간 앞에서부터 누적해서 잡는다(글자 비례로 따로 계산하지 않는다).
+       구간 사이 무음에는 아부 자막도 없다 — 줄들이 빈 곳을 걸치지 않는다. */
+    var rows = new Array(n);
     for (var si = 0; si < segs.length; si++) {
       var ids = buckets[si];
       if (!ids.length) continue;
@@ -1334,30 +1334,34 @@
 
       var cur = segs[si].start;
       for (var i2 = 0; i2 < ids.length; i2++) {
-        t[ids[i2]] = cur;
+        var kk = ids[i2];
+        rows[kk] = { text: lines[kk], start: cur, end: Math.min(cur + durs[i2], segs[si].end) };
         cur += durs[i2];
-        t[ids[i2] + 1] = Math.min(cur, segs[si].end);
       }
-      t[ids[ids.length - 1] + 1] = segs[si].end;   // 줄이 구간 끝까지 닿게
+      rows[ids[ids.length - 1]].end = segs[si].end;   // 줄이 구간 끝까지 닿게
     }
 
-    // 안전장치: 어체 줄도 안 잡힌 칸은 바로 앞 시각으로 맞춘다
-    for (var m0 = 0; m0 <= n; m0++) {
-      if (t[m0] == null) t[m0] = m0 === 0 ? segs[0].start : t[m0 - 1];
+    // 안전장치: 구간을 못 받은 줄은 앞 줄 끝에 붙인다 (정상적으로는 안 생긴다)
+    for (var m0 = 0; m0 < n; m0++) {
+      if (rows[m0]) continue;
+      var prevEnd = m0 > 0 ? rows[m0 - 1].end : segs[0].start;
+      rows[m0] = { text: lines[m0], start: prevEnd, end: Math.min(hardEnd, prevEnd + 0.4) };
     }
-    for (var m1 = 1; m1 <= n; m1++) {
-      if (t[m1] < t[m1 - 1]) t[m1] = t[m1 - 1];
+    // 0길이·거꾸로된 줄 방지
+    for (var m1 = 0; m1 < n; m1++) {
+      if (rows[m1].end <= rows[m1].start + 0.02) rows[m1].end = rows[m1].start + 0.05;
     }
 
     // 경계가 무음에 딱 맞은 곳 세기 (화면 문구용)
     var snapped = 0;
-    for (var q = 1; q < n; q++) {
+    for (var q = 0; q < n; q++) {
       for (var g = 0; g < segs.length; g++) {
-        if (Math.abs(segs[g].end - t[q]) < 0.03 || Math.abs(segs[g].start - t[q]) < 0.03) { snapped++; break; }
+        if (Math.abs(segs[g].end - rows[q].start) < 0.03 || Math.abs(segs[g].start - rows[q].start) < 0.03 ||
+            Math.abs(segs[g].end - rows[q].end) < 0.03 || Math.abs(segs[g].start - rows[q].end) < 0.03) { snapped++; break; }
       }
     }
 
-    for (var m = 0; m < n; m++) res.push({ text: lines[m], start: t[m], end: t[m + 1] });
+    res = rows;
     res.snapped = snapped;
     res.speechEnd = hardEnd;
     return res;
