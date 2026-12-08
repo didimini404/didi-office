@@ -1370,14 +1370,20 @@
   /* 자막 전체 밀기 적용 — 0초 아래로는 내려가지 않게 붙잡는다 */
   function shiftedRows(rows, off) {
     if (off == null) off = offset;
-    var clamped = false;
+    var clamped = false, applied = off;
+    if (off < 0 && rows.length) {
+      // 가장 빠른 줄이 0초를 넘어가면, 그 줄이 0에 닿는 선까지만 민다
+      var minStart = Math.min.apply(null, rows.map(function (r) { return r.start; }));
+      if (minStart + off < 0) { applied = -minStart; clamped = true; }
+    }
     var out = rows.map(function (r) {
-      var s = r.start + off, e = r.end + off;
-      if (s < 0) { s = 0; clamped = true; }             // 0초에 붙고, 남은 만큼만 보인다
+      var s = Math.max(0, r.start + applied);
+      var e = Math.max(0, r.end + applied);
       if (e < s + 0.05) e = s + 0.05;
       return { text: r.text, start: s, end: e };
     });
     out.clamped = clamped;
+    out.applied = applied;
     return out;
   }
 
@@ -1627,7 +1633,8 @@
     var clamped = !!(view && view.clamped && offset < 0);
     if (clamped) {
       note.hidden = false;
-      note.textContent = '0초 아래로는 못 내려가요 — 0에 닿는 줄은 0초에 붙여 뒀어요.';
+      note.textContent = '0초 아래로는 못 가서 0에서 멈췄어요 — 실제로는 ' +
+        (Math.round(view.applied * 10) / 10).toFixed(1) + '초만 밀렸어요.';
     } else if (offset < 0) {
       note.hidden = false;
       note.textContent = '자막이 ' + Math.abs(offset).toFixed(1) + '초 앞으로 당겨졌어요.';
