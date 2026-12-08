@@ -93,7 +93,7 @@
     min-width:12px; font-variant-numeric:tabular-nums;
   }
   .card__t{font-size:15px; font-weight:750; letter-spacing:-0.02em}
-  .card__hint{font-size:12px; color:var(--muted); margin-left:auto; white-space:nowrap}
+  .card__hint{font-size:12px; color:var(--muted); margin-left:auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
 
   /* ── fields ── */
   textarea,input[type=text],input[type=password],input[type=number],select{
@@ -283,6 +283,7 @@
     .wrap{padding-left:12px; padding-right:12px}
     .card{padding:14px 13px 15px; border-radius:19px}
     details.card > summary{margin:-14px -13px -15px; padding:14px 13px}
+    select{font-size:13px}
     .stats{gap:6px}
     .stat{padding:9px}
     .stat b{font-size:14px}
@@ -460,7 +461,7 @@
         <button type="button" class="btn btn--quiet" id="dlSrt">SRT 받기 ↓</button>
       </div>
       <div class="dl__row mt8">
-        <button type="button" class="btn btn--quiet btn--sm" id="copySrt">SRT 전체 복사 (제미나이용)</button>
+        <button type="button" class="btn btn--quiet btn--sm" id="copySrt">SRT 복사 (제미나이용)</button>
         <button type="button" class="btn btn--quiet btn--sm" id="dlWavOrig">원본 WAV</button>
       </div>
     </div>
@@ -1203,7 +1204,7 @@
       var msg = (data && data.error && data.error.message) || ('HTTP ' + res.status);
       if (res.status === 400) throw new Error('요청이 거부됐어요 (400).\n' + msg);
       if (res.status === 401 || res.status === 403) throw new Error('API 키가 맞지 않거나 권한이 없어요 (' + res.status + ').\n' + msg);
-      if (res.status === 404) throw new Error('모델 이름을 찾지 못했어요 (404).\n' + msg);
+      if (res.status === 404) throw new Error('모델 이름을 찾지 못했어요 (404).\n구글에서 모델이 바뀌었을 수 있어요.\n' + msg);
       if (res.status === 429) throw new Error('무료 사용량을 다 썼어요 (429). 잠시 뒤에 다시 시도해 주세요.\n' + msg);
       if (res.status >= 500) throw new Error('구글 서버가 잠시 불안정해요 (' + res.status + '). 조금 뒤 다시 시도해 주세요.');
       throw new Error('목소리를 만들지 못했어요 (' + res.status + ').\n' + msg);
