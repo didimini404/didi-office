@@ -641,7 +641,7 @@
   .mfield .ilab{display:block; font-size:9.5px; font-weight:800; color:var(--muted); line-height:1.25}
   .mfield textarea{
     display:block; width:100%; min-height:30px; padding:0; border:0; border-radius:0;
-    background:none; background-image:none; font-size:12.8px; line-height:1.42; resize:none;
+    background:none; background-image:none; font-size:12.8px; line-height:1.42; resize:none; overflow:hidden;
   }
   .mfield textarea:focus{outline:none; background:none; border:0}
   .mfield textarea::placeholder{font-weight:600; color:#A9AFB8}
@@ -1295,10 +1295,10 @@
         </div>
         <div class="meals">
           <label class="mfield"><span class="ilab">아침</span><textarea id="wB" rows="2" data-minh="30" placeholder="두유 1개, 구운계란 1개"></textarea></label>
-          <label class="mfield"><span class="ilab">점심</span><textarea id="wL" rows="2" data-minh="30" placeholder="구운계란, 삼각김밥, 라브"></textarea></label>
+          <label class="mfield"><span class="ilab">점심</span><textarea id="wL" rows="2" data-minh="30" placeholder="구운계란, 삼각김밥"></textarea></label>
           <label class="mfield"><span class="ilab">간식</span><textarea id="wS" rows="2" data-minh="30" placeholder="음료·과자"></textarea></label>
           <label class="mfield"><span class="ilab">저녁</span><textarea id="wD" rows="2" data-minh="30" placeholder="먹은 것 메모"></textarea></label>
-          <label class="mfield full"><span class="ilab">컨디션·증상 메모</span><textarea id="wNote" rows="2" data-minh="30" placeholder="식후 53.95kg / 위 통증 / 수면 5시간"></textarea></label>
+          <label class="mfield full"><span class="ilab">컨디션·증상 메모</span><textarea id="wNote" rows="2" data-minh="30" placeholder="식후 53.95kg / 위 통증"></textarea></label>
         </div>
 
         <div class="kcalbar" id="wKcalBar" hidden>
