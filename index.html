@@ -562,42 +562,91 @@
   /* 그래프 카드 */
   .wtrend{display:flex; align-items:baseline; gap:6px; margin:0 0 2px; font-size:10.5px; font-weight:700; color:var(--muted)}
   .wtrend b{font-size:12px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; letter-spacing:-.01em}
-  .wtrend .wtrend__d{font-size:10px; font-weight:750}
+  .wtrend b .wtrend__u{font-size:9.5px; font-weight:700; color:var(--muted); margin-left:1px; letter-spacing:0}
+  .wtrend .wtrend__d{font-size:10px; font-weight:750; white-space:nowrap}
   .wtrend__d.down{color:var(--acc-ink)}
   .wtrend__d.up{color:var(--rose)}
   #panel-weight svg#weightChart{margin:1px auto 0}
-  .legend i.tline{background:none; border-top:2px dashed #3B6FD4; height:0}
+  .legend i.tline{background:#3B6FD4; opacity:.75; height:3px; border-radius:2px}
   .legend b{font-weight:750; color:var(--ink2); font-variant-numeric:tabular-nums}
   #panel-weight .legend{margin-top:5px; gap:9px; font-size:10px}
   #panel-weight .detail{margin-top:7px; padding-top:7px; gap:8px}
   #panel-weight .detail .d-w{font-size:16px}
 
-  /* 기록 카드 */
-  #panel-weight .daterow{margin-bottom:9px}
+  /* 기록 카드 — 라벨은 칸 밖 위에 두지 않고 칸 안으로 넣어 세로 여백을 줄인다 */
+  #panel-weight .daterow{margin-bottom:8px}
   #panel-weight .daterow .btn--ghost{min-height:38px; padding:7px 11px}
-  .wrow2{display:grid; grid-template-columns:1.05fr 1fr; gap:9px}
+  .wrow2{display:grid; grid-template-columns:1.06fr 1fr; align-items:center; gap:8px; margin-bottom:6px}
   #panel-weight .field{margin-bottom:9px}
   #panel-weight .field:last-child{margin-bottom:0}
   #panel-weight .lbl{font-size:10.5px; margin-bottom:4px}
   #panel-weight .lbl em{font-size:9.5px}
   #panel-weight .round{width:32px; height:32px; font-size:16px}
-  #panel-weight .water{gap:6px; padding:1px 0}
+  #panel-weight .water{gap:5px; padding:0}
   #panel-weight .wcount{font-size:13px}
-  #panel-weight .dots{gap:2px; margin-top:3px}
+  #panel-weight .dots{gap:2px; margin-top:2px}
   #panel-weight .dots i{width:5px; height:5px}
-  .wnote{margin:6px 0 0; font-size:10px; line-height:1.4}
+  .wnote{margin:5px 0 0; font-size:10px; line-height:1.4}
 
-  /* 건강 기록 — 3칸 한 줄 */
-  .wsub{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:9px 0 6px; padding-top:8px; border-top:1px solid var(--line2)}
+  /* 한 줄 입력칸 — 왼쪽에 작은 라벨, 오른쪽에 값·단위가 한 박스 안에 */
+  .ibox{
+    display:flex; align-items:center; gap:4px; min-width:0; height:38px;
+    background:var(--field); border:1px solid var(--field-line); border-radius:12px; padding:0 9px;
+  }
+  .ibox .ilab{flex:none; font-size:9.5px; font-weight:800; color:var(--muted); white-space:nowrap; letter-spacing:-.01em}
+  .ibox .iunit{flex:none; font-size:9px; font-weight:700; color:var(--muted)}
+  .ibox input{
+    flex:1 1 auto; width:100%; min-width:0; height:100%;
+    background:none; background-image:none; border:0; border-radius:0; padding:0;
+    font-size:14px; font-weight:800; font-variant-numeric:tabular-nums; text-align:right; letter-spacing:-.02em;
+  }
+  .ibox input:focus{outline:none; background:none; border:0}
+  .ibox input::placeholder{font-weight:650; color:#A9AFB8}
+  .ibox:focus-within{background:var(--paper); border-color:var(--blue); outline:2px solid var(--blue); outline-offset:-2px}
+  /* 물 섭취 — 칸 대신 −/+ 왼쪽에 라벨을 붙여 한 줄로 */
+  .wh2{min-width:0}
+  .wh2 .water .ilab{flex:none; font-size:9.5px; font-weight:800; color:var(--muted); white-space:nowrap; letter-spacing:-.01em}
+
+  /* 건강 기록 — 3칸 한 줄, 라벨은 칸 안 왼쪽 */
+  .wsub{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:8px 0 5px; padding-top:7px; border-top:1px solid var(--line2)}
   .wsub__t{font-size:10px; font-weight:800; letter-spacing:.04em; color:var(--ink2)}
-  .h3{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-bottom:9px}
-  .h3 .field{margin-bottom:0}
-  .h3 input{width:100%; padding:8px 9px; font-size:13.5px; font-weight:750; font-variant-numeric:tabular-nums; background-image:none; text-align:right}
-  .h3 .lbl{font-size:10px; margin-bottom:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .h3{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:6px}
+  .h3 .ibox{padding:0 7px; gap:3px}
+  .h3 .ilab{font-size:9px}
+  .h3 .iunit{font-size:8.5px}
+  .h3 input{font-size:13.5px}
 
-  /* 식사 — 폰에서도 2열, 입력칸 연필 아이콘은 빼서 글자 폭 확보 */
-  #panel-weight .meals{grid-template-columns:1fr 1fr; gap:7px}
-  #panel-weight .meals textarea{min-height:40px; padding:8px 9px; font-size:13px; background-image:none; padding-right:9px}
+  /* 수면·운동 — 왼쪽 라벨 + 오른쪽 입력이 한 칸 안에서 폭 끝까지 */
+  .irows{display:flex; flex-direction:column; gap:6px}
+  .irow{
+    display:flex; align-items:center; gap:8px; height:38px; min-width:0;
+    background:var(--field); border:1px solid var(--field-line); border-radius:12px; padding:0 10px;
+  }
+  .irow .ilab{flex:none; width:24px; font-size:10px; font-weight:800; color:var(--muted); letter-spacing:-.01em}
+  .irow input{
+    flex:1 1 auto; width:100%; min-width:0; height:100%;
+    background:none; background-image:none; border:0; border-radius:0; padding:0;
+    font-size:12.5px; font-weight:650; text-align:left;
+  }
+  .irow input:focus{outline:none; background:none; border:0}
+  .irow input::placeholder{font-weight:600; color:#A9AFB8}
+  .irow:focus-within{background:var(--paper); border-color:var(--blue); outline:2px solid var(--blue); outline-offset:-2px}
+
+  /* 식사 — 폰에서도 2열, 라벨은 칸 안 왼쪽 위에 (칸 사이 간격 6px) */
+  #panel-weight .meals{grid-template-columns:1fr 1fr; gap:6px}
+  .mfield{
+    display:block; min-width:0; padding:5px 9px 6px;
+    background:var(--field); border:1px solid var(--field-line); border-radius:12px;
+  }
+  .mfield .ilab{display:block; font-size:9.5px; font-weight:800; color:var(--muted); line-height:1.25}
+  .mfield textarea{
+    display:block; width:100%; min-height:30px; padding:0; border:0; border-radius:0;
+    background:none; background-image:none; font-size:12.8px; line-height:1.42; resize:none;
+  }
+  .mfield textarea:focus{outline:none; background:none; border:0}
+  .mfield textarea::placeholder{font-weight:600; color:#A9AFB8}
+  .mfield:focus-within{background:var(--paper); border-color:var(--blue); outline:2px solid var(--blue); outline-offset:-2px}
+  .mfield.full{grid-column:1 / -1}
 
   /* 그래프에서 뺀 측정 — 접어 두고 필요할 때만 펼침 */
   .wexcl{padding:10px 12px}
@@ -1190,16 +1239,14 @@
         </div>
 
         <div class="wrow2">
-          <label class="field">
-            <span class="lbl">공복 체중 <em>kg</em></span>
-            <div class="wrow">
-              <input type="text" id="wWeight" inputmode="decimal" autocomplete="off" placeholder="53.25" aria-label="공복 체중">
-              <span class="unit">kg</span>
-            </div>
+          <label class="ibox">
+            <span class="ilab">공복 체중</span>
+            <input type="text" id="wWeight" inputmode="decimal" autocomplete="off" placeholder="53.25" aria-label="공복 체중">
+            <span class="iunit">kg</span>
           </label>
-          <div class="field">
-            <span class="lbl">물 섭취 <em>1컵 250ml</em></span>
+          <div class="wh2">
             <div class="water">
+              <span class="ilab">물 섭취</span>
               <button class="round" type="button" id="wWaterMinus" aria-label="물 한 컵 줄이기">−</button>
               <div class="wmid">
                 <div class="wcount"><b id="wWaterNum">0</b>컵</div>
@@ -1216,37 +1263,42 @@
           <span class="wmeta" id="wHealthTag">didi-steps 앱에서 자동</span>
         </div>
         <div class="h3">
-          <label class="field">
-            <span class="lbl">걸음 <em>보</em></span>
+          <label class="ibox">
+            <span class="ilab">걸음</span>
             <input type="text" id="wSteps" inputmode="numeric" autocomplete="off" placeholder="8,240" aria-label="걸음 수">
+            <span class="iunit">보</span>
           </label>
-          <label class="field">
-            <span class="lbl">활동 <em>kcal</em></span>
+          <label class="ibox">
+            <span class="ilab">활동</span>
             <input type="text" id="wKcal" inputmode="numeric" autocomplete="off" placeholder="320" aria-label="활동 칼로리">
+            <span class="iunit">kcal</span>
           </label>
-          <label class="field">
-            <span class="lbl">섭취 <em>kcal</em></span>
+          <label class="ibox">
+            <span class="ilab">섭취</span>
             <input type="text" id="wInKcal" inputmode="numeric" autocomplete="off" placeholder="570" aria-label="섭취 칼로리">
+            <span class="iunit">kcal</span>
           </label>
         </div>
-        <label class="field">
-          <span class="lbl">수면</span>
-          <input type="text" id="wSleepText" autocomplete="off" placeholder="6시간 40분 (00:30~07:10)" aria-label="수면">
-        </label>
-        <label class="field">
-          <span class="lbl">운동</span>
-          <input type="text" id="wWorkouts" autocomplete="off" placeholder="걷기 35분, 골프 60분" aria-label="운동">
-        </label>
+        <div class="irows">
+          <label class="irow">
+            <span class="ilab">수면</span>
+            <input type="text" id="wSleepText" autocomplete="off" placeholder="6시간 40분 (00:30~07:10)" aria-label="수면">
+          </label>
+          <label class="irow">
+            <span class="ilab">운동</span>
+            <input type="text" id="wWorkouts" autocomplete="off" placeholder="걷기 35분, 골프 60분" aria-label="운동">
+          </label>
+        </div>
 
         <div class="wsub">
           <span class="wsub__t">식사</span>
         </div>
         <div class="meals">
-          <label class="field"><span class="lbl">아침</span><textarea id="wB" rows="2" placeholder="예: 두유 1개, 구운계란 1개"></textarea></label>
-          <label class="field"><span class="lbl">점심</span><textarea id="wL" rows="2" placeholder="예: 구운계란, 삼각김밥, 라브"></textarea></label>
-          <label class="field"><span class="lbl">간식</span><textarea id="wS" rows="2" placeholder="간식·음료"></textarea></label>
-          <label class="field"><span class="lbl">저녁</span><textarea id="wD" rows="2" placeholder="저녁"></textarea></label>
-          <label class="field full"><span class="lbl">컨디션·증상 메모</span><textarea id="wNote" rows="2" placeholder="예: 식후 53.95kg / 위 통증 / 수면 5시간"></textarea></label>
+          <label class="mfield"><span class="ilab">아침</span><textarea id="wB" rows="2" data-minh="30" placeholder="두유 1개, 구운계란 1개"></textarea></label>
+          <label class="mfield"><span class="ilab">점심</span><textarea id="wL" rows="2" data-minh="30" placeholder="구운계란, 삼각김밥, 라브"></textarea></label>
+          <label class="mfield"><span class="ilab">간식</span><textarea id="wS" rows="2" data-minh="30" placeholder="음료·과자"></textarea></label>
+          <label class="mfield"><span class="ilab">저녁</span><textarea id="wD" rows="2" data-minh="30" placeholder="먹은 것 메모"></textarea></label>
+          <label class="mfield full"><span class="ilab">컨디션·증상 메모</span><textarea id="wNote" rows="2" data-minh="30" placeholder="식후 53.95kg / 위 통증 / 수면 5시간"></textarea></label>
         </div>
 
         <div class="kcalbar" id="wKcalBar" hidden>
@@ -4890,24 +4942,39 @@
     else { var padY = (hi - lo) * 0.3; lo -= padY; hi += padY; }
     function yOf(w) { return T + ih - ((w - lo) / (hi - lo)) * ih; }
 
-    /* 추세선 = 최소제곱 선형 회귀 (x: 시작일부터 일수, y: 공복 체중) */
-    var tN = pts.length, tSx = 0, tSy = 0, tSxx = 0, tSxy = 0;
-    for (var ti = 0; ti < tN; ti++) {
-      var tx = diffDays(rangeStart, pts[ti].date);
-      tSx += tx; tSy += pts[ti].w; tSxx += tx * tx; tSxy += tx * pts[ti].w;
+    /* 추세선 = 지수이동평균(EMA) — 체중 앱(Happy Scale·Libra)처럼 하루 단위로 평활해
+       일시적인 등락을 걷어낸 추세를 그린다(α_day = 0.28).
+       측정이 없는 날은 앞뒤 측정값을 직선으로 메워 하루씩 EMA를 진행시킨다. */
+    var EMA_A = 0.28;
+    var tN = pts.length;
+    var trend = [];
+    if (tN) {
+      var te = pts[0].w, tp = pts[0];
+      trend.push({ date: tp.date, ema: te });
+      for (var ei = 1; ei < tN; ei++) {
+        var np = pts[ei], gaps = Math.max(1, diffDays(tp.date, np.date));
+        for (var gd = 1; gd <= gaps; gd++) {
+          var gv = (gd === gaps) ? np.w : tp.w + (np.w - tp.w) * (gd / gaps);
+          te = te + (gv - te) * EMA_A;
+          trend.push({ date: gd === gaps ? np.date : addDays(tp.date, gd), ema: te });
+        }
+        tp = np;
+      }
     }
-    var tDen = tN * tSxx - tSx * tSx;
-    var tSlope = tDen > 0 ? (tN * tSxy - tSx * tSy) / tDen : 0;
-    var tIcpt = tN ? (tSy - tSlope * tSx) / tN : 0;
 
-    /* 추세 요약 — 주당 변화량과 방향 */
+    /* 추세 요약 — 최신 EMA 값과 최근 7일간 EMA 변화량 */
     var tVal = $("wTrendVal"), tDir = $("wTrendDir"), tLeg = $("wTrendLeg");
     if ($("wStartLeg")) $("wStartLeg").textContent = kg(W.startKg);
-    if (tN >= 2) {
-      var perWeek = tSlope * 7;
-      tVal.textContent = fmtDelta(perWeek) + "kg/주";
-      var tdir = perWeek <= -0.03 ? "down" : (perWeek >= 0.03 ? "up" : "flat");
-      tDir.textContent = tdir === "down" ? "내려가는 중" : tdir === "up" ? "올라가는 중" : "거의 그대로";
+    if (tN >= 2 && trend.length >= 2) {
+      var tLast = trend[trend.length - 1];
+      var backDate = addDays(tLast.date, -7);
+      var tBack = trend[0];
+      for (var bi = 0; bi < trend.length; bi++) if (trend[bi].date <= backDate) tBack = trend[bi];
+      var dEma = tLast.ema - tBack.ema;
+      var spanD = diffDays(tBack.date, tLast.date);
+      tVal.innerHTML = kg(tLast.ema) + '<span class="wtrend__u">kg</span>';
+      tDir.textContent = (spanD > 0 ? spanD + "일 전 대비 " : "첫 기록 ") + fmtDelta(dEma) + "kg";
+      var tdir = dEma <= -0.02 ? "down" : (dEma >= 0.02 ? "up" : "flat");
       tDir.className = "wtrend__d " + tdir;
       if (tLeg) tLeg.style.display = "";
     } else {
@@ -4952,16 +5019,33 @@
            '<stop offset="0%" stop-color="#3FA87F" stop-opacity="0.24"/>' +
            '<stop offset="100%" stop-color="#3FA87F" stop-opacity="0"/></linearGradient></defs>');
     s.push('<path d="' + area + '" fill="url(#wg)"/>');
+
+    /* 추세선(EMA) — 측정 구간 전체에 걸친 부드러운 곡선. 실제 체중 선 아래에 깔아 겹쳐도 읽힌다 */
+    if (tN >= 2 && trend.length >= 2) {
+      var tPts = trend.filter(function (p) { return p.date >= rangeStart && p.date <= rangeEnd; });
+      var txy = [], q;
+      for (q = 0; q < tPts.length; q++) txy.push([xOf(tPts[q].date), yOf(tPts[q].ema)]);
+      var dpath = "";
+      if (txy.length === 2) {
+        dpath = "M" + txy[0][0].toFixed(1) + " " + txy[0][1].toFixed(1) +
+                " L" + txy[1][0].toFixed(1) + " " + txy[1][1].toFixed(1);
+      } else if (txy.length > 2) {
+        dpath = "M" + txy[0][0].toFixed(1) + " " + txy[0][1].toFixed(1);
+        for (q = 1; q < txy.length - 1; q++) {
+          var qmx = (txy[q][0] + txy[q + 1][0]) / 2, qmy = (txy[q][1] + txy[q + 1][1]) / 2;
+          dpath += " Q" + txy[q][0].toFixed(1) + " " + txy[q][1].toFixed(1) + " " + qmx.toFixed(1) + " " + qmy.toFixed(1);
+        }
+        dpath += " L" + txy[txy.length - 1][0].toFixed(1) + " " + txy[txy.length - 1][1].toFixed(1);
+      }
+      if (dpath) {
+        s.push('<path d="' + dpath + '" fill="none" stroke="#3B6FD4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.86"/>');
+        var tE = txy[txy.length - 1];
+        s.push('<circle cx="' + tE[0].toFixed(1) + '" cy="' + tE[1].toFixed(1) + '" r="3.2" fill="#3B6FD4" fill-opacity="0.86"/>');
+      }
+    }
     s.push('<path d="' + line + '" fill="none" stroke="#3FA87F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>');
 
     /* 추세선 — 실제 체중 선과 구분되게 파란 점선으로, 측정 구간에만 */
-    if (tN >= 2) {
-      var ty0 = Math.max(T, Math.min(T + ih, yOf(tIcpt + tSlope * diffDays(rangeStart, pts[0].date))));
-      var ty1 = Math.max(T, Math.min(T + ih, yOf(tIcpt + tSlope * diffDays(rangeStart, pts[tN - 1].date))));
-      s.push('<line x1="' + xOf(pts[0].date).toFixed(1) + '" y1="' + ty0.toFixed(1) +
-             '" x2="' + xOf(pts[tN - 1].date).toFixed(1) + '" y2="' + ty1.toFixed(1) +
-             '" stroke="#3B6FD4" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round" stroke-opacity="0.85"/>');
-    }
 
     if (wSelected) {
       for (var q = 0; q < pts.length; q++) {
@@ -5100,9 +5184,10 @@
 
   function autoGrow(t) {
     if (!t) return;
+    var min = Number(t.getAttribute("data-minh")) || 44;
     var border = Math.max(0, t.offsetHeight - t.clientHeight);
     t.style.height = "auto";
-    t.style.height = Math.max(44, t.scrollHeight + border) + "px";
+    t.style.height = Math.max(min, t.scrollHeight + border) + "px";
   }
 
   function fillWForm() {
