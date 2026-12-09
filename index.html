@@ -4942,39 +4942,25 @@
     else { var padY = (hi - lo) * 0.3; lo -= padY; hi += padY; }
     function yOf(w) { return T + ih - ((w - lo) / (hi - lo)) * ih; }
 
-    /* 추세선 = 지수이동평균(EMA) — 체중 앱(Happy Scale·Libra)처럼 하루 단위로 평활해
-       일시적인 등락을 걷어낸 추세를 그린다(α_day = 0.28).
-       측정이 없는 날은 앞뒤 측정값을 직선으로 메워 하루씩 EMA를 진행시킨다. */
-    var EMA_A = 0.28;
-    var tN = pts.length;
-    var trend = [];
-    if (tN) {
-      var te = pts[0].w, tp = pts[0];
-      trend.push({ date: tp.date, ema: te });
-      for (var ei = 1; ei < tN; ei++) {
-        var np = pts[ei], gaps = Math.max(1, diffDays(tp.date, np.date));
-        for (var gd = 1; gd <= gaps; gd++) {
-          var gv = (gd === gaps) ? np.w : tp.w + (np.w - tp.w) * (gd / gaps);
-          te = te + (gv - te) * EMA_A;
-          trend.push({ date: gd === gaps ? np.date : addDays(tp.date, gd), ema: te });
-        }
-        tp = np;
-      }
+    /* 추세선 = 최소제곱 선형 회귀(OLS) — 모든 측정점 (x: 시작일부터 일수, y: 공복 체중)과의
+       수직 거리 제곱합이 최소가 되는 직선 y = a + b*x. 첫 점·끝 점을 잇는 선이 아니다. */
+    var tN = pts.length, tSx = 0, tSy = 0, tSxx = 0, tSxy = 0;
+    for (var ti = 0; ti < tN; ti++) {
+      var tx = diffDays(rangeStart, pts[ti].date);
+      tSx += tx; tSy += pts[ti].w; tSxx += tx * tx; tSxy += tx * pts[ti].w;
     }
+    var tDen = tN * tSxx - tSx * tSx;
+    var tSlope = (tN >= 2 && tDen > 0) ? (tN * tSxy - tSx * tSy) / tDen : 0;
+    var tIcpt = tN ? (tSy - tSlope * tSx) / tN : 0;
 
-    /* 추세 요약 — 최신 EMA 값과 최근 7일간 EMA 변화량 */
+    /* 추세 요약 — 회귀 직선의 기울기(주당 변화량)와 방향 */
     var tVal = $("wTrendVal"), tDir = $("wTrendDir"), tLeg = $("wTrendLeg");
     if ($("wStartLeg")) $("wStartLeg").textContent = kg(W.startKg);
-    if (tN >= 2 && trend.length >= 2) {
-      var tLast = trend[trend.length - 1];
-      var backDate = addDays(tLast.date, -7);
-      var tBack = trend[0];
-      for (var bi = 0; bi < trend.length; bi++) if (trend[bi].date <= backDate) tBack = trend[bi];
-      var dEma = tLast.ema - tBack.ema;
-      var spanD = diffDays(tBack.date, tLast.date);
-      tVal.innerHTML = kg(tLast.ema) + '<span class="wtrend__u">kg</span>';
-      tDir.textContent = (spanD > 0 ? spanD + "일 전 대비 " : "첫 기록 ") + fmtDelta(dEma) + "kg";
-      var tdir = dEma <= -0.02 ? "down" : (dEma >= 0.02 ? "up" : "flat");
+    if (tN >= 2) {
+      var perWeek = tSlope * 7;
+      tVal.innerHTML = fmtDelta(perWeek) + '<span class="wtrend__u">kg/주</span>';
+      var tdir = perWeek <= -0.03 ? "down" : (perWeek >= 0.03 ? "up" : "flat");
+      tDir.textContent = tdir === "down" ? "내려가는 중" : tdir === "up" ? "올라가는 중" : "거의 그대로";
       tDir.className = "wtrend__d " + tdir;
       if (tLeg) tLeg.style.display = "";
     } else {
@@ -5020,32 +5006,18 @@
            '<stop offset="100%" stop-color="#3FA87F" stop-opacity="0"/></linearGradient></defs>');
     s.push('<path d="' + area + '" fill="url(#wg)"/>');
 
-    /* 추세선(EMA) — 측정 구간 전체에 걸친 부드러운 곡선. 실제 체중 선 아래에 깔아 겹쳐도 읽힌다 */
-    if (tN >= 2 && trend.length >= 2) {
-      var tPts = trend.filter(function (p) { return p.date >= rangeStart && p.date <= rangeEnd; });
-      var txy = [], q;
-      for (q = 0; q < tPts.length; q++) txy.push([xOf(tPts[q].date), yOf(tPts[q].ema)]);
-      var dpath = "";
-      if (txy.length === 2) {
-        dpath = "M" + txy[0][0].toFixed(1) + " " + txy[0][1].toFixed(1) +
-                " L" + txy[1][0].toFixed(1) + " " + txy[1][1].toFixed(1);
-      } else if (txy.length > 2) {
-        dpath = "M" + txy[0][0].toFixed(1) + " " + txy[0][1].toFixed(1);
-        for (q = 1; q < txy.length - 1; q++) {
-          var qmx = (txy[q][0] + txy[q + 1][0]) / 2, qmy = (txy[q][1] + txy[q + 1][1]) / 2;
-          dpath += " Q" + txy[q][0].toFixed(1) + " " + txy[q][1].toFixed(1) + " " + qmx.toFixed(1) + " " + qmy.toFixed(1);
-        }
-        dpath += " L" + txy[txy.length - 1][0].toFixed(1) + " " + txy[txy.length - 1][1].toFixed(1);
-      }
-      if (dpath) {
-        s.push('<path d="' + dpath + '" fill="none" stroke="#3B6FD4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.86"/>');
-        var tE = txy[txy.length - 1];
-        s.push('<circle cx="' + tE[0].toFixed(1) + '" cy="' + tE[1].toFixed(1) + '" r="3.2" fill="#3B6FD4" fill-opacity="0.86"/>');
-      }
-    }
     s.push('<path d="' + line + '" fill="none" stroke="#3FA87F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>');
 
-    /* 추세선 — 실제 체중 선과 구분되게 파란 점선으로, 측정 구간에만 */
+    /* 추세선 — 회귀 직선을 첫 측정일부터 마지막 측정일까지 그린다.
+       첫 점·끝 점을 단순히 잇는 선으로 보이지 않게 파란 실선으로 얹는다. */
+    if (tN >= 2) {
+      var tX0 = diffDays(rangeStart, pts[0].date), tX1 = diffDays(rangeStart, pts[tN - 1].date);
+      var tY0 = Math.max(T, Math.min(T + ih, yOf(tIcpt + tSlope * tX0)));
+      var tY1 = Math.max(T, Math.min(T + ih, yOf(tIcpt + tSlope * tX1)));
+      s.push('<line x1="' + xOf(pts[0].date).toFixed(1) + '" y1="' + tY0.toFixed(1) +
+             '" x2="' + xOf(pts[tN - 1].date).toFixed(1) + '" y2="' + tY1.toFixed(1) +
+             '" stroke="#3B6FD4" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.85"/>');
+    }
 
     if (wSelected) {
       for (var q = 0; q < pts.length; q++) {
