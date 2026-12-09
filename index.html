@@ -499,7 +499,6 @@
   .dots i{width:6px; height:6px; border-radius:50%; background:var(--line); display:block}
   .dots i.on{background:#5FB8E6}
   .meals{display:grid; grid-template-columns:1fr 1fr; gap:9px}
-  @media (max-width:420px){ .meals{grid-template-columns:1fr} }
   .meals .field{margin-bottom:0}
   .meals .full{grid-column:1 / -1}
   .meals textarea{width:100%; min-height:44px; font-size:13.5px}
@@ -540,6 +539,74 @@
   #wHealthTable .h2{display:block; font-size:9px; color:var(--muted); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   #wHealthTable tr.today td{background:var(--acc-soft)}
   #wHealthTable tr.today td:first-child{font-weight:800; color:var(--acc-ink)}
+
+  /* ── 체중·식단: 폰(390px) 한눈에 보기 — 제목은 카드 안 한 줄 헤더로, 카드 사이 간격은 좁게 ── */
+  #panel-weight{margin-top:-6px; padding-top:0}
+  .wcol{display:flex; flex-direction:column; gap:8px}
+  .wcard{padding:10px 12px 11px}
+  .whead{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:7px}
+  .wttl{margin:0; font-size:11.5px; font-weight:800; letter-spacing:.01em; color:#8B8175}
+  .wmeta{font-size:10.5px; font-weight:700; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
+
+  /* 진행 카드 */
+  .wsum__day{font-size:15px; font-weight:800; letter-spacing:-.03em; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .wsum__day span{font-size:11.5px; font-weight:650; color:var(--muted); margin-left:4px}
+  .wbar{display:flex; align-items:center; gap:8px}
+  .wbar .bar{flex:1 1 auto; height:7px}
+  .wcount{flex:none; font-size:10.5px; font-weight:750; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap}
+  #panel-weight .stats3{margin-top:10px; padding-top:9px}
+  #panel-weight .stat dd{font-size:15.5px}
+  #panel-weight .stat .sub{font-size:9.5px}
+
+  /* 그래프 카드 */
+  .wtrend{display:flex; align-items:baseline; gap:6px; margin:0 0 2px; font-size:10.5px; font-weight:700; color:var(--muted)}
+  .wtrend b{font-size:12px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; letter-spacing:-.01em}
+  .wtrend .wtrend__d{font-size:10px; font-weight:750}
+  .wtrend__d.down{color:var(--acc-ink)}
+  .wtrend__d.up{color:var(--rose)}
+  #panel-weight svg#weightChart{margin:1px auto 0}
+  .legend i.tline{background:none; border-top:2px dashed #3B6FD4; height:0}
+  .legend b{font-weight:750; color:var(--ink2); font-variant-numeric:tabular-nums}
+  #panel-weight .legend{margin-top:5px; gap:9px; font-size:10px}
+  #panel-weight .detail{margin-top:7px; padding-top:7px; gap:8px}
+  #panel-weight .detail .d-w{font-size:16px}
+
+  /* 기록 카드 */
+  #panel-weight .daterow{margin-bottom:9px}
+  #panel-weight .daterow .btn--ghost{min-height:38px; padding:7px 11px}
+  .wrow2{display:grid; grid-template-columns:1.05fr 1fr; gap:9px}
+  #panel-weight .field{margin-bottom:9px}
+  #panel-weight .field:last-child{margin-bottom:0}
+  #panel-weight .lbl{font-size:10.5px; margin-bottom:4px}
+  #panel-weight .lbl em{font-size:9.5px}
+  #panel-weight .round{width:30px; height:30px; font-size:16px}
+  #panel-weight .water{gap:7px; padding:1px 0}
+  #panel-weight .wcount{font-size:13px}
+  #panel-weight .dots{gap:2px; margin-top:3px}
+  #panel-weight .dots i{width:5px; height:5px}
+  .wnote{margin:6px 0 0; font-size:10px; line-height:1.4}
+
+  /* 건강 기록 — 3칸 한 줄 */
+  .wsub{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:9px 0 6px; padding-top:8px; border-top:1px solid var(--line2)}
+  .wsub__t{font-size:10px; font-weight:800; letter-spacing:.04em; color:var(--ink2)}
+  .h3{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-bottom:9px}
+  .h3 .field{margin-bottom:0}
+  .h3 input{width:100%; padding:8px 9px; font-size:13.5px; font-weight:750; font-variant-numeric:tabular-nums; background-image:none; text-align:right}
+  .h3 .lbl{font-size:10px; margin-bottom:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+  /* 식사 — 폰에서도 2열, 입력칸 연필 아이콘은 빼서 글자 폭 확보 */
+  #panel-weight .meals{grid-template-columns:1fr 1fr; gap:7px}
+  #panel-weight .meals textarea{min-height:40px; padding:8px 9px; font-size:13px; background-image:none; padding-right:9px}
+
+  /* 그래프에서 뺀 측정 — 접어 두고 필요할 때만 펼침 */
+  .wexcl{padding:10px 12px}
+  .wexcl > summary{list-style:none; cursor:pointer; margin-bottom:0; justify-content:flex-start}
+  .wexcl > summary .wmeta{margin-left:auto}
+  .wexcl > summary::-webkit-details-marker{display:none}
+  .wexcl > summary::after{content:"▾"; flex:none; font-size:10px; color:var(--muted); margin-left:2px}
+  .wexcl[open] > summary{margin-bottom:8px}
+  .wexcl[open] > summary::after{content:"▴"}
+  .wexcl ul{margin-top:0}
 
   /* ── 카드: stats / banner ── */
   /* 요약 4칸 = 흰 카드 안에 얇은 구분선만 */
@@ -1052,86 +1119,85 @@
 
     <!-- ══════════════ ⚖️ 체중·식단 ══════════════ -->
     <section class="panel" id="panel-weight" role="tabpanel" aria-labelledby="tab-weight" hidden>
+      <div class="wcol">
 
-      <section class="block">
-        <div class="sec__head">
-          <h2 class="sec__title">한소루 8주 진행</h2>
-          <span class="sec__meta" id="wSumTag">—</span>
+      <div class="card wcard">
+        <div class="whead">
+          <h2 class="wttl">한소루 8주</h2>
+          <span class="wsum__day" id="wSumWeek">—</span>
         </div>
-        <div class="card" style="padding:14px 15px">
-          <div class="sumtop">
-            <div class="sumweek" id="wSumWeek">—</div>
-            <div class="sumcount" id="wSumCount">—</div>
-          </div>
-          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="wBarWrap">
-            <i id="wBar" style="width:0%"></i>
-          </div>
-          <dl class="stats3">
-            <div class="stat">
-              <dt>최근 공복 체중</dt>
-              <dd id="wStatWeight">–<small>kg</small></dd>
-              <span class="sub" id="wStatWeightDate">&nbsp;</span>
-            </div>
-            <div class="stat">
-              <dt>시작 대비</dt>
-              <dd id="wStatDelta">–<small>kg</small></dd>
-              <span class="sub">시작 53.4kg</span>
-            </div>
-            <div class="stat">
-              <dt>이번 주 평균</dt>
-              <dd id="wStatAvg">–<small>kg</small></dd>
-              <span class="sub" id="wStatAvgSub">공복 기준</span>
-            </div>
-          </dl>
+        <div class="wbar">
+          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="wBarWrap"><i id="wBar" style="width:0%"></i></div>
+          <span class="wcount" id="wSumCount">—</span>
         </div>
-      </section>
+        <dl class="stats3">
+          <div class="stat">
+            <dt>최근 공복 체중</dt>
+            <dd id="wStatWeight">–<small>kg</small></dd>
+            <span class="sub" id="wStatWeightDate">&nbsp;</span>
+          </div>
+          <div class="stat">
+            <dt>시작 대비</dt>
+            <dd id="wStatDelta">–<small>kg</small></dd>
+            <span class="sub">시작 53.4kg</span>
+          </div>
+          <div class="stat">
+            <dt>이번 주 평균</dt>
+            <dd id="wStatAvg">–<small>kg</small></dd>
+            <span class="sub" id="wStatAvgSub">공복 기준</span>
+          </div>
+        </dl>
+      </div>
 
-      <section class="block">
-        <div class="sec__head">
-          <h2 class="sec__title">공복 체중 추이</h2>
-          <span class="sec__meta" id="wChartTag">—</span>
+      <div class="card wcard">
+        <div class="whead">
+          <h2 class="wttl">공복 체중 추이</h2>
+          <span class="wmeta" id="wChartTag">—</span>
         </div>
-        <div class="card" style="padding:11px 12px 14px">
-          <svg id="weightChart" viewBox="0 0 400 220" role="img" aria-label="공복 체중 추이 그래프"></svg>
-          <div class="legend">
-            <span><i></i>아침 공복 체중</span>
-            <span><i class="dash"></i>시작 53.4kg</span>
-          </div>
-          <div class="detail" id="wDetail">
-            <div class="d-main">
-              <div class="d-date" id="wDDate">–</div>
-              <div><span class="d-w" id="wDWeight">–</span><span class="d-delta" id="wDDelta"></span></div>
-              <div class="d-note" id="wDNote"></div>
-              <div class="d-health" id="wDHealth"></div>
-            </div>
-            <button class="btn btn--ghost" type="button" id="wOpenDay">기록 열기</button>
-          </div>
+        <div class="wtrend">
+          <span>추세선</span>
+          <b id="wTrendVal">–</b>
+          <span class="wtrend__d" id="wTrendDir">기록 2개부터</span>
         </div>
-      </section>
+        <svg id="weightChart" viewBox="0 0 400 200" role="img" aria-label="공복 체중 추이와 추세선 그래프"></svg>
+        <div class="legend">
+          <span><i></i>공복 체중</span>
+          <span id="wTrendLeg"><i class="tline"></i>추세선</span>
+          <span><i class="dash"></i>시작 <b id="wStartLeg">53.4</b></span>
+        </div>
+        <div class="detail" id="wDetail">
+          <div class="d-main">
+            <div class="d-date" id="wDDate">–</div>
+            <div><span class="d-w" id="wDWeight">–</span><span class="d-delta" id="wDDelta"></span></div>
+            <div class="d-note" id="wDNote"></div>
+            <div class="d-health" id="wDHealth"></div>
+          </div>
+          <button class="btn btn--ghost" type="button" id="wOpenDay">기록 열기</button>
+        </div>
+      </div>
 
-      <section class="block">
-        <div class="sec__head">
-          <h2 class="sec__title">기록</h2>
-          <span class="sec__meta" id="wDayTag">—</span>
+      <div class="card wcard">
+        <div class="whead">
+          <h2 class="wttl">기록</h2>
+          <span class="wmeta" id="wDayTag">—</span>
         </div>
-        <div class="card" style="padding:14px 15px">
-          <div class="daterow">
-            <button class="icon-btn" type="button" id="wPrevDay" aria-label="이전 날짜">‹</button>
-            <input type="date" id="wDate" aria-label="날짜">
-            <button class="icon-btn" type="button" id="wNextDay" aria-label="다음 날짜">›</button>
-            <button class="btn btn--ghost" type="button" id="wToday">오늘</button>
-          </div>
+        <div class="daterow">
+          <button class="icon-btn" type="button" id="wPrevDay" aria-label="이전 날짜">‹</button>
+          <input type="date" id="wDate" aria-label="날짜">
+          <button class="icon-btn" type="button" id="wNextDay" aria-label="다음 날짜">›</button>
+          <button class="btn btn--ghost" type="button" id="wToday">오늘</button>
+        </div>
 
+        <div class="wrow2">
           <label class="field">
-            <span class="lbl">공복 체중 <em>(kg · 소수 둘째 자리까지)</em></span>
+            <span class="lbl">공복 체중 <em>kg</em></span>
             <div class="wrow">
               <input type="text" id="wWeight" inputmode="decimal" autocomplete="off" placeholder="53.25" aria-label="공복 체중">
               <span class="unit">kg</span>
             </div>
           </label>
-
           <div class="field">
-            <span class="lbl">물 섭취</span>
+            <span class="lbl">물 섭취 <em>1컵 250ml</em></span>
             <div class="water">
               <button class="round" type="button" id="wWaterMinus" aria-label="물 한 컵 줄이기">−</button>
               <div class="wmid">
@@ -1140,89 +1206,85 @@
               </div>
               <button class="round" type="button" id="wWaterPlus" aria-label="물 한 컵 늘리기">+</button>
             </div>
-            <span class="hint" style="display:block;margin-top:5px">1컵 ≈ 250ml · 라브 먹는 날은 1.5~2L</span>
           </div>
-
-          <div class="hbox">
-            <div class="hbox__head">
-              <span class="lbl">건강 기록</span>
-              <span class="sub" id="wHealthTag">didi-steps 앱에서 자동</span>
-            </div>
-            <div class="hgrid">
-              <label class="field hgrid__full">
-                <span class="lbl">걸음 수</span>
-                <div class="wrow">
-                  <input type="text" id="wSteps" inputmode="numeric" autocomplete="off" placeholder="8,240" aria-label="걸음 수">
-                  <span class="unit">보</span>
-                </div>
-              </label>
-              <label class="field">
-                <span class="lbl">활동 칼로리</span>
-                <div class="wrow">
-                  <input type="text" id="wKcal" inputmode="numeric" autocomplete="off" placeholder="320" aria-label="활동 칼로리">
-                  <span class="unit">kcal</span>
-                </div>
-              </label>
-              <label class="field">
-                <span class="lbl">섭취 칼로리</span>
-                <div class="wrow">
-                  <input type="text" id="wInKcal" inputmode="numeric" autocomplete="off" placeholder="570" aria-label="섭취 칼로리">
-                  <span class="unit">kcal</span>
-                </div>
-              </label>
-            </div>
-            <label class="field" style="margin-top:9px">
-              <span class="lbl">수면</span>
-              <input type="text" id="wSleepText" autocomplete="off" placeholder="6시간 40분 (00:30~07:10)" aria-label="수면">
-            </label>
-            <label class="field" style="margin-top:9px; margin-bottom:0">
-              <span class="lbl">운동</span>
-              <input type="text" id="wWorkouts" autocomplete="off" placeholder="걷기 35분, 골프 60분" aria-label="운동">
-            </label>
-          </div>
-
-          <div class="meals" style="margin-top:13px">
-            <label class="field"><span class="lbl">아침</span><textarea id="wB" rows="2" placeholder="예: 두유 1개, 구운계란 1개"></textarea></label>
-            <label class="field"><span class="lbl">점심</span><textarea id="wL" rows="2" placeholder="예: 구운계란, 삼각김밥, 라브"></textarea></label>
-            <label class="field"><span class="lbl">간식</span><textarea id="wS" rows="2" placeholder="간식·음료"></textarea></label>
-            <label class="field"><span class="lbl">저녁</span><textarea id="wD" rows="2" placeholder="저녁"></textarea></label>
-            <label class="field full"><span class="lbl">컨디션·증상 메모</span><textarea id="wNote" rows="3" placeholder="예: 식후 53.95kg / 위 통증 / 수면 5시간"></textarea></label>
-          </div>
-
-          <div class="kcalbar" id="wKcalBar" hidden>
-            <span>섭취 <b id="wKbIn">–</b>kcal</span>
-            <span>활동 <b id="wKbOut">–</b>kcal</span>
-            <span class="net">순 섭취 <b id="wKbNet">–</b>kcal</span>
-          </div>
-
-          <button class="btn" type="button" id="wSave" style="width:100%; margin-top:14px">저장</button>
-          <div class="savehint" id="wSaveHint">이 기기에 날짜별로 저장되고, 연결되면 자동으로 맞춰져요</div>
         </div>
-      </section>
+        <p class="hint wnote">1컵 ≈ 250ml · 라브 먹는 날은 1.5~2L</p>
 
-      <section class="block">
-        <div class="sec__head">
-          <h2 class="sec__title">최근 7일 건강</h2>
-          <span class="sec__meta" id="wHealthMeta">—</span>
+        <div class="wsub">
+          <span class="wsub__t">건강 기록</span>
+          <span class="wmeta" id="wHealthTag">didi-steps 앱에서 자동</span>
         </div>
-        <div class="card tblwrap">
+        <div class="h3">
+          <label class="field">
+            <span class="lbl">걸음 <em>보</em></span>
+            <input type="text" id="wSteps" inputmode="numeric" autocomplete="off" placeholder="8,240" aria-label="걸음 수">
+          </label>
+          <label class="field">
+            <span class="lbl">활동 <em>kcal</em></span>
+            <input type="text" id="wKcal" inputmode="numeric" autocomplete="off" placeholder="320" aria-label="활동 칼로리">
+          </label>
+          <label class="field">
+            <span class="lbl">섭취 <em>kcal</em></span>
+            <input type="text" id="wInKcal" inputmode="numeric" autocomplete="off" placeholder="570" aria-label="섭취 칼로리">
+          </label>
+        </div>
+        <label class="field">
+          <span class="lbl">수면</span>
+          <input type="text" id="wSleepText" autocomplete="off" placeholder="6시간 40분 (00:30~07:10)" aria-label="수면">
+        </label>
+        <label class="field">
+          <span class="lbl">운동</span>
+          <input type="text" id="wWorkouts" autocomplete="off" placeholder="걷기 35분, 골프 60분" aria-label="운동">
+        </label>
+
+        <div class="wsub">
+          <span class="wsub__t">식사</span>
+        </div>
+        <div class="meals">
+          <label class="field"><span class="lbl">아침</span><textarea id="wB" rows="2" placeholder="예: 두유 1개, 구운계란 1개"></textarea></label>
+          <label class="field"><span class="lbl">점심</span><textarea id="wL" rows="2" placeholder="예: 구운계란, 삼각김밥, 라브"></textarea></label>
+          <label class="field"><span class="lbl">간식</span><textarea id="wS" rows="2" placeholder="간식·음료"></textarea></label>
+          <label class="field"><span class="lbl">저녁</span><textarea id="wD" rows="2" placeholder="저녁"></textarea></label>
+          <label class="field full"><span class="lbl">컨디션·증상 메모</span><textarea id="wNote" rows="2" placeholder="예: 식후 53.95kg / 위 통증 / 수면 5시간"></textarea></label>
+        </div>
+
+        <div class="kcalbar" id="wKcalBar" hidden>
+          <span>섭취 <b id="wKbIn">–</b>kcal</span>
+          <span>활동 <b id="wKbOut">–</b>kcal</span>
+          <span class="net">순 섭취 <b id="wKbNet">–</b>kcal</span>
+        </div>
+
+        <button class="btn" type="button" id="wSave" style="width:100%; margin-top:10px">저장</button>
+        <div class="savehint" id="wSaveHint">이 기기에 날짜별로 저장되고, 연결되면 자동으로 맞춰져요</div>
+      </div>
+
+      <div class="card wcard">
+        <div class="whead">
+          <h2 class="wttl">최근 7일 건강</h2>
+          <span class="wmeta" id="wHealthMeta">—</span>
+        </div>
+        <div class="tblwrap" style="border:0">
           <table id="wHealthTable"></table>
         </div>
-        <p class="note" style="margin-top:8px">didi-steps 앱에서 동기화한 걸음 수·수면·운동·활동 칼로리와, 기록에서 계산해 둔 섭취 칼로리예요. 앱을 열어 저장하면 자동으로 채워져요.</p>
-      </section>
+        <p class="hint wnote">didi-steps에서 받은 값이에요. 앱에서 저장하면 자동으로 채워져요.</p>
+      </div>
 
-      <section class="block card excl" style="padding:13px 14px">
-        <h2 style="font-size:13px; margin-bottom:2px">그래프에서 뺀 측정</h2>
-        <p class="note" style="margin-bottom:9px">식후·착의 측정은 체중 칸에 넣지 않고 메모로만 남겼어요.</p>
+      <details class="card wcard wexcl excl">
+        <summary class="whead">
+          <h2 class="wttl">그래프에서 뺀 측정</h2>
+          <span class="wmeta" id="wExclN">—</span>
+        </summary>
+        <p class="hint wnote" style="margin:0 0 7px">식후·착의 측정은 체중 칸에 넣지 않고 메모로만 남겼어요.</p>
         <ul id="wExcl"></ul>
-      </section>
+      </details>
+
+      </div>
 
       <div class="footlinks">
         <a href="https://docs.google.com/spreadsheets/d/1hazUnpubg6loliDpbT8KZwAIo-VWt2fura87GVmhRVY/edit" target="_blank" rel="noopener noreferrer">📊 체중·식단 시트</a>
       </div>
       <p class="foot">한소루 8주 · 2026-11-30 시작 · 그래프에는 아침 공복 체중만</p>
     </section>
-
     <!-- ══════════════ 💳 카드·통장 ══════════════ -->
     <section class="panel" id="panel-card" role="tabpanel" aria-labelledby="tab-card" hidden>
 
@@ -4751,7 +4813,6 @@
       $("wSumWeek").innerHTML = "시작 전";
       countText = "2026-11-30 시작";
       pct = 0;
-      $("wSumTag").textContent = "시작 전";
     } else {
       week = Math.floor((dayNum - 1) / 7) + 1;
       dayInWeek = ((dayNum - 1) % 7) + 1;
@@ -4759,11 +4820,9 @@
       if (dayNum <= W.total) {
         $("wSumWeek").innerHTML = week + "주차 <span>" + dayInWeek + "일차</span>";
         countText = dayNum + " / " + W.total + "일";
-        $("wSumTag").textContent = week + "주차 " + dayInWeek + "일차";
       } else {
         $("wSumWeek").innerHTML = "8주 완료 <span>+" + (dayNum - W.total) + "일</span>";
         countText = W.total + " / " + W.total + "일";
-        $("wSumTag").textContent = "8주 완료";
       }
     }
     $("wSumCount").textContent = countText;
@@ -4817,7 +4876,7 @@
     if (pts.length && pts[0].date < rangeStart) rangeStart = pts[0].date;
     if (rangeEnd < rangeStart) rangeEnd = rangeStart;
 
-    var Wd = 400, H = 220, L = 40, R = 16, T = 24, B = 30;
+    var Wd = 400, H = 200, L = 38, R = 14, T = 20, B = 26;
     var iw = Wd - L - R, ih = H - T - B;
     var span = Math.max(1, diffDays(rangeStart, rangeEnd));
 
@@ -4829,6 +4888,33 @@
     if (hi - lo < 0.25) { var c = (hi + lo) / 2; lo = c - 0.15; hi = c + 0.15; }
     else { var padY = (hi - lo) * 0.3; lo -= padY; hi += padY; }
     function yOf(w) { return T + ih - ((w - lo) / (hi - lo)) * ih; }
+
+    /* 추세선 = 최소제곱 선형 회귀 (x: 시작일부터 일수, y: 공복 체중) */
+    var tN = pts.length, tSx = 0, tSy = 0, tSxx = 0, tSxy = 0;
+    for (var ti = 0; ti < tN; ti++) {
+      var tx = diffDays(rangeStart, pts[ti].date);
+      tSx += tx; tSy += pts[ti].w; tSxx += tx * tx; tSxy += tx * pts[ti].w;
+    }
+    var tDen = tN * tSxx - tSx * tSx;
+    var tSlope = tDen > 0 ? (tN * tSxy - tSx * tSy) / tDen : 0;
+    var tIcpt = tN ? (tSy - tSlope * tSx) / tN : 0;
+
+    /* 추세 요약 — 주당 변화량과 방향 */
+    var tVal = $("wTrendVal"), tDir = $("wTrendDir"), tLeg = $("wTrendLeg");
+    if ($("wStartLeg")) $("wStartLeg").textContent = kg(W.startKg);
+    if (tN >= 2) {
+      var perWeek = tSlope * 7;
+      tVal.textContent = fmtDelta(perWeek) + "kg/주";
+      var tdir = perWeek <= -0.03 ? "down" : (perWeek >= 0.03 ? "up" : "flat");
+      tDir.textContent = tdir === "down" ? "내려가는 중" : tdir === "up" ? "올라가는 중" : "거의 그대로";
+      tDir.className = "wtrend__d " + tdir;
+      if (tLeg) tLeg.style.display = "";
+    } else {
+      tVal.textContent = "–";
+      tDir.textContent = "기록 2개부터 볼 수 있어요";
+      tDir.className = "wtrend__d";
+      if (tLeg) tLeg.style.display = "none";
+    }
 
     var s = [];
     s.push('<rect x="0" y="0" width="' + Wd + '" height="' + H + '" fill="none"/>');
@@ -4844,10 +4930,10 @@
     for (var d0 = 0; d0 <= dayCount; d0 += step) {
       var ds = addDays(rangeStart, d0);
       var x = xOf(ds);
-      s.push('<text x="' + x.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="0.5">' + md(ds) + '</text>');
+      s.push('<text x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="0.5">' + md(ds) + '</text>');
     }
     var ys = yOf(W.startKg);
-    s.push('<line x1="' + L + '" y1="' + ys.toFixed(1) + '" x2="' + (Wd - R) + '" y2="' + ys.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="4 4"/>');
+    s.push('<line x1="' + L + '" y1="' + ys.toFixed(1) + '" x2="' + (Wd - R) + '" y2="' + ys.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 4"/>');
     s.push('<text x="' + (Wd - R) + '" y="' + (ys - 5).toFixed(1) + '" text-anchor="end" font-size="9" fill="currentColor" fill-opacity="0.45">시작 ' + kg(W.startKg) + '</text>');
 
     if (!pts.length) {
@@ -4868,6 +4954,15 @@
     s.push('<path d="' + area + '" fill="url(#wg)"/>');
     s.push('<path d="' + line + '" fill="none" stroke="#3FA87F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>');
 
+    /* 추세선 — 실제 체중 선과 구분되게 파란 점선으로, 측정 구간에만 */
+    if (tN >= 2) {
+      var ty0 = Math.max(T, Math.min(T + ih, yOf(tIcpt + tSlope * diffDays(rangeStart, pts[0].date))));
+      var ty1 = Math.max(T, Math.min(T + ih, yOf(tIcpt + tSlope * diffDays(rangeStart, pts[tN - 1].date))));
+      s.push('<line x1="' + xOf(pts[0].date).toFixed(1) + '" y1="' + ty0.toFixed(1) +
+             '" x2="' + xOf(pts[tN - 1].date).toFixed(1) + '" y2="' + ty1.toFixed(1) +
+             '" stroke="#3B6FD4" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round" stroke-opacity="0.85"/>');
+    }
+
     if (wSelected) {
       for (var q = 0; q < pts.length; q++) {
         if (pts[q].date === wSelected) {
@@ -4877,12 +4972,16 @@
       }
     }
 
-    pts.forEach(function (p) {
+    /* 점이 많으면 숫자는 처음·마지막·선택한 점만 (겹침 방지) — 누르면 아래에 값이 떠요 */
+    var manyPts = pts.length > 7;
+    pts.forEach(function (p, pi) {
       var px = xOf(p.date), py = yOf(p.w);
       var sel = p.date === wSelected;
       var above = py > T + 26;
-      s.push('<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + (sel ? 5 : 4) + '" fill="#ffffff" stroke="#3FA87F" stroke-width="2.2"/>');
-      s.push('<text x="' + px.toFixed(1) + '" y="' + (above ? py - 10 : py + 17).toFixed(1) + '" text-anchor="middle" font-size="' + (sel ? 11 : 10) + '" font-weight="700" fill="currentColor">' + kg(p.w) + '</text>');
+      s.push('<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + (sel ? 5 : 3.6) + '" fill="#ffffff" stroke="#3FA87F" stroke-width="2.2"/>');
+      if (!manyPts || sel || pi === 0 || pi === pts.length - 1) {
+        s.push('<text x="' + px.toFixed(1) + '" y="' + (above ? py - 9 : py + 16).toFixed(1) + '" text-anchor="middle" font-size="' + (sel ? 11 : 9.5) + '" font-weight="700" fill="currentColor">' + kg(p.w) + '</text>');
+      }
       s.push('<circle class="wpt" data-d="' + p.date + '" cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="15" fill="transparent" style="cursor:pointer"/>');
     });
 
@@ -6219,6 +6318,7 @@
     $("wExcl").innerHTML = WEXCL.map(function (x) {
       return "<li><b>" + esc(x.d) + "</b><b>" + esc(x.w) + "</b><span>" + esc(x.t) + "</span></li>";
     }).join("");
+    if ($("wExclN")) $("wExclN").textContent = WEXCL.length + "건";
   }
 
   function bindCard() {
