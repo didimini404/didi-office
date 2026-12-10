@@ -307,6 +307,20 @@
   #dlAnalysis .sigleg .sig{margin:0 2px 0 4px; vertical-align:0}
   #dlAnalysis .sigleg__row .sig:first-child{margin-left:3px}
   #dlRank .sig{margin-right:2px; vertical-align:0}
+  /* 숫자 신호등 — 점(sigDot) 대신 숫자 자체의 글자색으로 달성 여부를 보여준다
+     (모바일 폭에서 점이 차지하던 자리가 없어져 칸이 안 넓어진다) */
+  .sig-num{font-weight:800}
+  .sig-num--ok{color:#059669}
+  .sig-num--mid{color:#D97706}
+  .sig-num--bad{color:#DC2626}
+  /* 순위표 칸의 회색 규칙(#dlRank td .l2{color:var(--muted)})보다 세게 잡아 숫자색이 이기게 한다 */
+  #dlRank .sig-num.sig-num--ok{color:#059669}
+  #dlRank .sig-num.sig-num--mid{color:#D97706}
+  #dlRank .sig-num.sig-num--bad{color:#DC2626}
+  /* 순위표 아래 한 줄 범례 */
+  #dlRankLeg{margin:7px 4px 0; font-size:10px; font-weight:700; color:var(--muted); line-height:1.6}
+  #dlRankLeg b{color:var(--ink2); font-weight:800; margin-right:6px}
+  #dlRankLeg .sig-num{margin:0 2px 0 0}
   @media (max-width:420px){
     #dlAnalysis .anline{flex-direction:column; gap:0; padding:4px 0}
     #dlAnalysis .anline .ank{flex:none}
@@ -1146,6 +1160,7 @@
           </div>
         </div>
         <div class="card tblwrap" id="dlRank"></div>
+        <div id="dlRankLeg"><b>숫자 색</b><span class="sig-num sig-num--ok">초록</span> 목표 달성 · <span class="sig-num sig-num--mid">주황</span> 보통 · <span class="sig-num sig-num--bad">빨강</span> 미달 (채널별 기준은 아래 해석 카드의 📏 신호등 기준)</div>
         <div class="cvrnote" id="dlRankNote" style="padding:0 4px">머리글을 누르면 그 항목 기준으로 다시 줄 세워요(한 번 더 누르면 반대 순서) · <b>최신순</b> 버튼은 올린 날짜(<b>date</b>)가 늦은 영상부터 세우고, 머리글을 누르면 조회순으로 돌아가요 · <b>조회 24h</b> = 업로드 뒤 약 24시간 시점에 확인된 채널 조회 합(048 12/4 19시 · 047 12/3 20시, 그전 영상은 기록이 없어 —) · 총 = 확인된 채널 조회 합 · <b>클릭 24h</b> = 링크별 클릭이 처음 잡힌 날의 값(046 12/2 · 048 12/3) · 총 = 확인된 링크 클릭 누적 · 유지율 = 유튜브 계속 시청 · 인스타 100−건너뛰기 · 틱톡 완료율 (아래 칸 = 평균 시청 초) · 유지율 정렬은 확인된 채널 값의 평균 · 저장·공유 = (저장+공유) ÷ 총조회 (기록 있는 채널만, 없으면 —)</div>
         <div class="cvrnote" id="dlRankNoteCh" style="padding:0 4px" hidden>채널을 고르면 <b>그 채널의 조회·유지율·저장·공유</b> 기준으로 줄을 세워요 · 채널별 24시간 시점 조회는 아직 기록이 없어 — 로 두고, 총조회는 그 채널 값이에요 · <b>클릭</b>은 쿠팡 상품 링크 클릭이라 채널과 상관없이 그대로 보여줍니다 · 기록이 없는 채널은 0이 아니라 —</div>
         <div class="callout muted">
@@ -4414,6 +4429,8 @@
     return '<div class="anstat"><b>' + (lvl ? '<i class="sig sig--' + lvl + '"></i>' : "") + esc(val) + '</b><span>' + esc(lab) + '</span></div>';
   }
   function sigDot(lv) { return lv ? '<i class="sig sig--' + lv + '"></i>' : ""; }
+  /* 숫자 신호등 — 점 대신 숫자 글자색으로 달성 여부를 보여준다(순위표용) */
+  function sigNum(lv, html) { return lv ? '<span class="sig-num sig-num--' + lv + '">' + html + '</span>' : html; }
   /* ── 채널별 신호등 기준 ──
      다미 님이 정한 기준: 유튜브 계속 시청 60%+(2026-12-07 상향, 이전 40%+) · 평균 조회율 95%+ · 조회 5,000+
      인스타 안 건너뜀(100−건너뜀) 45%+ · 평균 7초+ · 저장·공유 1.0%+ · 조회 10,000+  등.
@@ -4708,7 +4725,8 @@
       var retP = chs.map(function (k) {
         var v = r.ret[k];
         if (v === undefined || v === null) return null;
-        return (one ? sigDot(dlSigClass(one, "ret", v)) : "") + pnum(Math.round(v * 10) / 10) + "%";
+        /* 전체 보기는 채널마다 제 기준, 채널을 고르면 그 채널 기준 — 둘 다 숫자 색으로 */
+        return sigNum(dlSigClass(k, "ret", v), pnum(Math.round(v * 10) / 10) + "%");
       });
       var retS = chs.map(function (k) {
         var s = dlAvgWatch(r.no, k);
@@ -4722,16 +4740,17 @@
       var clickCell = (r.h24 === null && r.sum === null)
         ? "—"
         : '<span class="l1">' + (r.h24 === null ? "—" : fmt(Math.round(r.h24))) + '</span><span class="l2">' + (r.sum === null ? "—" : fmt(Math.round(r.sum))) + "</span>";
-      /* 조회 칸도 클릭 칸과 같은 2줄 — 위 24시간 시점, 아래 누적 총조회 */
+      /* 조회 칸도 클릭 칸과 같은 2줄 — 위 24시간 시점, 아래 누적 총조회
+         전체 보기의 총조회는 채널 합산이라 색을 안 입히고, 채널을 고를 때만 그 채널 조회 기준으로 색을 입힌다 */
       var viewsCell = '<span class="l1">' + (r.h24v === null ? "—" : fmt(Math.round(r.h24v))) + '</span><span class="l2">' +
-        (one ? sigDot(dlSigClass(one, "views", r.total)) : "") + (r.total ? fmt(Math.round(r.total)) : "—") + "</span>";
+        (!r.total ? "—" : one ? sigNum(dlSigClass(one, "views", r.total), fmt(Math.round(r.total))) : fmt(Math.round(r.total))) + "</span>";
       html += "<tr>" +
         '<td class="rk"><b>' + (i + 1) + "</b></td>" +
         '<td class="nm2"><span class="nm-no">[' + esc(r.no) + ']</span><span class="nm-name">' + esc(r.name) + "</span></td>" +
         "<td>" + viewsCell + "</td>" +
         "<td>" + clickCell + "</td>" +
         (canRet ? retCell : "") +
-        (canSS ? "<td><b>" + (one ? sigDot(dlSigClass(one, "ss", r.ss)) : "") + (r.ss === null ? "—" : pnum(r.ss) + "%") + "</b></td>" : "") +
+        (canSS ? "<td><b>" + (r.ss === null ? "—" : sigNum(one ? dlSigClass(one, "ss", r.ss) : dlSigClass("ig", "ss", r.ss), pnum(r.ss) + "%")) + "</b></td>" : "") +
         "</tr>";
     });
     html += "</tbody></table>";
