@@ -2143,11 +2143,28 @@
     });
     return out;
   }
+  /* 그래프·구간 칸에 쓰는 날짜 목록 — 첫 기록일부터 '어제'까지 빠진 날도 연속으로 채운다.
+     데이터가 없는 날은 지도(map)에 항목이 없어 막대·점을 그리지 않고, 툴팁·요약은 '아직 집계 전'으로 나온다.
+     오늘은 아직 집계 전이라 넣지 않아, 7일 구간이 늘 '어제까지 최근 7일'이 된다. */
   function dlDailyDates() {
     var m = dlDailyMap();
-    return Object.keys(m).sort();
+    var keys = Object.keys(m).sort();
+    if (!keys.length) return [];
+    var last = keys[keys.length - 1];
+    var yest = addDays(todayKey(), -1);
+    var end = (yest > last) ? yest : last;
+    var out = [], k = keys[0], guard = 0;
+    while (k <= end && guard++ < 4000) {
+      out.push(k);
+      k = addDays(k, 1);
+    }
+    return out;
   }
-  function dNum2(s) { return Math.round(s * 100) / 100; }
+  /* 집계가 실제로 있는 마지막 날 — 기본 요약 줄은 이 날을 가리킨다 */
+  function dlLastDataDate() {
+    var keys = Object.keys(dlDailyMap()).sort();
+    return keys.length ? keys[keys.length - 1] : null;
+  }
   function wonShort(n) {
     if (n === null || n === undefined) return "—";
     if (n >= 10000) {
@@ -2174,7 +2191,7 @@
   }
   /* 막대·점을 누르거나 마우스를 올리면 보이는 한 줄 요약 */
   function dlTip(d, k) {
-    if (!d) return md(k);
+    if (!d) return md(k) + " · 아직 집계 전";
     var day = parseYMD(k);
     var wd = day ? " (" + MON[day.getDay()] + ")" : "";
     return md(k) + wd + " · 수익 " + (d.revenue === null ? "—" : fmt(Math.round(d.revenue)) + "원") +
@@ -2243,6 +2260,13 @@
     var k = pick || dlPoint;
     var d = k ? map[k] : null;
     if (!d) {
+      /* 칸은 있지만 그날 집계가 아직 없는 날 — 날짜는 그대로 보여 주고 값만 비운다 */
+      if (k) {
+        var nd = parseYMD(k);
+        var nwd = nd ? " (" + MON[nd.getDay()] + ")" : "";
+        box.innerHTML = '<span class="pi-date">' + esc(md(k) + nwd) + "</span> · 아직 집계 전";
+        return;
+      }
       box.innerHTML = "막대나 점을 누르면 그날 수익·클릭·구매·CVR이 여기에 나와요.";
       return;
     }
@@ -2936,6 +2960,7 @@
     var g = dlChartBase(dates.length);
     var iw = g.W - g.L - g.R, ih = g.H - g.T - g.B;
     var vals = dates.map(function (k) { return Math.max(0, (map[k] && map[k].revenue) || 0); });
+    var has = dates.map(function (k) { return !!map[k]; });   /* 집계가 없는 날은 숫자 대신 — */
     var hi = niceCeil(Math.max.apply(null, vals.concat([1])));
     var every = Math.max(1, Math.ceil(dates.length / 7));
     var showVal = g.slot >= 34;
@@ -2957,7 +2982,7 @@
       var x = xc(i), sel = i === selIdx;
       var y = yOf(v), hgt = Math.max(v > 0 ? 3 : 1.5, g.T + ih - y);
       s.push('<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + (g.T + ih - hgt).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hgt.toFixed(1) + '" rx="4" fill="#C2563B" fill-opacity="' + (sel ? 1 : 0.34) + '"/>');
-      if (showVal || sel) s.push('<text x="' + x.toFixed(1) + '" y="' + Math.max(g.T + 9, y - 6).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="' + (sel ? 800 : 700) + '" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '">' + wonShort(v) + '</text>');
+      if (showVal || sel) s.push('<text x="' + x.toFixed(1) + '" y="' + Math.max(g.T + 9, y - 6).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="' + (sel ? 800 : 700) + '" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '">' + (has[i] ? wonShort(v) : "—") + '</text>');
       if (showVal || sel || i % every === 0 || i === dates.length - 1) s.push('<text x="' + x.toFixed(1) + '" y="' + (g.H - 9) + '" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '" font-weight="' + (sel ? 800 : 600) + '">' + md(k) + '</text>');
       s.push('<rect class="hit" data-d="' + k + '" x="' + (x - g.slot / 2).toFixed(1) + '" y="' + (g.T - 10) + '" width="' + g.slot.toFixed(1) + '" height="' + (ih + 12) + '" fill="transparent"><title>' + esc(dlTip(map[k], k)) + '</title></rect>');
     });
@@ -2972,6 +2997,7 @@
     var g = dlChartBase(dates.length);
     var iw = g.W - g.L - g.R, ih = g.H - g.T - g.B;
     var clicks = dates.map(function (k) { return Math.max(0, (map[k] && map[k].click) || 0); });
+    var has = dates.map(function (k) { return !!map[k]; });   /* 집계가 없는 날은 숫자 대신 — */
     var cvrs = dates.map(function (k) { return (map[k] && map[k].cvr !== null) ? map[k].cvr : null; });
     var hi = niceCeil(Math.max.apply(null, clicks.concat([1])));
     var cMax = niceCeil(Math.max(1, Math.max.apply(null, cvrs.filter(function (v) { return v !== null; }).concat([0.5])) * 1.2));
@@ -2998,7 +3024,7 @@
       var x = xc(i), sel = i === selIdx;
       var y = yOf(v), hgt = Math.max(v > 0 ? 3 : 1.5, g.T + ih - y);
       s.push('<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + (g.T + ih - hgt).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hgt.toFixed(1) + '" rx="4" fill="#8FA6C8" fill-opacity="' + (sel ? 0.95 : 0.4) + '"/>');
-      if (showVal || sel) s.push('<text x="' + x.toFixed(1) + '" y="' + Math.max(g.T + 9, y - 6).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="' + (sel ? 800 : 700) + '" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '">' + fmt(v) + '</text>');
+      if (showVal || sel) s.push('<text x="' + x.toFixed(1) + '" y="' + Math.max(g.T + 9, y - 6).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="' + (sel ? 800 : 700) + '" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '">' + (has[i] ? fmt(v) : "—") + '</text>');
       if (showVal || sel || i % every === 0 || i === dates.length - 1) s.push('<text x="' + x.toFixed(1) + '" y="' + (g.H - 9) + '" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="' + (sel ? 0.95 : 0.5) + '" font-weight="' + (sel ? 800 : 600) + '">' + md(k) + '</text>');
       s.push('<rect class="hit" data-d="' + k + '" x="' + (x - g.slot / 2).toFixed(1) + '" y="' + (g.T - 10) + '" width="' + g.slot.toFixed(1) + '" height="' + (ih + 12) + '" fill="transparent"><title>' + esc(dlTip(map[k], k)) + '</title></rect>');
     });
@@ -3045,9 +3071,13 @@
   /* 그래프는 고른 구간(dlWindow)만 그린다 */
   function renderDLTrend() {
     var map = dlDailyMap();
-    var all = Object.keys(map).sort();
+    var all = dlDailyDates();   /* 빠진 날도 칸으로 채운 목록 — 기본 7일 구간이 어제까지 잡힌다 */
     var w = dlWindow(all);
-    if (!dlPoint || w.list.indexOf(dlPoint) < 0) dlPoint = w.list.length ? w.list[w.list.length - 1] : null;
+    if (!dlPoint || w.list.indexOf(dlPoint) < 0) {
+      /* 기본 요약은 창 안에서 집계가 있는 가장 최근 날 — 없으면 마지막 칸 */
+      var withData = w.list.filter(function (k) { return map[k]; });
+      dlPoint = withData.length ? withData[withData.length - 1] : (w.list.length ? w.list[w.list.length - 1] : null);
+    }
     renderDLRevChart(w.list, map);
     renderDLClickChart(w.list, map);
     renderDLRangeUI(all, w);
@@ -3409,10 +3439,12 @@
         dlLastDaily = sig;
         /* 최신 날짜를 보고 있었다면 새로 들어온 날짜로 따라간다(과거 구간을 보고 있으면 그대로) */
         var prevLast = null;
+        var prevData = dlLastDataDate();
         var wasLatest = (function () {
           var ds = dlDailyDates();
           prevLast = ds.length ? ds[ds.length - 1] : null;
-          return ds.length > 0 && (!dlRangeEnd || prevLast === dlRangeEnd);
+          return ds.length > 0 && (!dlRangeEnd || prevLast === dlRangeEnd) &&
+            (!dlPoint || dlPoint === prevData || dlPoint === prevLast);
         })();
         dlRemoteDaily = (v && typeof v === "object") ? v : {};
         if (wasLatest) {
@@ -3420,7 +3452,7 @@
           if (nd.length) {
             dlRangeEnd = nd[nd.length - 1];
             /* 요약 줄도 보고 있던 날이 마지막 날이었을 때만 새 날짜로 따라간다 */
-            if (!dlPoint || dlPoint === prevLast) dlPoint = dlRangeEnd;
+            if (!dlPoint || dlPoint === prevLast || dlPoint === prevData) dlPoint = dlLastDataDate() || dlRangeEnd;
           }
         }
         renderDLTrend();
