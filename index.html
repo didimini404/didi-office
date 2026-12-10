@@ -4735,9 +4735,9 @@
     Array.prototype.forEach.call(bar.querySelectorAll("[data-rsort]"), function (b) {
       b.addEventListener("click", function () {
         var want = this.getAttribute("data-rsort") === "recent";
-        if (want === dlRankRecent) return;
+        /* 조회순을 다시 눌러도 조회순으로 되돌린다(유지율·클릭으로 줄 세운 뒤 눌렀을 때) */
+        if (!want) { dlRankSort = "views"; dlRankDesc = true; }
         dlSetRecent(want);
-        if (!want) { dlRankSort = "views"; dlRankDesc = true; }   /* 조회순으로 되돌릴 때는 기본 정렬로 */
         renderDLRank();
       });
     });
