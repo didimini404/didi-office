@@ -395,6 +395,10 @@
   #dlRank th.on .thsub:not(.thch){color:var(--blue-ink); opacity:.7}
   #dlRank th .sortmark{font-size:7.5px; margin-left:1px; vertical-align:1px}
   #dlRank tr:last-child td{border-bottom:0}
+  /* 순위표 정렬 전환 — 조회순 / 최신순 */
+  .ranksort{display:flex; justify-content:flex-end; margin:-2px 2px 7px}
+  .ranksort .chips{margin-bottom:0}
+  .ranksort .chip{padding:5px 12px; font-size:11.5px}
   /* PC 폭에서는 숫자 칸이 오른쪽 끝으로 밀리지 않게 비율로 나눈다 */
   @media (min-width:620px){
     #dlRank th:nth-child(3), #dlRank td:nth-child(3){width:90px}
@@ -1117,7 +1121,7 @@
         </section>
 
         <div class="sec__head" style="padding-top:18px">
-          <h2 class="sec__title" id="dlVidTitle">[048] 침대 난방텐트 — 해석</h2>
+          <h2 class="sec__title" id="dlVidTitle">[051] 슬라이드 행주 건조대 — 해석</h2>
           <span class="sec__meta">영상별</span>
         </div>
         <div class="card" style="padding:11px 12px 12px">
@@ -1135,8 +1139,14 @@
           <h2 class="sec__title">영상별 종합 순위</h2>
           <span class="sec__meta" id="dlRankMeta">총조회 높은 순</span>
         </div>
+        <div class="ranksort">
+          <div class="chips" id="dlRankSortBar" role="group" aria-label="순위표 정렬">
+            <button class="chip" type="button" data-rsort="views" aria-pressed="true">조회순</button>
+            <button class="chip" type="button" data-rsort="recent" aria-pressed="false">최신순</button>
+          </div>
+        </div>
         <div class="card tblwrap" id="dlRank"></div>
-        <div class="cvrnote" id="dlRankNote" style="padding:0 4px">머리글을 누르면 그 항목 기준으로 다시 줄 세워요(한 번 더 누르면 반대 순서) · <b>조회 24h</b> = 업로드 뒤 약 24시간 시점에 확인된 채널 조회 합(048 12/4 19시 · 047 12/3 20시, 그전 영상은 기록이 없어 —) · 총 = 확인된 채널 조회 합 · <b>클릭 24h</b> = 링크별 클릭이 처음 잡힌 날의 값(046 12/2 · 048 12/3) · 총 = 확인된 링크 클릭 누적 · 유지율 = 유튜브 계속 시청 · 인스타 100−건너뛰기 · 틱톡 완료율 (아래 칸 = 평균 시청 초) · 유지율 정렬은 확인된 채널 값의 평균 · 저장·공유 = (저장+공유) ÷ 총조회 (기록 있는 채널만, 없으면 —)</div>
+        <div class="cvrnote" id="dlRankNote" style="padding:0 4px">머리글을 누르면 그 항목 기준으로 다시 줄 세워요(한 번 더 누르면 반대 순서) · <b>최신순</b> 버튼은 올린 날짜(<b>date</b>)가 늦은 영상부터 세우고, 머리글을 누르면 조회순으로 돌아가요 · <b>조회 24h</b> = 업로드 뒤 약 24시간 시점에 확인된 채널 조회 합(048 12/4 19시 · 047 12/3 20시, 그전 영상은 기록이 없어 —) · 총 = 확인된 채널 조회 합 · <b>클릭 24h</b> = 링크별 클릭이 처음 잡힌 날의 값(046 12/2 · 048 12/3) · 총 = 확인된 링크 클릭 누적 · 유지율 = 유튜브 계속 시청 · 인스타 100−건너뛰기 · 틱톡 완료율 (아래 칸 = 평균 시청 초) · 유지율 정렬은 확인된 채널 값의 평균 · 저장·공유 = (저장+공유) ÷ 총조회 (기록 있는 채널만, 없으면 —)</div>
         <div class="cvrnote" id="dlRankNoteCh" style="padding:0 4px" hidden>채널을 고르면 <b>그 채널의 조회·유지율·저장·공유</b> 기준으로 줄을 세워요 · 채널별 24시간 시점 조회는 아직 기록이 없어 — 로 두고, 총조회는 그 채널 값이에요 · <b>클릭</b>은 쿠팡 상품 링크 클릭이라 채널과 상관없이 그대로 보여줍니다 · 기록이 없는 채널은 0이 아니라 —</div>
         <div class="callout muted">
           쿠팡 파트너스는 <b>마지막에 클릭한 그 상품</b>만 세요. 그래서 이 표는 “영상 상품 링크가 몇 번 눌렸는지”만 보여주고, 구매·수익은 <b>그날 전체 합계</b>로만 확인됩니다.
@@ -1654,25 +1664,25 @@
 
       { no: "051", name: "슬라이드 행주 건조대", title: "19초", status: "ready", kw: "행주",
         price: "10,680원",
-        note: "상부장 밑 슬라이드형 3편 추가. 벽부착 접이식은 [052]로 분리.",
+        note: "상부장 밑 슬라이드형 3편 추가. 벽부착 접이식은 [T01]로 분리.",
         ch: { ig: false, fb: false, tt: false, yt: false, th: false, nc: false }, links: [] },
 
-      { no: "052", name: "벽부착 접이식 행주걸이", title: "22초", status: "ready", kw: "걸이",
+      { no: "T01", name: "벽부착 접이식 행주걸이", title: "22초", status: "ready", kw: "걸이",
         price: "3단 회전식 9,900원 (쿠폰가)",
         note: "스토어 1055350 비공개 · 품절임박 7개. 쿠폰가 변동이 있어 본문에 가격 표기 안 함.",
         ch: { ig: false, fb: false, tt: false, yt: false, th: false, nc: false }, links: [] },
 
-      { no: "053", name: "사각 누빔 난방텐트", title: "20초", status: "ready", kw: "나도",
+      { no: "T02", name: "사각 누빔 난방텐트", title: "20초", status: "ready", kw: "나도",
         price: "일반 76,600 / 와우 57,600",
         note: "스토어 1055351 비공개. 키워드 `나도`는 흔한 말이라 교체 필요. 세탁 손세탁 권장.",
         ch: { ig: false, fb: false, tt: false, yt: false, th: false, nc: false }, links: [] },
 
-      { no: "054", name: "창문 흡착식 연장봉 건조대", title: "마글론 확정 · 영상 준비", status: "ready", kw: "건조대",
+      { no: "T03", name: "창문 흡착식 연장봉 건조대", title: "마글론 확정 · 영상 준비", status: "ready", kw: "건조대",
         price: "마글론 5,460원 (그레이 120~210cm)",
-        note: "클립 5편 + 대본 준비됨. 영상 완성 뒤 스토어 등록. 클립 4는 [055]로 분리.",
+        note: "클립 5편 + 대본 준비됨. 영상 완성 뒤 스토어 등록. 클립 4는 [T04]로 분리.",
         ch: { ig: false, fb: false, tt: false, yt: false, th: false, nc: false }, links: [] },
 
-      { no: "055", name: "창문 접이식 건조대", title: "보류", status: "hold", kw: null,
+      { no: "T04", name: "창문 접이식 건조대", title: "보류", status: "hold", kw: null,
         price: "후보 3종 9,800~17,900원",
         note: "사각형으로 펼쳐지는 작동 방식이 달라 분리. 클립 3·5는 다른 제품이라 따로 뺌.",
         ch: { ig: false, fb: false, tt: false, yt: false, th: false, nc: false }, links: [] }
@@ -1989,7 +1999,7 @@
     checklist: [
       { g: "업로드 전", items: [
         { id: "dm", t: "메타 자동 DM 키워드 분리 확인", s: "[048] 텐트 · [047] 욕실 · [046] 책상 · [045] 문틈 · [044] 바구니" },
-        { id: "store", t: "쿠팡 스토어 새 컬렉션 공개 토글 ON", s: "[049]~[053]은 OFF 유지 · [046] 1번 고정" },
+        { id: "store", t: "쿠팡 스토어 새 컬렉션 공개 토글 ON", s: "[049]~[051]·[T01]은 OFF 유지 · [046] 1번 고정" },
         { id: "partner", t: "파트너스 고지 문구 링크 아래에 넣기", s: "링크 누르기 전에 보이게" },
         { id: "video", t: "틱톡·인스타용 영상·문구 전달", s: "틱톡은 직접 업로드" }
       ] },
@@ -4170,7 +4180,14 @@
     { k: "ready", l: "비공개·편집대기", rule: "작은 번호순", asc: true },
     { k: "hold", l: "보류", rule: "최신순", asc: false }
   ];
-  function dlNoVal(no) { return parseInt(no, 10) || 0; }
+  function dlNoVal(no) {
+    /* 정식 번호 [051]은 숫자 그대로, 스토어 임시번호 [T01]은 숫자 뒤로 보내되 T01 → T02 순서를 지킨다 */
+    var s = String(no == null ? "" : no).trim();
+    var t = /^T\s*0*(\d+)$/i.exec(s);
+    if (t) return 100000 + parseInt(t[1], 10);
+    var n = parseInt(s, 10);
+    return isNaN(n) ? 99999 : n;   /* 번호가 아닌 값은 맨 뒤로 */
+  }
   function dlSortByNo(list, asc) {
     list.sort(function (a, b) { return asc ? dlNoVal(a.no) - dlNoVal(b.no) : dlNoVal(b.no) - dlNoVal(a.no); });
     return list;
@@ -4278,19 +4295,38 @@
     return card;
   }
 
-  /* ── 영상별 성적 — ‹ › 로 넘기는 부분 ── */
+  /* ── 영상별 성적 — ‹ › 로 넘기는 부분 ──
+     지표 탭을 열면 늘 가장 최근에 올린 영상이 먼저 보인다(예전에 보던 영상은 새로 열 때 기억하지 않음).
+     이 화면에 있는 동안 ‹ › 로 고른 영상은 그대로 유지된다. */
   var dlVidNo = null;
-  try { dlVidNo = localStorage.getItem("didi.dlvid"); } catch (e) { dlVidNo = null; }
+
+  /* 영상의 올린 날짜 — postedAt이 있으면 그걸, 없으면 date. 둘 다 없으면 ""(맨 뒤로) */
+  function dlVidStamp(v) {
+    return String((v && (v.postedAt || v.date)) || "");
+  }
+  /* 가장 최근 영상 번호 — 날짜(date·postedAt)가 가장 늦은 것, 날짜가 없으면 배열 마지막 */
+  function dlLatestVidNo() {
+    var vs = (DL && DL.videos) || [];
+    if (!vs.length) return null;
+    var best = vs[vs.length - 1], bt = dlVidStamp(vs[vs.length - 1]);
+    vs.forEach(function (x) {
+      var t = dlVidStamp(x);
+      if (t && (!bt || t > bt)) { best = x; bt = t; }
+    });
+    return best.no;
+  }
 
   function dlVidIndex() {
     var vs = (DL && DL.videos) || [];
+    if (!vs.length) return -1;
     for (var i = 0; i < vs.length; i++) if (vs[i].no === dlVidNo) return i;
+    dlVidNo = dlLatestVidNo();
+    for (var j = 0; j < vs.length; j++) if (vs[j].no === dlVidNo) return j;
     return vs.length - 1;
   }
 
   function dlVidSelect(no, scroll) {
     dlVidNo = no;
-    try { localStorage.setItem("didi.dlvid", no); } catch (e) {}
     renderDLVideo();
     if (scroll) {
       var box = $("dlVidPick");
@@ -4309,7 +4345,7 @@
     var vs = (DL && DL.videos) || [];
     if (!vs.length) return;
     var i = dlVidIndex();
-    if (i < 0) { i = vs.length - 1; dlVidNo = vs[i].no; }
+    if (i < 0) { return; }
     var v = vs[i];
     dlVidNo = v.no;
 
@@ -4539,6 +4575,13 @@
   /* ── 영상별 종합 순위 — 확인 클릭 + 퀄리티(유지율·저장·공유)를 한 표로. 머리글을 누르면 그 항목으로 다시 줄 세운다 ── */
   var dlRankSort = "views";   /* views | click | ret | ss */
   var dlRankDesc = true;
+  /* 순위표를 올린 날짜 기준(최신순)으로 볼지 — 머리글 지표 정렬과 별개인 토글 */
+  var dlRankRecent = false;
+  try { dlRankRecent = localStorage.getItem("didi.dlrankrecent") === "1"; } catch (e) { dlRankRecent = false; }
+  function dlSetRecent(on) {
+    dlRankRecent = !!on;
+    try { localStorage.setItem("didi.dlrankrecent", dlRankRecent ? "1" : "0"); } catch (e) {}
+  }
 
   function dlRankRows() {
     var views = {}, qmap = {};
@@ -4559,6 +4602,7 @@
         : (dlViews24[v.no] !== undefined ? dlViews24[v.no] : null);
       return {
         no: v.no, name: v.name, total: tot, ch: vv ? vv.ch : {},
+        stamp: dlVidStamp(v),
         ret: q.ret, avgRet: dlRetAvg(q),
         ss: dlSaveShare(v.no, tot).total,
         h24: c.h24, sum: c.sum, day: c.day,
@@ -4585,7 +4629,18 @@
     var canRet = dlHasMet("ret"), canSS = dlHasMet("ss");
     /* 고른 채널에 없는 기준으로 정렬돼 있으면 조회 순으로 되돌린다 */
     if ((key === "ret" && !canRet) || (key === "ss" && !canSS)) { key = dlRankSort = "views"; dlRankDesc = true; }
-    rows.sort(function (a, b) {
+    if (dlRankRecent) {
+      /* 최신순 — 올린 날짜(YYYY-MM-DD) 내림차순, 날짜가 없는 영상은 맨 아래, 같은 날은 총조회 큰 쪽 */
+      rows.sort(function (a, b) {
+        var ta = a.stamp || "", tb = b.stamp || "";
+        if (ta !== tb) {
+          if (!ta) return 1;
+          if (!tb) return -1;
+          return ta < tb ? 1 : -1;
+        }
+        return (b.total || 0) - (a.total || 0);
+      });
+    } else rows.sort(function (a, b) {
       var va = dlRankVal(a, key), vb = dlRankVal(b, key);
       if (va === null && vb === null) return (b.total || 0) - (a.total || 0);
       if (va === null) return 1;
@@ -4594,7 +4649,7 @@
       return (b.total || 0) - (a.total || 0);   /* 같은 값이면 총조회 큰 쪽을 위로 */
     });
     function th(k, label, sub) {
-      var on = dlRankSort === k;
+      var on = dlRankSort === k && !dlRankRecent;
       return '<th class="sortable' + (on ? " on" : "") + '" data-sort="' + k + '" tabindex="0" role="button" aria-sort="' +
         (on ? (dlRankDesc ? "descending" : "ascending") : "none") + '">' + label +
         (sub ? '<span class="thsub">' + sub + "</span>" : "") +
@@ -4602,7 +4657,7 @@
     }
     /* 유지율 머리글 — 아래 데이터 3칸과 같은 grid로 '유 | 인 | 틱'만 나란히 */
     function retTh() {
-      var on = dlRankSort === "ret";
+      var on = dlRankSort === "ret" && !dlRankRecent;
       var chs = one ? [one] : DLRATE_SHOW;
       return '<th class="sortable ret' + (one ? " one" : "") + (on ? " on" : "") + '" data-sort="ret" tabindex="0" role="button" aria-sort="' +
         (on ? (dlRankDesc ? "descending" : "ascending") : "none") + '">유지율' +
@@ -4651,11 +4706,19 @@
     box.innerHTML = html;
 
     var m = $("dlRankMeta");
-    if (m) m.textContent = (one ? DLCH_NAME[one] + " · " : "") + ({ views: one ? "조회" : "총조회", click: "클릭", ret: "유지율", ss: "저장·공유" })[key] + (dlRankDesc ? " 높은 순" : " 낮은 순");
+    if (m) m.textContent = dlRankRecent
+      ? (one ? DLCH_NAME[one] + " · " : "") + "최신순 · 최근 올린 영상부터"
+      : (one ? DLCH_NAME[one] + " · " : "") + ({ views: one ? "조회" : "총조회", click: "클릭", ret: "유지율", ss: "저장·공유" })[key] + (dlRankDesc ? " 높은 순" : " 낮은 순");
+    var bar = $("dlRankSortBar");
+    if (bar) Array.prototype.forEach.call(bar.querySelectorAll("[data-rsort]"), function (b) {
+      var want = b.getAttribute("data-rsort") === "recent";
+      b.setAttribute("aria-pressed", want === dlRankRecent ? "true" : "false");
+    });
     var ths = box.querySelectorAll("th[data-sort]");
     for (var t = 0; t < ths.length; t++) {
       ths[t].addEventListener("click", function () {
         var k = this.getAttribute("data-sort");
+        dlSetRecent(false);   /* 머리글을 누르면 지표 정렬로 돌아간다 */
         if (dlRankSort === k) dlRankDesc = !dlRankDesc;
         else { dlRankSort = k; dlRankDesc = true; }
         renderDLRank();
@@ -4664,6 +4727,20 @@
         if (e.key === "Enter" || e.key === " " || e.keyCode === 13 || e.keyCode === 32) { e.preventDefault(); this.click(); }
       });
     }
+  }
+
+  function bindDLRankSort() {
+    var bar = $("dlRankSortBar");
+    if (!bar) return;
+    Array.prototype.forEach.call(bar.querySelectorAll("[data-rsort]"), function (b) {
+      b.addEventListener("click", function () {
+        var want = this.getAttribute("data-rsort") === "recent";
+        if (want === dlRankRecent) return;
+        dlSetRecent(want);
+        if (!want) { dlRankSort = "views"; dlRankDesc = true; }   /* 조회순으로 되돌릴 때는 기본 정렬로 */
+        renderDLRank();
+      });
+    });
   }
 
   function renderDLMetrics() {
@@ -4821,6 +4898,11 @@
       var p = $("dl-" + k);
       if (p) p.hidden = (k !== name);
     });
+    /* 지표 탭을 열면 해석은 늘 가장 최근 영상부터 — 그 화면에서 넘겨 고른 영상은 그대로 둔다 */
+    if (name === "metrics" && typeof DL !== "undefined" && DL && DL.videos && DL.videos.length) {
+      var latest = dlLatestVidNo();
+      if (latest && latest !== dlVidNo) { dlVidNo = latest; renderDLVideo(); }
+    }
     Array.prototype.forEach.call(document.querySelectorAll("[data-dl]"), function (b) {
       var on = b.getAttribute("data-dl") === name;
       b.setAttribute("aria-selected", on ? "true" : "false");
@@ -6788,6 +6870,7 @@
   bindDLVideoStack();
   bindDLVideo();
   bindDLChFilter();
+  bindDLRankSort();
   wCurrent = todayKey();
   var bootPts = wSeries();
   if (bootPts.length) {
