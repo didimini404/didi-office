@@ -1,5 +1,5 @@
 /* 디디 비서실 — 오프라인 우선 캐시 (앱 셸) */
-const CACHE = "didi-office-v59";
+const CACHE = "didi-office-v60";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png", "./icon-180.png"];
 
 self.addEventListener("install", (e) => {
