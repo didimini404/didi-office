@@ -131,6 +131,20 @@
   .note b{color:var(--ink2); font-weight:700}
   .counter{font-size:12px; color:var(--muted); text-align:right; margin-top:6px; font-variant-numeric:tabular-nums}
 
+  /* ── 파일 불러오기 바 (.wav / .srt) ── */
+  .imp{
+    display:flex; align-items:center; gap:9px; flex-wrap:wrap;
+    margin-top:11px; padding-top:11px; border-top:1px solid var(--line2);
+    position:relative;
+  }
+  .imp__b{flex:0 0 auto; min-height:40px; padding:0 13px; font-size:13px}
+  .imp__b[disabled]{opacity:.55}
+  .imp__n{flex:1 1 150px; min-width:0; font-size:11.5px; color:var(--muted); line-height:1.45}
+  .imp__n b{color:var(--ink2); font-weight:700}
+  .imp__n.on{color:var(--blue-ink)}
+  .imp__n.err{color:var(--danger, #C0392B)}
+  .imp__f{position:absolute; left:0; bottom:0; width:1px; height:1px; opacity:0; pointer-events:none}
+
   /* ── buttons ── */
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:7px;
@@ -365,8 +379,13 @@
     color:var(--muted); font-size:18px; line-height:1; cursor:pointer;
   }
   .hrow__x:active{background:var(--danger-soft); color:var(--danger)}
+  .hrow__name{
+    margin:4px 0 0; font-size:12.5px; font-weight:700; color:var(--ink2);
+    letter-spacing:-0.01em; line-height:1.35;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
   .hrow__prev{
-    font-size:12.5px; color:var(--ink); margin:2px 0 8px;
+    font-size:12.5px; color:var(--muted); margin:1px 0 8px;
     overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
   }
   .hrow__acts{display:flex; gap:6px}
@@ -453,6 +472,11 @@
 예) 이거 하나면 주방이 싹 정리돼요.
 착! 붙여만 보세요."></textarea>
     <div class="counter" id="scriptCount">0자 · 0줄</div>
+    <div class="imp">
+      <button type="button" class="btn btn--quiet imp__b" id="impBtn">📂 .wav / .srt 불러오기</button>
+      <input type="file" id="impFiles" class="imp__f" accept=".wav,.srt,audio/*,.txt" multiple tabindex="-1" aria-hidden="true">
+      <span class="imp__n" id="impNote">디디가 만든 WAV·SRT를 그대로 열어 자막을 고칠 수 있어요 · API 키 없이도 돼요</span>
+    </div>
   </section>
 
   <!-- 2 목소리 -->
@@ -583,13 +607,13 @@
       <span class="card__hint" id="resultMeta"></span>
     </div>
 
-    <div class="stats">
+    <div class="stats" id="statBox">
       <div class="stat"><span>원본</span><b id="statOrig">–</b></div>
       <div class="stat"><span id="statTrimLabel">내보낼 파일</span><b id="statTrim">–</b></div>
       <div class="stat"><span id="statCutLabel">단축</span><b id="statCut" class="cut">–</b></div>
     </div>
 
-    <div class="players">
+    <div class="players" id="playersBox">
       <div class="player" id="playerOrig">
         <div class="player__t">원본 (자르기 전)</div>
         <audio id="audioOrig" controls preload="metadata"></audio>
@@ -600,12 +624,12 @@
       </div>
     </div>
 
-    <div class="row mt8" style="gap:8px; flex-wrap:wrap">
+    <div class="row mt8" id="resultTools" style="gap:8px; flex-wrap:wrap">
       <button type="button" class="btn btn--quiet btn--sm" id="reTrim">무음 설정 다시 적용</button>
       <button type="button" class="btn btn--quiet btn--sm" id="reSrt">자막 다시 계산</button>
     </div>
 
-    <div class="dl">
+    <div class="dl" id="dlBox">
       <input type="text" id="fname" placeholder="파일 이름" style="font-size:13px; padding:9px 11px">
       <div class="dl__row mt8">
         <button type="button" class="btn btn--tint dlbtn" id="dlWav">WAV 받기 · 무음 유지</button>
@@ -1447,6 +1471,9 @@
     busy: false,
     urls: [],
     isTest: false,
+    fromFile: false,     // .srt 파일에서 불러온 자막(시간을 파일 그대로 둔다)
+    fileRows: null,      // 불러온 자막 원문(문장부호 빼기 토글용)
+    importName: '',      // 불러온 파일 이름
     meta: ''
   };
 
@@ -1505,6 +1532,12 @@
     var keep = !st.enabled;                       // 무음 유지 모드
 
     $('#resultCard').classList.add('on');
+    // 자막만 불러온 경우에 숨겼던 칸들을 되돌린다
+    $('#statBox').style.display = '';
+    $('#playersBox').style.display = '';
+    $('#resultTools').style.display = '';
+    $('#dlWav').style.display = '';
+    $('#dlWavOrig').style.display = '';
     $('#statOrig').textContent = dur1(st.orig);
     $('#statTrimLabel').textContent = '내보낼 파일';
     $('#statTrim').textContent = dur1(st.trimmed);
@@ -1528,7 +1561,8 @@
       cutEl.textContent = '없음';
       cutEl.className = '';
     }
-    $('#resultMeta').textContent = (state.isTest ? '테스트 음성 · ' : '') +
+    $('#resultMeta').textContent = (state.importName ? '불러온 파일 · ' : '') +
+      (state.isTest ? '테스트 음성 · ' : '') +
       (keep ? '무음 유지' : '무음 제거') + ' · ' +
       Math.round(state.orig.sampleRate / 1000) + 'kHz';
 
@@ -1622,7 +1656,9 @@
 
     $('#srtCount').textContent = state.rows.length + '줄';
     var fit = '';
-    if (state.trim && !state.trim.stats.enabled) {
+    if (state.fromFile) {
+      fit = '불러온 자막 시간 그대로';
+    } else if (state.trim && !state.trim.stats.enabled) {
       fit = state.rows.gapsSkipped
         ? '무음 ' + state.rows.gapsSkipped + '곳은 자막 없이 비움'
         : '발화 구간 안에만 맞춤';
@@ -1707,6 +1743,9 @@
     var opts = getTrimOpts();
     state.trim = trimSilence(audio.samples, audio.sampleRate, opts);
 
+    state.fromFile = false;              // 새로 만든 결과는 대본에서 자막을 다시 만든다
+    state.fileRows = null;
+    state.importName = '';
     state.rows = buildSubtitleRows(scriptText);
     renderResult();
 
@@ -2004,6 +2043,7 @@
       var orig = wavBlob(state.orig.samples, state.orig.sampleRate);
       entry = {
         createdAt: Date.now(),
+        fileName: baseName(),            // 받을 때 쓰는 파일 이름
         voice: $('#voice').value,
         model: $('#model').value,
         script: $('#script').value.trim(),
@@ -2126,12 +2166,15 @@
       state.rows = (e.rows || []).map(function (r) { return { text: r.text, start: r.start, end: r.end }; });
       if (e.gaps != null) state.rows.gapsSkipped = e.gaps;
       state.isTest = false;
+      state.fromFile = false;            // 최근 결과는 저장해 둔 자막을 그대로 살린다
+      state.fileRows = null;
+      state.importName = '';
 
       $('#script').value = e.script || '';
       saveScript();
       updateCounts();
 
-      $('#fname').value = histStamp(e.createdAt);
+      $('#fname').value = e.fileName || histStamp(e.createdAt);
       renderResult();
       $('#resultCard').scrollIntoView({ block: 'start' });
       toast('불러왔어요 · 다시 받거나 고칠 수 있어요');
@@ -2180,6 +2223,10 @@
         });
         top.appendChild(x);
 
+        var fileName = e.fileName || histStamp(e.createdAt);   // 예전 기록은 기본 이름 모양으로
+        var nameEl = el('div', 'hrow__name', '\ud83d\udcc4 ' + fileName);
+        nameEl.title = fileName;
+
         var prev = el('div', 'hrow__prev',
           (e.rows && e.rows[0] && e.rows[0].text) || (e.script || '').split(/\r?\n/)[0] || '—');
 
@@ -2213,6 +2260,7 @@
         load.appendChild(loadB);
 
         row.appendChild(top);
+        row.appendChild(nameEl);
         row.appendChild(prev);
         row.appendChild(acts);
         row.appendChild(load);
@@ -2228,6 +2276,316 @@
       clearBtn.hidden = true;
       list.appendChild(el('p', 'hist-empty', '이 브라우저에서는 최근 결과를 저장할 수 없어요.'));
     });
+  }
+
+  /* ══════════════════════════════════════════
+     파일 불러오기 (.wav / .srt)
+     — 디디가 만들어 준 결과물을 그대로 열어 자막만 고친다.
+       Gemini API 키가 없어도 불러오기·편집·.srt 저장이 된다.
+     ══════════════════════════════════════════ */
+  var IMP_MAX_MB = 60;
+  var IMP_HELP = '디디가 만든 WAV·SRT를 그대로 열어 자막을 고칠 수 있어요 · API 키 없이도 돼요';
+
+  function impNote(msg, kind) {
+    var n = $('#impNote');
+    if (!n) return;
+    n.innerHTML = msg == null ? IMP_HELP : msg;
+    n.classList.toggle('on', kind === 'on');
+    n.classList.toggle('err', kind === 'err');
+  }
+
+  // 브라우저 파일 → 글자 (UTF-8 먼저, 깨지면 EUC-KR — 윈도우에서 만든 .srt 대비)
+  function readTextFile(file) {
+    return file.arrayBuffer().then(function (buf) {
+      var txt = '';
+      try { txt = new TextDecoder('utf-8').decode(buf); } catch (e) { txt = ''; }
+      if (!txt || txt.indexOf('\uFFFD') !== -1) {
+        try {
+          var alt = new TextDecoder('euc-kr').decode(buf);
+          if (alt && alt.indexOf('\uFFFD') === -1) txt = alt;
+        } catch (e2) {}
+      }
+      return String(txt || '').replace(/^\uFEFF/, '');
+    });
+  }
+
+  // 표준 SRT(번호 / 00:00:01,200 --> 00:00:02,400 / 글자) → [{text,start,end}]
+  function parseSrt(text) {
+    var t = String(text || '').replace(/\r\n?/g, '\n').replace(/^\uFEFF/, '');
+    var rows = [];
+    t.split(/\n{2,}/).forEach(function (block) {
+      if (!block || !block.trim()) return;
+      var lines = block.split('\n');
+      var ti = -1;
+      for (var i = 0; i < lines.length; i++) {
+        if (/-->/.test(lines[i])) { ti = i; break; }
+      }
+      if (ti < 0) return;
+      var m = /^\s*(.+?)\s*-->\s*(.+?)\s*$/.exec(lines[ti]);
+      if (!m) return;
+      var aTok = m[1].trim().split(/\s+/)[0];         // 시간 뒤에 붙는 위치값(X1:…)은 버린다
+      var bTok = m[2].trim().split(/\s+/)[0];
+      if (!/\d/.test(aTok)) return;
+      var start = tcParse(aTok);
+      var end = tcParse(bTok);
+      var body = lines.slice(ti + 1).join('\n').replace(/^\s+|\s+$/g, '');
+      if (!body) return;                              // 글자 없는 블록은 건너뛴다
+      if (!isFinite(start) || start < 0) start = 0;
+      if (!isFinite(end) || end < start) end = start;
+      if (end < start + 0.05) end = start + 0.05;
+      rows.push({ text: body, start: start, end: end });
+    });
+    return rows;
+  }
+
+  // AudioBuffer → 모노 Float32 (여러 채널이면 평균)
+  function audioBufferToMono(ab) {
+    var ch = ab.numberOfChannels || 1;
+    var n = ab.length || 0;
+    var out = new Float32Array(n);
+    if (!n) return { samples: out, sampleRate: ab.sampleRate || 24000 };
+    if (ch === 1) {
+      out.set(ab.getChannelData(0));
+    } else {
+      for (var c = 0; c < ch; c++) {
+        var d = ab.getChannelData(c);
+        for (var i = 0; i < n; i++) out[i] += d[i] / ch;
+      }
+    }
+    return { samples: out, sampleRate: ab.sampleRate || 24000 };
+  }
+
+  function pcmChannelsToMono(d) {
+    if (!d || !d.channels || d.channels === 1) return d;
+    var ch = d.channels, frames = Math.floor(d.samples.length / ch);
+    var out = new Float32Array(frames);
+    for (var i = 0; i < frames; i++) {
+      var s = 0;
+      for (var c = 0; c < ch; c++) s += d.samples[i * ch + c];
+      out[i] = s / ch;
+    }
+    return { samples: out, sampleRate: d.sampleRate, channels: 1, mimeType: d.mimeType };
+  }
+
+  // RIFF 안의 fmt 청크만 읽어 형식을 확인한다(24bit 같은 지원 밖 형식을 가려내려고)
+  function wavFmtInfo(bytes) {
+    if (!(bytes.length > 12 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46)) return null;
+    var dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    var p = 12, info = null;
+    while (p + 8 <= bytes.byteLength) {
+      var id = String.fromCharCode(bytes[p], bytes[p + 1], bytes[p + 2], bytes[p + 3]);
+      var size = dv.getUint32(p + 4, true);
+      var body = p + 8;
+      if (id === 'fmt ' && body + 16 <= bytes.byteLength) {
+        info = {
+          fmt: dv.getUint16(body, true),
+          channels: dv.getUint16(body + 2, true) || 1,
+          rate: dv.getUint32(body + 4, true) || 24000,
+          bits: dv.getUint16(body + 14, true) || 16
+        };
+        break;
+      }
+      p = body + size + (size % 2);
+    }
+    return info;
+  }
+
+  // 브라우저 디코더(압축 형식·24bit 등) — AudioBuffer는 컨텍스트 샘플레이트로 리샘플된다
+  function decodeWithContext(buf, bytes) {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) throw new Error('이 오디오는 이 브라우저가 열지 못해요. .wav로 넣어 주세요.');
+    var ctx = null;
+    try { ctx = new AC(); } catch (e) {
+      throw new Error('이 오디오는 이 브라우저가 열지 못해요. .wav로 넣어 주세요.');
+    }
+    var done = function () { try { ctx.close(); } catch (e) {} };
+    var p;
+    try {
+      p = ctx.decodeAudioData(buf.slice(0));       // 디코더가 버퍼를 가져가므로 사본을 준다
+    } catch (e) {
+      done();
+      throw new Error('이 오디오는 이 브라우저가 열지 못해요. .wav로 넣어 주세요.');
+    }
+    if (!p || !p.then) {                           // 옛 방식(콜백) 브라우저
+      done();
+      throw new Error('이 오디오는 이 브라우저가 열지 못해요. .wav로 넣어 주세요.');
+    }
+    return p.then(function (ab) {
+      done();
+      var a = audioBufferToMono(ab);
+      if (!a.samples.length) throw new Error('오디오에 소리가 없어요.');
+      return a;
+    }, function () {
+      done();
+      throw new Error('이 오디오는 이 브라우저가 열지 못해요. .wav로 넣어 주세요.');
+    });
+  }
+
+  // 오디오 파일 → {samples, sampleRate}.
+  // PCM WAV는 기존 디코더로 원본 샘플레이트 그대로(24kHz 유지), 그 밖은 브라우저 디코더
+  function decodeAudioFile(file) {
+    return file.arrayBuffer().then(function (buf) {
+      var bytes = new Uint8Array(buf);
+      var info = wavFmtInfo(bytes);
+      var pcmOk = info && (info.fmt === 3 || info.fmt === 1) && (info.bits === 8 || info.bits === 16 || info.bits === 32);
+      if (pcmOk) {
+        try {
+          var d = pcmChannelsToMono(decodeWav(bytes, 'audio/wav'));
+          if (d && d.samples && d.samples.length) return d;
+        } catch (e) { /* 아래 브라우저 디코더로 */ }
+      }
+      return decodeWithContext(buf, bytes);
+    });
+  }
+
+  function classifyFiles(files) {
+    var out = { audio: null, srt: null, txt: null, others: [] };
+    files.forEach(function (f) {
+      var n = String(f.name || '').toLowerCase();
+      var type = String(f.type || '').toLowerCase();
+      if (!out.srt && /\.srt$/.test(n)) { out.srt = f; return; }
+      if (!out.audio && (/\.(wav|wave|mp3|m4a|aac|ogg|oga|flac|webm|mp4)$/.test(n) || /^audio\//.test(type))) { out.audio = f; return; }
+      if (!out.txt && (/\.(txt|md)$/.test(n) || /^text\//.test(type))) { out.txt = f; return; }
+      out.others.push(f.name || '?');
+    });
+    return out;
+  }
+
+  // 불러온 자막 글자에 문장부호 빼기 설정을 (다시) 적용
+  function applyFileStrip() {
+    if (!state.fromFile || !state.fileRows) return;
+    state.rows.forEach(function (row, i) {
+      var raw = (state.fileRows[i] && state.fileRows[i].text) || row.text;
+      if (raw == null) return;
+      var t = stripMode ? stripPunct(raw) : raw;
+      row.text = t || raw;                            // 부호만 있던 줄은 원문을 남긴다
+    });
+  }
+
+  // 오디오 없이 .srt만 불러왔을 때 — 통계·플레이어·WAV 받기는 숨기고 자막만 보여 준다
+  function renderSrtOnly() {
+    $('#resultCard').classList.add('on');
+    $('#statBox').style.display = 'none';
+    $('#playersBox').style.display = 'none';
+    $('#resultTools').style.display = 'none';
+    $('#dlWav').style.display = 'none';
+    $('#dlWavOrig').style.display = 'none';
+    $('#dlNote').innerHTML = '오디오 없이 자막만 불러왔어요. 소리도 같이 들으려면 <b>.wav</b>를 함께 골라 주세요. .srt는 이대로 고쳐서 다시 받을 수 있어요.';
+    $('#resultMeta').textContent = '불러온 자막 · ' + state.rows.length + '줄';
+    renderSrt();
+  }
+
+  async function importFiles(list) {
+    var files = Array.prototype.slice.call(list || []);
+    if (!files.length) return;
+    var pick = classifyFiles(files);
+    if (!pick.audio && !pick.srt && !pick.txt) {
+      toast('.wav나 .srt 파일을 골라 주세요');
+      impNote('이 파일은 열 수 없어요 — <b>.wav</b>나 <b>.srt</b>를 골라 주세요', 'err');
+      return;
+    }
+    var big = files.filter(function (f) { return (f.size || 0) > IMP_MAX_MB * 1024 * 1024; });
+    if (big.length) {
+      toast(IMP_MAX_MB + 'MB 넘는 파일은 열 수 없어요');
+      impNote(IMP_MAX_MB + 'MB보다 큰 파일이에요 — 더 짧게 잘라서 넣어 주세요', 'err');
+      return;
+    }
+
+    var base = String((pick.srt || pick.audio || pick.txt).name || '').replace(/\.[^.]+$/, '');
+    var btn = $('#impBtn');
+    if (btn) { btn.disabled = true; btn.textContent = '불러오는 중…'; }
+    impNote('불러오는 중…', 'on');
+    showError('');
+
+    try {
+      var r = await Promise.all([
+        pick.srt ? readTextFile(pick.srt).then(parseSrt) : Promise.resolve(null),
+        pick.txt ? readTextFile(pick.txt) : Promise.resolve(null),
+        pick.audio ? decodeAudioFile(pick.audio) : Promise.resolve(null)
+      ]);
+      var srtRows = r[0], txtBody = r[1], audio = r[2];
+
+      if (pick.srt && (!srtRows || !srtRows.length)) {
+        throw new Error('SRT에서 자막 줄을 찾지 못했어요. 번호 · 시간 · 글자 순서로 된 표준 SRT인지 확인해 주세요.');
+      }
+      if (pick.audio && (!audio || !audio.samples || !audio.samples.length)) {
+        throw new Error('오디오에 소리가 없어요.');
+      }
+
+      // 불러온 자막 시간은 파일에 적힌 그대로 보여 준다 — 남아 있던 밀기 값은 0으로
+      var movedOff = offset !== 0;
+      if (movedOff) { offset = 0; saveOffset(); }
+
+      if (audio) {
+        // 무음 제거가 켜져 있으면 소리가 잘려 자막 시간과 어긋난다 — 불러올 때는 무음 유지로
+        if ($('#trimOn').checked) {
+          $('#trimOn').checked = false;
+          saveTrimOpts();
+        }
+        state.orig = { samples: audio.samples, sampleRate: audio.sampleRate };
+        state.trim = trimSilence(state.orig.samples, state.orig.sampleRate, getTrimOpts());
+        state.isTest = false;
+      }
+
+      if (srtRows) {
+        state.rows = srtRows.map(function (row) { return { text: row.text, start: row.start, end: row.end }; });
+        state.fileRows = srtRows.map(function (row) { return { text: row.text }; });
+        state.fromFile = true;
+        applyFileStrip();
+      } else if (txtBody != null) {
+        $('#script').value = txtBody;                  // .txt는 대본으로 넣는다
+        saveScript();
+        updateCounts();
+        state.fromFile = false;
+        state.fileRows = null;
+        state.rows = audio ? buildSubtitleRows(txtBody) : [];
+      } else if (audio && !state.rows.length) {
+        // .wav만 — 지금 자막이 있으면 그대로 두고, 없으면 대본으로 맞춘다
+        var s = $('#script').value.trim();
+        state.rows = s ? buildSubtitleRows(s) : [];
+      }
+
+      state.importName = base;
+      $('#fname').value = base || defaultName();
+
+      var bits = [];
+      bits.push('<b>' + (base || '불러온 파일') + '</b>');
+
+      if (audio) {
+        renderResult();
+        if (state.rows.length) bits.push('자막 ' + state.rows.length + '줄');
+        bits.push(dur1(state.trim.stats.trimmed));
+        if (!state.rows.length) bits.push('대본을 넣으면 자막이 만들어져요');
+        if (movedOff) bits.push('자막 밀기를 0으로 맞췄어요');
+        impNote(bits.join(' · '), 'on');
+        $('#resultCard').scrollIntoView({ block: 'start' });
+        toast(pick.srt ? 'WAV·SRT를 불러왔어요 · 자막 ' + state.rows.length + '줄' : '오디오를 불러왔어요');
+      } else if (srtRows) {
+        // 자막만 — 앞서 만들던 다른 오디오가 화면에 남아 섞이지 않게 내린다
+        state.orig = null;
+        state.trim = null;
+        renderSrtOnly();
+        bits.push('자막 ' + state.rows.length + '줄');
+        if (movedOff) bits.push('자막 밀기를 0으로 맞췄어요');
+        impNote(bits.join(' · '), 'on');
+        $('#resultCard').scrollIntoView({ block: 'start' });
+        toast('SRT를 불러왔어요 · 자막 ' + state.rows.length + '줄');
+      } else {
+        // .txt만 — 대본칸에 넣고, 목소리를 만들면 자막이 나온다고 알린다
+        state.orig = null;
+        state.trim = null;
+        bits.push('대본 ' + ($('#script').value.trim() ? $('#script').value.trim().split(/\r?\n/).length : 0) + '줄을 넣었어요 — 목소리를 만들면 자막이 나와요');
+        impNote(bits.join(' · '), 'on');
+        toast('대본을 넣었어요');
+      }
+    } catch (err) {
+      var msg = err && err.message ? err.message : String(err);
+      showError(msg);
+      impNote('불러오지 못했어요 — ' + msg, 'err');
+      toast('불러오지 못했어요');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '📂 .wav / .srt 불러오기'; }
+    }
   }
 
   /* ══════════════════════════════════════════
@@ -2263,6 +2621,18 @@
     s.addEventListener('input', function () { updateCounts(); saveScript(); });
     s.addEventListener('change', saveScript);
     updateCounts();
+
+    /* 파일 불러오기 (.wav / .srt) */
+    var impInput = $('#impFiles');
+    var impBtn = $('#impBtn');
+    if (impBtn && impInput) {
+      impBtn.addEventListener('click', function () { impInput.click(); });
+      impInput.addEventListener('change', function () {
+        var picked = Array.prototype.slice.call(impInput.files || []);
+        impInput.value = '';                 // 같은 파일을 다시 골라도 동작하게
+        importFiles(picked);
+      });
+    }
 
     /* 프롬프트 */
     var p = $('#prompt');
@@ -2372,6 +2742,14 @@
       // 결과가 이미 있으면 바로 다시 계산해서 보여 준다(모드가 바뀌면 자막 기준도 바뀐다)
       if (state.orig && !state.busy) {
         try {
+          if (state.fromFile) {              // 불러온 자막 시간은 파일 그대로 둔다
+            state.trim = trimSilence(state.orig.samples, state.orig.sampleRate, getTrimOpts());
+            renderResult();
+            var on = $('#trimOn').checked;
+            toast(on ? '오디오만 무음 제거본으로 바꿨어요 · 자막 시간은 불러온 그대로예요'
+                     : '무음 유지본으로 바꿨어요');
+            return;
+          }
           processAudio(state.orig, $('#script').value);
           toast($('#trimOn').checked ? '무음 제거본으로 다시 계산했어요' : '무음 유지본으로 다시 계산했어요');
         } catch (e) { showError(e.message || String(e)); }
@@ -2416,12 +2794,25 @@
       if (!state.orig) return;
       if (state.busy) return;
       try {
+        if (state.fromFile) {                  // 자막은 불러온 시간을 유지, 오디오만 다시 분석
+          state.trim = trimSilence(state.orig.samples, state.orig.sampleRate, getTrimOpts());
+          renderResult();
+          toast('무음 설정을 다시 적용했어요 · 자막 시간은 그대로예요');
+          return;
+        }
         processAudio(state.orig, $('#script').value);
         toast('무음 설정을 다시 적용했어요');
       } catch (e) { showError(e.message || String(e)); }
     });
     $('#reSrt').addEventListener('click', function () {
       if (!state.trim) return;
+      if (state.fromFile && !$('#script').value.trim()) {
+        // 불러온 자막 글자를 대본칸으로 올려 두면 다시 계산해도 같은 문장이 된다
+        $('#script').value = state.rows.map(function (r) { return r.text; }).join('\n');
+        saveScript();
+        updateCounts();
+      }
+      state.fromFile = false;
       state.rows = buildSubtitleRows($('#script').value);
       renderSrt();
       toast('자막을 다시 계산했어요');
@@ -2433,7 +2824,10 @@
     stripBox.addEventListener('change', function () {
       stripMode = !!stripBox.checked;
       saveStripMode();
-      if (state.trim && state.orig) {
+      if (state.fromFile && state.rows.length) {      // 불러온 자막은 글자만 바꿔 다시 그린다
+        applyFileStrip();
+        renderSrt();
+      } else if (state.trim && state.orig) {
         state.rows = buildSubtitleRows($('#script').value);
         renderSrt();
       }
@@ -2497,6 +2891,9 @@
       return stripMode;
     },
     alignLines: alignLines,
+    parseSrt: parseSrt,
+    importFiles: importFiles,
+    decodeAudioFile: decodeAudioFile,
     buildSrt: buildSrt,
     shiftedRows: shiftedRows,
     offset: function (v) {
