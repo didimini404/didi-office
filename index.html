@@ -583,6 +583,7 @@
   .wtrend__d.up{color:var(--rose)}
   #panel-weight svg#weightChart{margin:1px auto 0}
   .legend i.tline{background:#3B6FD4; opacity:.75; height:3px; border-radius:2px}
+  .legend i.poop{width:9px; height:9px; border-radius:50%; background:#F59E0B; box-shadow:inset 0 0 0 1.5px #D97706; margin-right:5px}
   .legend b{font-weight:750; color:var(--ink2); font-variant-numeric:tabular-nums}
   #panel-weight .legend{margin-top:5px; gap:9px; font-size:10px}
   #panel-weight .detail{margin-top:7px; padding-top:7px; gap:8px}
@@ -1234,6 +1235,7 @@
         <svg id="weightChart" viewBox="0 0 400 200" role="img" aria-label="공복 체중 추이와 추세선 그래프"></svg>
         <div class="legend">
           <span><i></i>공복 체중</span>
+          <span><i class="poop"></i>전날 💩 다음날</span>
           <span id="wTrendLeg"><i class="tline"></i>추세선</span>
           <span><i class="dash"></i>시작 <b id="wStartLeg">53.4</b></span>
         </div>
@@ -5075,6 +5077,18 @@
     });
     return out;
   }
+  /* 그날 메모 — Firebase 기록이 있으면 그 note, note가 비어 있으면 내장 WD의 note를 본다.
+     didi-steps가 걸음·칼로리만 적어 둔 날은 note가 비어 내장 메모가 가려지기 때문. */
+  function wNoteOf(date) {
+    var n = "";
+    if (Object.prototype.hasOwnProperty.call(S.weight, date)) n = wNorm(S.weight[date]).note || "";
+    if (!n && Object.prototype.hasOwnProperty.call(WD, date)) n = wNorm(WD[date]).note || "";
+    return n;
+  }
+  /* 전날(prev) 메모에 💩 기록이 있으면 그다음 날 체중 점을 주황색으로 그린다 */
+  function wPostPoop(date) {
+    return wNoteOf(addDays(date, -1)).indexOf("💩") >= 0;
+  }
 
   function renderWSummary() {
     var today = todayKey();
@@ -5253,7 +5267,10 @@
       var px = xOf(p.date), py = yOf(p.w);
       var sel = p.date === wSelected;
       var above = py > T + 26;
-      s.push('<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + (sel ? 5 : 3.6) + '" fill="#ffffff" stroke="#3FA87F" stroke-width="2.2"/>');
+      /* 전날 💩 기록이 있는 다음날 측정점은 주황 점으로 (이모지는 얹지 않는다) */
+      var postPoop = wPostPoop(p.date);
+      var dotR = sel ? (postPoop ? 5.4 : 5) : (postPoop ? 4.2 : 3.6);
+      s.push('<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + dotR + '" fill="' + (postPoop ? "#F59E0B" : "#ffffff") + '" stroke="' + (postPoop ? "#D97706" : "#3FA87F") + '" stroke-width="2.2"/>');
       if (!manyPts || sel || pi === 0 || pi === pts.length - 1) {
         s.push('<text x="' + px.toFixed(1) + '" y="' + (above ? py - 9 : py + 16).toFixed(1) + '" text-anchor="middle" font-size="' + (sel ? 11 : 9.5) + '" font-weight="700" fill="currentColor">' + kg(p.w) + '</text>');
       }
