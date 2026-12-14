@@ -2295,6 +2295,17 @@
     var m = n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10;
     return m * p;
   }
+  /* 수익 막대축 전용: 최댓값에 5% 여유만 두고 1·1.2·1.5·2·2.5·3·4·5·6·8·10 × 10^k 로 올린다
+     → 108,059원이면 축 끝 12만원(중간선 6만원), 37,057원이면 4만원, 2,059원이면 2,500원 */
+  function niceRevCeil(v) {
+    if (!v || v <= 0) return 1;
+    var t = v * 1.05;
+    var p = Math.pow(10, Math.floor(Math.log10(t)));
+    var steps = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+    var n = t / p;
+    for (var i = 0; i < steps.length; i++) if (steps[i] >= n - 1e-9) return Math.round(steps[i] * p);
+    return Math.round(10 * p);
+  }
 
   /* ── 그래프 날짜 구간: 7/14/30일 또는 전체 · 끝 날짜를 옮겨 가며 본다 ── */
   var dlRangeSize = 7;     /* 7 | 14 | 30 | 0 = 전체 */
@@ -3076,7 +3087,8 @@
     var iw = g.W - g.L - g.R, ih = g.H - g.T - g.B;
     var vals = dates.map(function (k) { return Math.max(0, (map[k] && map[k].revenue) || 0); });
     var has = dates.map(function (k) { return !!map[k]; });   /* 집계가 없는 날은 숫자 대신 — */
-    var hi = niceCeil(Math.max.apply(null, vals.concat([1])));
+    /* 최댓값에 딱 맞춘 축 (10.8만 → 12만) — 막대 위 숫자는 아래에서 T+9 로 막아 잘리지 않게 한다 */
+    var hi = niceRevCeil(Math.max.apply(null, vals.concat([1])));
     var every = Math.max(1, Math.ceil(dates.length / 7));
     var showVal = g.slot >= 34;
     function yOf(v) { return g.T + ih - (v / hi) * ih; }
