@@ -1224,8 +1224,12 @@
 
       <div class="card wcard">
         <div class="whead">
-          <h2 class="wttl">공복 체중 추이</h2>
+          <h2 class="wttl" id="wChartTitle">공복 체중 추이</h2>
           <span class="wmeta" id="wChartTag">—</span>
+        </div>
+        <div class="chips trendchips wchartmode" id="wChartMode" role="group" aria-label="그래프 보기">
+          <button class="chip" type="button" data-wmode="weight" aria-pressed="true">체중</button>
+          <button class="chip" type="button" data-wmode="fat" aria-pressed="false">체지방량</button>
         </div>
         <div class="wtrend">
           <span>추세선</span>
@@ -1234,10 +1238,10 @@
         </div>
         <svg id="weightChart" viewBox="0 0 400 200" role="img" aria-label="공복 체중 추이와 추세선 그래프"></svg>
         <div class="legend">
-          <span><i></i>공복 체중</span>
-          <span><i class="poop"></i>전날 💩 다음날</span>
+          <span id="wLegW"><i></i><span id="wLegWLab">공복 체중</span></span>
+          <span id="wLegPoop"><i class="poop"></i>전날 💩 다음날</span>
           <span id="wTrendLeg"><i class="tline"></i>추세선</span>
-          <span><i class="dash"></i>시작 <b id="wStartLeg">53.4</b></span>
+          <span id="wLegStart"><i class="dash"></i>시작 <b id="wStartLeg">53.4</b></span>
         </div>
         <div class="detail" id="wDetail">
           <div class="d-main">
@@ -1553,6 +1557,8 @@
   function dateKo(s) {
     if (!s) return "";
     var p = String(s).split("-");
+    // "YYYY-MM"(월까지만 아는 날짜)은 "25년 2월"로, "YYYY-MM-DD"는 "25.2.5"로
+    if (p.length === 2 && /^\d{4}$/.test(p[0]) && /^\d{1,2}$/.test(p[1])) return p[0].slice(2) + "년 " + Number(p[1]) + "월";
     if (p.length < 3) return s;
     return p[0].slice(2) + "." + Number(p[1]) + "." + Number(p[2]);
   }
@@ -2016,6 +2022,52 @@
           tt: { c: '완주 <b>12.2%</b> · 평균 5.93초 — 0:02 이탈로 짧아요.',
                 n: '165 · 좋아요 5 · 댓글 3(모두 우리) · 유입 추천 90.2%',
                 a: '결과 장면을 첫 컷에, 제품 전체 모습을 0.5초 안에.' }
+        }
+      },
+
+      {
+        no: "052", date: "2026-12-13", name: "무타공 스텐 세면대 선반", title: "수전선반 · 13초",
+        postedAt: "2026-12-13 10:00",
+        when: "12/13 10:00 공개 · 5개 채널(클립 앱) · 12/14 19:00 확인(33시간)",
+        cards: [
+          { ch: "인스타", k: "ig", color: "#C13584", big: "1,753", bigsub: "조회 · 도달 1,533 · 33시간",
+            rows: [["도달", "1,533"], ["좋아요", "3"], ["댓글", "4"], ["저장", "9"], ["공유", "4"], ["평균 시청", "4초"], ["팔로우", "+2"]],
+            note: "저장 9·공유 4 = 0.43% · 평균 4초 · 시청자 남성 68.9%" },
+          { ch: "유튜브", k: "yt", color: "#D0322C", big: "1,323", bigsub: "누적 조회 · 계속 시청 31.2% · 33시간",
+            rows: [["계속 시청률", "31.2%"], ["평균 조회율", "108%"], ["평균 시청", "0:15"], ["좋아요", "2"], ["공유", "1"], ["구독자 증가", "+1"]],
+            note: "13초 영상 · 평균 시청 0:15(조회율 108%) · 좋아요 2·공유 1·구독 +1" },
+          { ch: "틱톡", k: "tt", color: "#111111", big: "190", bigsub: "조회 · 완료율 14.6% · 33시간",
+            rows: [["완료율", "14.6%"], ["평균 시청", "4.66초"], ["좋아요", "4"], ["댓글", "1(우리)"], ["저장 / 공유", "0 / 0"], ["이탈 구간", "0:02"]],
+            note: "댓글 1은 우리 댓글 · 0:02 이탈이 반복" },
+          { ch: "스레드", k: "th", color: "#4B5563", big: "23", bigsub: "조회 · 33시간",
+            rows: [["조회한 사람", "21"], ["답글", "1(우리)"]],
+            note: "답글 1은 우리 댓글" },
+          { ch: "페이스북", k: "fb", color: "#1877F2", big: "4", bigsub: "조회 · 33시간",
+            rows: [["조회 계정", "1"], ["댓글", "1(우리)"]],
+            note: "댓글 1은 우리 댓글" },
+          { ch: "네이버클립", k: "nc", color: "#03C75A", big: "0", bigsub: "조회 · 33시간",
+            rows: [], note: "클립 앱으로만 올려 확인 시점 조회 0 · 상세 지표는 따로 확인 안 됨" }
+        ],
+        views: [{ l: "유튜브", v: 1323, c: "#D0322C", k: "yt" }, { l: "인스타", v: 1753, c: "#C13584", k: "ig" },
+                { l: "틱톡", v: 190, c: "#111111", k: "tt" }, { l: "스레드", v: 23, c: "#4B5563", k: "th" },
+                { l: "페이스북", v: 4, c: "#1877F2", k: "fb" }, { l: "클립", v: 0, c: "#03C75A", k: "nc" }],
+        retention: [{ l: "유튜브", v: 31.2, c: "#D0322C", k: "yt", f: "continueRate" },
+                    { l: "틱톡", v: 14.6, c: "#111111", k: "tt", f: "completionRate" }],
+        react: [{ l: "인스타", v: 1.14, c: "#C13584", k: "ig", r: 1 }, { l: "유튜브", v: 0.23, c: "#D0322C", k: "yt", r: 1 },
+                { l: "틱톡", v: 2.63, c: "#111111", k: "tt", r: 1 }],
+        analysis: '<div class="anline"><span class="ank">🎯 핵심 원인</span><span class="antx">9시간에 <b>3,081</b>회까지 붙고 그 뒤 24시간 동안 <b>+212</b>회만 늘었어요 — <b>확산이 멈춘 하루</b>였어요(계속 시청 31.2% · 인스타 평균 4초 · 저장·공유 0.43%).</span></div>'
+          + '<div class="anline"><span class="ank">📊 수치 포인트</span><span class="antx">33시간 총 <b>3,293</b>(유 1,323·인 1,753·틱 190·스 23·페 4·클립 0) · 유튜브 평균 조회율 <b>108%</b>·평균 0:15 · 틱톡 완주 <b>14.6%</b>·평균 4.66초 · 시청자 남성 <b>68.9%</b></span></div>'
+          + '<div class="anline"><span class="ank">💡 다음 액션</span><span class="antx">T08로 갑니다 — <b>첫 0.5초에 결과 동작</b>, 끝 2초에 <b>설치 3단계</b>, 타겟 단어 교정.</span></div>',
+        analysisByCh: {
+          yt: { c: '33시간 1,323 · 계속 시청 <b>31.2%</b> — 노출은 붙었는데 유지가 31%대예요.',
+                n: '평균 조회율 108% · 평균 0:15 · 좋아요 2 · 공유 1 · 구독 +1',
+                a: '첫 0.5초에 결과 동작, 13초 안에 설치 3단계까지.' },
+          ig: { c: '1,753까지 왔지만 저장·공유 <b>0.43%</b>로 목표(1.0%) 미달.',
+                n: '도달 1,533 · 좋아요 3 · 댓글 4 · 저장 9 · 공유 4 · 평균 4초 · 팔로우 +2 · 남성 68.9%',
+                a: '체크리스트 자막을 첫 2초에 고정해 평균 재생(4초)을 끌어올리기.' },
+          tt: { c: '190 · 완료율 <b>14.6%</b> · 평균 4.66초 — 0:02 이탈이 반복돼요.',
+                n: '좋아요 4 · 댓글 1(우리) · 저장·공유 0',
+                a: '0:02 이탈 지점에 설치 결과 컷을 먼저 넣기.' }
         }
       }
     ],
@@ -3696,20 +3748,20 @@
       note: "2025-06~10 신용 명세서 4건 뒤로 끊김 · 정확한 해지일은 KB 앱 확인" },
 
     { id: "hyundai-smile", cat: "카드", kind: "신용", issuer: "현대", name: "스마일 Edition3", tag: "2026-05-13 해지",
-      status: "done", canceled: "2026-05-13", benefit: "7만 + 1.5만 + 1만",
+      status: "done", issued: "2025-05-13", canceled: "2026-05-13", benefit: "7만 + 1.5만 + 1만",
       note: "11월분 1.5만원은 놓침" },
 
     { id: "ibk-point", cat: "카드", kind: "신용", issuer: "IBK", name: "IBK(BC) 포인트", tag: "2025-05-16 해지",
-      status: "done", canceled: "2025-05-16", benefit: "페이코 14만P", note: "IBK 신용 재참여 2년" },
+      status: "done", issued: "2025-01-07", canceled: "2025-05-16", benefit: "페이코 14만P", note: "IBK 신용 재참여 2년" },
 
     { id: "hana-sk", cat: "카드", kind: "신용", issuer: "하나", name: "하나 SK Club", tag: "2025-05-23 해지",
-      status: "done", canceled: "2025-05-23", benefit: "6만 핀크머니", note: "하나 재참여 6개월" },
+      status: "done", issued: "2025-03-10", canceled: "2025-05-23", benefit: "6만 핀크머니", note: "하나 재참여 6개월" },
 
     { id: "kb-travelers", cat: "카드", kind: "체크", issuer: "KB", name: "트래블러스체크", tag: "2025-05-14 해지",
-      status: "done", canceled: "2025-05-14", benefit: "45,000원", note: "KB 페이코 결제분" },
+      status: "done", issued: "2025-02", canceled: "2025-05-14", benefit: "45,000원", note: "KB 페이코 결제분" },
 
     { id: "shinhan-bbig", cat: "카드", kind: "신용", issuer: "신한", name: "B.Big빽", tag: "2025-02 해지",
-      status: "done", canceled: "2025-02", benefit: "13만원 받음",
+      status: "done", issued: "2024-11-05", canceled: "2025-02", benefit: "13만원 받음",
       note: "신한 신용 재참여 22년 · 체크를 보유 중이면 '해지'가 아니라는 메모" },
 
     { id: "lotte-london", cat: "카드", kind: "신용", issuer: "롯데", name: "디지로카 London", tag: "해지 완료",
@@ -3774,8 +3826,8 @@
       status: "active", issued: "2025-12-19", benefit: "에코머니 2만P 받음",
       note: "상품명은 기록에 '그린체크'로만 남아 있어요 (그린 크리스마스 이벤트로 참여)" },
 
-    { id: "hana-mg", cat: "카드", kind: "신용", issuer: "하나", name: "MG+ S", tag: "2025-09~ 명세서",
-      status: "active", benefit: "사용 중",
+    { id: "hana-mg", cat: "카드", kind: "신용", issuer: "하나", name: "MG+ S", tag: "2025-08-01 발급",
+      status: "active", issued: "2025-08-01", benefit: "사용 중",
       note: "25.09 명세서부터 확인됨 · 재참여 26.08~ · 혜택은 '혜택 검색'에 S 기준으로 정리" },
 
     { id: "hana-karrot", cat: "통장", kind: "통장", issuer: "하나은행", name: "당근머니 하나 통장", tag: "상시 상품",
@@ -3787,25 +3839,40 @@
       note: "GS Pay 사진알림 신청 + 응모 · 입금 시 파킹통장 금리 · 가입·응모 여부 미확인" },
 
     { id: "nh-travel-check", cat: "카드", kind: "체크", issuer: "NH농협", name: "NH트래블리 체크", tag: "2024-10-08 해지",
-      status: "done", canceled: "2024-10-08", note: "체크라 신용 재참여 주기와 무관" },
+      status: "done", issued: "2024-07-29", canceled: "2024-10-08", note: "체크라 신용 재참여 주기와 무관" },
 
     { id: "hyundai-nexon", cat: "카드", kind: "신용", issuer: "현대", name: "넥슨 신용", tag: "2025-05-15 해지",
-      status: "done", canceled: "2025-05-15" },
+      status: "done", issued: "2024-05-20", canceled: "2025-05-15" },
 
     { id: "hyundai-naver", cat: "카드", kind: "신용", issuer: "현대", name: "네이버 신용", tag: "2025-01-31 해지",
-      status: "done", canceled: "2025-01-31" },
+      status: "done", issued: "2023-05-01", canceled: "2025-01-31" },
 
     { id: "kb-toksin", cat: "카드", kind: "체크", issuer: "KB", name: "톡신이 체크", tag: "2024-10-08 해지",
-      status: "done", canceled: "2024-10-08" },
+      status: "done", issued: "2023-11-30", canceled: "2024-10-08" },
 
     { id: "woori-jeongseok", cat: "카드", kind: "신용", issuer: "우리", name: "카드의정석", tag: "2025-01-31 해지",
-      status: "done", canceled: "2025-01-31" },
+      status: "done", issued: "2024-11-04", canceled: "2025-01-31" },
 
     { id: "hana-travelog", cat: "카드", kind: "체크", issuer: "하나", name: "트래블로그", tag: "2024-10-15 해지",
-      status: "done", canceled: "2024-10-15" },
+      status: "done", issued: "2024-06", canceled: "2024-10-15" },
 
     { id: "samsung-monimo", cat: "카드", kind: "신용", issuer: "삼성", name: "모니모", tag: "2024-10-14 탈회",
-      status: "done", canceled: "2024-10-14" },
+      status: "done", issued: "2024-05-18", canceled: "2024-10-14" },
+
+    { id: "kb-kapick", cat: "카드", kind: "신용", issuer: "KB", name: "KaPick", tag: "2025-01-31 해지",
+      status: "done", issued: "2024-11-07", canceled: "2025-01-31", note: "25.1.31 신세계 4만 실패" },
+
+    { id: "woori-jeongseok-23", cat: "카드", kind: "신용", issuer: "우리", name: "카드의정석 (23년)", tag: "해지 완료",
+      status: "done", issued: "2023-04-22", note: "PDF 메모: 23.4.22~7월" },
+
+    { id: "shinhan-2303", cat: "카드", kind: "신용", issuer: "신한", name: "신한카드 (23년 개설)", tag: "2023-03-04 개설",
+      status: "done", issued: "2023-03-04", note: "PDF 메모 기록" },
+
+    { id: "kb-2302", cat: "카드", kind: "신용", issuer: "KB", name: "KB카드 (23년 개설)", tag: "2023-02-05 개설",
+      status: "done", issued: "2023-02-05", note: "PDF 메모 기록" },
+
+    { id: "lotte-2301", cat: "카드", kind: "신용", issuer: "롯데", name: "롯데카드 (23년 개설)", tag: "2023-01-09 개설",
+      status: "done", issued: "2023-01-09", note: "PDF 메모 기록" },
 
     { id: "kbank-card", cat: "카드", kind: "카드", issuer: "케이뱅크", name: "카드명 확인 필요", tag: "PDF 메모 ☆",
       status: "wait", note: "《카드 보유내역》에 ☆(실사용 6개월)만 있음 · 카드명·발급일 확인 필요 · 달력에 CU 포인트 11/10·12/10 기록" },
@@ -5029,6 +5096,41 @@
   var wWater = 0;
   var wDirty = false;
   var wSelected = null;
+  /* 그래프 보기 — "weight" = 공복 체중(kg) · "fat" = 체지방량(kg, didi-steps가 넣은 값) */
+  var wChartMode = "weight";
+  try { if (localStorage.getItem("didi.wchartmode") === "fat") wChartMode = "fat"; } catch (e) {}
+  function wSetChartMode(m) {
+    wChartMode = (m === "fat") ? "fat" : "weight";
+    try { localStorage.setItem("didi.wchartmode", wChartMode); } catch (e) {}
+    renderWChart();
+  }
+  /* 체지방량 그래프에 쓸 점 — 앱이 채운 bodyFatKg만 센다(없는 날은 건너뜀) */
+  function wFatSeries() {
+    var out = [];
+    wDates().forEach(function (d) {
+      var o = wGetDay(d);
+      if (typeof o.bodyFatKg === "number" && isFinite(o.bodyFatKg) && o.bodyFatKg > 0) out.push({ date: d, w: o.bodyFatKg });
+    });
+    return out;
+  }
+  /* 제목·범례·토글 버튼을 지금 보기 방식에 맞춘다 */
+  function wChartModeUI(fat) {
+    var t = $("wChartTitle");
+    if (t) t.textContent = fat ? "체지방량 추이" : "공복 체중 추이";
+    var svg = $("weightChart");
+    if (svg) svg.setAttribute("aria-label", fat ? "체지방량 추이와 추세선 그래프" : "공복 체중 추이와 추세선 그래프");
+    var box = $("wChartMode");
+    if (box) {
+      var b = box.querySelectorAll("[data-wmode]");
+      for (var i = 0; i < b.length; i++) b[i].setAttribute("aria-pressed", b[i].getAttribute("data-wmode") === (fat ? "fat" : "weight") ? "true" : "false");
+    }
+    var lab = $("wLegWLab");
+    if (lab) lab.textContent = fat ? "체지방량" : "공복 체중";
+    var poop = $("wLegPoop");
+    if (poop) poop.style.display = fat ? "none" : "";
+    var st = $("wLegStart");
+    if (st) st.style.display = fat ? "none" : "";
+  }
 
   function wBlank() {
     return {
@@ -5164,9 +5266,11 @@
 
   function renderWChart() {
     var svg = $("weightChart");
-    var pts = wSeries();
+    var fat = wChartMode === "fat";
+    var pts = fat ? wFatSeries() : wSeries();
     var today = todayKey();
     var dates = wDates();
+    wChartModeUI(fat);
 
     var rangeEnd = today;
     if (dates.length && dates[dates.length - 1] > rangeEnd) rangeEnd = dates[dates.length - 1];
@@ -5179,11 +5283,16 @@
     var span = Math.max(1, diffDays(rangeStart, rangeEnd));
 
     function xOf(d) { return L + (diffDays(rangeStart, d) / span) * iw; }
+    /* 점 위에 쓰는 값 — 체중은 소수 2자리까지, 체지방량은 소수 1자리 */
+    function wLbl(v) { return fat ? Number(v).toFixed(1) : kg(v); }
 
-    var vals = [W.startKg];
+    var vals = [];
+    if (!fat) vals.push(W.startKg);
     pts.forEach(function (p) { vals.push(p.w); });
-    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
-    if (hi - lo < 0.25) { var c = (hi + lo) / 2; lo = c - 0.15; hi = c + 0.15; }
+    var lo = vals.length ? Math.min.apply(null, vals) : 0;
+    var hi = vals.length ? Math.max.apply(null, vals) : 1;
+    var minSpan = fat ? 0.6 : 0.25;
+    if (hi - lo < minSpan) { var c = (hi + lo) / 2; lo = c - minSpan / 2; hi = c + minSpan / 2; }
     else { var padY = (hi - lo) * 0.3; lo -= padY; hi += padY; }
     function yOf(w) { return T + ih - ((w - lo) / (hi - lo)) * ih; }
 
@@ -5217,7 +5326,7 @@
 
     var s = [];
     s.push('<rect x="0" y="0" width="' + Wd + '" height="' + H + '" fill="none"/>');
-    var dec = (hi - lo) < 1 ? 2 : 1;
+    var dec = fat ? 1 : ((hi - lo) < 1 ? 2 : 1);
     for (var t = 0; t < 4; t++) {
       var val = lo + (hi - lo) * (t / 3);
       var y = yOf(val);
@@ -5231,11 +5340,13 @@
       var x = xOf(ds);
       s.push('<text x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="0.5">' + md(ds) + '</text>');
     }
-    var ys = yOf(W.startKg);
-    s.push('<line x1="' + L + '" y1="' + ys.toFixed(1) + '" x2="' + (Wd - R) + '" y2="' + ys.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 4"/>');
+    if (!fat) {
+      var ys = yOf(W.startKg);
+      s.push('<line x1="' + L + '" y1="' + ys.toFixed(1) + '" x2="' + (Wd - R) + '" y2="' + ys.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 4"/>');
+    }
 
     if (!pts.length) {
-      s.push('<text x="' + (Wd / 2) + '" y="' + (H / 2) + '" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.45">아직 공복 체중 기록이 없어요</text>');
+      s.push('<text x="' + (Wd / 2) + '" y="' + (H / 2) + '" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.45">' + (fat ? "아직 체지방량 기록이 없어요" : "아직 공복 체중 기록이 없어요") + '</text>');
       svg.innerHTML = s.join("");
       $("wChartTag").textContent = "기록 없음";
       $("wDetail").style.display = "none";
@@ -5279,12 +5390,12 @@
       var px = xOf(p.date), py = yOf(p.w);
       var sel = p.date === wSelected;
       var above = py > T + 26;
-      /* 전날 💩 기록이 있는 다음날 측정점은 주황 점으로 (이모지는 얹지 않는다) */
-      var postPoop = wPostPoop(p.date);
+      /* 전날 💩 기록이 있는 다음날 측정점은 주황 점으로 (이모지는 얹지 않는다) — 체중 보기에서만 */
+      var postPoop = !fat && wPostPoop(p.date);
       var dotR = sel ? (postPoop ? 5.4 : 5) : (postPoop ? 4.2 : 3.6);
       s.push('<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + dotR + '" fill="' + (postPoop ? "#F59E0B" : "#ffffff") + '" stroke="' + (postPoop ? "#D97706" : "#3FA87F") + '" stroke-width="2.2"/>');
       if (!manyPts || sel || pi === 0 || pi === pts.length - 1) {
-        s.push('<text x="' + px.toFixed(1) + '" y="' + (above ? py - 9 : py + 16).toFixed(1) + '" text-anchor="middle" font-size="' + (sel ? 11 : 9.5) + '" font-weight="700" fill="currentColor">' + kg(p.w) + '</text>');
+        s.push('<text x="' + px.toFixed(1) + '" y="' + (above ? py - 9 : py + 16).toFixed(1) + '" text-anchor="middle" font-size="' + (sel ? 11 : 9.5) + '" font-weight="700" fill="currentColor">' + wLbl(p.w) + '</text>');
       }
       s.push('<circle class="wpt" data-d="' + p.date + '" cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="15" fill="transparent" style="cursor:pointer"/>');
     });
@@ -6616,6 +6727,13 @@
   }
 
   function bindWeight() {
+    var wmode = $("wChartMode");
+    if (wmode) {
+      var wmbtns = wmode.querySelectorAll("[data-wmode]");
+      for (var wmi = 0; wmi < wmbtns.length; wmi++) {
+        wmbtns[wmi].addEventListener("click", function () { wSetChartMode(this.getAttribute("data-wmode")); });
+      }
+    }
     $("wDate").addEventListener("change", function () {
       if (/^\d{4}-\d{2}-\d{2}$/.test(this.value)) wSelectDate(this.value);
     });
