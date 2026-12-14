@@ -770,7 +770,7 @@
   .tl li{display:flex; gap:8px; align-items:flex-start; font-size:12px}
   .tl .when{flex:0 0 auto; font-weight:800; font-variant-numeric:tabular-nums; min-width:50px}
   .tl .what{color:var(--ink2)}
-  .tl .tag-card{display:inline-block; font-size:10px; font-weight:800; padding:1px 4px; border:1px solid #2563EB; border-radius:3px; color:#2563EB; background:#EFF6FF; margin-right:4px; vertical-align:1px; line-height:1.2}
+  .tl .box-card{display:inline-block; font-size:11.5px; font-weight:800; padding:1px 6px; border:1.5px solid #2563EB; border-radius:3px; color:#2563EB; background:#EFF6FF; margin-right:5px; line-height:1.3}
   .tl li.soon .when{color:#C0392B}
 
   /* ── 카드: list ── */
@@ -3796,14 +3796,13 @@
   var CTIMELINE = [
     { d: "2026-12-16", t: "신한 올리브영 5,000원 상품권 지급" },
     { d: "2026-12-24", t: "신한 SOL링크 신청 마감 (~5만원)" },
-    { d: "2026-12-31", card: true, t: "KB 신용이벤트 마감 (23만원)" },
-    { d: "2026-12-31", t: "하나은행 연말 이체 1회 · 올리브영 12월분 마감" },
+    { d: "2026-12-31", cardBox: "KB신용", t: "마감 · 하나은행 연말 이체 1회 · 올리브영 12월분" },
     { d: "2027-01-01", t: "하나은행 비대면 이체 정지 시행" },
-    { d: "2027-01-02", card: true, t: "우리 신용이벤트 참여가능" },
-    { d: "2027-03-01", card: true, t: "롯데 신용이벤트 참여가능" },
+    { d: "2027-01-02", cardBox: "우리신용", t: "" },
+    { d: "2027-03-01", cardBox: "롯데신용", t: "" },
     { d: "2027-04-01", t: "신한 급여이벤트 재확인" },
-    { d: "2027-05-01", card: true, t: "IBK 신용이벤트 참여가능" },
-    { d: "2028-05-01", card: true, t: "현대 신용이벤트 참여가능" }
+    { d: "2027-05-01", cardBox: "IBK신용", t: "" },
+    { d: "2028-05-01", cardBox: "현대신용", t: "" }
   ];
 
   /* ══════════════════════════════════════════════════════════
@@ -6487,8 +6486,8 @@
       var li = el("li", (n !== null && n >= 0 && n <= 14) ? "soon" : null);
       li.appendChild(el("span", "when", dateKo(e.d)));
       var what = el("span", "what");
-      if (e.card) what.appendChild(el("span", "tag-card", "카드"));
-      what.appendChild(document.createTextNode(e.t));
+      if (e.cardBox) what.appendChild(el("span", "box-card", e.cardBox));
+      if (e.t) what.appendChild(document.createTextNode(e.t));
       li.appendChild(what);
       ul.appendChild(li);
     });
