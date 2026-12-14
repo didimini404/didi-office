@@ -6688,7 +6688,22 @@
     renderCEv();
     toast("추가했어요 · 목록에서 확인해 보세요");
   }
-  /* 이벤트 관리 목록 = 진행·해지·패스까지 '이벤트'로 묶은 것 + 사진이 있는 진행 중 이벤트 */
+  /* 정렬용 날짜 — 그 카드에 붙은 날짜 중 가장 늦은 것(마감·해지·발급·태그 안 날짜·등록일) */
+  function evDate(it) {
+    var cand = [];
+    ["deadline", "canceled", "issued"].forEach(function (k) {
+      if (it[k]) cand.push(String(it[k]).slice(0, 10));
+    });
+    var m = /20\d\d-\d\d-\d\d/.exec(String(it.tag || ""));
+    if (m) cand.push(m[0]);
+    if (it.created) cand.push(String(it.created).slice(0, 10));
+    cand = cand.filter(function (v) { return /^\d{4}-\d\d/.test(v); });
+    if (!cand.length) return "";
+    return cand.sort().pop();
+  }
+
+  /* 이벤트 관리 목록 = 진행·해지·패스까지 '이벤트'로 묶은 것 + 사진이 있는 진행 중 이벤트
+     참여 예정 = 마감 임박순 · 참여 완료 · 미참여 = 최신순(날짜 없는 건 맨 아래) */
   function cEvents() {
     var out = [];
     CD.forEach(function (it) { if (it.ev) out.push(it); });
@@ -6698,8 +6713,17 @@
     out.sort(function (a, b) {
       var d = (order[a.ev] === undefined ? 3 : order[a.ev]) - (order[b.ev] === undefined ? 3 : order[b.ev]);
       if (d) return d;
-      var ad = a.deadline || "9999-12-31", bd = b.deadline || "9999-12-31";
-      if (ad !== bd) return ad < bd ? -1 : 1;
+      if (a.ev === "todo") {
+        var ad = a.deadline || "9999-12-31", bd = b.deadline || "9999-12-31";
+        if (ad !== bd) return ad < bd ? -1 : 1;
+        return String(a.name || "").localeCompare(String(b.name || ""));
+      }
+      var ax = evDate(a), bx = evDate(b);
+      if (ax !== bx) {
+        if (!ax) return 1;
+        if (!bx) return -1;
+        return ax < bx ? 1 : -1;
+      }
       return String(a.name || "").localeCompare(String(b.name || ""));
     });
     return out;
