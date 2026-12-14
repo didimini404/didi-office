@@ -1445,8 +1445,7 @@
           <span class="sec__meta" id="cEvCount"></span>
         </div>
         <div class="filters" id="cEvFilters" role="group" aria-label="이벤트 상태">
-          <button class="chip" type="button" data-evfilter="all" aria-pressed="true">전체 <span class="c" id="ce-all"></span></button>
-          <button class="chip" type="button" data-evfilter="todo" aria-pressed="false">참여 예정 <span class="c" id="ce-todo"></span></button>
+          <button class="chip" type="button" data-evfilter="todo" aria-pressed="true">참여 예정 <span class="c" id="ce-todo"></span></button>
           <button class="chip" type="button" data-evfilter="done" aria-pressed="false">참여 완료 <span class="c" id="ce-done"></span></button>
           <button class="chip" type="button" data-evfilter="skip" aria-pressed="false">미참여 <span class="c" id="ce-skip"></span></button>
         </div>
@@ -4121,7 +4120,7 @@
   });
   var histOpen = {};
 
-  var cevView = { filter: "all" };
+  var cevView = { filter: "todo" };
 
   /* ══════════════════════════════════════════════════════════
      4. 저장소 — localStorage + Firebase(/board/dami_v2)
@@ -6733,20 +6732,20 @@
     var box = $("cEvList");
     if (!box) return;
     var all = cEvents();
-    var shown = all.filter(function (it) { return cevView.filter === "all" || it.ev === cevView.filter; });
+    var shown = all.filter(function (it) { return it.ev === cevView.filter; });
     box.innerHTML = shown.map(function (i) { return cItemHTML(i, "ev"); }).join("");
     bootNH();
     var empty = $("cEvEmpty");
     if (empty) empty.hidden = shown.length > 0;
 
-    var n = { all: all.length, todo: 0, done: 0, skip: 0 };
+    var n = { todo: 0, done: 0, skip: 0 };
     all.forEach(function (i) { if (n[i.ev] !== undefined) n[i.ev]++; });
-    ["all", "todo", "done", "skip"].forEach(function (k) {
+    ["todo", "done", "skip"].forEach(function (k) {
       var s = $("ce-" + k);
       if (s) s.textContent = String(n[k]);
     });
     if ($("cEvChip")) $("cEvChip").textContent = String(n.todo);
-    if ($("cEvCount")) $("cEvCount").textContent = "참여 예정 " + n.todo + " · 전체 " + n.all + "건";
+    if ($("cEvCount")) $("cEvCount").textContent = (CEV_LABEL[cevView.filter] || "이벤트") + " " + (n[cevView.filter] || 0) + "건";
     Array.prototype.forEach.call(document.querySelectorAll("#cEvFilters .chip[data-evfilter]"), function (c) {
       c.setAttribute("aria-pressed", c.getAttribute("data-evfilter") === cevView.filter ? "true" : "false");
     });
