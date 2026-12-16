@@ -4099,7 +4099,18 @@
       period: "2026.8.6~2027.8.5 (준법감시인 심의필)",
       note: "입금 실적 월 50만원 이상 또는 KB국민카드(신용·체크) 월 10만원 이상이면 쿠폰 지급 · 사진엔 기간 표기가 없어 심의필 기간으로 적었어요(사진 26.9.1 촬영)",
       photos: ["1ADWq95CXuN1h-srwyNW93qqd_K6Qvbm7", "1oX2Off6lyRkM74yNN57leB_h2oKZF7BE", "17MNpVylt0QJ3P33OVKYOEso3w_hfd6oY"],
-      tasks: [{ id: "chk", t: "별별통장2 보유·참여 상태 확인" }] }
+      tasks: [{ id: "chk", t: "별별통장2 보유·참여 상태 확인" }] },
+    { id: "ev-swallet-naver-2612", cat: "카드", kind: "이벤트", issuer: "삼성월렛", name: "삼성월렛 × 네이버+스토어 적립·할인",
+      ev: "todo", status: "active", benefit: "최대 7.5% 적립 또는 카드사별 최대 3만원 할인",
+      period: "2026.12.01~12.31 (삼성월렛 머니 2026.10.01~12.31)",
+      deadline: "2026-12-31", deadlineLabel: "12월 말 마감",
+      url: "https://bridge.swalletevent.com/",
+      note: "결제수단: 네이버+스토어 결제창에서 SAMSUNG Pay 선택 필수 (일반 네이버페이 결제 제외) · ① 삼성월렛 머니: 최대 7.5% 적립 (기본 1.5% + 우리은행/삼성월렛머니 우리 통장 주계좌 설정 시 추가 1.5~6%, 추가 적립은 중복 불가) · ② 삼성(신용): 모니모 LINK → 3/5/10/15만↑ 1천/2천/4천/6천원 청구할인 (1회) · ③ KB(신용·체크): KB할인팩 → 5/10/15/30/100만↑ 2.5천/4천/6천/1.2만/3만원 청구할인 (1회) · ④ 신한(신용·체크): 마이샵 쿠폰 ON → 30만↑ 1.2만원 캐시백 · ⑤ 우리(신용·체크, 우리BC 제외): 우리WON 꾹 담기 → 3/5/10만↑ 1천/2천/4천원 청구할인 (1회) · ⑥ BC(신용·체크): 페이북 마이태그 → 3/5/10만↑ 1천/2천/4천원 청구할인 (1회) · ⑦ NH농협(개인신용): NH pay CATCH 담기 → 5/10/15만↑ 2천/4천/6천원 청구할인 (2회) · 우리·BC·NH는 12.07 시작 · 2026-12-16 등록 · 이벤트 안내: https://bridge.swalletevent.com/",
+      tasks: [
+        { id: "pay", t: "네이버+스토어 결제창에서 SAMSUNG Pay 선택해 결제 (일반 네이버페이 결제 제외)" },
+        { id: "money", t: "삼성월렛 머니 주계좌 설정 확인 (최대 7.5% 적립)" },
+        { id: "apply", t: "쓸 카드 앱에서 혜택 담기·신청 (모니모 LINK · KB할인팩 · 신한 마이샵 · 우리WON 꾹 · 페이북 마이태그 · NH pay CATCH)" }
+      ] }
   ];
   var CEV_LABEL = { todo: "참여 예정", done: "참여 완료", skip: "미참여" };
   /* 이벤트 관리 카드에 사진을 붙인 건은 보유 현황 이력에서 빼서 같은 사진이 두 번 나오지 않게 */
@@ -6632,6 +6643,9 @@
     var ownNext = (own && !it.next && OWN_NEXT[it.id])
       ? '<div class="meta ownNext"><span class="nx">다음 이벤트</span><span>' + esc(OWN_NEXT[it.id]) + "</span></div>"
       : "";
+    var linkHTML = it.url
+      ? '<div class="plinks"><a class="plink" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">🔗 이벤트 페이지</a></div>'
+      : "";
     var tasks = (!it.hideTasks && it.tasks && it.tasks.length)
       ? '<ul class="tasks">' + it.tasks.map(function (tk) {
           var key = it.id + ":" + tk.id;
@@ -6656,6 +6670,7 @@
       (ctx === "ev" && it.id === "nh-flex" ? nhStagesHTML() : "") +
       tasks +
       (it.note ? '<div class="note">' + esc(it.note) + "</div>" : "") +
+      linkHTML +
       photoHTML +
       (own ? histHTML(it.id) : "") +
       '<div class="memoIn"><input type="text" data-memo="' + esc(it.id) + '" placeholder="내 메모" value="' + esc(memo) + '" autocomplete="off"></div>' +
