@@ -4110,6 +4110,16 @@
         { id: "pay", t: "네이버+스토어 결제창에서 SAMSUNG Pay 선택해 결제 (일반 네이버페이 결제 제외)" },
         { id: "money", t: "삼성월렛 머니 주계좌 설정 확인 (최대 7.5% 적립)" },
         { id: "apply", t: "쓸 카드 앱에서 혜택 담기·신청 (모니모 LINK · KB할인팩 · 신한 마이샵 · 우리WON 꾹 · 페이북 마이태그 · NH pay CATCH)" }
+      ] },
+    { id: "ev-kb-100won-2612", cat: "카드", kind: "이벤트", issuer: "KB국민", name: "KB Pay 체크카드 100원딜 · 투썸 스초생 케이크",
+      ev: "todo", status: "active", benefit: "100원 응모 · 당첨 시 투썸 스초생 케이크 / 미당첨 시 포인트리 100P 환급",
+      period: "2026.12.15~12.30", deadline: "2026-12-30", deadlineLabel: "12/30 응모 마감",
+      url: "https://mkbpay.kbcard.com/CMCCOB1?screenId=kbp_life_003&moveUrl=/CMCPDB1?lfspShpnPdSno=100000005879560&lfspShpnCgrySno=",
+      note: "체크카드 전용 100원딜(신용카드 제외) · 결제 직후 [배송완료] 표시는 응모 완료 의미 · 당첨 시 KB 등록 휴대폰 번호로 발송 · 미당첨 시 발표일로부터 보통 7일 이내 포인트리 100P 환급(KB Pay > 포인트리 > 적립·사용내역 확인) · 2026-12-16 등록 · 링크: https://mkbpay.kbcard.com/CMCCOB1?screenId=kbp_life_003&moveUrl=/CMCPDB1?lfspShpnPdSno=100000005879560&lfspShpnCgrySno=",
+      tasks: [
+        { id: "pay", t: "KB국민 체크카드(노리2체크글로벌)로 100원 결제 응모" },
+        { id: "date", t: "KB Pay 앱 상품 상세에서 정확한 당첨 발표일 확인" },
+        { id: "chk", t: "당첨일 확인: 당첨 시 휴대폰 문자·쿠폰함 / 미당첨 시 포인트리 100P 환급" }
       ] }
   ];
   var CEV_LABEL = { todo: "참여 예정", done: "참여 완료", skip: "미참여" };
