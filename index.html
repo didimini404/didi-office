@@ -939,6 +939,9 @@
   .mlab{display:flex; align-items:center; justify-content:center; min-width:0; font-size:8.5px; font-weight:750; color:var(--muted); letter-spacing:-.04em; white-space:nowrap; line-height:1.2}
   .mc{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; min-width:0; padding:3px 0; font-size:10.5px; font-weight:700; line-height:1.2; color:var(--ink); text-align:center; letter-spacing:-.03em; overflow-wrap:anywhere}
   .mc--hd{font-size:9.5px; font-weight:850; color:#3E3831; padding:2px 0 3px}
+  /* 카드사명은 타임라인 .box-card와 같은 결로 네모 박스 */
+  .mc--hd .cobox{display:inline-block; max-width:100%; padding:1px 3px; border:1px solid #A9C4F2; border-radius:3px; background:#EFF5FE; color:#1B64DA; font-size:9.5px; font-weight:850; line-height:1.35; letter-spacing:-.03em; white-space:nowrap}
+  .mc--hd.mc--hot .cobox{border-color:#E6B7AC; background:#FDF2EF; color:#C0392B}
   .mc--hot{color:#C0392B}
   .mc .ms{font-style:normal; display:block; font-size:7.5px; font-weight:650; color:var(--muted); line-height:1.15; letter-spacing:-.05em}
   .mc--hot .ms{color:#C97B6E}
@@ -6392,7 +6395,7 @@
       var cols = tb.head.length;
       var rows = mtRow("주기", tb.rows[0].cells);
       rows += '<span class="mlab">카드</span>' + tb.head.map(function (nm, j) {
-        return '<span class="mc mc--hd' + (tb.hot[j] ? " mc--hot" : "") + '">' + esc(nm) + "</span>";
+        return '<span class="mc mc--hd' + (tb.hot[j] ? " mc--hot" : "") + '"><span class="cobox">' + esc(nm) + "</span></span>";
       }).join("");
       rows += mtRow("신용", tb.rows[1].cells);
       rows += mtRow("체크", tb.rows[2].cells);
