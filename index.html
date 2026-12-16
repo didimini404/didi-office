@@ -932,7 +932,7 @@
   .own__hist .plink{font-size:11px; padding:4px 8px}
   .own__etc .own__lead{font-size:11.5px; color:var(--ink2); font-weight:650; line-height:1.45; margin-top:3px}
 
-  /* ── 보유내역: 다미 님이 쓰던 《카드 보유내역》 2단 표 ── */
+  /* ── 보유내역 2단 표 ── */
   .mtbl{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md); padding:11px 9px 12px; overflow:hidden}
   .mblk + .mblk{margin-top:15px}
   .mgrid{display:grid; align-items:stretch; gap:1px 1px}
@@ -949,7 +949,7 @@
   .mlegend{display:flex; flex-wrap:wrap; gap:2px 9px; margin:9px 3px 0; font-size:10px; font-weight:650; color:var(--ink2); line-height:1.4}
   .mlegend .b{color:var(--blue-ink)}
 
-  /* ── 계좌 전수 (내계좌한눈에 2026-12-16) ── */
+  /* ── 계좌 전수 ── */
   .accsum{display:grid; grid-template-columns:1fr 1fr; background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden}
   .accsum > div{padding:8px 11px}
   .accsum > div:first-child{grid-column:1/-1}
@@ -1167,7 +1167,7 @@
         </section>
 
         <div class="sec__head" style="padding-top:18px">
-          <h2 class="sec__title" id="dlVidTitle">[051] 슬라이드 행주 건조대 — 해석</h2>
+          <h2 class="sec__title" id="dlVidTitle">영상별 해석</h2>
           <span class="sec__meta">영상별</span>
         </div>
         <div class="card" style="padding:11px 12px 12px">
@@ -1177,7 +1177,7 @@
             <button class="icon-btn" type="button" id="dlVidNext" aria-label="다음 영상">›</button>
           </div>
           <div class="vidmeta" id="dlVidWhen">—</div>
-          <div class="hint" style="padding:7px 0 0">‹ › 로 영상을 넘기면 그 영상의 해석이 나와요 · [041]은 스토어 전용, [042]·[043]은 스레드 글이라 채널 지표가 없어요.</div>
+          <div class="hint" style="padding:7px 0 0">‹ › 로 영상을 넘기면 그 영상의 해석이 나와요.</div>
         </div>
         <div class="callout" id="dlAnalysis"></div>
 
@@ -1217,7 +1217,7 @@
         <div class="footlinks">
           <a href="https://influencers.coupang.com/s/dearliving" target="_blank" rel="noopener noreferrer">🛍️ 쿠팡 스토어</a>
           <a href="https://www.threads.com/@dear__living" target="_blank" rel="noopener noreferrer">🧵 스레드</a>
-          <a href="https://docs.google.com/spreadsheets/d/16SKDynXXu0edy_7pLcVeMgM2JXlasnjlDEZEQAhTfIA/edit" target="_blank" rel="noopener noreferrer">📊 지표 시트</a>
+          <a href="#" data-privlink="dlSheet" target="_blank" rel="noopener noreferrer">📊 지표 시트</a>
         </div>
       </section>
 
@@ -1230,7 +1230,7 @@
 
       <div class="card wcard">
         <div class="whead">
-          <h2 class="wttl">한소루 8주</h2>
+          <h2 class="wttl" id="wPlanTitle">체중·식단</h2>
           <span class="wsum__day" id="wSumWeek">—</span>
         </div>
         <div class="wbar">
@@ -1246,7 +1246,7 @@
           <div class="stat">
             <dt>시작 대비</dt>
             <dd id="wStatDelta">–<small>kg</small></dd>
-            <span class="sub">시작 53.4kg</span>
+            <span class="sub" id="wStatStartSub">시작 –kg</span>
           </div>
           <div class="stat">
             <dt>이번 주 평균</dt>
@@ -1275,7 +1275,7 @@
           <span id="wLegW"><i></i><span id="wLegWLab">공복 체중</span></span>
           <span id="wLegPoop"><i class="poop"></i>전날 💩 다음날</span>
           <span id="wTrendLeg"><i class="tline"></i>추세선</span>
-          <span id="wLegStart"><i class="dash"></i>시작 <b id="wStartLeg">53.4</b></span>
+          <span id="wLegStart"><i class="dash"></i>시작 <b id="wStartLeg">–</b></span>
         </div>
         <div class="detail" id="wDetail">
           <div class="d-main">
@@ -1303,7 +1303,7 @@
         <div class="wrow2">
           <label class="ibox">
             <span class="ilab">공복 체중</span>
-            <input type="text" id="wWeight" inputmode="decimal" autocomplete="off" placeholder="53.25" aria-label="공복 체중">
+            <input type="text" id="wWeight" inputmode="decimal" autocomplete="off" placeholder="00.00" aria-label="공복 체중">
             <span class="iunit">kg</span>
           </label>
           <div class="wh2">
@@ -1318,7 +1318,7 @@
             </div>
           </div>
         </div>
-        <p class="hint wnote">1컵 ≈ 250ml · 라브 먹는 날은 1.5~2L</p>
+        <p class="hint wnote" id="wWaterHint">1컵 ≈ 250ml</p>
 
         <div class="wsub">
           <span class="wsub__t">건강 기록</span>
@@ -1360,7 +1360,7 @@
           <label class="mfield"><span class="ilab">점심</span><textarea id="wL" rows="2" data-minh="30" placeholder="구운계란, 삼각김밥"></textarea></label>
           <label class="mfield"><span class="ilab">간식</span><textarea id="wS" rows="2" data-minh="30" placeholder="음료·과자"></textarea></label>
           <label class="mfield"><span class="ilab">저녁</span><textarea id="wD" rows="2" data-minh="30" placeholder="먹은 것 메모"></textarea></label>
-          <label class="mfield full"><span class="ilab">컨디션·증상 메모</span><textarea id="wNote" rows="2" data-minh="30" placeholder="식후 53.95kg / 위 통증"></textarea></label>
+          <label class="mfield full"><span class="ilab">컨디션·증상 메모</span><textarea id="wNote" rows="2" data-minh="30" placeholder="식후 체중 / 컨디션 메모"></textarea></label>
         </div>
 
         <div class="kcalbar" id="wKcalBar" hidden>
@@ -1396,9 +1396,9 @@
       </div>
 
       <div class="footlinks">
-        <a href="https://docs.google.com/spreadsheets/d/1hazUnpubg6loliDpbT8KZwAIo-VWt2fura87GVmhRVY/edit" target="_blank" rel="noopener noreferrer">📊 체중·식단 시트</a>
+        <a href="#" data-privlink="weightSheet" target="_blank" rel="noopener noreferrer">📊 체중·식단 시트</a>
       </div>
-      <p class="foot">한소루 8주 · 2026-11-30 시작 · 그래프에는 아침 공복 체중만</p>
+      <p class="foot" id="wFoot">그래프에는 아침 공복 체중만</p>
     </section>
     <!-- ══════════════ 💳 카드·통장 ══════════════ -->
     <section class="panel" id="panel-card" role="tabpanel" aria-labelledby="tab-card" hidden>
@@ -1419,7 +1419,7 @@
         <div class="benchips" id="cBenChips" role="group" aria-label="자주 찾는 혜택"></div>
         <div class="bencards" id="cBenList"></div>
         <p class="hint" id="cBenEmpty" hidden>해당하는 혜택이 없어요. 다른 가맹점이나 업종으로 찾아보세요.</p>
-        <p class="hint" style="margin-top:9px">2026-12-16 기준(내카드한눈에 보유목록 + 카드사 공시)이에요. 실제 적용은 가맹점 업종 등록과 결제수단(간편결제 포함)에 따라 달라질 수 있어요. 하나 MG+는 S 기준, 현대 ZERO는 할인형(0.8%) 기준, BC 그린카드는 BC바로 신용 그린카드, GS Prime 신한카드 체크는 기존 보유자 유지(신규 발급 중단) 카드로 정리했어요.</p>
+        <p class="hint" id="cBenNote" style="margin-top:9px"></p>
         <p class="hint" style="margin-top:5px">기본화면은 <b>만든 달이 최신인 순서</b>로 놓았어요. 카드를 누르면 그 카드의 혜택이 전부 펼쳐지고, 혜택마다 <b>이번 달 쓴 금액·횟수</b>를 적으면 남은 한도를 계산해요(기기·서버에 같이 저장). 금액을 비우고 <b>+1회</b>를 누르면 1회 기준 금액으로 잡힙니다.</p>
       </section>
       </div>
@@ -1434,7 +1434,7 @@
         <div class="mlegend">
           <span>글=사용중</span><span>X=해지완료</span><span>( )=해지신청중</span><span>☆=실사용6개월</span><span class="b">(~월)=이벤트가능월</span>
         </div>
-        <p class="hint" style="margin-top:8px">＊2026-12-16 내카드한눈에 조회 기준 카드 <b>18장</b>으로 표를 맞췄어요: 삼성 taptap·W컨셉 보유 · 현대 스마일 → zero 에디션3 · 농협 올바른 FLEX 신청(11.28) · BC 그린카드(BC바로 신용) 보유 · BC 바로 KaPick 휴면 · 우리 카드의정석 오하CHECK(체크) 보유 · 신한 체크는 신세계·GS Prime·GS ALL·SOL트래블 4장 · 우체국 개이득 체크 · 카뱅 더체크 · <b>현대백화점카드(자체 신용, 아래 ‘전용’ 줄)</b></p>
+        <p class="hint" id="cOwnNote" style="margin-top:8px"></p>
       </section>
 
       <section class="block">
@@ -1445,7 +1445,7 @@
         <div class="accsum" id="cAccSum"></div>
         <div class="accmat" id="cAccMat"></div>
         <div id="cAccList"></div>
-        <p class="hint" style="margin-top:9px">2026-12-16 어카운트인포(내계좌한눈에)에서 조회한 <b>계좌 51개</b>예요 · 계좌번호와 <b>잔고 금액은 넣지 않았어요.</b> 기관·상품 종류·개설일·만기일만 봐요.</p>
+        <p class="hint" id="cAccNote" style="margin-top:9px"></p>
       </section>
 
       <section class="block">
@@ -1523,9 +1523,9 @@
       </div>
 
       <div class="footlinks">
-        <a href="https://docs.google.com/spreadsheets/d/1bcvX96R9OvbqWweYwtNDFmHsyp267SbdYVayFQePl3w/edit" target="_blank" rel="noopener noreferrer">📊 카드·통장 시트</a>
+        <a href="#" data-privlink="cardSheet" target="_blank" rel="noopener noreferrer">📊 카드·통장 시트</a>
       </div>
-      <p class="foot">카드·통장 탭은 <b>혜택 검색 · 보유 현황 · 이벤트 관리</b> 세 가지로 나뉘어 있어요.<br>보유 현황 맨 위는 다미 님이 쓰던 《카드 보유내역》, 아래는 카드·통장 전체 목록 · 이벤트 관리는 <b>참여 예정 · 참여 완료 · 미참여</b>로 나눠 봐요.</p>
+      <p class="foot">카드·통장 탭은 <b>혜택 검색 · 보유 현황 · 이벤트 관리</b> 세 가지로 나뉘어 있어요.<br>보유 현황 맨 위는 《카드 보유내역》, 아래는 카드·통장 전체 목록 · 이벤트 관리는 <b>참여 예정 · 참여 완료 · 미참여</b>로 나눠 봐요.</p>
     </section>
 
   </main>
@@ -1648,530 +1648,12 @@
   /* ══════════════════════════════════════════════════════════
      1. 기준 데이터 — 디어리빙 (2026-12-03 18:40 기준)
      ══════════════════════════════════════════════════════════ */
-  var DL = {
-    updated: "2026-12-03 20:20",
-    store: "https://influencers.coupang.com/s/dearliving",
-    order: ["046", "047", "045", "048", "044", "043"],
-    kpis: [
-      { k: "12/3 클릭", v: "312", s: "구매 27건 · CVR 8.65%" },
-      { k: "12/2 수익", v: "108,059원", s: "합산 2,160,660원 · 5.0%" },
-      { k: "본품 9% / 5%", v: "0% / 100%", s: "9% 적용 0건" },
-      { k: "공개 / 대기", v: "8 / 5개", s: "보류 2개 · 041~055" }
-    ],
-    items: [
-      { no: "041", name: "이재용 립밤", title: "스토어 기존 컬렉션", status: "live", kw: null,
-        note: "11/28 이전부터 스토어에 있던 컬렉션. 영상·채널 업로드 기록 없음.",
-        ch: { ig: false, fb: false, tt: false, yt: false, th: false, nc: false }, links: [] },
-
-      { no: "042", name: "코멧 감성 단열뽁뽁이", title: "스레드 1호 글", status: "live", kw: null,
-        price: "7,990원 · 후기 1,392",
-        note: "100cm×5m. 사진 2장 + 장단점 비교 + 첫 댓글 링크. 11/28 조회 45~76회.",
-        ch: { ig: false, fb: false, tt: false, yt: false, th: true, nc: false },
-        links: [{ t: "스레드", u: "https://www.threads.com/@dear__living" }] },
-
-      { no: "043", name: "오아 듀얼미스트 미니 무선 가습기", title: "스레드 2호 글", status: "live", kw: null,
-        price: "29,800원 · 후기 13,060",
-        note: "oa-hm048 화이트. 1점 후기 8% · 충전부 발열 사례는 따로 공유.",
-        ch: { ig: false, fb: false, tt: false, yt: false, th: true, nc: false },
-        links: [{ t: "스레드", u: "https://www.threads.com/@dear__living" }] },
-
-      { no: "044", name: "싱크대 하부장 압축봉 바구니", title: "첫 영상 · 18.3초", status: "live", kw: "바구니",
-        price: "바구니 2,300 + 압축봉 5,990",
-        note: "6곳 전부 업로드 완료. 인스타 2,649회(공유 17) · 유튜브 1,206 · 스레드 416 · 틱톡 2.",
-        ch: { ig: true, fb: true, tt: true, yt: true, th: true, nc: true },
-        links: [{ t: "유튜브", u: "https://youtube.com/shorts/PKw9reuS-H8" }] },
-
-      { no: "045", name: "현관·창문 틈새 바람막이", title: "보일러 24도인데 발 시린 이유, 딱 하나", status: "live", kw: "문틈",
-        price: "문풍지 9,600 + 고무패킹 4,900 = 14,500",
-        note: "유튜브·인스타·스레드·페북·클립은 내가, 틱톡은 직접. 6곳 완료.",
-        ch: { ig: true, fb: true, tt: true, yt: true, th: true, nc: true },
-        links: [{ t: "유튜브", u: "https://youtube.com/shorts/qAHhZ2ALWeQ" },
-                { t: "인스타", u: "https://www.instagram.com/p/DgUfD36PoOK/" },
-                { t: "스레드", u: "https://www.threads.com/@dear__living/post/DgUfa3MCtq_" },
-                { t: "클립", u: "https://naver.me/x0O8NVr0" }] },
-
-      { no: "046", name: "이동식 미니 모션데스크 세트", title: "이동식 높이조절 데스크 · 15.47초", status: "live", kw: "책상",
-        price: "3종 합계 106,590원",
-        note: "스토어 1번 고정. 인스타 210,777회(72시간)로 폭발 · 유튜브 1,441 · 틱톡 103. 3번 상품 썸네일이 판매자 쪽에서 전지가위로 바뀐 상태.",
-        ch: { ig: true, fb: true, tt: true, yt: true, th: true, nc: true },
-        links: [{ t: "유튜브", u: "https://youtube.com/shorts/kQHoxgRTOYE" },
-                { t: "인스타", u: "https://www.instagram.com/p/DgYmN3cy82-/" },
-                { t: "스레드", u: "https://www.threads.com/@dear__living/post/DgWM4cPCl2E" },
-                { t: "클립", u: "https://naver.me/xZKnxb5W" },
-                { t: "페북", u: "https://facebook.com/reel/2673453419767747" }] },
-
-      { no: "047", name: "공중부양 컵걸이 (자석 멀티 4컵)", title: "양치컵을 수납장 밑에 붙여봤더니 · 14.14초", status: "live", kw: "욕실",
-        price: "3종 17,880 · 19,900 · 10,690",
-        note: "6곳 중 페북 페이지만 남음. 12/3 20시 기준 인스타 398(도달 291) · 틱톡 191 · 유튜브 798 · 스레드 26 · 클립 14.",
-        ch: { ig: true, fb: false, tt: true, yt: true, th: true, nc: true },
-        links: [{ t: "유튜브", u: "https://youtube.com/shorts/vSCxqk2UlLU" },
-                { t: "스레드", u: "https://www.threads.com/@dear__living/post/DgcPIfhigeQ" },
-                { t: "클립", u: "https://naver.me/FYrWNr7p" }] },
-
-      { no: "048", name: "침대 난방텐트 (아이 방·가족용)", title: "아이만의 아늑한 아지트 · 14.14초", status: "live", kw: "텐트",
-        price: "4종 26,900~53,250원",
-        note: "오늘 18:00 공개. 메타(인스타·페북)·유튜브·스레드 예약 + 클립 18:06. 틱톡은 직접 업로드.",
-        ch: { ig: true, fb: true, tt: false, yt: true, th: true, nc: true },
-        links: [{ t: "유튜브", u: "https://youtube.com/shorts/pFLM_-akJHw" },
-                { t: "스레드", u: "https://www.threads.com/@dear__living/post/DgewkTXEl1y" },
-                { t: "클립", u: "https://naver.me/5o0sNZU8" }] },
-
-      { no: "049", name: "욕실 거울장 수납함", title: "4종 묶음 · 30초", status: "ready", kw: "수납함",
-        price: "4종 합계 46,280원",
-        note: "스토어 1055348 비공개. `욕실`([047])과 겹쳐서 키워드는 `수납함`으로.",
-        ch: { ig: false, fb: false, tt: false, yt: false, th: false, nc: false }, links: [] },
-
-      { no: "T14", name: "싱크대 창틀 선반", title: "보류", status: "hold", kw: null,
-        price: "10,140원",
-        note: "레퍼런스 33만 회였지만 영상이 DIY 시공 위주. 작동 구조가 달라 보류(11/30).",
-        ch: { ig: false, fb: false, tt: false, yt: false, th: false, nc: false }, links: [] },
-
-      { no: "051", name: "슬라이드 행주 건조대", title: "19초", status: "ready", kw: "행주",
-        price: "10,680원",
-        note: "상부장 밑 슬라이드형 3편 추가. 벽부착 접이식은 [T01]로 분리.",
-        ch: { ig: false, fb: false, tt: false, yt: false, th: false, nc: false }, links: [] },
-
-      { no: "T01", name: "벽부착 접이식 행주걸이", title: "22초", status: "ready", kw: "걸이",
-        price: "3단 회전식 9,900원 (쿠폰가)",
-        note: "스토어 1055350 비공개 · 품절임박 7개. 쿠폰가 변동이 있어 본문에 가격 표기 안 함.",
-        ch: { ig: false, fb: false, tt: false, yt: false, th: false, nc: false }, links: [] },
-
-      { no: "T02", name: "사각 누빔 난방텐트", title: "20초", status: "ready", kw: "나도",
-        price: "일반 76,600 / 와우 57,600",
-        note: "스토어 1055351 비공개. 키워드 `나도`는 흔한 말이라 교체 필요. 세탁 손세탁 권장.",
-        ch: { ig: false, fb: false, tt: false, yt: false, th: false, nc: false }, links: [] },
-
-      { no: "T03", name: "창문 흡착식 연장봉 건조대", title: "마글론 확정 · 영상 준비", status: "ready", kw: "건조대",
-        price: "마글론 5,460원 (그레이 120~210cm)",
-        note: "클립 5편 + 대본 준비됨. 영상 완성 뒤 스토어 등록. 클립 4는 [T04]로 분리.",
-        ch: { ig: false, fb: false, tt: false, yt: false, th: false, nc: false }, links: [] },
-
-      { no: "T04", name: "창문 접이식 건조대", title: "보류", status: "hold", kw: null,
-        price: "후보 3종 9,800~17,900원",
-        note: "사각형으로 펼쳐지는 작동 방식이 달라 분리. 클립 3·5는 다른 제품이라 따로 뺌.",
-        ch: { ig: false, fb: false, tt: false, yt: false, th: false, nc: false }, links: [] }
-    ],
-
-    /* ══ 영상별 채널 성적 ══
-       ‹ › 로 [044]~[048]을 넘겨 본다. 값은 '실제로 확인된 것'만 넣고,
-       확인 안 된 칸은 — 로 둔다. Firebase metrics/{번호}/{채널} 이 있으면 그 값이 덮어쓴다. */
-    videos: [
-      {
-        no: "044", date: "2026-11-29", name: "압축봉 바구니", title: "첫 영상 · 18.3초",
-        when: "11/29 18:26 공개 · 6개 채널 · 12/6 19:30~19:31 캡처로 전 채널 갱신",
-        cards: [
-          { ch: "인스타", k: "ig", color: "#C13584", big: "3,102", bigsub: "조회 · 12/4 19:00 확인",
-            rows: [["공유", "17 (12/1)"]],
-            note: "12/1 2,649 → 12/4 3,102로 뒤늦게 늘었어요. 지속률·저장 캡처는 아직 없습니다." },
-          { ch: "유튜브", k: "yt", color: "#D0322C", big: "1,206", bigsub: "누적 조회 · 11/29 확인",
-            rows: [], note: "이후 캡처가 없어요." },
-          { ch: "틱톡", k: "tt", color: "#111111", big: "2", bigsub: "조회 · 11/29 확인",
-            rows: [], note: "첫날 2회 · 그 뒤로 확인 안 했어요." },
-          { ch: "스레드", k: "th", color: "#4B5563", big: "416", bigsub: "조회 · 12/1 확인",
-            rows: [], note: "이후 캡처 없음" },
-          { ch: "네이버클립", k: "nc", color: "#03C75A", big: "—", bigsub: "확인된 기록 없음",
-            rows: [], note: "클립 조회는 아직 확인 안 했어요." }
-        ],
-        views: [{ l: "인스타", v: 3143, c: "#C13584", k: "ig" }, { l: "유튜브", v: 1210, c: "#D0322C", k: "yt" },
-                { l: "틱톡", v: 166, c: "#111111", k: "tt" }, { l: "스레드", v: 417, c: "#4B5563", k: "th" },
-                { l: "페이스북", v: 303, c: "#1877F2", k: "fb" }, { l: "클립", v: 47, c: "#03C75A", k: "nc" }],
-        retention: [{ l: "유튜브", v: 25.2, c: "#D0322C", k: "yt", f: "continueRate" },
-                    { l: "틱톡", v: 8.87, c: "#111111", k: "tt", f: "completionRate" }],
-        react: [{ l: "인스타", v: 2.0, c: "#C13584", k: "ig" }, { l: "유튜브", v: 0.08, c: "#D0322C", k: "yt" },
-                { l: "틱톡", v: 0.6, c: "#111111", k: "tt" }],
-        analysis: '<div class="anline"><span class="ank">🎯 핵심 원인</span><span class="antx">인스타가 혼자 끌었어요 — 6채널 5,286 중 <b>3,143(59%)</b>.</span></div>'
-          + '<div class="anline"><span class="ank">📊 수치 포인트</span><span class="antx">인스타 저장·공유 <b>1.75%</b>(목표 1.0%+) · 유튜브 계속 시청 <b>25.2%</b> · 틱톡 0:02 이탈</span></div>'
-          + '<div class="anline"><span class="ank">💡 다음 액션</span><span class="antx">인스타에서 먹힌 첫 문장을 유튜브·틱톡 첫 2초 자막으로 그대로 옮기기.</span></div>',
-        analysisByCh: {
-          yt: { c: '1,210에서 멈췄어요. 계속 시청 <b>25.2%</b>로 기준 60%에 못 미쳐요.',
-                n: '평균 <b>0:22</b>(118.6% 반복) · 25-34 46% · 남 61% · KR 94%',
-                a: '수납 전→후를 첫 2초에 붙여 끊김을 줄이세요.' },
-          ig: { c: '혼자 터졌어요 — 저장·공유 <b>1.75%</b>로 목표 초과.',
-                n: '<b>3,143</b> · 도달 2,663 · 저장 38 · 공유 17 · 평균 7초',
-                a: '저장을 만든 ‘압축봉 하나로’ 문장을 자막 첫 줄로.' },
-          tt: { c: '166에서 끝났어요 — <b>0:02</b> 이탈, 완주 8.87%.',
-                n: '평균 6.1초(33%) · 45-54 38% · 여 66%',
-                a: '0.5초 안에 완성된 수납장을 보여주고 시작하세요.' }
-        },
-        cou: { click: "—", sub: "[044] 링크별 클릭 기록 없음",
-          rows: [["확인된 클릭", "—"], ["영상 몫 수익", "확인 불가"]],
-          note: "11/29에 [044]·[045]가 같이 올라가 그날 클릭(43)을 영상별로 나눌 수 없어요. 쿠팡 파트너스는 링크별 클릭만 주고 구매 귀속은 주지 않습니다." }
-      },
-      {
-        no: "045", date: "2026-11-29", name: "틈새 바람막이", title: "보일러 24도인데 발 시린 이유 · 17.83초",
-        when: "11/29 18:26 공개 · 6개 채널(틱톡은 직접) · 12/6 19:30~19:32 캡처로 전 채널 갱신",
-        cards: [
-          { ch: "인스타", k: "ig", color: "#C13584", big: "585", bigsub: "조회 · 12/4 19:00 확인",
-            rows: [], note: "045는 아직 인스타 조회만 확인됐어요." },
-          { ch: "유튜브 (나머지 채널 미캡처)", k: "yt", color: "#D0322C", big: "—", bigsub: "캡처 전",
-            rows: [], note: "틱톡·스레드·클립도 같이 찍어 주시면 채워 둘게요." }
-        ],
-        views: [{ l: "인스타", v: 614, c: "#C13584", k: "ig" }, { l: "유튜브", v: 1210, c: "#D0322C", k: "yt" },
-                { l: "틱톡", v: 266, c: "#111111", k: "tt" }, { l: "스레드", v: 77, c: "#4B5563", k: "th" },
-                { l: "페이스북", v: 270, c: "#1877F2", k: "fb" }, { l: "클립", v: 20, c: "#03C75A", k: "nc" }],
-        retention: [{ l: "유튜브", v: 27.1, c: "#D0322C", k: "yt", f: "continueRate" },
-                    { l: "틱톡", v: 10.67, c: "#111111", k: "tt", f: "completionRate" }],
-        react: [{ l: "인스타", v: 0.81, c: "#C13584", k: "ig" }, { l: "유튜브", v: 0.17, c: "#D0322C", k: "yt" },
-                { l: "틱톡", v: 1.13, c: "#111111", k: "tt" }],
-        analysis: '<div class="anline"><span class="ank">🎯 핵심 원인</span><span class="antx">전 채널이 약해요 — 가장 큰 유튜브도 <b>27.1%</b>로 목표 미달.</span></div>'
-          + '<div class="anline"><span class="ank">📊 수치 포인트</span><span class="antx">유튜브 1,210(평균 0:10) · 인스타 614(저장·공유 0) · 틱톡 55+ 40%</span></div>'
-          + '<div class="anline"><span class="ank">💡 다음 액션</span><span class="antx">‘따뜻해진 발’ 결과를 맨 앞에 두고 문제 제기를 뒤로.</span></div>',
-        analysisByCh: {
-          yt: { c: '가장 큰 채널인데 <b>27.1%</b>로 목표 미달이에요.',
-                n: '<b>1,210</b> · 평균 0:10(60.8%) · 25-34 41.6% · 남 70%',
-                a: '문제 제기 대신 ‘따뜻해진 발’ 결과를 첫 컷에.' },
-          ig: { c: '614로 약해요 — 저장·공유 <b>0</b>.',
-                n: '도달 539 · 평균 5초 · 좋아요 1',
-                a: '문틈으로 바람 들어오는 1초 장면부터.' },
-          tt: { c: '완주 10.67% · 시청자 55+ 40%로 타겟이 위로 쏠렸어요.',
-                n: '평균 6.5초(36%) · 0:02 이탈 · 검색 ‘문풍지’ 100%',
-                a: '30~40대가 바로 반응할 ‘관리비’ 숫자를 자막에.' }
-        },
-        cou: { click: "—", sub: "[045] 링크별 클릭 기록 없음",
-          rows: [["확인된 클릭", "—"], ["영상 몫 수익", "확인 불가"]],
-          note: "11/29에 [044]와 같이 올라가 그날 클릭을 영상별로 나눌 수 없어요." }
-      },
-      {
-        no: "046", date: "2026-11-30", name: "이동식 데스크", title: "이동식 높이조절 데스크 · 15.47초",
-        when: "11/30 18:00 공개 · 6개 채널 · 인스타 12/3(PT) 96시간 · 유튜브 12/4 19:08",
-        cards: [
-          { ch: "인스타", k: "ig", color: "#C13584", big: "216,767", bigsub: "조회 · 도달 173,180 · 96시간 (12/3 PT)",
-            rows: [["저장", "2,226"], ["팔로우 증가", "+547"], ["지속률", "41.8%"], ["평균 시청", "8초"],
-                   ["건너뛰기", "58.2%"], ["좋아요", "1,139"], ["댓글", "1,604"], ["공유", "1,510"],
-                   ["소개링크 클릭", "1,043"], ["남 / 여", "49.1% / 50.9%"]],
-            note: "저장·팔로우·좋아요·공유는 96시간 값 · 지속률·건너뛰기·링크 클릭·성별은 12/2 캡처" },
-          { ch: "유튜브", k: "yt", color: "#D0322C", big: "1,474", bigsub: "누적 조회 · 12/4 19:08 기준",
-            rows: [["계속 시청률", "40.7%"], ["평균 지속률", "100%"], ["좋아요", "5"], ["댓글", "1"], ["구독자 증가", "+0"]],
-            note: "끝까지 보는데 노출이 끊긴 케이스" },
-          { ch: "틱톡", k: "tt", color: "#111111", big: "103", bigsub: "조회 · 평균 5.5초 · 12/3 기준",
-            rows: [["완료율", "15.0%"], ["평균 시청", "5.5초"], ["저장 / 공유", "0 / 0"], ["이탈 구간", "0~2초"]],
-            note: "초반 2초에서 바로 빠짐" }
-        ],
-        views: [{ l: "인스타", v: 227646, c: "#C13584", k: "ig" }, { l: "유튜브", v: 1485, c: "#D0322C", k: "yt" },
-                { l: "틱톡", v: 103, c: "#111111", k: "tt" }, { l: "스레드", v: 37, c: "#4B5563", k: "th" },
-                { l: "페이스북", v: 32, c: "#1877F2", k: "fb" }, { l: "클립", v: 104, c: "#03C75A", k: "nc" }],
-        retention: [{ l: "인스타", v: 41.8, c: "#C13584", k: "ig", f: "retentionRate" },
-                    { l: "유튜브", v: 40.7, c: "#D0322C", k: "yt", f: "continueRate" },
-                    { l: "틱톡", v: 15.0, c: "#111111", k: "tt", f: "completionRate" }],
-        react: [{ l: "인스타", v: 2.99, c: "#C13584", k: "ig" }, { l: "유튜브", v: 0.41, c: "#D0322C", k: "yt" },
-                { l: "틱톡", v: 0, c: "#111111", k: "tt" }],
-        analysis: '<div class="anline"><span class="ank">🎯 핵심 원인</span><span class="antx">인스타 한 채널이 전부예요 — 6채널 229,407 중 <b>99.2%</b>.</span></div>'
-          + '<div class="anline"><span class="ank">📊 수치 포인트</span><span class="antx">인스타 저장·공유 <b>1.77%</b> · 댓글 1,773 · 유튜브 40.9% · 틱톡 완주 15%</span></div>'
-          + '<div class="anline"><span class="ank">💡 다음 액션</span><span class="antx">댓글 키워드(‘책상’) 유도는 유지하고, 유튜브는 같은 문구를 고정댓글에.</span></div>',
-        analysisByCh: {
-          yt: { c: '계속 시청 <b>40.9%</b>로 기준 60%에 못 미친 채 노출이 끊겼어요.',
-                n: '<b>1,485</b> · 평균 0:16(100%) · 남 84% · 구독 +1',
-                a: '데스크 위 사용 장면을 3초에 한 번 더 넣어 반복 시청을.' },
-          ig: { c: '인스타가 전부예요 — 227,646 · 저장·공유 <b>1.77%</b>.',
-                n: '댓글 1,773 · 팔로우 +606 · 도달 180,949 · 평균 8초',
-                a: '키워드(‘책상’) 유도를 그대로, 답글도 같은 문장으로.' },
-          tt: { c: '103으로 거의 안 떴어요 — 완주 15%.',
-                n: '평균 5.5초 · 0~2초 이탈 · 저장·공유 0',
-                a: '틱톡은 책상 조립 완성 컷을 맨 앞에.' }
-        },
-        cou: { click: "1,011", sub: "12/2 779 + 12/3 232 클릭 · 그날 전체의 92%·74%",
-          rows: [["클릭한 상품 구매", "0건"], ["본품 9% / 타상품 5%", "0% / 100%"], ["영상 몫 수익", "확인 불가"]],
-          note: "12/2 아우스 사이드테이블 498 · 노스바유 모니터암 155 등 3종이 779클릭, 12/3에 232클릭. 그 상품들은 구매 0건이고, 팔린 88·27건은 전부 다른 상품(5%)이라 영상 몫 수익으로 쪼갤 수 없어요." }
-      },
-      {
-        no: "047", date: "2026-12-02", name: "양치컵걸이", title: "양치컵을 수납장 밑에 붙여봤더니 · 14.14초",
-        when: "12/2 18:30 공개 · 6개 채널(페북은 12/4 10:00) · 12/4 19:00~19:12 확인",
-        cards: [
-          { ch: "인스타 (에디츠)", k: "ig", color: "#C13584", big: "419", bigsub: "조회 · 도달 320 · 12/4 19:00",
-            rows: [["건너뛰기", "83.71%"], ["평균 시청", "3초"], ["5초 잔류", "12%"],
-                   ["팔로워 / 비팔로워", "43.1% / 56.9%"], ["좋아요", "0"], ["댓글", "2 (0.64%)"],
-                   ["저장", "1 (0.32%)"], ["공유", "0"], ["유입", "스토리 36.5% · 릴스탭 23%"]],
-            note: "건너뛰기·잔류·유입은 12/3 에디츠 캡처" },
-          { ch: "유튜브", k: "yt", color: "#D0322C", big: "798", bigsub: "누적 조회 · 12/4 19:08 기준",
-            rows: [["계속 시청률", "16.5%"], ["좋아요", "1"], ["댓글", "1"], ["구독자 증가", "+0"]],
-            note: "3초 안에 83%가 넘어간 영상" },
-          { ch: "틱톡", k: "tt", color: "#111111", big: "191", bigsub: "조회 · 평균 8.7초(62%) · 12/3 20:18",
-            rows: [["완료율", "18.3%"], ["평균 시청", "8.7초"], ["이탈", "0:02"], ["좋아요", "4"], ["댓글", "4"],
-                   ["저장", "1"], ["공유", "0"], ["추천", "93.9%"]],
-            note: "첫 191회 중 93.9%가 추천 피드" },
-          { ch: "페이스북", k: "fb", color: "#1877F2", big: "15", bigsub: "조회 · 12/4 10:00 공개분",
-            rows: [["평균 시청", "21초"], ["댓글", "2"]], note: "공개 첫날 값" },
-          { ch: "스레드", k: "th", color: "#4B5563", big: "30", bigsub: "조회 · 12/4 19:10",
-            rows: [], note: "정체" },
-          { ch: "네이버클립", k: "nc", color: "#03C75A", big: "18", bigsub: "조회 · 12/4 19:10",
-            rows: [], note: "정체" }
-        ],
-        views: [{ l: "인스타", v: 419, c: "#C13584", k: "ig" }, { l: "유튜브", v: 798, c: "#D0322C", k: "yt" },
-                { l: "틱톡", v: 191, c: "#111111", k: "tt" }, { l: "스레드", v: 30, c: "#4B5563", k: "th" },
-                { l: "클립", v: 18, c: "#03C75A", k: "nc" }, { l: "페이스북", v: 15, c: "#1877F2", k: "fb" }],
-        retention: [{ l: "유튜브", v: 16.5, c: "#D0322C", k: "yt", f: "continueRate" },
-                    { l: "틱톡", v: 18.3, c: "#111111", k: "tt", f: "completionRate" }],
-        react: [{ l: "인스타", v: 0.72, c: "#C13584", k: "ig" }, { l: "유튜브", v: 0.25, c: "#D0322C", k: "yt" },
-                { l: "틱톡", v: 4.71, c: "#111111", k: "tt" }],
-        /* 업로드(12/2 18:30) 뒤 약 24시간 시점(12/3 20:18 캡처)의 확인된 채널 조회 합 = 398+798+191+26+14 */
-        h24views: 1427, h24at: "12/3 20:18",
-        analysis: '<div class="anline"><span class="ank">🎯 핵심 원인</span><span class="antx">첫 2~3초에서 끝났어요 — 인스타 건너뛰기 <b>83.7%</b>.</span></div>'
-          + '<div class="anline"><span class="ank">📊 수치 포인트</span><span class="antx">유튜브 계속 시청 <b>16.5%</b>(최저) · 인스타 467(평균 4초) · 유튜브 KR 43.4%</span></div>'
-          + '<div class="anline"><span class="ank">💡 다음 액션</span><span class="antx">‘붙는 순간’을 첫 컷에 두고 한국어 자막을 키우기.</span></div>',
-        analysisByCh: {
-          yt: { c: '16.5%로 최저예요 — 시청자 절반이 한국 밖이에요.',
-                n: '<b>798</b> · 평균 0:12(86%) · KR 43.4% · 인도네시아 24.3% · 인도 15.8%',
-                a: '한국어 자막을 키우고 제품명을 0.5초에 노출하세요.' },
-          ig: { c: '건너뛰기 <b>83.71%</b> — 첫 3초에서 다 나갔어요.',
-                n: '467 · 도달 353 · 평균 4초 · 5초 잔류 12% · 저장 2',
-                a: '‘붙이는 순간’을 첫 컷으로, 스토리 유입(36.5%)용 세로 자막.' },
-          tt: { c: '완주 18.3% · 0:02 이탈, 추천 피드 93.9%.',
-                n: '191 · 평균 8.7초(62%) · 좋아요 4',
-                a: '컵이 붙는 손맛 컷과 소리를 앞으로.' }
-        },
-        cou: { click: "—", sub: "[047] 링크별 클릭은 따로 확인된 값이 없어요",
-          rows: [["클릭한 상품 구매", "0건"], ["본품 9% / 타상품 5%", "0% / 100%"], ["영상 몫 수익", "확인 불가"]],
-          note: "12/2 전체 843클릭 중 779가 [046] 3종이라 [047] 몫은 떼어낼 수 없어요. 9%가 0건이라 클릭한 그 상품을 산 사람은 아직 0명입니다." }
-      },
-      {
-        no: "048", date: "2026-12-03", name: "침대 난방텐트", title: "아이만의 아늑한 아지트 · 14.14초",
-        when: "12/3 18:00 공개 · 6개 채널 · 12/4 19:07~19:22 확인",
-        cards: [
-          { ch: "인스타", k: "ig", color: "#C13584", big: "663", bigsub: "조회 · 도달 597 · 12/4 19:22",
-            rows: [["저장", "0 (0%)"], ["팔로우 증가", "+0"], ["평균 시청", "4초"], ["건너뛰기", "78%"],
-                   ["좋아요", "0 (0%)"], ["댓글", "4 (0.7%)"], ["공유", "4 (0.7%)"],
-                   ["팔로워 / 비팔로워", "8.8% / 91.2%"], ["주 연령", "25-34 45.6%"]],
-            note: "첫 24시간 캡처(12/3 PT) 대비 조회 663 그대로 · 도달 596→597 · 공유 4(0.7%) · 팔로워 8.8% / 비팔로워 91.2% · 25-34 45.6% · 35-44 39.7%" },
-          { ch: "유튜브", k: "yt", color: "#D0322C", big: "1,603", bigsub: "누적 조회 · 12/4 19:07 기준",
-            rows: [["계속 시청률", "45.1%"], ["평균 시청", "0:21"], ["좋아요", "16"], ["댓글", "2"],
-                   ["공유", "5"], ["구독자 증가", "+6"]],
-            note: "15초 영상에 평균 21초 = 1.4회 반복 · 유효 조회 585 · Shorts 피드 94.7%(검색 4.0%) · 구독 +6" },
-          { ch: "틱톡", k: "tt", color: "#111111", big: "86", bigsub: "조회 · 평균 4.0초(28%) · 12/4 19:22",
-            rows: [["완료율", "6.25%"], ["평균 시청", "4.0초"], ["좋아요", "1"], ["댓글", "1"],
-                   ["저장 / 공유", "1 / 1"], ["이탈 구간", "0:02"]],
-            note: "평균 4.0초(28%) · 완료율 6.25% · 좋아요 1 · 댓글 1 · 새 팔로워 0 · 대부분 0:02에서 이탈 · 총 재생 6분 23초" },
-          { ch: "페이스북", k: "fb", color: "#1877F2", big: "29", bigsub: "조회 · 12/3(PT) 24시간",
-            rows: [["평균 시청", "7초"], ["댓글", "2"]], note: "계정 도달 22" },
-          { ch: "스레드", k: "th", color: "#4B5563", big: "141", bigsub: "조회 · 12/4 19:10",
-            rows: [], note: "밤 재게시로 16 → 141" },
-          { ch: "네이버클립", k: "nc", color: "#03C75A", big: "18", bigsub: "조회 · 12/4 19:10",
-            rows: [], note: "그대로" }
-        ],
-        views: [{ l: "인스타", v: 663, c: "#C13584", k: "ig" }, { l: "유튜브", v: 1603, c: "#D0322C", k: "yt" },
-                { l: "틱톡", v: 86, c: "#111111", k: "tt" }, { l: "스레드", v: 141, c: "#4B5563", k: "th" },
-                { l: "클립", v: 18, c: "#03C75A", k: "nc" }, { l: "페이스북", v: 29, c: "#1877F2", k: "fb" }],
-        retention: [{ l: "유튜브", v: 45.1, c: "#D0322C", k: "yt", f: "continueRate" },
-                    { l: "틱톡", v: 6.25, c: "#111111", k: "tt", f: "completionRate" }],
-        react: [{ l: "인스타", v: 1.21, c: "#C13584", k: "ig" }, { l: "유튜브", v: 1.43, c: "#D0322C", k: "yt" },
-                { l: "틱톡", v: 4.65, c: "#111111", k: "tt" }],
-        /* 업로드(12/3 18:00) 뒤 25시간 시점(12/4 19:07~19:22 캡처)의 확인된 채널 조회 합 = 663+1,603+86+29+141+18 */
-        h24views: 2540, h24at: "12/4 19:07",
-        analysis: '<div class="anline"><span class="ank">🎯 핵심 원인</span><span class="antx">같은 영상인데 <b>유튜브만 살았어요</b> — 인스타는 첫 3초에서 끊겼어요.</span></div>'
-          + '<div class="anline"><span class="ank">📊 수치 포인트</span><span class="antx">유튜브 <b>1,641</b> · 계속 시청 <b>45.7%</b> · 21초 시청(1.5회 반복) / 인스타 716 · 저장 0</span></div>'
-          + '<div class="anline"><span class="ank">💡 다음 액션</span><span class="antx">아지트가 완성되고 아이가 들어가는 컷을 첫 2초로, 그 장면을 인스타 첫 프레임으로.</span></div>',
-        analysisByCh: {
-          yt: { c: '유튜브가 끝까지 봤어요 — <b>45.7%</b> · 1.5회 반복.',
-                n: '<b>1,641</b> · 평균 0:21(147%) · 여 71.4% · 35-44 40.1% · 구독 +6 · KR 84.9%',
-                a: '아지트 완성 엔딩은 유지하고, 첫 1초에 텐트 안쪽을.' },
-          ig: { c: '건너뛰기 78% · 저장 0 — 인스타는 첫 3초에서 끊겼어요.',
-                n: '716 · 평균 5초 · 공유 4(0.56%) · 비팔로워 91.2% · 25-34 45.6%',
-                a: '3초 안에 아이 방 완성 컷, 저장 유도 자막 한 줄.' },
-          tt: { c: '완주 12.95%로 짧아요 — 0:02 이탈.',
-                n: '339 · 평균 5.7초(40%) · 여 74% · 35-44 39% · 검색 ‘사각난방텐트’ 50%',
-                a: '제품 전체 모양을 첫 컷에 보여주세요.' }
-        },
-        cou: { click: "8", sub: "텐트 5종 합산 · 12/3 (개별 상품 분해 불가)",
-          rows: [["클릭한 상품 구매", "0건"], ["본품 9% / 타상품 5%", "0% / 100%"], ["영상 몫 수익", "확인 불가"]],
-          note: "12/3 전체 312클릭 중 [048] 텐트 5종은 8클릭(2.6%)이에요. 나머지는 [046] 3종 232클릭 등이고, 팔린 27건은 전부 다른 상품(5%)이라 어느 영상에서 났는지 쪼갤 수 없어요." }
-      },
-
-      {
-        no: "049", date: "2026-12-10", name: "욕실 거울장 수납 3종", title: "욕실 거울장 수납 3종 · 16초",
-        postedAt: "2026-12-10 12:15",
-        when: "12/10 12:15~12:22 고화질 재업로드 · 6개 채널 · 12/10 19:00~19:30 확인(7시간)",
-        cards: [
-          { ch: "인스타", k: "ig", color: "#C13584", big: "319", bigsub: "조회 · 도달 273 · 7시간",
-            rows: [["좋아요", "4"], ["댓글", "10"], ["저장", "2"], ["공유", "0"], ["평균 시청", "4초"], ["저장·공유", "0.63%"], ["팔로우", "0"], ["여 / 남", "77.8% / 22.2%"]],
-            note: "결합 게시 368 중 인스타 319 · 시청 18분 58초 · 평균 4초 · 25-34 여 40.1% · 저장 2·공유 0으로 목표 1.0% 미달" },
-          { ch: "유튜브", k: "yt", color: "#D0322C", big: "248", bigsub: "누적 조회 · 계속 시청 15.7% · 7시간",
-            rows: [["계속 시청률", "15.7%"], ["유효 조회", "39"], ["평균 시청", "0:12"], ["좋아요", "0"], ["공유", "1"], ["구독자 증가", "0"]],
-            note: "채널 일반 실적 851의 29%에서 멈춤 · 3시간(249)과 7시간(248)이 거의 같아 노출 정지 · 영상 16초(기준 15초 초과)" },
-          { ch: "틱톡", k: "tt", color: "#111111", big: "71", bigsub: "조회 · 평균 8.64초 · 7시간",
-            rows: [["완료율", "22.9%"], ["평균 시청", "8.64초"], ["좋아요", "3"], ["댓글", "2"], ["저장 / 공유", "0 / 0"], ["이탈 구간", "0:02"]],
-            note: "댓글 2는 모두 우리 것 · 3시간 34 → 7시간 71로 느리게 증가" },
-          { ch: "페이스북", k: "fb", color: "#1877F2", big: "49", bigsub: "조회 · 7시간",
-            rows: [["조회 계정", "34"], ["평균 시청", "7초"], ["반응", "2"], ["저장·공유", "0"]],
-            note: "반응 2는 우리 댓글 · 시청 4분 41초 · 유입 추천 100%" },
-          { ch: "스레드", k: "th", color: "#4B5563", big: "8", bigsub: "영상 글 조회 · 사진 글 13",
-            rows: [["조회한 사람", "8"], ["답글", "1"], ["사진 글 조회", "13"]],
-            note: "영상 글 12:22 · 사진 글 15:00(조회한 사람 12) · 답글 1은 우리 고정답글 · 프로필 방문·팔로우 0" },
-          { ch: "네이버클립", k: "nc", color: "#03C75A", big: "3", bigsub: "조회 · 7시간",
-            rows: [], note: "PICK 댓글 1(우리) · 상세 분석은 아직 데이터 없음" }
-        ],
-        views: [{ l: "유튜브", v: 248, c: "#D0322C", k: "yt" }, { l: "인스타", v: 319, c: "#C13584", k: "ig" },
-                { l: "틱톡", v: 71, c: "#111111", k: "tt" }, { l: "페이스북", v: 49, c: "#1877F2", k: "fb" },
-                { l: "스레드", v: 8, c: "#4B5563", k: "th" }, { l: "클립", v: 3, c: "#03C75A", k: "nc" }],
-        retention: [{ l: "유튜브", v: 15.7, c: "#D0322C", k: "yt", f: "continueRate" },
-                    { l: "틱톡", v: 22.9, c: "#111111", k: "tt", f: "completionRate" }],
-        react: [{ l: "인스타", v: 5.02, c: "#C13584", k: "ig", r: 1 }, { l: "유튜브", v: 0.81, c: "#D0322C", k: "yt", r: 1 },
-                { l: "틱톡", v: 7.04, c: "#111111", k: "tt", r: 1 }],
-        analysis: '<div class="anline"><span class="ank">🎯 핵심 원인</span><span class="antx">3시간 지나자 <b>노출이 멈췄어요</b> — 유튜브 249→248, 틱톡 34→71, 인스타 282→319로 4시간 동안 거의 안 늘었어요(계속 시청 <b>15.7%</b>).</span></div>'
-          + '<div class="anline"><span class="ank">📊 수치 포인트</span><span class="antx">6채널 합 <b>698</b>(유 248·인 319·틱 71·페 49·스 8·클립 3) · 인스타 저장·공유 <b>0.63%</b>(목표 1.0 미달) · 유튜브 평균 <b>0:12</b>(16초의 75%) · 틱톡 완주 22.9%·평균 8.64초 · 영상 <b>16초</b>(기준 15초 초과)</span></div>'
-          + '<div class="anline"><span class="ank">💡 다음 액션</span><span class="antx">첫 0.5초에 문 안쪽에 걸이함을 <b>다는 손동작</b>을 붙이고, 4종 설명은 후반 자막으로 — 길이도 15초 이내로 1초 줄이기.</span></div>',
-        analysisByCh: {
-          yt: { c: '7시간 248 · 계속 시청 <b>15.7%</b> — 채널 평균(851)의 29%에서 멈췄어요.',
-                n: '유효 조회 39 · 평균 0:12(16초의 75%) · 좋아요 0 · 공유 1 · 구독 +0',
-                a: '문 열고 설명하는 컷 대신, 걸이함을 다는 손동작을 첫 0.5초에.' },
-          ig: { c: '319까지 왔지만 저장 2·공유 0 = <b>0.63%</b>로 목표 미달.',
-                n: '도달 273 · 좋아요 4 · 평균 4초 · 여 77.8% · 25-34 여 40.1%',
-                a: '체크리스트 자막을 첫 2초에 고정해 저장을 부르기.' },
-          tt: { c: '71 · 완주 <b>22.9%</b> · 평균 8.64초 — 0:02 이탈이 반복돼요.',
-                n: '좋아요 3 · 댓글 2(모두 우리) · 저장·공유 0',
-                a: '0:02 이탈 지점에 제품 완성 컷을 미리 넣기.' }
-        },
-        cou: { click: "—", sub: "[049] 공개일(12/9) 33클릭 중 링크별 분해 불가",
-          rows: [["12/9 전체 클릭", "33"], ["12/9 구매", "1건(키친아트 에그찜기·5%)"], ["12/9 수익", "-1,300원"]],
-          note: "공개일 33클릭·구매 1건·CVR 3.03% · 취소 1건 34,800원이 당일 구매액보다 커 순액 -26,010원 · 9% 본품 0건" }
-      },
-
-      {
-        no: "051", date: "2026-12-07", name: "슬라이드 행주 건조대", title: "행주 건조대 · 19초",
-        when: "12/7 18:00 공개 · 6개 채널 · 12/8 19:00~19:45 확인(24시간)",
-        cards: [
-          { ch: "인스타", k: "ig", color: "#C13584", big: "1,236", bigsub: "조회 · 도달 1,103 · 12/8 19:45",
-            rows: [["좋아요", "2"], ["댓글", "2"], ["저장", "14"], ["공유", "1"], ["평균 시청", "3.7초"], ["건너뛰기", "66.21%"], ["팔로워 / 비팔로워", "7.0% / 93.0%"], ["주 연령", "25-34 48.2%"]],
-            note: "에디츠 · 저장 14·공유 1 = 1.26%(목표 1.0% 초과) · 평균 3.7초 · 건너뛰기 66.21% · 여 77.1% · 25-34 48.2% / 35-44 26.9% · 유입 릴스탭 60.7%·탐색 30.6%" },
-          { ch: "유튜브", k: "yt", color: "#D0322C", big: "1,246", bigsub: "누적 조회 · 12/8 19:00 기준",
-            rows: [["계속 시청률", "40.2%"], ["평균 시청", "0:12"], ["좋아요", "0"], ["공유", "0"], ["구독자 증가", "0"]],
-            note: "유효 조회 463 · 이탈 59.8% · 평균 0:12(89%) · 유입 Shorts 피드 1.2천·검색 15·기타 10 · 시청자층 데이터 불충분 · 휴대전화 90%" },
-          { ch: "틱톡", k: "tt", color: "#111111", big: "165", bigsub: "조회 · 평균 5.93초 · 12/8 19:00",
-            rows: [["완료율", "12.2%"], ["평균 시청", "5.93초"], ["좋아요", "5"], ["댓글", "0"], ["저장 / 공유", "0 / 0"], ["이탈 구간", "0:02"]],
-            note: "댓글 3은 모두 우리 댓글 · 새 팔로워 0 · 유입 추천 90.2%·기타 6.1%·프로필 2.3%·DM 0.9%·검색 0.5%" },
-          { ch: "페이스북", k: "fb", color: "#1877F2", big: "42", bigsub: "조회 · 12/8 19:05",
-            rows: [["평균 시청", "19초"], ["좋아요", "0"], ["댓글", "0"], ["공유", "0"], ["저장", "0"]],
-            note: "조회 계정 31 · 반응 3(모두 우리 댓글) · 시청 10분 4초 · 평균 19초 · 15초 이상 조회 4 · 0:02 이탈 · 유입 추천 100%" },
-          { ch: "스레드", k: "th", color: "#4B5563", big: "372", bigsub: "조회 · 12/8 19:00",
-            rows: [["조회한 사람", "347"], ["좋아요", "1"], ["답글", "0"]],
-            note: "24시간 · 답글 1은 우리 고정답글 · 프로필 방문 0 · 팔로우 0" },
-          { ch: "네이버클립", k: "nc", color: "#03C75A", big: "9", bigsub: "조회 · 12/8 19:00",
-            rows: [], note: "24시간 · 상세 지표는 따로 확인 안 됨" }
-        ],
-        views: [{ l: "유튜브", v: 1246, c: "#D0322C", k: "yt" }, { l: "인스타", v: 1236, c: "#C13584", k: "ig" },
-                { l: "스레드", v: 372, c: "#4B5563", k: "th" }, { l: "틱톡", v: 165, c: "#111111", k: "tt" },
-                { l: "페이스북", v: 42, c: "#1877F2", k: "fb" }, { l: "클립", v: 9, c: "#03C75A", k: "nc" }],
-        retention: [{ l: "유튜브", v: 40.2, c: "#D0322C", k: "yt", f: "continueRate" },
-                    { l: "틱톡", v: 12.2, c: "#111111", k: "tt", f: "completionRate" }],
-        react: [{ l: "인스타", v: 1.54, c: "#C13584", k: "ig", r: 1 }, { l: "유튜브", v: 0, c: "#D0322C", k: "yt", r: 1 },
-                { l: "틱톡", v: 3.03, c: "#111111", k: "tt", r: 1 }],
-        analysis: '<div class="anline"><span class="ank">🎯 핵심 원인</span><span class="antx">같은 영상인데 <b>인스타만 저장이 붙었어요</b> — 저장 14·공유 1로 저장·공유 <b>1.26%</b>(목표 1.0% 초과), 유튜브는 계속 시청 <b>40.2%</b>로 [048](46.1%)보다 5.9p 떨어졌어요.</span></div>'
-          + '<div class="anline"><span class="ank">📊 수치 포인트</span><span class="antx">24시간 총 <b>3,070</b>(유 1,246·인 1,236·스 372·틱 165·페 42·클립 9) · 유효 조회 463·평균 <b>0:12</b>(89%) · 인스타 평균 <b>3.7초</b>(목표 7초 미달) · 틱톡 완주 12.2%·추천 90.2%</span></div>'
-          + '<div class="anline"><span class="ank">💡 다음 액션</span><span class="antx">첫 1초를 <b>물이 뚝뚝 떨어지는 결과 장면</b>으로 바꾸고, 인스타는 저장을 부르는 체크리스트 자막을 유지 — 저장은 이미 목표를 넘었으니 평균 재생(3.7초)만 끌어올리면 돼요.</span></div>',
-        analysisByCh: {
-          yt: { c: '24시간 1,246 · 계속 시청 <b>40.2%</b>로 [048](46.1%)보다 5.9p 낮아요.',
-                n: '유효 조회 463 · 평균 0:12(89%) · 좋아요 0 · 공유 0 · 구독 +0 · Shorts 피드 1.2천',
-                a: '첫 1초에 물이 뚝뚝 떨어지는 결과 장면, 15초 이내 유지.' },
-          ig: { c: '저장 14·공유 1 = <b>1.26%</b>로 목표(1.0%)를 넘겼어요.',
-                n: '도달 1,103 · 좋아요 2 · 저장 14 · 평균 3.7초 · 건너뛰기 66.21% · 여 77.1% · 25-34 48.2%',
-                a: '저장 부르는 체크리스트 자막은 유지하고, 평균 재생(3.7초)만 끌어올리기.' },
-          tt: { c: '완주 <b>12.2%</b> · 평균 5.93초 — 0:02 이탈로 짧아요.',
-                n: '165 · 좋아요 5 · 댓글 3(모두 우리) · 유입 추천 90.2%',
-                a: '결과 장면을 첫 컷에, 제품 전체 모습을 0.5초 안에.' }
-        }
-      },
-
-      {
-        no: "052", date: "2026-12-13", name: "무타공 스텐 세면대 선반", title: "수전선반 · 13초",
-        postedAt: "2026-12-13 10:00",
-        when: "12/13 10:00 공개 · 5개 채널(클립 앱) · 12/14 19:00 확인(33시간)",
-        cards: [
-          { ch: "인스타", k: "ig", color: "#C13584", big: "1,753", bigsub: "조회 · 도달 1,533 · 33시간",
-            rows: [["도달", "1,533"], ["좋아요", "3"], ["댓글", "4"], ["저장", "9"], ["공유", "4"], ["평균 시청", "4초"], ["팔로우", "+2"]],
-            note: "저장 9·공유 4 = 0.43% · 평균 4초 · 시청자 남성 68.9%" },
-          { ch: "유튜브", k: "yt", color: "#D0322C", big: "1,323", bigsub: "누적 조회 · 계속 시청 31.2% · 33시간",
-            rows: [["계속 시청률", "31.2%"], ["평균 조회율", "108%"], ["평균 시청", "0:15"], ["좋아요", "2"], ["공유", "1"], ["구독자 증가", "+1"]],
-            note: "13초 영상 · 평균 시청 0:15(조회율 108%) · 좋아요 2·공유 1·구독 +1" },
-          { ch: "틱톡", k: "tt", color: "#111111", big: "190", bigsub: "조회 · 완료율 14.6% · 33시간",
-            rows: [["완료율", "14.6%"], ["평균 시청", "4.66초"], ["좋아요", "4"], ["댓글", "1(우리)"], ["저장 / 공유", "0 / 0"], ["이탈 구간", "0:02"]],
-            note: "댓글 1은 우리 댓글 · 0:02 이탈이 반복" },
-          { ch: "스레드", k: "th", color: "#4B5563", big: "23", bigsub: "조회 · 33시간",
-            rows: [["조회한 사람", "21"], ["답글", "1(우리)"]],
-            note: "답글 1은 우리 댓글" },
-          { ch: "페이스북", k: "fb", color: "#1877F2", big: "4", bigsub: "조회 · 33시간",
-            rows: [["조회 계정", "1"], ["댓글", "1(우리)"]],
-            note: "댓글 1은 우리 댓글" },
-          { ch: "네이버클립", k: "nc", color: "#03C75A", big: "0", bigsub: "조회 · 33시간",
-            rows: [], note: "클립 앱으로만 올려 확인 시점 조회 0 · 상세 지표는 따로 확인 안 됨" }
-        ],
-        views: [{ l: "유튜브", v: 1323, c: "#D0322C", k: "yt" }, { l: "인스타", v: 1753, c: "#C13584", k: "ig" },
-                { l: "틱톡", v: 190, c: "#111111", k: "tt" }, { l: "스레드", v: 23, c: "#4B5563", k: "th" },
-                { l: "페이스북", v: 4, c: "#1877F2", k: "fb" }, { l: "클립", v: 0, c: "#03C75A", k: "nc" }],
-        retention: [{ l: "유튜브", v: 31.2, c: "#D0322C", k: "yt", f: "continueRate" },
-                    { l: "틱톡", v: 14.6, c: "#111111", k: "tt", f: "completionRate" }],
-        react: [{ l: "인스타", v: 1.14, c: "#C13584", k: "ig", r: 1 }, { l: "유튜브", v: 0.23, c: "#D0322C", k: "yt", r: 1 },
-                { l: "틱톡", v: 2.63, c: "#111111", k: "tt", r: 1 }],
-        analysis: '<div class="anline"><span class="ank">🎯 핵심 원인</span><span class="antx">9시간에 <b>3,081</b>회까지 붙고 그 뒤 24시간 동안 <b>+212</b>회만 늘었어요 — <b>확산이 멈춘 하루</b>였어요(계속 시청 31.2% · 인스타 평균 4초 · 저장·공유 0.43%).</span></div>'
-          + '<div class="anline"><span class="ank">📊 수치 포인트</span><span class="antx">33시간 총 <b>3,293</b>(유 1,323·인 1,753·틱 190·스 23·페 4·클립 0) · 유튜브 평균 조회율 <b>108%</b>·평균 0:15 · 틱톡 완주 <b>14.6%</b>·평균 4.66초 · 시청자 남성 <b>68.9%</b></span></div>'
-          + '<div class="anline"><span class="ank">💡 다음 액션</span><span class="antx">T08로 갑니다 — <b>첫 0.5초에 결과 동작</b>, 끝 2초에 <b>설치 3단계</b>, 타겟 단어 교정.</span></div>',
-        analysisByCh: {
-          yt: { c: '33시간 1,323 · 계속 시청 <b>31.2%</b> — 노출은 붙었는데 유지가 31%대예요.',
-                n: '평균 조회율 108% · 평균 0:15 · 좋아요 2 · 공유 1 · 구독 +1',
-                a: '첫 0.5초에 결과 동작, 13초 안에 설치 3단계까지.' },
-          ig: { c: '1,753까지 왔지만 저장·공유 <b>0.43%</b>로 목표(1.0%) 미달.',
-                n: '도달 1,533 · 좋아요 3 · 댓글 4 · 저장 9 · 공유 4 · 평균 4초 · 팔로우 +2 · 남성 68.9%',
-                a: '체크리스트 자막을 첫 2초에 고정해 평균 재생(4초)을 끌어올리기.' },
-          tt: { c: '190 · 완료율 <b>14.6%</b> · 평균 4.66초 — 0:02 이탈이 반복돼요.',
-                n: '좋아요 4 · 댓글 1(우리) · 저장·공유 0',
-                a: '0:02 이탈 지점에 설치 결과 컷을 먼저 넣기.' }
-        }
-      }
-    ],
-
-    /* 영상별 '확인된 클릭' 순위 — 링크별 클릭을 영상 단위로 합산한다. 구매·수익 귀속은 쿠팡이 주지 않는다.
-       [046] 12/2 779 = 사이드테이블 498 + 모니터암 155 + 모션데스크 126(역산) · 12/3 232 = 177 + 55 + 0 */
-    rankVideos: [
-      { no: "046", name: "이동식 데스크", h24: "779", firstDay: "12/2", sum: "1,011" },
-      { no: "048", name: "침대 난방텐트", h24: "8", firstDay: "12/3", sum: "8" }
-    ],
-    rankClickMeta: "24시간 · 총계",
-    rankClickNote: "24시간은 링크별 클릭이 처음 잡힌 날 값이에요. 12/3 정체 미확인 링크 24클릭, 12/2 나머지 64클릭은 어느 영상인지 특정할 수 없어 총계에서 뺐습니다. [047]·[044]·[045]는 링크별 클릭 기록이 없습니다.",
-
-    /* 인스타 '안 건너뛴 비율' = 100 − 건너뛰기% (metrics 에 skipRate 가 없을 때 쓰는 마지막 확인값) */
-    igStay: { "046": 41.8, "047": 16.3, "048": 22.0 },
-
-    otherVideos: [
-      { no: "044", name: "압축봉 바구니", ig: "3,102", yt: "1,206", th: "416", tt: "2" },
-      { no: "045", name: "틈새 바람막이", ig: "585", yt: "—", th: "—", tt: "—" },
-      { no: "046", name: "이동식 데스크", ig: "216,767 (도달 173,180)", yt: "1,474", th: "—", tt: "103" },
-      { no: "047", name: "양치컵걸이", ig: "419 (도달 320)", yt: "798", th: "30", tt: "191" },
-      { no: "048", name: "침대 난방텐트", ig: "663 (도달 597)", yt: "1,603", th: "141", tt: "86" }
-    ],
-
-    /* 날짜별 쿠팡 파트너스 확정 실적(파트너스 일별 리포트 · 주문/클릭 CSV 대조).
-       확인된 날만 넣는다 — 없는 날은 추정해서 채우지 않는다.
-       click·buy = 대시보드 값, amount = 합산 금액(취소 반영), revenue = 수익,
-       cvr·p9·p5·cancel = %, note = 원인 메모, c = 그날 올린 콘텐츠
-       ※ CVR = 그날 구매 ÷ 그날 클릭 (쿠팡 파트너스 확정치). 저장된 cvr이 없으면 앱이 계산한다 */
-    daily: {
-      "2026-11-28": { c: "스레드 1·2호", click: 5, buy: 0, amount: 0, revenue: 0, cvr: 0, p9: null, p5: null, cancel: 0,
-        note: "스레드 글 링크로만 5클릭 · 구매 0건" },
-      "2026-11-29": { c: "044·045", click: 43, buy: 2, amount: 21630, revenue: 1082, cvr: 4.65, p9: 0, p5: 100, cancel: 0,
-        note: "[044] 압축봉·[045] 바람막이 공개일 · 11월 클릭 92의 47%가 이날" },
-      "2026-11-30": { c: "046", click: 32, buy: 4, amount: 80360, revenue: 4021, cvr: 12.5, p9: 0, p5: 100, cancel: 33.2,
-        note: "[046] 데스크 공개 · 1만원 미만 생활용품 구매 · 취소 2건 39,980원" },
-      "2026-12-01": { c: "046 데스크", click: 936, buy: 33, amount: 740890, revenue: 37057, cvr: 3.53, p9: 0, p5: 100, cancel: 4.2,
-        note: "인스타 댓글 유도로 클릭 10배 · 33건 모두 5%(9% 0건)" },
-      "2026-12-02": { c: "047 양치컵", click: 843, buy: 88, amount: 2160660, revenue: 108059, cvr: 10.44, p9: 0, p5: 100, cancel: 6.5,
-        note: "클릭 843 중 779(92%)가 [046] 3종 · 88건은 전부 스토어 장보기(5%)" }
-    },
-
-
-    checklist: [
-      { g: "업로드 전", items: [
-        { id: "dm", t: "메타 자동 DM 키워드 분리 확인", s: "[048] 텐트 · [047] 욕실 · [046] 책상 · [045] 문틈 · [044] 바구니" },
-        { id: "store", t: "쿠팡 스토어 새 컬렉션 공개 토글 ON", s: "[049]~[051]·[T01]은 OFF 유지 · [046] 1번 고정" },
-        { id: "partner", t: "파트너스 고지 문구 링크 아래에 넣기", s: "링크 누르기 전에 보이게" },
-        { id: "video", t: "틱톡·인스타용 영상·문구 전달", s: "틱톡은 직접 업로드" }
-      ] },
-      { g: "업로드 후", items: [
-        { id: "pin", t: "고정댓글 달기 (유튜브·스레드·클립)", s: "유튜브는 설명란 링크 클릭 안 됨 → 고정댓글 필수" },
-        { id: "seed", t: "씨앗 댓글 1개 달기", s: "예: 텐트🙌" },
-        { id: "clip", t: "네이버클립 13개 해시태그 + PICK 댓글", s: "#오늘클립챌린지 포함 · PICK \"번호\"번을 검색해주세요" },
-        { id: "fb", t: "페북 링크 한도 확인 (월 2개)", s: "매월 1일 초기화 · 나머지는 인스타 프로필로" },
-        { id: "check6", t: "6개 채널 공개 확인 (18:00 / 18:30)", s: "인스타·페북·틱톡·유튜브·스레드·클립" },
-        { id: "metric", t: "19:00 지표 점검 · 24시간 캡처 요청", s: "[047] 24시간 · [048]은 12/4 18:00" }
-      ] }
-    ]
-  };
+  /* ══════════════════════════════════════════════════════════
+     1. 기준 데이터 — 디어리빙
+     개인 데이터(상품·영상·성적·메모)는 공개 HTML에 두지 않고
+     Firebase 비공개 경로(board/dami_v2_private)에서 로그인 후에만 불러온다.
+     ══════════════════════════════════════════════════════════ */
+  var DL = { updated: "", store: "", order: [], kpis: [], items: [], videos: [], rankVideos: [], rankClickMeta: "", rankClickNote: "", igStay: {}, otherVideos: [], daily: {}, checklist: [] };
 
   /* ══════════════════════════════════════════════════════════
      1-b. Firebase 실시간 지표 오버레이
@@ -2181,6 +1663,7 @@
   var DLBASE = JSON.parse(JSON.stringify(DL));
   var dlLive = false;
   var dlLastMetrics = null;
+  var dlLastMetricsRaw = null;
 
   function dnum(v) {
     if (typeof v === "number" && isFinite(v)) return v;
@@ -3641,6 +3124,7 @@
         var sig = stableFn(v);
         if (sig === dlLastMetrics) return;
         dlLastMetrics = sig;
+        dlLastMetricsRaw = v;
         applyDLMetrics(v);
         renderAll(true);
       }, function (err) {
@@ -3652,691 +3136,208 @@
   /* ══════════════════════════════════════════════════════════
      2. 기준 데이터 — 체중·식단
      ══════════════════════════════════════════════════════════ */
-  var W = { start: "2026-11-30", startKg: 53.4, total: 56 };
+  var W = { start: "", startKg: 0, total: 0, plan: "" };
 
-  var WD = {
-    "2026-11-27": { w: null, water: 0, b: "", l: "", s: "BBQ 치킨 4조각 (다리2·날개2, 22:00)", d: "마녀스프 (20:00)", note: "저녁 마녀스프 루틴 + 야식 치킨" },
-    "2026-11-28": { w: null, water: 0, b: "10:00 단백질빵 · 그릭요거트 · 블루베리 · 감동란", l: "", s: "맥주 반 캔, 호두멸치볶음, 귤 2개", d: "데체코 토마토 파스타 (면 약 70g, 왕새우·베이컨·모짜렐라·페코리노·바질페스토·올리브유)", note: "17:44 착의 상태 53.75kg(공복 아님) · 수면 03:00~07:13 4시간 13분" },
-    "2026-11-29": { w: null, water: 0, b: "", l: "짜장라면 반 개(조리 전), 앞다리살 수육, 김장 겉절이 (약 14:30)", s: "귤 2개, 두유 1개", d: "", note: "오후 17:15 식후 53.95kg" },
-    "2026-11-30": { w: 53.4, water: 0, b: "두유 1개, 구운계란 1개 (11:00)", l: "구운계란 1개, 삼각김밥 1개, 라브 1개", s: "귤 2개", d: "남은 치킨 작은 5조각", note: "아침 공복 측정 · 한소루 1주차 1일차 · 저녁 식후 53.95kg" },
-    "2026-12-01": { w: 53.5, water: 0, b: "두유 1개 (10:00)", l: "", s: "빵, 우유 (17:00)", d: "닭다리 3개, 밥 반공기, 수육국물·시래기된장국", note: "아침 공복 측정 · 한소루 1주차 2일차" },
-    "2026-12-02": { w: null, water: 0, b: "계란 1개, 물, 유산균 (08:05) / 두유 1개 (09:00)", l: "구운란 2개 (14:00)", s: "천하장사 1개 (12:10 골프 전) / 두유 1개, 밥알찹쌀떡(팥) 1개, 카페인중독 와플 반 개, 떡볶이 두 숟갈 (오후)", d: "", note: "계란 1개·물·유산균 후 53.35kg (식후) · 한소루 1주차 3일차 / 💩 1시" },
-    "2026-12-03": { w: 53.25, water: 0, b: "계란 1개 (오전)", l: "계란, 앙꼬절편 떡 (어제 먹은 밥알찹쌀떡(팥)과 같은 것)", s: "과자 반 봉지", d: "순대국밥, 밥 반 공기 (20:00)", note: "아침 공복 측정 · 한소루 1주차 4일차 / 위 통증(전날 마녀스프 한 입 후·아침 식후) / 저녁 20:00 식사 후 22:00 금식 시작 (12/4 09:00 구로보건소 검사)" }
-  };
+  var WD = {};
 
-  var WEXCL = [
-    { d: "11/28", w: "53.75kg", t: "착의 · 17:44" },
-    { d: "11/29", w: "53.95kg", t: "식후 · 17:15" },
-    { d: "11/30", w: "53.95kg", t: "저녁 식후" },
-    { d: "12/2", w: "53.35kg", t: "계란·물·유산균 후" }
-  ];
+  var WEXCL = [];
 
   /* ══════════════════════════════════════════════════════════
      3. 기준 데이터 — 카드·통장
      ══════════════════════════════════════════════════════════ */
-  var CD = [
-    { id: "nh-flex", cat: "카드", kind: "신용", issuer: "NH농협", name: "올바른 FLEX", tag: "VISA · 최초신규",
-      status: "active", issued: "2026-11-28", benefit: "최대 16만 5천원",
-      deadline: "2026-12-10", deadlineLabel: "12/1~10 NHpay 포함 5만원 추가 결제",
-      tasks: [
-        { id: "apply", t: "응모하기 · 마케팅 수신 동의 확인" },
-        { id: "acct", t: "결제계좌를 KB·신한으로 (농협 계좌는 거래중지)" },
-        { id: "issue", t: "심사·발급 확인 — 카드사 고객센터" },
-        { id: "paid", t: "12월 말 1만원 입금 확인" }
-      ],
-      note: "연회비 1만원 · 혜택 입금 후 탈회 금지 (시트 6개월 / 접수 안내 12개월로 기록이 갈려 카드사 확인 필요)" },
-
-    { id: "hyundai-zero", cat: "카드", kind: "신용", issuer: "현대", name: "zero 에디션3", tag: "2026-10-23 발급",
-      status: "active", focus: true, issued: "2026-10-23", benefit: "21만원 12월 중순 입금",
-      deadlineLabel: "12월 중순 입금 예정",
-      tasks: [{ id: "pay", t: "21만원 입금 확인" }],
-      next: "2027-10-31", nextLabel: "28.05~ 재참여 안내 (27.10 이후 6개월)",
-      note: "10/23까지 30만원 사용 완료 · 카드 배송 10/27(직장 주소)" },
-
-    { id: "kb-nori2", cat: "카드", kind: "체크", issuer: "KB", name: "노리2체크글로벌", tag: "2025-12-30 발급",
-      status: "active", focus: true, issued: "2025-12-30", benefit: "월 최대 2만원 (20만 구간)",
-      tasks: [
-        { id: "spend", t: "12월 실적 20만원 채우기" },
-        { id: "cash", t: "3만원 캐시백 입금 확인 (25.12.30분)" }
-      ],
-      note: "11월 189,000원 → 11/30까지 11,000원 추가 결제는 기한 지남(앱에서 확인) · 30만원 넘기면 해외 2%·공항라운지 · 카드 자동납부: KB아파트관리비(관리비 업종) 자동이체 2026-08-21 신청(2026-12-15 조회)" },
-
-    { id: "lotte-lv", cat: "카드", kind: "신용", issuer: "롯데", name: "라스베가스", tag: "2025-10-14 발급",
-      status: "active", issued: "2025-10-14", benefit: "21만원 받음 (20만+1만)",
-      next: "2026-12-31", nextLabel: "27.03~ 재참여 조건 확인 (26.08 마지막 사용 후 6개월)",
-      tasks: [],
-      note: "11/10까지 21만원 → 12/31 제공 · 2026-11-11 이용한도 조정 통지(사용액 적음)" },
-
-    { id: "woori-shopping", cat: "카드", kind: "신용", issuer: "우리", name: "카드의정석 shopping+", tag: "2025-12-22 발급",
-      status: "active", issued: "2025-12-22", benefit: "33만원 받음 (23+5+5)",
-      next: "2026-12-31", nextLabel: "27.01~ 재참여 조건 확인 (26.02.23 마지막 결제)",
-      tasks: [
-        { id: "overseas", t: "해외 300만원 → 20만원 조건은 미확인" }
-      ],
-      note: "WON페이 5만원은 연회비 1만원 차감 후 3/25 입금 · 해외 30만원 5만원은 1/7 완료 · 마지막 결제 2026-02-23 (6개월 무실적 충족)" },
-
-    { id: "kakao-decheck", cat: "카드", kind: "체크", issuer: "카카오뱅크", name: "카뱅 더체크(The 체크카드)", tag: "2026-10-17 발급",
-      status: "active", issued: "2026-10-17", benefit: "혜택팩 1개 · 일 1,000원 / 월 2만원",
-      tasks: [
-        { id: "pack", t: "결제 전 앱에서 혜택팩(어디서나·알뜰하게·연말정산) 바꾸기" },
-        { id: "use", t: "1회 사용 조건 이행 확인" }
-      ],
-      note: "12월 누적 캐시백 750원 / 20,000원 (12/12 다이소 15,000원 · 알뜰하게 5%) · 전월 실적·최소 이용금액 조건 없음 · 3팩 통합 일 1천원·월 2만원(하루 1천원씩 20일) · 팩은 하루 1회 변경, 바꾼 뒤 승인분부터 · 모든 혜택은 KB국민카드 가맹점·업종 기준 · 후불교통 4,000원은 팩 한도와 별도 · 혜택 시즌1 2026.09.21~2027.06.30" },
-
-    { id: "bc-kapick", cat: "카드", kind: "신용", issuer: "BC", name: "KaPick", tag: "2024-09-10 발급 · 휴면",
-      status: "active", issued: "2024-09-10", benefit: "4만P 받음",
-      next: "2026-02-28", nextLabel: "BC 21년 이후 수혜 제외 조건 확인",
-      tasks: [],
-      note: "BC 재참여 주기 21년 · 2026-12-16 내카드한눈에 휴면 확인 (BC 바로 KaPick)" },
-
-    { id: "woori-ohacheck", cat: "카드", kind: "체크", issuer: "우리", name: "카드의정석 오하CHECK", tag: "발급 시점 미확인 · 체크",
-      status: "active", benefit: "4영역 5% 캐시백",
-      tasks: [{ id: "year", t: "카드 뒷면 유효기간 연도 확인 (2031이면 2026-10-17 발급)" }],
-      note: "10/17 발급 기억 · 메일·시트·캘린더에 기록 없음 · 2026-12-16 내카드한눈에 체크 보유 확인 · 체크카드라 신용 1년 제한과 무관" },
-
-    { id: "olive", cat: "통장", kind: "통장", issuer: "신한", name: "올리브영 SOL통장", tag: "매월 반복",
-      status: "active", focus: true, benefit: "매월 5,000원 + 3회마다 1만원",
-      deadline: "2026-12-31", deadlineLabel: "12월분 올영PAY 5,000원 이상 1건",
-      tasks: [
-        { id: "pay", t: "올영PAY(통장 연결)로 5,000원 이상 결제 1건" },
-        { id: "agree", t: "월말 마케팅 수신 동의 유지" },
-        { id: "gift", t: "12/16 5,000원 상품권 확인" }
-      ],
-      note: "최고 연 4.5%(200만원 한도) · 상품권·쿠폰·포인트로 낸 금액은 실적 제외 · 거래우대 이율은 셋째 주 마지막 영업일 익일부터 · 2026-10-18 개설" },
-
-    { id: "sollink", cat: "통장", kind: "증권", issuer: "신한", name: "SOL링크 (신한투자증권)", tag: "기존 신한 통장 전환",
-      status: "wait", focus: true, benefit: "~5만원",
-      deadline: "2026-12-24", deadlineLabel: "신청 마감",
-      tasks: [{ id: "apply", t: "신한 앱에서 SOL링크 전환 신청" }],
-      note: "20영업일 제한 미적용 · 신한 1년 무급여 조건과도 무관 · 2026-12-16 증권사 12곳 조회에 신한투자증권이 없어 SOL링크는 아직 미개설" },
-
-    { id: "shinhan-payroll", cat: "통장", kind: "통장", issuer: "신한", name: "급여 통장", tag: "1년 무급여 채우는 중",
-      status: "wait", benefit: "3~5만원대 급여 이벤트",
-      next: "2027-04-01", nextLabel: "급여 이벤트 재확인 (알림 예약됨)",
-      tasks: [{ id: "no", t: "급여 입금 금지 유지" }],
-      note: "2026-03까지 급여 수령 → 2027-03경 1년 충족 · 2027-04-01 10:00 확인 예약 · 2026-11 산타 5천원도 패스" },
-
-    { id: "hana-transfer", cat: "통장", kind: "통장", issuer: "하나은행", name: "비대면 이체 1회", tag: "2027-01-01부터 이체 정지 예정",
-      status: "wait", deadline: "2026-12-31", deadlineLabel: "연말 전 이체 1회",
-      tasks: [{ id: "do", t: "비대면 이체 1회 하기" }],
-      note: "2026-11-30 메일 안내" },
-
-    { id: "nh-bank", cat: "통장", kind: "통장", issuer: "NH농협은행", name: "거래중지 계좌", tag: "하남시지부",
-      status: "wait",
-      tasks: [{ id: "chk", t: "지금 거래 가능한지 확인 (영업점 본인 또는 올원뱅크 로그인)" }],
-      note: "거래중지 편입 예정 2026-08-23 · 올원뱅크 12개월 미로그인 제한 2026-10-27 · 2026-12-16 내계좌한눈에에서 활동성(대상아님)으로 나와 거래 가능한 계좌로 보입니다" },
-
-    { id: "kb-star", cat: "통장", kind: "통장", issuer: "KB", name: "별별통장2", tag: "2026-09-01 개설",
-      status: "wait",
-      tasks: [{ id: "chk", t: "앱에서 보유·이벤트 참여 상태 확인" }],
-      note: "2026-12-16 내계좌한눈에 확인(KB국민은행 낙성대역 · 2026-09-01 개설) · 캘린더 기록만 있고 메일 안내는 없었음" },
-
-    { id: "upbit", cat: "기타", kind: "가상자산", issuer: "업비트", name: "고객확인 재이행", tag: "입출금 제한",
-      status: "wait",
-      tasks: [{ id: "kyc", t: "앱 > 더보기 > 고객확인 재이행 완료" }],
-      note: "2026-10-04 제한 · 이후 해제 안내 없음 · 미체결 주문 취소 여부도 확인" },
-
-    { id: "kiwoom", cat: "기타", kind: "증권", issuer: "키움증권", name: "휴면 전환 예정", tag: "장기 미사용",
-      status: "wait",
-      tasks: [{ id: "chk", t: "휴면 전환 여부 확인" }],
-      note: "2026-08-06 · 09-04 사전 안내 · 2026-12-16 위탁종합(2025-02-05 개설) · 활동성 계좌로 확인" },
-
-    { id: "kb-kakaopay", cat: "카드", kind: "신용", issuer: "KB", name: "카카오페이 25만 → 22만", tag: "2026-11-30 마감",
-      status: "done", benefit: "22만원 (미신청)", note: "노리2 보유 이력 확인이 먼저여서 신청 없이 마감" },
-
-    { id: "woori-tm", cat: "카드", kind: "신용", issuer: "우리", name: "100원 결제 텔레마케팅", tag: "2026-11-30",
-      status: "done", benefit: "취소 완료",
-      note: "1만원 네이버페이 상품권 제안 · 당일 승인취소 완료 · 상품권 발송 제외 요청 여부는 미확인" },
-
-    { id: "shinhan-santa", cat: "통장", kind: "이벤트", issuer: "신한", name: "신한 산타 (GS25 5천원권)", tag: "참여 안 함",
-      status: "done", note: "무급여 1년 리셋을 막으려고 일부러 패스" },
-
-    { id: "shinhan-dream", cat: "통장", kind: "이벤트", issuer: "신한", name: "계속드림 시즌2 (총 5만원)", tag: "대상 제외",
-      status: "done", note: "26년 3월까지 급여 이력이 있어 대상 제외" },
-
-    { id: "samsung-taptap", cat: "카드", kind: "신용", issuer: "삼성", name: "네이버페이 탭탭", tag: "2026-08 해지",
-      status: "done", issued: "2025-05-14", canceled: "2026-08", benefit: "19만원 받음",
-      note: "혜택 25.07 + 12개월 → 삼성 신용 재참여 22년 · 2026-12-16 내카드한눈에 보유 확인" },
-
-    { id: "kb-coupang", cat: "카드", kind: "신용", issuer: "KB", name: "쿠팡카드", tag: "2026-01-20 해지",
-      status: "done", issued: "2024-01-24", canceled: "2026-01-20",
-      note: "2025-06~10 신용 명세서 4건 뒤 2026-01-20 해지 확인 · 6개월 기준 충족 (2026-12 참여 가능)" },
-
-    { id: "hyundai-smile", cat: "카드", kind: "신용", issuer: "현대", name: "스마일 Edition3", tag: "2026-05-13 해지",
-      status: "done", issued: "2025-05-13", canceled: "2026-05-13", benefit: "7만 + 1.5만 + 1만",
-      note: "11월분 1.5만원은 놓침" },
-
-    { id: "ibk-point", cat: "카드", kind: "신용", issuer: "IBK", name: "IBK(BC) 포인트", tag: "2025-05-16 해지",
-      status: "done", issued: "2025-01-07", canceled: "2025-05-16", benefit: "페이코 14만P", note: "IBK 신용 재참여 2년" },
-
-    { id: "hana-sk", cat: "카드", kind: "신용", issuer: "하나", name: "하나 SK Club", tag: "2025-05-23 해지",
-      status: "done", issued: "2025-03-10", canceled: "2025-05-23", benefit: "6만 핀크머니", note: "하나 재참여 6개월" },
-
-    { id: "kb-travelers", cat: "카드", kind: "체크", issuer: "KB", name: "트래블러스체크", tag: "2025-05-14 해지",
-      status: "done", issued: "2025-02", canceled: "2025-05-14", benefit: "45,000원", note: "KB 페이코 결제분" },
-
-    { id: "shinhan-bbig", cat: "카드", kind: "신용", issuer: "신한", name: "B.Big빽", tag: "2025-02 해지",
-      status: "done", issued: "2024-11-05", canceled: "2025-02", benefit: "13만원 받음",
-      note: "신한 신용 재참여 22년 · 체크를 보유 중이면 '해지'가 아니라는 메모" },
-
-    { id: "lotte-london", cat: "카드", kind: "신용", issuer: "롯데", name: "디지로카 London", tag: "해지 완료",
-      status: "done", issued: "2024-08-04", benefit: "20만원 받음",
-      note: "25.08.05부터 이벤트 참여 가능" }
-  ];
+  var CD = [];
 
   /* 이벤트 관리 분류 — todo=참여 예정 · done=참여 완료 · skip=미참여.
      여기 적지 않은 카드·통장(보유·확인만 하는 것)은 '보유 현황'에만 나온다. */
-  var CEV_GROUP = {
-    "olive": "todo", "sollink": "todo", "shinhan-payroll": "todo", "hana-transfer": "todo",
-    "nh-flex": "done", "hyundai-zero": "done", "kb-nori2": "done", "lotte-lv": "done", "woori-shopping": "done",
-    "kakao-decheck": "done", "bc-kapick": "done", "samsung-taptap": "done", "kb-coupang": "done",
-    "hyundai-smile": "done", "ibk-point": "done", "hana-sk": "done", "kb-travelers": "done",
-    "shinhan-bbig": "done", "lotte-london": "done",
-    "kb-kakaopay": "skip", "woori-tm": "skip", "shinhan-santa": "skip", "shinhan-dream": "skip"
-  };
-  CD.forEach(function (i) { if (CEV_GROUP[i.id]) i.ev = CEV_GROUP[i.id]; });
-
-  var CTIMELINE = [
-    { d: "2026-12-16", t: "신한 올리브영 5,000원 상품권 지급" },
-    { d: "2026-12-24", t: "신한 SOL링크 신청 마감 (~5만원)" },
-    { d: "2026-12-27", t: "삼성월렛머니우리적금 360만원 만기 (우리은행)" },
-    { d: "2026-12-31", cardBox: "KB신용", t: "마감 · 하나은행 연말 이체 1회 · 올리브영 12월분" },
-    { d: "2027-01-01", t: "하나은행 비대면 이체 정지 시행" },
-    { d: "2027-01-02", cardBox: "우리신용", t: "" },
-    { d: "2027-03-01", cardBox: "롯데신용", t: "" },
-    { d: "2027-03-11", t: "수협 예적금 4,000만원 만기 (만기단리예탁금·더플러스정기적금)" },
-    { d: "2027-04-01", t: "신한 급여이벤트 재확인" },
-    { d: "2027-05-01", cardBox: "IBK신용", t: "" },
-    { d: "2028-05-01", cardBox: "현대신용", t: "" },
-    { d: "2029-05-20", t: "신한 청년도약계좌 2,170만원 만기" }
-  ];
+  var CEV_GROUP = {};
+  var CTIMELINE = [];
 
   /* ══════════════════════════════════════════════════════════
-     3-1. 《카드 보유내역》 — 다미 님이 손으로 쓰던 2단 표 (원본 그대로)
-     앞 8곳(신한~현대) · 뒤 5곳(농협~SC). 모르는 값은 지어내지 않고 ? 로 둔다.
+     3-1. 《카드 보유내역》 2단 표 — Firebase 비공개 경로에서 로그인 뒤 채운다.
      ══════════════════════════════════════════════════════════ */
-  var OWN_TBL = [
-    {
-      head: ["신한", "우리", "KB", "삼성", "롯데", "BC", "하나", "현대"],
-      hot: [1, 0, 0, 1, 0, 1, 0, 0],
-      rows: [
-        { lab: "주기", cells: [["22년", 1], ["1년"], ["6개월"], ["22년", 1], ["1년"], ["21년", 1], ["6달"], ["1년"]] },
-        { lab: "신용", cells: [["X", 0, "22년"], ["정석", 1, "(27.01)"], ["X", 1, "(26.12)"], ["tap", 1, "W컨셉"], ["라", 1, "(27.03)"], ["그린", 1, "KaPick휴면"], ["mg"], ["zero", 1, "(28.05)"]] },
-        { lab: "체크", cells: [["신세계", 0, "GS·SOL"], ["오하", 0, "x"], ["노리"], ["☆"], ["☆"], ["—"], ["—"], ["—"]] },
-        { lab: "전용", cells: [["—"], ["—"], ["—"], ["—"], ["—"], ["—"], ["—"], ["백화점", 0, "자체"]] }
-      ]
-    },
-    {
-      head: ["농협", "IBK", "케이", "수협", "SC", "우체국", "카뱅"],
-      hot: [0, 0, 0, 0, 0, 0, 0],
-      rows: [
-        { lab: "주기", cells: [["X", 0, "12개월?"], ["2년"], ["—"], ["—"], ["—"], ["—"], ["—"]] },
-        { lab: "신용", cells: [["FLEX", 0, "(27.12~)"], ["X", 1, "(27.05)"], ["☆"], ["☆"], ["☆"], ["—"], ["—"]] },
-        { lab: "체크", cells: [["—"], ["☆"], ["☆"], ["☆"], ["☆"], ["개이득"], ["더체크"]] }
-      ]
-    }
-  ];
+  var OWN_TBL = [];
 
   /* 《카드 보유내역》에는 있는데 카드·통장 목록에 없던 카드·통장 — 보유 현황 목록에 합친다.
      '기억'·'명세서'뿐인 날짜는 지어내지 않고 tag·note에 적는다. */
-  var CADD = [
-    { id: "shinhan-shinsegae-check", cat: "카드", kind: "체크", issuer: "신한", name: "신세계 신한카드 체크", tag: "발급일 미확인",
-      status: "active", benefit: "스타벅스 건당 500원 캐시백 · 전월 30만 원 포인트 적립",
-      note: "발급일 미확인 · 연회비 없음 · 스타벅스 500원·주말 영화관 2,000원은 전월 실적 무관 · 쿠팡·티몬 1%·이마트·주유·대중교통·통신 0.5%는 전월 30만 원 이상" },
-
-    { id: "shinhan-gsall", cat: "카드", kind: "체크", issuer: "신한", name: "GS ALL 체크", tag: "2025-12-23 발급",
-      status: "active", issued: "2025-12-23", benefit: "GS ALL 포인트 1만점 받음",
-      note: "신한은행 계좌 연결 필수 · 다음 달 20일 적립 · GS25 10%·GS SHOP 5%·GS THE FRESH 5%(월 5,000P)" },
-
-    { id: "bc-green", cat: "카드", kind: "신용", issuer: "BC", name: "그린카드(BC바로)", tag: "2025-12-19 발급",
-      status: "active", issued: "2025-12-19", benefit: "에코머니 2만P 받음",
-      note: "2026-12-16 내카드한눈에 보유 확인 · 신용 · 연회비 없음 · 후불교통 · 그린 크리스마스 이벤트 참여" },
-
-    { id: "samsung-taptap-card", cat: "카드", kind: "신용", issuer: "삼성", name: "네이버페이 taptap BY SAMSUNG CARD", tag: "2025-05-14 발급",
-      status: "active", issued: "2025-05-14", benefit: "네이버페이 온라인 간편결제 10% · 전 가맹점 0.5%",
-      note: "2026-12-16 내카드한눈에 보유 확인 (교통) · 혜택은 '혜택 검색' 참고" },
-
-    { id: "samsung-wconcept", cat: "카드", kind: "신용", issuer: "삼성", name: "W컨셉 삼성카드 (UNIQUE)", tag: "발급일 미확인",
-      status: "active", benefit: "W컨셉·커피·올리브영·컬리·통신 7% · 디지털콘텐츠 20%",
-      note: "2026-12-16 내카드한눈에 보유 확인 (교통 · UNIQUE) · 발급일 미확인" },
-
-    { id: "shinhan-gs-prime-check", cat: "카드", kind: "체크", issuer: "신한", name: "GS Prime 신한카드 체크", tag: "발급일 미확인",
-      status: "active", benefit: "GS리테일·GS PAY 1% · 그 외 0.1%",
-      note: "2026-12-16 내카드한눈에 보유 확인 · 신규 발급 및 유효기간 연장 중단 (기존 보유자 유지·재발급만)" },
-
-    { id: "shinhan-sol-travel-check", cat: "카드", kind: "체크", issuer: "신한", name: "SOL트래블(체크)", tag: "발급일 미확인",
-      status: "active", benefit: "해외 수수료 3종 면제 · 해외 대중교통 1% · 편의점 5%",
-      note: "2026-12-16 내카드한눈에 보유 확인 · 신한 SOL트래블 외화예금 계좌 보유 · 혜택은 '혜택 검색' 참고" },
-
-    { id: "epost-gaedeuk-check", cat: "카드", kind: "체크", issuer: "우체국", name: "개이득(開利得) 체크카드 (교통)", tag: "발급일 미확인",
-      status: "active", benefit: "전 가맹점 0.3% · OTT·패션·멤버십 30%",
-      note: "2026-12-16 내카드한눈에 보유 확인 (교통) · 발급일 미확인" },
-
-    { id: "hyundai-dept-card", cat: "카드", kind: "신용(전용)", issuer: "현대백화점", name: "현대백화점카드", tag: "발급일 미확인 · 자체 발급",
-      status: "active", benefit: "백화점 5% 할인 쿠폰 월 3매 · 2시간 무료주차 2매",
-      note: "더현대·현대백화점·커넥트현대·현대아울렛·더현대Hi 전용 · 연회비 없음 · 어카운트인포(내계좌한눈에)에 안 뜨는 유통사 자체 신용카드라 2026-12-16 내카드한눈에 목록에는 없음 · 4개월 차부터 직전 4개월 1건 이상이면 5% 쿠폰 계속 · 혜택은 '혜택 검색' 참고 · 상품 안내 https://www.ehyundai.com/newPortal/card/TB/TB000002_V.do" },
-
-    { id: "hana-mg", cat: "카드", kind: "신용", issuer: "하나", name: "MG+ S", tag: "2025-08-01 발급",
-      status: "active", issued: "2025-08-01", benefit: "사용 중",
-      note: "25.09 명세서부터 확인됨 · 재참여 26.08~ · 혜택은 '혜택 검색'에 S 기준으로 정리 · 카드 자동납부: LG U+ 통신요금(요금 청구기관) 자동이체 2026-02-08 신청(2026-12-15 조회)" },
-
-    { id: "ins-samsung-ci", cat: "기타", kind: "보험", issuer: "삼성생명", name: "통합올인원CI보험(빈틈없이든든하게)", tag: "2018-04-06 개시 · 종신",
-      status: "active", issued: "2018-04-06", benefit: "월 105,300원 납입",
-      note: "2026-12-16 어카운트인포 보험 조회 기준 · 보장 종료 종신 · 납입 주기 매월 · 계좌 상태 정상" },
-
-    { id: "ins-samsung-silson", cat: "기타", kind: "보험", issuer: "삼성생명", name: "실손의료비1.0_기본[질병입원,표준]", tag: "2018-04-06 ~ 2094-04-06",
-      status: "active", issued: "2018-04-06", benefit: "실손 의료비 보장",
-      note: "2026-12-16 어카운트인포 보험 조회 기준 · 계좌 상태 정상" },
-
-    { id: "hana-karrot", cat: "통장", kind: "통장", issuer: "하나은행", name: "당근머니 하나 통장", tag: "상시 상품",
-      status: "wait", benefit: "최대 연 3% 이자 · 뽁기권 2배",
-      note: "가입 여부 미확인 · 기본 연 0.1%, 300만원까지, 월 최대 3만원 적립 · 2026-12-16 내계좌한눈에 하나은행은 달달 하나 통장·하나제휴통장 2건뿐이라 미보유로 보임" },
-
-    { id: "kb-gspay", cat: "통장", kind: "통장", issuer: "KB국민은행", name: "GS Pay통장", tag: "사진 이벤트 참여 여부 미확인",
-      status: "wait", benefit: "추첨 · 1등 아이폰17 프로 256GB",
-      note: "GS Pay 사진알림 신청 + 응모 · 입금 시 파킹통장 금리 · 가입·응모 여부 미확인 · 2026-12-16 KB 계좌는 KB국민ONE·별별통장2 2건뿐이라 GS Pay통장은 없는 것으로 보임" },
-
-    { id: "nh-travel-check", cat: "카드", kind: "체크", issuer: "NH농협", name: "NH트래블리 체크", tag: "2024-10-08 해지",
-      status: "done", issued: "2024-07-29", canceled: "2024-10-08", note: "체크라 신용 재참여 주기와 무관" },
-
-    { id: "hyundai-nexon", cat: "카드", kind: "신용", issuer: "현대", name: "넥슨 신용", tag: "2025-05-15 해지",
-      status: "done", issued: "2024-05-20", canceled: "2025-05-15" },
-
-    { id: "hyundai-naver", cat: "카드", kind: "신용", issuer: "현대", name: "네이버 신용", tag: "2025-01-31 해지",
-      status: "done", issued: "2023-05-01", canceled: "2025-01-31" },
-
-    { id: "kb-toksin", cat: "카드", kind: "체크", issuer: "KB", name: "톡신이 체크", tag: "2024-10-08 해지",
-      status: "done", issued: "2023-11-30", canceled: "2024-10-08" },
-
-    { id: "woori-jeongseok", cat: "카드", kind: "신용", issuer: "우리", name: "카드의정석", tag: "2025-01-31 해지",
-      status: "done", issued: "2024-11-04", canceled: "2025-01-31" },
-
-    { id: "hana-travelog", cat: "카드", kind: "체크", issuer: "하나", name: "트래블로그", tag: "2024-10-15 해지",
-      status: "done", issued: "2024-06", canceled: "2024-10-15" },
-
-    { id: "samsung-monimo", cat: "카드", kind: "신용", issuer: "삼성", name: "모니모", tag: "2024-10-14 탈회",
-      status: "done", issued: "2024-05-18", canceled: "2024-10-14" },
-
-    { id: "kb-kapick", cat: "카드", kind: "신용", issuer: "KB", name: "KaPick", tag: "2025-01-31 해지",
-      status: "done", issued: "2024-11-07", canceled: "2025-01-31", note: "25.1.31 신세계 4만 실패" },
-
-    { id: "woori-jeongseok-23", cat: "카드", kind: "신용", issuer: "우리", name: "카드의정석 (23년)", tag: "해지 완료",
-      status: "done", issued: "2023-04-22", note: "PDF 메모: 23.4.22~7월" },
-
-    { id: "shinhan-2303", cat: "카드", kind: "신용", issuer: "신한", name: "신한카드 (23년 개설)", tag: "2023-03-04 개설",
-      status: "done", issued: "2023-03-04", note: "PDF 메모 기록" },
-
-    { id: "kb-2302", cat: "카드", kind: "신용", issuer: "KB", name: "KB카드 (23년 개설)", tag: "2023-02-05 개설",
-      status: "done", issued: "2023-02-05", note: "PDF 메모 기록" },
-
-    { id: "lotte-2301", cat: "카드", kind: "신용", issuer: "롯데", name: "롯데카드 (23년 개설)", tag: "2023-01-09 개설",
-      status: "done", issued: "2023-01-09", note: "PDF 메모 기록" },
-
-    { id: "kbank-card", cat: "카드", kind: "카드", issuer: "케이뱅크", name: "카드명 확인 필요", tag: "PDF 메모 ☆",
-      status: "wait", note: "《카드 보유내역》에 ☆(실사용 6개월)만 있음 · 카드명·발급일 확인 필요 · 달력에 CU 포인트 11/10·12/10 기록" },
-
-    { id: "suhyup-card", cat: "카드", kind: "카드", issuer: "수협", name: "카드명 확인 필요", tag: "PDF 메모 ☆",
-      status: "wait", note: "《카드 보유내역》에 ☆(실사용 6개월)만 있음 · 신용·체크 모두 표시되어 확인 필요" },
-
-    { id: "sc-card", cat: "카드", kind: "카드", issuer: "SC제일은행", name: "카드명 확인 필요", tag: "PDF 메모 ☆",
-      status: "wait", note: "《카드 보유내역》에 ☆(실사용 6개월)만 있음 · 신용·체크 모두 표시되어 확인 필요" },
-
-    { id: "etc-own", cat: "기타", kind: "증권·기타", issuer: "카드사 밖", name: "참여 기록 (증권·휴대폰·쇼핑몰)", tag: "참고용",
-      status: "wait", note: "카드사·은행이 아닌 곳(우리WON모바일 · 삼성생명 · M-STOCK · 오늘의집 등)에서 참여한 이벤트 사진이에요." }
-  ];
+  var CADD = [];
 
   /* ══════════════════════════════════════════════════════════
-     3-1b. 계좌 전수 — 2026-12-16 어카운트인포(내계좌한눈에) 조회값
-     은행·저축은행·새마을금고·수협·우체국 30계좌 + 증권사 12곳 21계좌.
-     계좌번호는 적지 않고, 잔고 금액도 다루지 않는다(2026-12-16 다미 님 요청). */
-  var ACC = [
-    { g: "우리은행", k: "은행", rows: [
-      { id: "acc-wooribank-swallet", n: "삼성월렛머니우리통장", o: "2025-12-27" },
-      { id: "acc-wooribank-npay", n: "Npay머니우리통장", o: "2025-10-14" },
-      { id: "acc-wooribank-won", n: "WON통장", o: "2021-10-15" },
-      { id: "acc-wooribank-swallet-sav", n: "삼성월렛머니우리적금", o: "2025-12-27", m: "2026-12-27", t: "적금" }
-    ] },
-    { g: "신한은행", k: "은행", rows: [
-      { id: "acc-shinhan-youth", n: "신한 청년도약계좌", o: "2024-05-20", m: "2029-05-20", t: "적금" },
-      { id: "acc-shinhan-solmoim", n: "SOL모임통장", o: "2014-06-16" },
-      { id: "acc-shinhan-fx", n: "SOL트래블 외화예금", o: "2024-06-04", t: "외화" },
-      { id: "acc-shinhan-olive", n: "올리브영 SOL 통장", o: "2026-10-18" }
-    ] },
-    { g: "KB국민은행", k: "은행", rows: [
-      { id: "acc-kb-one", n: "KB국민ONE통장", o: "2022-03-07" },
-      { id: "acc-kb-byeol", n: "KB 별별통장2", o: "2026-09-01" }
-    ] },
-    { g: "NH농협은행", k: "은행", rows: [
-      { id: "acc-nh-housing", n: "주택청약종합저축", o: "2013-02-27", t: "청약" },
-      { id: "acc-nh-passbook", n: "보통예금", o: "2009-01-29" },
-      { id: "acc-nh-fx", n: "NH트래블리 외화예금", o: "2024-07-29", t: "외화", s: "idle" }
-    ] },
-    { g: "하나은행", k: "은행", rows: [
-      { id: "acc-hana-joint", n: "하나제휴통장", o: "2022-12-28" },
-      { id: "acc-hana-daldal", n: "달달 하나 통장", o: "2024-05-06" }
-    ] },
-    { g: "수협(회원조합)", k: "은행", rows: [
-      { id: "acc-suhyup-deposit", n: "만기단리예탁금", o: "2026-03-11", m: "2027-03-11", t: "예탁금" },
-      { id: "acc-suhyup-installment", n: "더플러스정기적금", o: "2026-03-11", m: "2027-03-11", t: "적금" }
-    ] },
-    { g: "카카오뱅크", k: "은행", rows: [
-      { id: "acc-kakao-main", n: "입출금통장", o: "2018-04-03" },
-      { id: "acc-kakao-saving", n: "카카오뱅크 저금통", o: "2020-03-21", s: "closing" },
-      { id: "acc-kakao-safe", n: "세이프박스", o: "2018-04-05", s: "closing" },
-      { id: "acc-kakao-fund", n: "키움더드림단기채증권투자신탁(채권)Ce", o: "2024-11-12", t: "펀드" }
-    ] },
-    { g: "토스뱅크", k: "은행", rows: [
-      { id: "acc-toss-main", n: "토스뱅크 통장", o: "2021-11-17" },
-      { id: "acc-toss-fx", n: "토스뱅크 외화보통예금", o: "2025-05-11", t: "외화" }
-    ] },
-    { g: "케이뱅크", k: "은행", rows: [
-      { id: "acc-kbank-main", n: "생활통장", o: "2023-10-09" }
-    ] },
-    { g: "새마을금고", k: "은행", rows: [
-      { id: "acc-mg-online", n: "온라인자립예탁금", o: "2025-07-22", t: "예탁금" }
-    ] },
-    { g: "저축은행", k: "은행", rows: [
-      { id: "acc-jt-jumpup", n: "JT 점프업II 저축예금_비대면", o: "2025-04-17" },
-      { id: "acc-daol-fi", n: "다올 FI 저축예금", o: "2022-10-21", s: "closing" }
-    ] },
-    { g: "SC제일은행", k: "은행", rows: [
-      { id: "acc-sc-h", n: "H 통장", o: "2024-10-30", s: "closing" }
-    ] },
-    { g: "경남은행", k: "은행", rows: [
-      { id: "acc-bnk-parking", n: "BNK 파킹통장", o: "2024-06-28" }
-    ] },
-    { g: "우체국", k: "은행", rows: [
-      { id: "acc-epost-main", n: "e-Postbank", o: "2025-01-13" }
-    ] },
-
-    { g: "토스증권", k: "증권", rows: [
-      { id: "acc-toss-sec", n: "종합계좌(기본)", o: "2021-04-12", t: "증권", note: "투자재산 보유 · 예수금 남아 있음" }
-    ] },
-    { g: "카카오페이증권", k: "증권", rows: [
-      { id: "acc-kakaopay-sec", n: "종합계좌(모바일지점)", o: "2020-04-06", t: "증권", note: "투자재산 보유 · 예수금 남아 있음" }
-    ] },
-    { g: "우리투자증권", k: "증권", rows: [
-      { id: "acc-woori-sec-1", n: "개인 계좌 1", o: "2021-01-11", t: "증권" },
-      { id: "acc-woori-sec-2", n: "개인 계좌 2", o: "2026-02-21", t: "증권" },
-      { id: "acc-woori-sec-3", n: "개인 계좌 3", o: "2026-02-21", t: "증권", note: "투자재산 보유 · 예수금 남아 있음" },
-      { id: "acc-woori-sec-4", n: "개인 계좌 4", o: "2021-01-11", t: "증권" },
-      { id: "acc-woori-sec-5", n: "우리은행 연계 계좌 1", o: "2024-10-31", t: "증권" },
-      { id: "acc-woori-sec-6", n: "우리은행 연계 계좌 2", o: "2024-10-31", t: "증권" }
-    ] },
-    { g: "미래에셋증권", k: "증권", rows: [
-      { id: "acc-mirae-sec", n: "NDirect4 종합", o: "2020-06-09", t: "증권", note: "투자재산 보유" }
-    ] },
-    { g: "한국투자증권", k: "증권", rows: [
-      { id: "acc-hankuk-sec", n: "위탁계좌(고객센터)", o: "2021-03-31", t: "증권", note: "투자재산 보유" }
-    ] },
-    { g: "삼성증권", k: "증권", rows: [
-      { id: "acc-samsung-sec-1", n: "종합금융_한도제한", o: "2026-05-07", t: "증권" },
-      { id: "acc-samsung-sec-2", n: "종합(평생혜택 비대면)", o: "2024-05-30", t: "증권" },
-      { id: "acc-samsung-sec-3", n: "투신(N) CMA(비대면)", o: "2024-05-30", t: "CMA", s: "closing" }
-    ] },
-    { g: "KB증권", k: "증권", rows: [
-      { id: "acc-kb-sec", n: "Prime센터(은행연계) 01 종합위탁", o: "2021-07-07", t: "증권" }
-    ] },
-    { g: "NH투자증권", k: "증권", rows: [
-      { id: "acc-nh-sec", n: "스마트 증권매매(은행연계)", o: "2020-03-31", t: "증권", s: "idle" }
-    ] },
-    { g: "대신증권", k: "증권", rows: [
-      { id: "acc-daishin-1", n: "다이렉트3 종합투자상품", o: "2026-04-14", t: "증권" },
-      { id: "acc-daishin-2", n: "다이렉트3 해외증권상품", o: "2026-04-14", t: "증권" },
-      { id: "acc-daishin-3", n: "다이렉트3 벨런스 CMA", o: "2026-04-14", t: "CMA" }
-    ] },
-    { g: "키움증권", k: "증권", rows: [
-      { id: "acc-kiwoom-sec", n: "위탁종합", o: "2025-02-05", t: "증권" }
-    ] },
-    { g: "하나증권", k: "증권", rows: [
-      { id: "acc-hana-sec", n: "하나은행연계 Cyber 종합매매", o: "2024-09-27", t: "증권" }
-    ] },
-    { g: "현대차증권", k: "증권", rows: [
-      { id: "acc-hyundai-sec", n: "일반위탁(디지털PB센터)", o: "2025-11-11", t: "증권" }
-    ] }
-  ];
+     3-1b. 계좌 전수 — Firebase 비공개 경로에서 로그인 뒤 채운다.
+     계좌번호·잔고 금액은 저장하지 않는다. */
+  var ACC = [];
 
   /* 카드사(발급사) 단위 '다음 이벤트' — 예전 카드사별 카드에 있던 문장을 카드 한 장에 붙인다 */
-  var OWN_NEXT = {
-    "nh-flex": "27.12경 (혜택 26.12 + 12개월) · 시트의 6개월 기록과 갈려 카드사 확인 필요",
-    "hyundai-zero": "28.05~ 재참여 안내 (27.10 이후 6개월 · 조건 확인)",
-    "woori-shopping": "27.01~ 재참여 조건 확인 (26.02.23 마지막 결제 · 오하CHECK는 체크라 무관)",
-    "woori-ohacheck": "발급 10.17 기억 · 체크라 신용 1년 제한과 무관 · 카드 뒷면 유효기간으로 확인",
-    "kakao-decheck": "혜택 시즌1 ~27.06.30 (시즌이 바뀌면 혜택팩 구성이 달라짐) · 체크라 신용 재참여 제한과 무관",
-    "kb-nori2": "신용(쿠팡) 2026-01-20 해지 확인 · 6개월 기준 충족 (2026-12 참여 가능)",
-    "lotte-lv": "27.03~ 재참여 조건 확인 (26.08 마지막 사용 후 6개월)",
-    "hana-mg": "26.08~ 재참여 가능 (혜택 25.08 + 12개월) · 지금 사용 중",
-    "bc-kapick": "BC 21년 이후 수혜 제외 조건 확인",
-    "shinhan-bbig": "신용 26.01~ (혜택 24.12 + 12개월) · '유지형 카드라 조건이 더 있다'고 적혀 확인 필요",
-    "samsung-taptap": "22년 이후 수혜 제외 조건 걸림 → 네이버페이 taptap 같은 특수·제휴카드 이벤트 나올 때 참여 (26.08 해지)",
-    "ibk-point": "27.05~ (재참여 2년)",
-    "kbank-card": "카드명·발급일 확인 필요 (달력에 CU 포인트 11/10·12/10 기록)",
-    "suhyup-card": "카드명·발급일 확인 필요 · 신용·체크 모두 표시되어 있음",
-    "sc-card": "카드명·발급일 확인 필요 · 신용·체크 모두 표시되어 있음"
-  };
+  var OWN_NEXT = {};
 
   /* ══════════════════════════════════════════════════════════
      3-2. 참여이벤트 사진 기록 (구글 드라이브 '참여이벤트' 폴더)
      ══════════════════════════════════════════════════════════ */
   var DRV = "https://drive.google.com/file/d/";
-  var CEV = [
-    { id: "ev-woori-495", cat: "카드", ord: 20251201, issuer: "우리카드", name: "12월 통합 이벤트 (최대 49.5만원)",
-      benefit: "23만 + 1만 + 최대 20만 + 최대 5.5만원", period: "2025.12.1~12.31", status: "wait",
-      note: "이용 26.1.31(해외 12: 26.1.31 · 추가 1만은 26.2.28) · 혜택1 25만 이상 23만(마케팅 전체 동의·장기가드대출 동의 유지), 혜택3 해외 30만→5만·300만→20만, 혜택4 자동납부·정기결제 최대 5.5만 · 응모 기록 없음",
-      photos: ["1oJZycgZT9WHf92cyZFicG0XF5hvGq0DS"] },
-    { id: "ev-woori-acct", cat: "카드", ord: 20251201, issuer: "우리카드", name: "결제계좌 변경 1만5천원 캐시백",
-      benefit: "15,000원 캐시백", period: "2025.12.1~12.31", status: "wait",
-      note: "응모 + 우리은행으로 결제계좌 변경 후 입월 말까지 유지 · 10만원 이상 이용 · 지급 2026.2.25까지 · 참여 여부 미확인",
-      photos: ["1S8IqxaQWcGQOpBHHboickSzcG3n_RH1z", "1dsqKqfSZYl5UGQiBdFExjfpY-5IAxJUb"] },
-    { id: "ev-woori-auto", cat: "카드", ord: 20251201, issuer: "우리카드", name: "자동납부 모아모아 캐시백 (최대 3.2만)",
-      benefit: "최대 32,000원 캐시백", period: "응모 25.12.1~12.31 · 결제 26.1.31", status: "wait",
-      note: "혜택1 아파트관리비·전기·가스·학부모부담금 자동납부 신규 승인 최대 2.2만, 혜택2 구독서비스 최대 1만 · 업체별 6개월 내 이용 이력 없어야 함",
-      photos: ["11yNWPOU7iJWLLHEwL-YW_XFIQRduDknW"] },
-    { id: "ev-woori-auto2", cat: "카드", ord: 20251201, issuer: "우리카드", name: "자동납부 이벤트 모아보기 (최대 5.5만)",
-      benefit: "이벤트1 3.2만 + 이벤트2 2.3만 중복 가능", period: "응모 25.12.1~12.31", status: "wait",
-      note: "이벤트1(자동납부)과 이벤트2(멤버십·OTT)는 중복 수혜 가능하지만 각각 따로 응모해야 함",
-      photos: ["1Ly8FYWS4ZJ3EkY02uKW8v9MBQ1etspH0"] },
-    { id: "ev-woori-digital", cat: "카드", ord: 20251201, issuer: "우리카드", name: "디지털 정기결제 캐시백 (최대 2.3만)",
-      benefit: "최대 23,000원 캐시백", period: "2025.12.1~12.31", status: "wait",
-      note: "배민클럽·쿠팡와우·넷플릭스·티빙·쿠팡플레이·스포츠패스 등 멤버십·OTT 정기결제",
-      photos: ["1zEw-nxBnnChituPjBkFwSnQRe9eVJbas"] },
-    { id: "ev-woori-fee", cat: "카드", ord: 20251201, issuer: "우리카드", name: "연회비 100% 캐시백 (온라인 신규 발급)",
-      benefit: "연회비 전액 캐시백", period: "2025.12.1~12.31", status: "done",
-      note: "우리WON페이에 카드 등록 후 26.1.31까지 5만원 이상 이용 · 지급 26.3.25 · 카드의정석 shopping+ 25.12.22 발급과 일치",
-      photos: ["1IC8AKRphew8rv_dewKenTq_YeCQ27d4W", "1Nd67zwWVUe1lNwkQLvTP-H3blQ-nEKp1"] },
-    { id: "ev-woori-revolv", cat: "카드", ord: 20251222, issuer: "우리카드", name: "일부결제금액이월약정(리볼빙) 동의",
-      benefit: "5,000원 네이버페이 상품권", period: "2025.12.22 동의 완료", status: "done",
-      note: "리볼빙 이용 안내에 동의한 화면 · 상품권 지급 여부는 미확인",
-      photos: ["1xh-GvNOwz7SNprAq6O6Jb-7Q0_NYEDN4"] },
-    { id: "ev-nh-revolv-2612", cat: "카드", ord: 20261211, issuer: "NH농협", name: "일부결제금액이월약정(리볼빙) 5천원 캐시백",
-      benefit: "5,000원 캐시백", period: "2026.12.11~12.31 (지급 27.1.29까지)", status: "active",
-      note: "NH농협 개인신용카드 합산 1만원 이상 이용 + 리볼빙 신청 완료(순서 무관) · 27.1.29 지급 시점 카드·약정 유지 필수 · 문자 수신 회원 대상 · 신청: https://go.nhcard.com/WUPWXNw · 2026-12-11 등록",
-      photos: ["11XCegbkmPMM_3hPgUklx_4b_GdPrIhnC"] },
-
-    { id: "ev-lotte-23", cat: "카드", ord: 20251001, issuer: "롯데카드", name: "전용관 최대 23만원",
-      benefit: "20만 + 1만 + 2만원 캐시백", period: "2025.10.1~10.31", status: "done",
-      note: "혜택1 21만원 이상→20만(이용 25.11.10), 혜택2 리볼빙 신청→1만, 혜택3 해외 10만원 이상→2만(이용 25.11.30) · 라스베가스로 20만+1만 수령, 해외 2만은 미확인",
-      photos: ["121zRYcKYJ0hMjPwokaDdcKX73WMtJvjO", "1ETl6hf1JNHMhrdVPciwt3TWiJm262UdY", "1l4Nvkiy5FLDZHAZE0qQRto3KBacX8eq3"] },
-    { id: "ev-lotte-cu", cat: "카드", ord: 20260210, issuer: "롯데카드", name: "CU 모바일 쿠폰 혜택",
-      benefit: "CU 1만원 모바일 쿠폰 1장", period: "2026.2.10~2.27", status: "done",
-      note: "롯데 개인신용카드 일시불·할부 합산 10만원 이상 이용 · 지급 26.3.31까지 · 사진에 '참여완료' 표시",
-      photos: ["19KTC-0LGVyn50O0IXpwk3GzrgeFs0z4z"] },
-    { id: "ev-lotte-sb", cat: "카드", ord: 20260423, issuer: "롯데카드", name: "스타벅스 쿠폰 이벤트",
-      benefit: "아메리카노 Tall 쿠폰 4장", period: "2026.4.23~5.22", status: "wait",
-      note: "응모 후 롯데 개인신용카드 80만원 이상 이용 · 2026년 5월 말 등록 휴대폰번호로 발송 · 이용·응모 여부 미확인",
-      photos: ["13Su53DYXn8SboV17P9dhu2QVbXhmck2e"] },
-    { id: "ev-hyundai-pack", cat: "카드", ord: 20251201, issuer: "현대카드", name: "혜택 패키지 (7만원 상당)",
-      benefit: "1만원 청구할인 + 25,800원 캐시백 + 기프티콘", period: "2025.12.1~12.31", status: "done",
-      note: "5만원 이상 이용 1만원 할인 · 이모티콘플러스팩 6개월 캐시백 25,800원 · 3층 선물·스타벅스 Tall · 사진에 '받은 혜택 55,000원' 메모(25.12.23)",
-      photos: ["1FC3nhNIyYn-O8zs5jmgQbNbGkpVjXl5c"] },
-    { id: "ev-hyundai-sb", cat: "카드", ord: 20251202, issuer: "현대카드", name: "정기결제·간편결제 스타벅스 쿠폰",
-      benefit: "스타벅스 아메리카노 Tall 1매", period: "2025.12.2~12.31", status: "wait",
-      note: "생활요금 정기결제 신청 후 5천원 이상 이용 + 간편결제(삼성·네이버·카카오페이) 누적 10만원 이상 · 사진에 '10만원 스벅' 메모",
-      photos: ["1PnsQaG3DYr6hZeN3BcO95i9kAIoUJUcm"] },
-    { id: "ev-kb-nori2", cat: "카드", ord: 20251201, issuer: "KB국민", name: "노리2 체크카드 신규 발급 3만원",
-      benefit: "30,000원 캐시백", period: "발급 25.12.1~12.31 · 이용 26.1.10", status: "done",
-      note: "신규 발급 후 KB Pay 3만원 이상 이용 · 배너 통한 발급 시 자동 응모 · 노리2체크글로벌 25.12.30 발급",
-      photos: ["1s685hJvkLKJb8RQNh3c0qHQlQSrbsM1Z", "1n7tgm8S-7XaVET1OWPeIcahcGAthdliw", "1s5Umnp2__hjtTonpopcb2AIHSV9-wdjo"] },
-    { id: "ev-shinhan-gsall", cat: "카드", ord: 20251222, issuer: "신한카드", name: "GS ALL 체크카드 발급 1만 포인트",
-      benefit: "GS ALL 포인트 10,000점", period: "2025.12.22~2026.12.31", status: "done",
-      note: "신한은행 계좌 연결 필수 · 다음 달 20일 적립 · 사진에 '참여완료' 표시 · 기본 적립 GS25 10%·GS SHOP 5%·GS THE FRESH 5%(월 5,000P)",
-      photos: ["1RSdGIwpJvWh-zEk-KUNiAYV2dfu8l9VK"] },
-    { id: "ev-bc-green", cat: "카드", ord: 20251218, issuer: "BC", name: "그린 크리스마스 그린카드 2만P",
-      benefit: "에코머니 20,000P", period: "2025.12.18~12.31", status: "done",
-      note: "그린카드로 제휴 유통사(편의점·이마트·홈플러스·킴스클럽 등) 누적 5만원 이상 결제 · 적립 26.1.31 이내 · 사진에 '신청완료' 메모",
-      photos: ["1DVSOX2JthiSWrWsWtOpkj59KH1sQ-G8X"] },
-
-    { id: "ev-samsung-wallet", cat: "통장", ord: 20251215, issuer: "삼성월렛 × 우리은행", name: "머니 결제 최대 10% 적립",
-      benefit: "기본 0.5~1.5% + 우리 주계좌 1.5% + 3%", period: "2025.12.15~소진 시", status: "wait",
-      note: "삼성월렛 머니·포인트 가입 후 삼성월렛 머니로 결제 · 우리은행 주계좌 연결 1.5% + 삼성월렛머니 우리 통장 주계좌 3% 추가(일 최대 10만P) · 참여 여부 미확인",
-      photos: ["1ZFGbGOruu3eENPlDV3yM6hjANZF78YI0"] },
-
-    { id: "ev-kb-gspay", cat: "통장", ord: 20251215, issuer: "KB국민은행", name: "GS Pay통장 사진 이벤트",
-      benefit: "추첨 · 1등 아이폰17 프로 256GB 3명", period: "2025.12.15~12.31", status: "wait",
-      note: "KB GS Pay통장 사진알림 신청 + 응모 · 입금 시 파킹통장 금리 혜택, GS Pay 연동 결제 시 GS25 편의점 간식까지",
-      photos: ["1OlRWtLmwEZ9fDbpRFTe8gFiA_lEo5NJH"] },
-    { id: "ev-kb-gs25", cat: "통장", ord: 20260309, issuer: "KB국민은행", name: "GS25 간식지원금 (GS ALL 포인트)",
-      benefit: "3만 / 2만 / 1만 / 5천원 선착순", period: "2026.3.9~12.31", status: "active",
-      note: "KB GS Pay통장 가입 후 GS25에서 GS Pay 현장결제(최종 1천원 이상) · 예산 소진 시 조기 종료 · 3만원 15,000명분은 사진 촬영 시점(26.3.21)에 진행중",
-      photos: ["1aNUimR9T-bWU3DIWSclAtSf6J23Z4RgB"] },
-    { id: "ev-kb-star2", cat: "통장", ord: 20260806, issuer: "KB국민은행", name: "별별통장2 (스타벅스)",
-      benefit: "매월 별 최대 15개 + 아메리카노 쿠폰 최대 24장", period: "", status: "active",
-      note: "입금 실적(월 50만원 이상) 또는 KB국민카드(신용·체크) 월 10만원 이상 시 쿠폰 지급 · 사진에 기간 표기 없음(준법감시인 심의필 26.8.6~27.8.5) · 사진은 26.9.1 촬영",
-      photos: ["1ADWq95CXuN1h-srwyNW93qqd_K6Qvbm7", "1oX2Off6lyRkM74yNN57leB_h2oKZF7BE", "17MNpVylt0QJ3P33OVKYOEso3w_hfd6oY"] },
-    { id: "ev-karrot-hana", cat: "통장", ord: 0, issuer: "하나은행 × 당근", name: "당근머니 하나 통장 & 체크카드",
-      benefit: "최대 연 3% 이자 · 뽁기권 2배", period: "", status: "wait",
-      note: "기본 연 0.1%, 300만원까지, 월 최대 3만원 적립 · 사진에 기간 표기 없음(상시 상품) · 가입 여부 미확인",
-      photos: ["1sFBiajLGv1aX5I2iT7VA_c7XlxXcIDFb"] },
-    { id: "ev-mstock", cat: "통장", ord: 20260209, issuer: "M-STOCK", name: "주식 모으기 혜택 대하기",
-      benefit: "스탁마일리지 10,000원", period: "신청 2026.2.9~3.20 · 챌린지 ~4.3", status: "wait",
-      note: "관심 국내주식에 매일 1만원 이상 10회 투자 · 퇴직연금(DC·IRP) 계좌 제외 · 참여 여부 미확인",
-      photos: ["1_eM-WxtiW_nrVwIRfFmNlly4LcGpbUOy"] },
-
-    { id: "ev-won-mas", cat: "기타", ord: 20251107, issuer: "우리WON모바일", name: "MERRY WON-MAS (최대 36.2만)",
-      benefit: "추천코드 14만 + 요금제 10만 + eSIM 1만 + 쿠폰·요금할인", period: "2025.11.7~12.31", status: "wait",
-      note: "알뜰폰 이벤트 · WONMOBILE 추천코드 개통 14만 Xpay포인트, BEST8 최대 10만, eSIM 1만, 멤버십 쿠폰 최대 6만, 1년 요금할인 52,800원 · 가입 여부 미확인",
-      photos: ["1SvBzOSHJB34hFN3aMgjalaEYaEV5UxEw"] },
-    { id: "ev-won-miracle", cat: "기타", ord: 20251107, issuer: "우리WON모바일", name: "WONMOBILE의 기적 (14만원)",
-      benefit: "140,000원 상당 혜택", period: "2025.11.7~12.31", status: "wait",
-      note: "우리WON모바일 추천코드 입력만 하면 14만원 혜택", photos: ["1M_mi0fPGcg98_F5lX9eHJdQkGPPwo53l"] },
-    { id: "ev-won-best8", cat: "기타", ord: 20251107, issuer: "우리WON모바일", name: "BEST8 요금제 선물 (최대 10만)",
-      benefit: "꿀머니 최대 100,000원", period: "2025.11.7~12.31", status: "wait",
-      note: "BEST8 요금제 개통 시 꿀머니 지급", photos: ["1_i0floLd36-DppWUqgn2gr0cP-ZV4fXe"] },
-    { id: "ev-won-esim", cat: "기타", ord: 20251107, issuer: "우리WON모바일", name: "eSIM 전심 (1만원)",
-      benefit: "10,000원 Xpay 포인트", period: "2025.11.7~12.31", status: "wait",
-      note: "우리WON모바일 eSIM 개통 시 지급", photos: ["1VnP3tGtYKZoDg9R8rmwzF8XQ3I-K9RFm"] },
-    { id: "ev-won-friend", cat: "기타", ord: 20250915, issuer: "우리WON모바일", name: "친구결합 데이터 MORE",
-      benefit: "데이터 추가 제공", period: "2025.9.15~12.31", status: "wait",
-      note: "지인 결합 시 데이터 추가 · 가입 여부 미확인", photos: ["1biwF-suFKhDWVunj6uQTZn8VNr2U1Al-"] },
-
-    { id: "ev-life-lab", cat: "기타", ord: 20251219, issuer: "삼성생명", name: "연금LAB 똑맞는 연금 알아보기",
-      benefit: "네이버페이 5,000원 (500명 추첨)", period: "2025.12.19~2026.1.31", status: "done",
-      note: "연금LAB에서 연금 알아보기 참여 · 사진에 참여 표시", photos: ["1Kc3kS6PMMK2IIAuHubVFc_ESYjEvQlAS"] },
-    { id: "ev-life-review", cat: "기타", ord: 20251219, issuer: "삼성생명", name: "연금LAB 오픈 기념 후기 이벤트",
-      benefit: "네이버페이 상품권", period: "2025.12.19~2026.1.31", status: "done",
-      note: "연금LAB 기능 후기 작성 · 사진에 '이벤트 참여 완료' 메모", photos: ["1fiRBBO0Vi6wBIzra_PseIHjuwZ8u8bS0"] },
-    { id: "ev-ohouse", cat: "기타", ord: 0, issuer: "오늘의집", name: "한샘 커튼·블라인드 포토후기",
-      benefit: "스타벅스 아메리카노 Tall (100% 당첨)", period: "", status: "done",
-      note: "사진에 '1/11 제출완료 · 2월에 받은 거 확인' 메모 · 사진에 이벤트 기간 표기 없음", photos: ["108kC1HiJSVcHa1eD4QpbkTBStRbDqjh5"] },
-    { id: "ev-seoul-book", cat: "기타", ord: 0, issuer: "서울시 × 교보문고", name: "마음여행 독서챌린지 2기",
-      benefit: "기프티콘 선착순", period: "", status: "wait",
-      note: "2기 특별챌린지 · 사진에 기간 표기 없음(알림마당 공지) · 참여 여부 미확인", photos: ["1t2za-f-uT7KFEKTUlZPZB9oVshYwojqz"] },
-    { id: "ev-monimo", cat: "기타", ord: 20260101, issuer: "monimo × 삼성전자", name: "삼성 세일 페스타",
-      benefit: "경품 응모 · 매주 할인 공개", period: "2026.1.1~2.9", status: "wait",
-      note: "삼성 제품 구매 인증 후 응모 · 참여 여부 미확인", photos: ["1-VhiajVMEN_jobjJ54eBUjFaiFw1xcNI"] },
-    { id: "ev-eland", cat: "기타", ord: 0, issuer: "이랜드리테일", name: "포인트 조회 (4,895P)",
-      benefit: "4,895P 보유", period: "", status: "wait",
-      note: "이벤트 참여 근거가 아니라 포인트 잔액 조회 화면(25.9.3) · 기간 표기 없음", photos: ["1MA8MW2Ua6ejpRnNIV2d2A2txVJYSpKI_"] },
-    { id: "ev-boruneo", cat: "기타", ord: 0, issuer: "N+ (BIF)", name: "보루네오 구매 포토후기",
-      benefit: "신세계 상품권 10,000원 (100% 증정)", period: "", status: "wait",
-      note: "사진에 기간 표기 없음 · 후기 등록 여부 미확인", photos: ["11_mKyFc2RAzB1aucGMgiXlO4DUan_oAL"] },
-    { id: "ev-gym", cat: "기타", ord: 20251220, issuer: "BOUND GYM", name: "회원권 양도·양수 계약서",
-      benefit: "월 55,000원", period: "2025.12.20 작성", status: "done",
-      note: "이벤트 자료가 아니라 헬스장 회원권 양수도 계약서 · 참고용", photos: ["1b53J06NWh-jIqBdSlAO_aIC_R76l8NLP"] },
-    { id: "ev-bujagom", cat: "기타", ord: 20251229, issuer: "삼삼엠투", name: "부자곰툴 숏폼 채널 문의 DM",
-      benefit: "월 85만원 조건 안내", period: "2025.12.29 수신", status: "wait",
-      note: "이벤트 자료가 아니라 채널 구매·대행 영업 DM · 응답 여부 미확인", photos: ["1KD5zGrgnmau2Qvv5zlP4jq4kxhPAsBgm"] }
-  ];
+  var CEV = [];
   /* 사진이 어느 카드사(보유 현황) 카드에 붙는지 — 적지 않은 건 '기타·증권' */
-  var CEV_OWNER = {
-    "ev-woori-495": "woori", "ev-woori-acct": "woori", "ev-woori-auto": "woori", "ev-woori-auto2": "woori",
-    "ev-woori-digital": "woori", "ev-woori-fee": "woori", "ev-woori-revolv": "woori", "ev-samsung-wallet": "woori",
-    "ev-nh-revolv-2612": "nh",
-    "ev-lotte-23": "lotte", "ev-lotte-cu": "lotte", "ev-lotte-sb": "lotte",
-    "ev-hyundai-pack": "hyundai", "ev-hyundai-sb": "hyundai",
-    "ev-kb-nori2": "kb", "ev-kb-gspay": "kb",
-    "ev-shinhan-gsall": "shinhan",
-    "ev-bc-green": "bc",
-    "ev-karrot-hana": "hana"
-  };
-  CEV.forEach(function (e) { e.owner = CEV_OWNER[e.id] || "etc"; });
+  var CEV_OWNER = {};
 
   /* 이벤트 관리 상단에 사진과 함께 세우는 진행 중 이벤트 */
-  var CEVX = [
-    { id: "ev-kb-gs25", cat: "통장", kind: "이벤트", issuer: "KB국민은행", name: "GS25 간식지원금",
-      ev: "todo", status: "active", benefit: "3만·2만·1만·5천원 선착순",
-      period: "2026.3.9~12.31", deadline: "2026-12-31", deadlineLabel: "예산 소진 시 조기 종료",
-      note: "KB GS Pay통장 가입 후 GS25에서 GS Pay 현장결제(최종 1천원 이상) · 3만원 15,000명분은 26.3.21 사진 기준 진행 중 · 응모 없이 결제하면 돼요",
-      photos: ["1aNUimR9T-bWU3DIWSclAtSf6J23Z4RgB"],
-      tasks: [
-        { id: "pay", t: "GS Pay 현장결제로 GS25 1천원 이상 결제" },
-        { id: "chk", t: "포인트 지급·마감 여부 확인" }
-      ] },
-    { id: "ev-kb-star2", cat: "통장", kind: "이벤트", issuer: "KB국민은행", name: "별별통장2 스타벅스 쿠폰",
-      ev: "todo", status: "active", benefit: "매월 별 최대 15개 · 아메리카노 최대 24장",
-      period: "2026.8.6~2027.8.5 (준법감시인 심의필)",
-      note: "입금 실적 월 50만원 이상 또는 KB국민카드(신용·체크) 월 10만원 이상이면 쿠폰 지급 · 사진엔 기간 표기가 없어 심의필 기간으로 적었어요(사진 26.9.1 촬영)",
-      photos: ["1ADWq95CXuN1h-srwyNW93qqd_K6Qvbm7", "1oX2Off6lyRkM74yNN57leB_h2oKZF7BE", "17MNpVylt0QJ3P33OVKYOEso3w_hfd6oY"],
-      tasks: [{ id: "chk", t: "별별통장2 보유·참여 상태 확인" }] },
-    { id: "ev-swallet-naver-2612", cat: "카드", kind: "이벤트", issuer: "삼성월렛", name: "삼성월렛 × 네이버+스토어 적립·할인",
-      ev: "todo", status: "active", benefit: "최대 7.5% 적립 또는 카드사별 최대 3만원 할인",
-      period: "2026.12.01~12.31 (삼성월렛 머니 2026.10.01~12.31)",
-      deadline: "2026-12-31", deadlineLabel: "12월 말 마감",
-      url: "https://bridge.swalletevent.com/",
-      note: "결제수단: 네이버+스토어 결제창에서 SAMSUNG Pay 선택 필수 (일반 네이버페이 결제 제외) · ① 삼성월렛 머니: 최대 7.5% 적립 (기본 1.5% + 우리은행/삼성월렛머니 우리 통장 주계좌 설정 시 추가 1.5~6%, 추가 적립은 중복 불가) · ② 삼성(신용): 모니모 LINK → 3/5/10/15만↑ 1천/2천/4천/6천원 청구할인 (1회) · ③ KB(신용·체크): KB할인팩 → 5/10/15/30/100만↑ 2.5천/4천/6천/1.2만/3만원 청구할인 (1회) · ④ 신한(신용·체크): 마이샵 쿠폰 ON → 30만↑ 1.2만원 캐시백 · ⑤ 우리(신용·체크, 우리BC 제외): 우리WON 꾹 담기 → 3/5/10만↑ 1천/2천/4천원 청구할인 (1회) · ⑥ BC(신용·체크): 페이북 마이태그 → 3/5/10만↑ 1천/2천/4천원 청구할인 (1회) · ⑦ NH농협(개인신용): NH pay CATCH 담기 → 5/10/15만↑ 2천/4천/6천원 청구할인 (2회) · 우리·BC·NH는 12.07 시작 · 2026-12-16 등록 · 이미 삼성월렛머니우리통장 보유 중(2025-12-27 개설 · 연결 시 4.5% 적립 가능) · 이벤트 안내: https://bridge.swalletevent.com/",
-      tasks: [
-        { id: "pay", t: "네이버+스토어 결제창에서 SAMSUNG Pay 선택해 결제 (일반 네이버페이 결제 제외)" },
-        { id: "money", t: "삼성월렛 머니 주계좌 설정 확인 (최대 7.5% 적립)" },
-        { id: "apply", t: "쓸 카드 앱에서 혜택 담기·신청 (모니모 LINK · KB할인팩 · 신한 마이샵 · 우리WON 꾹 · 페이북 마이태그 · NH pay CATCH)" }
-      ] },
-    { id: "ev-kb-100won-2612", cat: "카드", kind: "이벤트", issuer: "KB국민", name: "KB Pay 체크카드 100원딜 · 투썸 스초생 케이크",
-      ev: "todo", status: "active", benefit: "100원 응모 · 당첨 시 투썸 스초생 케이크 / 미당첨 시 포인트리 100P 환급",
-      period: "2026.12.15~12.30", deadline: "2026-12-30", deadlineLabel: "12/30 응모 마감",
-      url: "https://mkbpay.kbcard.com/CMCCOB1?screenId=kbp_life_003&moveUrl=/CMCPDB1?lfspShpnPdSno=100000005879560&lfspShpnCgrySno=",
-      note: "체크카드 전용 100원딜(300명 당첨 · 응모 후 취소 불가) · 참여 후 [응모완료]→종료 후 [배송완료] 표시는 당첨과 무관 · 당첨 발표 2027.01.15(금) 이내, 별도 안내 없이 KB Pay 고객센터 공지사항에서 확인 · 당첨 경품 유효기간 발급일로부터 30일 · 미당첨 시 발표일로부터 7일 이내 포인트리 100P 환급(KB Pay > 홈 > 포인트리 > 적립 및 사용내역) · 2026-12-16 등록 · 링크: https://mkbpay.kbcard.com/CMCCOB1?screenId=kbp_life_003&moveUrl=/CMCPDB1?lfspShpnPdSno=100000005879560&lfspShpnCgrySno=",
-      tasks: [
-        { id: "pay", t: "KB국민 체크카드(노리2체크글로벌)로 100원 결제 응모 (응모 후 취소 불가)" },
-        { id: "date", t: "2027.01.15(금) KB Pay 고객센터 공지사항에서 당첨 확인 (별도 안내 없음)" },
-        { id: "chk", t: "당첨 시 KB 등록 휴대폰 번호 수령(유효기간 30일) / 미당첨 시 7일 이내 포인트리 100P 환급" }
-      ] }
-  ];
+  var CEVX = [];
   var CEV_LABEL = { todo: "참여 예정", done: "참여 완료", skip: "미참여" };
-  /* 이벤트 관리 카드에 사진을 붙인 건은 보유 현황 이력에서 빼서 같은 사진이 두 번 나오지 않게 */
-  CEVX.forEach(function (x) {
-    CEV.forEach(function (e) { if (e.id === x.id) e.eventOnly = true; });
-  });
 
   /* 참여 사진을 어느 카드(보유 현황 목록의 한 칸)에 붙일지 */
-  var CEV_TO_ITEM = {
-    "ev-woori-495": "woori-shopping", "ev-woori-acct": "woori-shopping", "ev-woori-auto": "woori-shopping",
-    "ev-woori-auto2": "woori-shopping", "ev-woori-digital": "woori-shopping", "ev-woori-fee": "woori-shopping",
-    "ev-woori-revolv": "woori-shopping", "ev-samsung-wallet": "woori-shopping",
-    "ev-nh-revolv-2612": "nh-flex",
-    "ev-lotte-23": "lotte-lv", "ev-lotte-cu": "lotte-lv", "ev-lotte-sb": "lotte-lv",
-    "ev-hyundai-pack": "hyundai-smile", "ev-hyundai-sb": "hyundai-smile",
-    "ev-kb-nori2": "kb-nori2", "ev-kb-gspay": "kb-gspay",
-    "ev-shinhan-gsall": "shinhan-gsall", "ev-bc-green": "bc-green", "ev-karrot-hana": "hana-karrot"
-  };
+  var CEV_TO_ITEM = {};
   var HIST = {};
-  CEV.forEach(function (e) {
-    if (e.eventOnly) return;
-    var to = CEV_TO_ITEM[e.id] || (e.owner === "etc" ? "etc-own" : "");
-    if (!to) return;
-    (HIST[to] = HIST[to] || []).push(e);
-  });
   var histOpen = {};
 
   var cevView = { filter: "todo" };
+
+  /* ══════════════════════════════════════════════════════════
+     3-3. 비공개 시드 — /board/dami_v2_private (다미 님 계정 전용)
+     공개 HTML에는 빈 껍데기만 두고, 로그인(인증) 뒤에만 읽어 채운다.
+     ══════════════════════════════════════════════════════════ */
+  var PRIV_PATH = "board/dami_v2_private";
+  var PRIV_READY = false;
+  var UI = {};
+
+  function renderWExcl() {
+    var box = $("wExcl");
+    if (box) box.innerHTML = WEXCL.map(function (x) {
+      return "<li><b>" + esc(x.d) + "</b><b>" + esc(x.w) + "</b><span>" + esc(x.t) + "</span></li>";
+    }).join("");
+    if ($("wExclN")) $("wExclN").textContent = WEXCL.length + "건";
+  }
+
+  function hydrateUi() {
+    function setText(id, txt) { var n = $(id); if (n && txt !== undefined && txt !== null) n.textContent = txt; }
+    function setHtml(id, html) { var n = $(id); if (n && html !== undefined && html !== null) n.innerHTML = html; }
+    setHtml("cBenNote", UI.cBenNote);
+    setHtml("cOwnNote", UI.cOwnNote);
+    setHtml("cAccNote", UI.cAccNote);
+    setText("wFoot", UI.weightFoot);
+    setText("wWaterHint", UI.waterHint);
+    setText("wPlanTitle", W.plan || UI.weightPlan);
+    if ($("wStatStartSub")) $("wStatStartSub").textContent = "시작 " + (W.startKg || "–") + "kg";
+    if (UI.links && typeof UI.links === "object") {
+      Array.prototype.forEach.call(document.querySelectorAll("[data-privlink]"), function (a) {
+        var u = UI.links[a.getAttribute("data-privlink")];
+        if (u) a.setAttribute("href", u);
+      });
+    }
+  }
+
+  function hydratePrivate(p) {
+    p = (p && typeof p === "object") ? p : {};
+
+    /* ── 디어리빙 ── */
+    var d = (p.dl && typeof p.dl === "object") ? p.dl : {};
+    DL = {
+      updated: d.updated || "",
+      store: d.store || "",
+      order: Array.isArray(d.order) ? d.order : [],
+      kpis: Array.isArray(d.kpis) ? d.kpis : [],
+      items: Array.isArray(d.items) ? d.items : [],
+      videos: Array.isArray(d.videos) ? d.videos : [],
+      rankVideos: Array.isArray(d.rankVideos) ? d.rankVideos : [],
+      rankClickMeta: d.rankClickMeta || "",
+      rankClickNote: d.rankClickNote || "",
+      igStay: (d.igStay && typeof d.igStay === "object") ? d.igStay : {},
+      otherVideos: Array.isArray(d.otherVideos) ? d.otherVideos : [],
+      daily: (d.daily && typeof d.daily === "object") ? d.daily : {},
+      checklist: Array.isArray(d.checklist) ? d.checklist : []
+    };
+    Object.keys(d).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(DL, k)) DL[k] = d[k]; });
+    DLBASE = JSON.parse(JSON.stringify(DL));
+
+    /* ── 체중·식단 ── */
+    var w = (p.weight && typeof p.weight === "object") ? p.weight : {};
+    W = { start: "", startKg: 0, total: 0, plan: "" };
+    if (w.meta && typeof w.meta === "object") {
+      Object.keys(w.meta).forEach(function (k) { W[k] = w.meta[k]; });
+    }
+    WD = (w.days && typeof w.days === "object") ? w.days : {};
+    WEXCL = Array.isArray(w.excl) ? w.excl : [];
+
+    /* ── 카드·통장 ── */
+    var c = (p.card && typeof p.card === "object") ? p.card : {};
+    CD = Array.isArray(c.items) ? c.items : [];
+    CEV_GROUP = (c.groups && typeof c.groups === "object") ? c.groups : {};
+    CTIMELINE = Array.isArray(c.timeline) ? c.timeline : [];
+    OWN_TBL = Array.isArray(c.ownTbl) ? c.ownTbl : [];
+    CADD = Array.isArray(c.add) ? c.add : [];
+    ACC = Array.isArray(c.acc) ? c.acc : [];
+    OWN_NEXT = (c.ownNext && typeof c.ownNext === "object") ? c.ownNext : {};
+    CEV = Array.isArray(c.cev) ? c.cev : [];
+    CEV_OWNER = (c.cevOwner && typeof c.cevOwner === "object") ? c.cevOwner : {};
+    CEVX = Array.isArray(c.cevx) ? c.cevx : [];
+    CEV_TO_ITEM = (c.cevToItem && typeof c.cevToItem === "object") ? c.cevToItem : {};
+    NH1 = { target: 0, parts: [] };
+    if (c.nh1 && typeof c.nh1 === "object") {
+      Object.keys(c.nh1).forEach(function (k) { NH1[k] = c.nh1[k]; });
+    }
+    NH2 = { target: 0, k: "s2", def: 0 };
+    if (c.nh2 && typeof c.nh2 === "object") {
+      Object.keys(c.nh2).forEach(function (k) { NH2[k] = c.nh2[k]; });
+    }
+
+    CD.forEach(function (i) { if (CEV_GROUP[i.id]) i.ev = CEV_GROUP[i.id]; });
+    CEV.forEach(function (e) { e.owner = CEV_OWNER[e.id] || "etc"; });
+    /* 이벤트 관리 카드에 사진을 붙인 건은 보유 현황 이력에서 빼서 같은 사진이 두 번 나오지 않게 */
+    CEVX.forEach(function (x) {
+      CEV.forEach(function (e) { if (e.id === x.id) e.eventOnly = true; });
+    });
+    HIST = {};
+    CEV.forEach(function (e) {
+      if (e.eventOnly) return;
+      var to = CEV_TO_ITEM[e.id] || (e.owner === "etc" ? "etc-own" : "");
+      if (!to) return;
+      (HIST[to] = HIST[to] || []).push(e);
+    });
+
+    /* ── 내 카드 혜택 검색 ── */
+    var b = (p.benefits && typeof p.benefits === "object") ? p.benefits : {};
+    CBEN = Array.isArray(b.cards) ? b.cards : [];
+    CBEN_ISS = (b.iss && typeof b.iss === "object") ? b.iss : {};
+    CBEN_LIM = (b.lim && typeof b.lim === "object") ? b.lim : {};
+    CBEN_POOL = (b.pool && typeof b.pool === "object") ? b.pool : {};
+    CBEN_CHIPS = Array.isArray(b.chips) ? b.chips : [];
+    CBEN_ALIAS = (b.alias && typeof b.alias === "object") ? b.alias : {};
+    CBEN.forEach(function (card) {
+      var m = CBEN_ISS[card.id] || { issue: "", key: 0, sub: "발급월 미확인", ready: false, stat: "전월 실적 확인", detail: "" };
+      card.issue = m.issue; card.issueKey = m.key; card.issueSub = m.sub;
+      card.ready = !!m.ready; card.stat = m.stat; card.statDetail = m.detail;
+      var tbl = CBEN_LIM[card.id] || {};
+      (card.benefits || []).forEach(function (bn) {
+        var v = tbl[bn.cat];
+        if (v) {
+          bn.emph = v[0]; bn.emphSub = v[1]; bn.lim = v[2]; bn.cnt = v[3]; bn.pool = v[4]; bn.per1 = v[5];
+        }
+      });
+    });
+    CBEN_SORTED = CBEN.map(function (x, i) { return { c: x, i: i }; }).sort(function (a, b2) {
+      if (a.c.ready !== b2.c.ready) return a.c.ready ? -1 : 1;
+      if (a.c.issueKey !== b2.c.issueKey) return b2.c.issueKey - a.c.issueKey;
+      return a.i - b2.i;
+    }).map(function (o) { return o.c; });
+    CBEN_BY_ISSUE = CBEN.map(function (x, i) { return { c: x, i: i }; }).sort(function (a, b2) {
+      if (a.c.issueKey !== b2.c.issueKey) return b2.c.issueKey - a.c.issueKey;
+      return a.i - b2.i;
+    }).map(function (o) { return o.c; });
+    CBEN_TOTAL = CBEN.reduce(function (n, x) { return n + ((x.benefits && x.benefits.length) || 0); }, 0);
+
+    /* ── 화면 안내문·링크 (개인 보유 정보가 들어 있던 문구) ── */
+    UI = (p.ui && typeof p.ui === "object") ? p.ui : {};
+    hydrateUi();
+
+    /* ── 파생값 ── */
+    dlViews24 = dlViews24FromDL();
+    dlViews24Ch = {};
+    applyDLMetrics(dlLastMetricsRaw);
+    var pts = wSeries();
+    if (pts.length) {
+      var latestPt = null;
+      pts.forEach(function (q) { if (q.date <= todayKey()) latestPt = q; });
+      wSelected = (latestPt || pts[pts.length - 1]).date;
+    }
+    renderWExcl();
+    PRIV_READY = true;
+  }
 
   /* ══════════════════════════════════════════════════════════
      4. 저장소 — localStorage + Firebase(/board/dami_v2)
@@ -4467,44 +3468,79 @@
         paintSync(on ? "on" : "off", on ? "자동 저장 중" : "오프라인 · 기기에 저장");
       });
 
-      dbMod.onValue(dbMod.ref(db, FB_BASE), function (snap) {
-        var v = snap.val();
-        var server = normalize(v);
-        dbAuthRetry = 0;
+      /* 개인 데이터 시드는 공개 HTML이 아니라, 인증된 다미 님 계정만 읽는 비공개 경로에서 먼저 가져온다.
+         공개 HTML에는 빈 껍데기만 있고, 여기서 채운 뒤에 화면과 실시간 구독을 시작한다. */
+      var PRIV_CACHE_KEY = "didi.priv.v1";
+      var cachePriv = function (v) {
+        try { localStorage.setItem(PRIV_CACHE_KEY, JSON.stringify(v)); } catch (e) {}
+      };
+      var readPrivCache = function () {
+        try {
+          var raw = localStorage.getItem(PRIV_CACHE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      };
+      var startWithPrivate = function (pv) {
+        hydratePrivate(pv);
+        renderAll(false);
 
-        if (!remoteSeen) {
-          remoteSeen = true;
-          var hasLocal = stable(S) !== stable(blankState());
-          /* 서버가 비어 있으면 지금 기기 값을 올려 둔다 */
-          if (v === null && hasLocal) {
-            try { dbMod.set(dbMod.ref(db, FB_BASE), S); } catch (e) {}
+        dbMod.onValue(dbMod.ref(db, FB_BASE), function (snap) {
+          var v = snap.val();
+          var server = normalize(v);
+          dbAuthRetry = 0;
+
+          if (!remoteSeen) {
+            remoteSeen = true;
+            var hasLocal = stable(S) !== stable(blankState());
+            /* 서버가 비어 있으면 지금 기기 값을 올려 둔다 */
+            if (v === null && hasLocal) {
+              try { dbMod.set(dbMod.ref(db, FB_BASE), S); } catch (e) {}
+            }
+            /* 첫 응답 전에 누른 값은 서버 값 위에 다시 얹는다 */
+            Object.keys(pendingWrites).forEach(function (k) {
+              pathSet(server, k, pendingWrites[k]);
+            });
+            pendingWrites = {};
+            var changed = stable(server) !== stable(S);
+            S = server;
+            saveLocal();
+            if (changed) renderAll(true);
+            return;
           }
-          /* 첫 응답 전에 누른 값은 서버 값 위에 다시 얹는다 */
-          Object.keys(pendingWrites).forEach(function (k) {
-            pathSet(server, k, pendingWrites[k]);
-          });
-          pendingWrites = {};
-          var changed = stable(server) !== stable(S);
+
+          if (stable(server) === stable(S)) return; /* 내가 쓴 값의 메아리 */
           S = server;
           saveLocal();
-          if (changed) renderAll(true);
-          return;
-        }
+          renderAll(true);
+        }, function (err) {
+          paintSync("off", "기기에만 저장 중");
+          console.warn(err);
+          if (dbAuthError(err)) dbAuthRecover();
+        });
 
-        if (stable(server) === stable(S)) return; /* 내가 쓴 값의 메아리 */
-        S = server;
-        saveLocal();
-        renderAll(true);
-      }, function (err) {
-        paintSync("off", "기기에만 저장 중");
-        console.warn(err);
-        if (dbAuthError(err)) dbAuthRecover();
-      });
+        /* 디어리빙 지표는 별도 경로를 구독해 수치만 덮어쓴다 */
+        bootDLMetrics(db, dbMod.ref, dbMod.onValue, stable);
+        /* 날짜별 성적표도 따로 구독한다 */
+        bootDLDaily(db, dbMod.ref, dbMod.onValue, stable);
+      };
 
-      /* 디어리빙 지표는 별도 경로를 구독해 수치만 덮어쓴다 */
-      bootDLMetrics(db, dbMod.ref, dbMod.onValue, stable);
-      /* 날짜별 성적표도 따로 구독한다 */
-      bootDLDaily(db, dbMod.ref, dbMod.onValue, stable);
+      Promise.resolve()
+        .then(function () { return dbMod.get(dbMod.ref(db, PRIV_PATH)); })
+        .then(function (pvSnap) {
+          var pv = (pvSnap && typeof pvSnap.val === "function") ? pvSnap.val() : null;
+          if (pv) cachePriv(pv);
+          startWithPrivate(pv);
+        })
+        .catch(function (err) {
+          console.warn("private load fail", err);
+          var cached = readPrivCache();
+          if (cached) {
+            startWithPrivate(cached);
+          } else {
+            paintSync("off", "기기에만 저장 중");
+            if (dbAuthError(err)) dbAuthRecover();
+          }
+        });
     }).catch(function (err) {
       paintSync("off", "기기에만 저장 중");
       console.warn("firebase load fail", err);
@@ -5436,12 +4472,24 @@
 
   function renderWSummary() {
     var today = todayKey();
+    if (!W.start || !W.total) {
+      $("wSumWeek").innerHTML = "–";
+      $("wSumCount").textContent = "–";
+      $("wBar").style.width = "0%";
+      $("wStatWeight").innerHTML = "–<small>kg</small>";
+      $("wStatWeightDate").textContent = "기록 없음";
+      $("wStatDelta").innerHTML = "–<small>kg</small>";
+      $("wStatDelta").className = "";
+      $("wStatAvg").innerHTML = "–<small>kg</small>";
+      $("wStatAvgSub").textContent = "기록 없음";
+      return;
+    }
     var dayNum = diffDays(W.start, today) + 1;
     var week = 0, dayInWeek = 0, countText = "", pct = 0;
 
     if (dayNum < 1) {
       $("wSumWeek").innerHTML = "시작 전";
-      countText = "2026-11-30 시작";
+      countText = W.start + " 시작";
       pct = 0;
     } else {
       week = Math.floor((dayNum - 1) / 7) + 1;
@@ -5451,7 +4499,7 @@
         $("wSumWeek").innerHTML = week + "주차 <span>" + dayInWeek + "일차</span>";
         countText = dayNum + " / " + W.total + "일";
       } else {
-        $("wSumWeek").innerHTML = "8주 완료 <span>+" + (dayNum - W.total) + "일</span>";
+        $("wSumWeek").innerHTML = Math.round(W.total / 7) + "주 완료 <span>+" + (dayNum - W.total) + "일</span>";
         countText = W.total + " / " + W.total + "일";
       }
     }
@@ -5833,7 +4881,7 @@
 
   function saveWDay(silent) {
     var o = readWForm();
-    if (!o) { toast("체중은 숫자로 적어 주세요 (예: 53.25)"); return false; }
+    if (!o) { toast("체중은 숫자로 적어 주세요 (예: 52.3)"); return false; }
     if (o.err) { toast(o.err); return false; }
     store("weight/" + wCurrent, o);
     $("wWeight").value = (typeof o.w === "number") ? String(o.w) : "";
@@ -5893,642 +4941,16 @@
   function ckSet(key, on) { store("card/ck/" + key, on ? 1 : 0); }
 
   /* ══════ 내 카드 혜택 검색 (2026-12-04 카드사 공시 기준) ══════ */
-  var CBEN = [
-    {
-      id: "nh_flex",
-      name: "NH농협 올바른 FLEX",
-      issuer: "NH농협카드",
-      type: "신용",
-      reward: "청구할인",
-      spend: "전월 30만 원 이상",
-      cap: "영역 합계 월 32,000원",
-      key: "스타벅스 50% · 배달 10% · 교통·통신 7% · 온라인쇼핑·편의점 5% · 영화 30% · NH pay 1,000원",
-      warn: "할인받은 결제는 금액 전체가 전월실적에서 빠져요. 간편결제 전용 가맹점으로 찍히면 그 가맹점 할인은 제외.",
-      excl: "할인받은 결제 전액 · 상품권·선불카드 · 등록금·교육비 · 임대료 · 세금·공과금·관리비 · 사회보험 · 과태료 · 무이자할부 · 취소",
-      benefits: [
-        { cat: "카페", merchants: "스타벅스(사이렌오더 포함)", rate: 0.5, per: "일 1회·월 2회", cap: "일 5,000원·월 10,000원", note: "건당 조건 없음 · 상품권·선불 제외" },
-        { cat: "스트리밍", merchants: "유튜브 프리미엄 · 넷플릭스 · 멜론 정기결제", rate: 0.2, min: 7000, per: "가맹점별 월 1회", cap: "스트리밍+배달 통합 월 5,000원", note: "공식 홈·앱에 카드 직접 등록 결제만(인앱·1회성 제외)" },
-        { cat: "배달", merchants: "배달의민족 · 요기요", rate: 0.1, min: 15000, per: "통합 일 1회", cap: "스트리밍+배달 통합 월 5,000원", note: "공식 앱 카드 결제만(만나서결제·현장결제 제외)" },
-        { cat: "영화", merchants: "CGV · 롯데시네마", rate: 0.3, min: 10000, per: "", cap: "월 5,000원", note: "현장·공식 앱 결제만(예매대행·매점 제외)" },
-        { cat: "대중교통", merchants: "지하철 · 버스", rate: 0.07, per: "", cap: "교통+통신 통합 월 5,000원", note: "실물카드 후불교통만(시외·고속버스 제외)" },
-        { cat: "이동통신", merchants: "SKT · KT · LG U+", rate: 0.07, per: "월 1회", cap: "교통+통신 통합 월 5,000원", note: "자동납부만(알뜰폰 제외)" },
-        { cat: "온라인쇼핑", merchants: "쿠팡 · G마켓 · 11번가 · 티몬 · 농협몰", rate: 0.05, min: 20000, per: "통합 일 1회", cap: "쇼핑+편의점 통합 월 5,000원", note: "" },
-        { cat: "편의점", merchants: "CU · GS25", rate: 0.05, min: 5000, per: "통합 일 1회", cap: "쇼핑+편의점 통합 월 5,000원", note: "결제수단이 간편결제로 찍히면 편의점 할인 불가" },
-        { cat: "간편결제", merchants: "NH pay(올원터치 등 온·오프라인)", amount: 1000, min: 20000, per: "일 1회·월 2회", cap: "일 1,000원·월 2,000원", note: "다른 서비스 혜택과 중복 적용 가능" },
-        { cat: "공항라운지", merchants: "인천 T1·T2 · 김포 · 김해", free: "무료 이용", per: "연 1회", cap: "—", note: "등록월 미제공, 다음 달부터 실적 충족 시" }
-      ]
-    },
-    {
-      id: "kb_nori2_global",
-      name: "KB국민 노리2 체크카드(Global)",
-      issuer: "KB국민카드",
-      type: "체크",
-      reward: "할인",
-      spend: "일상 전월 20만 / Global 30만 원",
-      cap: "통합할인한도 20/30/40/50,000원(20/40/60/80만)",
-      key: "스타벅스·커피빈 10% · 편의점·뷰티 5% · CGV 4,000원 · 통신 2,500원 · 해외 2%",
-      warn: "커피 할인은 전월실적과 무관해요. 후불교통·상품권·지방세·등록금은 실적에서 빠져요.",
-      excl: "후불교통 · 무승인금액 · 상품권·선불 · 지방세 · 등록금 · 정부지원금 · 취소 (백화점·대형마트·역사·호텔 입점 매장은 할인 제외)",
-      benefits: [
-        { cat: "카페", merchants: "스타벅스(사이렌오더 포함) · 커피빈", rate: 0.1, per: "", cap: "월 3,000원", note: "전월실적 무관" },
-        { cat: "모바일", merchants: "구글플레이스토어 · 앱스토어", rate: 0.1, per: "", cap: "월 5,000원", note: "" },
-        { cat: "문화", merchants: "인터파크 티켓(공연)", rate: 0.1, per: "", cap: "월 7,000원", note: "공연 티켓만" },
-        { cat: "뷰티", merchants: "올리브영 · 미용실 업종", rate: 0.05, per: "", cap: "월 2,000원", note: "" },
-        { cat: "편의점", merchants: "GS25 · CU", rate: 0.05, per: "", cap: "월 2,000원", note: "상품권·선불 제외" },
-        { cat: "구독", merchants: "넷플릭스 · 유튜브 프리미엄", amount: 1000, min: 10000, per: "월 2회", cap: "월 2,000원", note: "" },
-        { cat: "배달", merchants: "배달의민족 · 요기요", amount: 1000, min: 10000, per: "월 1회", cap: "월 1,000원", note: "" },
-        { cat: "이동통신", merchants: "SKT · KT · LG U+ · Liiv M", amount: 2500, min: 50000, per: "월 1회", cap: "월 2,500원", note: "통신요금 자동이체 납부금액 기준" },
-        { cat: "영화", merchants: "CGV", amount: 4000, min: 10000, per: "월 2회", cap: "월 8,000원", note: "상품권·매점 제외" },
-        { cat: "놀이공원", merchants: "에버랜드 · 롯데월드", amount: 15000, min: 30000, per: "월 1회", cap: "월 15,000원", note: "티켓 결제만" },
-        { cat: "해외", merchants: "해외 가맹점", rate: 0.02, per: "", cap: "월 5,000원", note: "전월 30만 원 이상" },
-        { cat: "공항라운지", merchants: "더라운지멤버스(전 세계)", free: "무료 이용권", per: "연 1회", cap: "본인 1명", note: "전월 30만 원 이상" }
-      ]
-    },
-    {
-      id: "kakaobank_the",
-      name: "카카오뱅크 더(The) 체크카드",
-      issuer: "카카오뱅크 · 모두의카드",
-      type: "체크",
-      reward: "즉시 캐시백",
-      spend: "전월 실적 무관 · 최소 이용금액 조건 없음",
-      cap: "혜택팩 3가지 통합 일 1,000원 · 월 20,000원",
-      key: "혜택팩 1개 선택(하루 1회 변경) · 어디서나 0.5% / 알뜰하게·연말정산 5%",
-      warn: "결제 전에 앱에서 혜택팩(업종)을 먼저 바꾸고 결제해야 그 혜택이 붙어요 — 바꾼 뒤 승인분부터, 이미 결제한 건엔 소급 안 됨. 팩은 하루 1회 변경(은행 점검 시간·카드 신청 당일은 불가). 한도는 3팩을 합쳐 하루 1,000원·한 달 20,000원이라 5%팩은 하루 2만 원만 써도 하루치가 차요. 모든 혜택은 KB국민카드 가맹점·업종 기준이고 카카오뱅크에 등록된 대상 가맹점이 아니면 안 붙어요. 결제를 취소하면 캐시백도 빠져나가고(같은 날 취소·반영 완료면 한도 복원), 간편결제로 찍히면 빠질 수 있어요.",
-      excl: "혜택(5%팩): 상품권·포인트 구매 · 가맹점 구분이 안 되는 간편결제(카카오페이·네이버페이·토스페이 등) · 백화점·마트 안 임대매장 · 온라인·앱·PG 결제 / 실적(추가혜택 30만): 등록금 · 수수료·이자 · 상품권·기프티콘·선불충전·선물하기(상품권업종) · 정부지원금·사회보험료 · 제세공과금(국세·지방세·관리비·가스·전기·수도) · 교통카드·RF유통기관 · 연체료 · 취소금액",
-      benefits: [
-        { cat: "전 가맹점", merchants: "국내 전 가맹점(국세·지방세·보험·상품권 결제 포함)", rate: 0.005, per: "어디서나 팩", cap: "3팩 통합", note: "국세·지방세·보험·상품권 결제도 캐시백 · 후불교통·RF유통기관 결제만 제외 · 팩은 하루 1회 변경" },
-        { cat: "편의점", merchants: "GS25", rate: 0.05, per: "알뜰하게 팩", cap: "3팩 통합", note: "온라인·우리동네GS앱(픽업·배달·택배)·임대매장(대형마트·쇼핑몰 입점)·상품권·기프티콘 제외" },
-        { cat: "카페", merchants: "메가커피(메가MGC커피) · 빽다방 · 컴포즈커피 · 매머드커피", rate: 0.05, per: "알뜰하게 팩", cap: "3팩 통합", note: "매장 카드결제만 — 온라인·앱 결제, PG업종, 임대매장, 상품권·기프티콘 제외" },
-        { cat: "멤버십", merchants: "네이버플러스 · 쿠팡와우 · 배민클럽", rate: 0.05, per: "알뜰하게 팩", cap: "3팩 통합", note: "네이버·쿠팡·배민 일반 결제는 제외 — 공식 홈·앱에서 카드로 이용권 정기결제만(일부 페이·1회성·인앱결제 제외)" },
-        { cat: "쇼핑", merchants: "다이소 · 올리브영", rate: 0.05, per: "알뜰하게 팩", cap: "3팩 통합", note: "상품권(기프트카드) 결제 제외 · 간편결제/PG명으로 찍혀 가맹점 구분이 안 되면 제외" },
-        { cat: "알뜰폰", merchants: "알뜰폰 통신요금 자동납부", rate: 0.05, per: "알뜰하게 팩", cap: "3팩 통합", note: "휴대전화요금 카드 자동납부만 · 자동납부 외·선불폰·결합상품(TV·인터넷)·약정 대납·대리점 정기결제 제외 · 알뜰폰허브·KMVNO 입점 사업자만" },
-        { cat: "전통시장", merchants: "전통시장", rate: 0.05, per: "연말정산 팩", cap: "3팩 통합", note: "국세청 지정 전통시장 기준(월 1회 갱신) · 카카오뱅크 앱에서 조회" },
-        { cat: "안경점", merchants: "안경점", rate: 0.05, per: "연말정산 팩", cap: "3팩 통합", note: "안경점 업종만 · 온라인·PG(일부 키오스크) 제외" },
-        { cat: "헬스장", merchants: "헬스장(종합스포츠센터) · 수영장", rate: 0.05, per: "연말정산 팩", cap: "3팩 통합", note: "종합스포츠센터·수영장 업종만 · 온라인·PG(일부 키오스크) 제외" },
-        { cat: "병원·약국", merchants: "약국 · 병원 · 치과 · 한방병원 · 한의원 · 건강진단센터", rate: 0.05, per: "연말정산 팩", cap: "3팩 통합", note: "온라인·PG(일부 키오스크) 제외, 업종은 KB국민카드 기준" },
-        { cat: "학원", merchants: "학원", rate: 0.05, per: "연말정산 팩", cap: "3팩 통합", note: "학원 업종만(학습지 제외) · 온라인·PG(일부 키오스크) 제외" },
-        { cat: "문화비", merchants: "교보문고 · CGV", rate: 0.05, per: "연말정산 팩", cap: "3팩 통합", note: "상품권 결제 제외 · 간편결제/PG명으로 찍히면 제외" },
-        { cat: "대중교통", merchants: "버스 · 지하철", amount: 4000, per: "월 1회", cap: "월 4,000원(팩 한도와 별도)", note: "후불교통만(택시·시외·고속·공항버스 제외) · 1일~말일 이용분이 다음 달 접수·집계 기준으로 다음 달 10일(휴일이면 다음 영업일) 입금 · 전월 30만 원 이상(신규 발급 뒤 다음 달 말일까진 실적 무관) · 휴일 이용·교통기관 사정으로 접수 늦으면 미지급될 수 있음" }
-      ]
-    },
-    {
-      id: "hana_mgplus_s",
-      name: "하나카드 MG+ S 하나카드",
-      issuer: "하나카드 · 새마을금고 제휴",
-      type: "신용",
-      reward: "청구할인",
-      spend: "전월 30 / 60 / 100만 원 이상",
-      cap: "통합할인한도 15,000 / 30,000 / 60,000원",
-      key: "간편결제 10% · OTT(영상 스트리밍) 50% · 디지털 멤버십 50%",
-      warn: "할인받은 결제도 실적에 포함돼요. 결제계좌는 새마을금고 계좌만 가능.",
-      excl: "국세·지방세 · 공과금·관리비 · 4대보험 · 등록금 · 상품권·기프트카드 · 선불충전(하나머니) · 임대료 · 무이자할부",
-      benefits: [
-        { cat: "간편결제", merchants: "네이버페이 · 카카오페이 · 토스페이 · SSG페이 · 11pay · 스마일페이", rate: 0.1, min: 10000, per: "", cap: "통합 한도", note: "매출 건당 혜택이 큰 서비스 1개만 적용" },
-        { cat: "영상 스트리밍", merchants: "넷플릭스 · 유튜브 프리미엄 · 디즈니+ · 티빙 · Wavve", rate: 0.5, per: "월 정기결제", cap: "통합 한도", note: "포인트·캐시·머니 충전, 콘텐츠 개별결제, 인앱결제 제외" },
-        { cat: "디지털 멤버십", merchants: "네이버플러스멤버십 · 쿠팡와우멤버십 · 컬리멤버스", rate: 0.5, per: "월 정기결제", cap: "통합 한도", note: "연 정기결제는 한도 내 1회" }
-      ]
-    },
-    {
-      id: "woori_ohacheck",
-      name: "우리 카드의정석(2) 오하CHECK",
-      issuer: "우리카드",
-      type: "체크",
-      reward: "캐시백",
-      spend: "전월 20만 원 이상(50만·70만 구간)",
-      cap: "SHOPPING·EAT 2/4/6천 · PLAY·LIFE 3/6/9천 · 건당 최대 1,000원",
-      key: "4영역 5% 캐시백 · 쿠팡·무신사·스타벅스(사이렌오더)·배달·교통·통신",
-      warn: "쿠팡은 일반·쿠페이 결제만(와우·다른 간편결제 제외). 해외 이용금액은 실적에서 빠져요.",
-      excl: "국세·지방세·공공요금 · 등록금 · 상품권·선불 · 교통카드 충전 · 고속버스 · 정부지원금 · 관리비 · 해외 이용금액",
-      benefits: [
-        { cat: "온라인쇼핑", merchants: "쿠팡 · 무신사 · 지그재그", rate: 0.05, per: "", cap: "SHOPPING 한도 · 건당 1,000원", note: "쿠팡은 일반·쿠페이만, 무신사·지그재그는 공식 앱/홈페이지" },
-        { cat: "안경점", merchants: "안경점(안경·렌즈 업종)", rate: 0.05, per: "", cap: "SHOPPING 한도 · 건당 1,000원", note: "오프라인만" },
-        { cat: "간편결제", merchants: "네이버페이 · 우리WON페이", rate: 0.05, per: "", cap: "SHOPPING 한도 · 건당 1,000원", note: "페이에 카드 등록 후 온라인 업종 결제만" },
-        { cat: "카페", merchants: "스타벅스", rate: 0.05, per: "", cap: "EAT 한도 · 건당 1,000원", note: "사이렌오더 앱 주문·결제만(매장 카운터 결제 불가)" },
-        { cat: "배달", merchants: "배달의민족 · 쿠팡이츠 · B마트 · 마켓컬리", rate: 0.05, per: "", cap: "EAT 한도 · 건당 1,000원", note: "공식 앱/홈페이지, 컬리패스는 멤버십 자동납부 월 1회" },
-        { cat: "OTT", merchants: "넷플릭스 · 멜론", rate: 0.05, per: "", cap: "PLAY 한도 · 건당 1,000원", note: "정기결제만(넷플릭스 광고형·1회성 구매 제외)" },
-        { cat: "공연티켓", merchants: "인터파크티켓 · YES24티켓 · 티켓링크 · 멜론티켓", rate: 0.05, per: "", cap: "PLAY 한도 · 건당 1,000원", note: "공식 앱/홈페이지 예매" },
-        { cat: "대중교통", merchants: "시내버스 · 지하철", rate: 0.05, per: "", cap: "LIFE 한도 · 건당 1,000원", note: "후불교통(고속·시외·공항버스·공항철도 직통 제외), 삼성페이 등록 후불도 가능" },
-        { cat: "이동통신", merchants: "SKT · KT · LG U+ · 헬로모바일 · KTM모바일 · U+유모바일", rate: 0.05, per: "", cap: "LIFE 한도 · 건당 1,000원", note: "자동납부 신청 건만(인터넷·결합상품 제외)" },
-        { cat: "해외", merchants: "해외 온·오프라인 가맹점", rate: 0.05, per: "", cap: "LIFE 한도 · 건당 1,000원", note: "Mastercard 브랜드만" },
-        { cat: "어학시험", merchants: "TOEIC · OPIc · HSK · TEPS · TOEFL", rate: 0.05, per: "", cap: "LIFE 한도 · 건당 1,000원", note: "해외와 중복 시 어학시험으로 적용" }
-      ]
-    },
-    {
-      id: "woori_shopping_plus",
-      name: "우리 카드의정석(2) SHOPPING+",
-      issuer: "우리카드",
-      type: "신용",
-      reward: "청구할인",
-      spend: "전월 30만 원 이상(70만·120만 구간)",
-      cap: "온라인 4/8/16천 + 오프라인 6/12/24천",
-      key: "온·오프라인 쇼핑 10%(온라인 간편결제 15%) · 주말 주유 리터 60원 · 스타벅스 10%",
-      warn: "신규 발급이 끝난 카드예요(기존 보유자만 유지). 할인받은 매출은 50%만 실적으로 인정.",
-      excl: "할인받은 매출의 50%만 실적 인정 · 해외가맹점 · 무이자할부 · 등록금 · 국세·지방세 · 상품권·선불 · 현금서비스",
-      benefits: [
-        { cat: "온라인쇼핑", merchants: "인터넷 PG · 인터넷 상거래", rate: 0.1, per: "", cap: "온라인 한도 · 건당 5만 원까지", note: "" },
-        { cat: "온라인 간편결제", merchants: "삼성페이 · 네이버페이 · 카카오페이 · PAYCO", rate: 0.15, per: "", cap: "온라인 한도 · 건당 5만 원까지", note: "온라인 업종에서 4대 PAY 등록 결제만(10%+5%)" },
-        { cat: "오프라인쇼핑", merchants: "백화점(롯데·현대·신세계) · 대형마트(이마트·홈플러스·롯데마트·메가마트) · 트레이더스·이케아 · 슈퍼 · 아울렛 · 편의점(CU·GS25·이마트24) · 올리브영·LOHB's·시코르·다이소", rate: 0.1, per: "", cap: "오프라인 한도 · 건당 5만 원까지", note: "" },
-        { cat: "주유", merchants: "SK주유소 · GS칼텍스 · S-OIL · HD현대오일뱅크", amountNote: "주말 리터당 60원", per: "주말", cap: "건당 10만·월 30만 원까지", note: "LPG 제외" },
-        { cat: "카페", merchants: "스타벅스 · 폴바셋", rate: 0.1, per: "", cap: "건당 1,000원·월 5,000원", note: "상품권·선불, 백화점/대형마트 입점 매장 제외" }
-      ]
-    },
-    {
-      id: "bc_green_check",
-      name: "BC바로 그린카드",
-      issuer: "BC바로카드 (BC카드)",
-      type: "신용",
-      reward: "에코머니 포인트 적립",
-      spend: "전월 20만 원 이상 (20 / 50 / 100 / 150만 원 구간)",
-      cap: "기본 0.2~0.8% · 추가 적립 업종별 월 5천점·통합 1만점 · 교통 통합 월 5천점(100만+ 1만점)",
-      key: "국내 가맹점 최대 0.8% · 5대 업종 중 가장 많이 쓴 2개 업종 최대 4% · 버스·지하철 10~20% · KTX·고속버스 5%",
-      warn: "전월 20만 원을 못 채우면 기본·추가·교통 적립이 모두 0원이에요(카드 수령일부터 익월 말일까지는 20만 원으로 간주). 5대 업종 추가 적립은 대형할인점·백화점·학원·병의원·주유 중 그 달 매출이 가장 큰 2개 업종에만 붙어요. 후불교통 이용금액은 실적에서 빠져요.",
-      excl: "적립 제외: 후불교통 · 무이자할부 · 제세공과금 · 대학등록금 · 아파트 관리비 / 실적 제외: 단기·장기 카드대출 · 각종 수수료·이자 · 연회비 · 해외매출 · 제세공과금 · 상품권 · 대학등록금 · 아파트관리비 · 후불교통 이용금액",
-      benefits: [
-        { cat: "전 가맹점", merchants: "국내 가맹점 (20만↑ 0.2% · 50만↑ 0.4% · 100만↑ 0.6% · 150만↑ 0.8%)", amountNote: "0.2~0.8%", per: "", cap: "한도 없음", note: "전월 20만 원 이상 · 후불교통·무이자할부·제세공과금·대학등록금·APT관리비 제외" },
-        { cat: "대형할인점", merchants: "이마트 · 롯데마트 · 홈플러스 · 농협 하나로클럽 등 대형할인점", amountNote: "1~4%", per: "가장 많이 쓴 2개 업종", cap: "업종별 월 5,000점 · 통합 월 10,000점", note: "기본적립률의 5배 · 전월 20만↑ · 인터넷몰·이마트everyday·롯데슈퍼·홈플러스express·농협하나로마트 제외" },
-        { cat: "백화점", merchants: "롯데 · 신세계 · 현대 · 갤러리아 등 백화점", amountNote: "1~4%", per: "가장 많이 쓴 2개 업종", cap: "업종별 월 5,000점 · 통합 월 10,000점", note: "기본적립률의 5배 · 전월 20만↑ · 인터넷몰 제외" },
-        { cat: "학원", merchants: "전국 학원", amountNote: "1~4%", per: "가장 많이 쓴 2개 업종", cap: "업종별 월 5,000점 · 통합 월 10,000점", note: "기본적립률의 5배 · 전월 20만↑ · 인터넷 결제 제외" },
-        { cat: "병원·의원", merchants: "전국 병원 · 의원 · 한의원", amountNote: "1~4%", per: "가장 많이 쓴 2개 업종", cap: "업종별 월 5,000점 · 통합 월 10,000점", note: "기본적립률의 5배 · 전월 20만↑ · 약국·동물병원 제외" },
-        { cat: "주유", merchants: "SK에너지 · GS칼텍스 · S-OIL · 현대오일뱅크 등 주유소", amountNote: "1~4%", per: "가장 많이 쓴 2개 업종", cap: "업종별 월 5,000점 · 통합 월 10,000점", note: "기본적립률의 5배 · 전월 20만↑ · LPG 포함" },
-        { cat: "대중교통", merchants: "전국 지하철 · 버스 (후불교통)", amountNote: "10~20%", per: "", cap: "교통 통합 월 5,000점 (100만+ 10,000점)", note: "20만~100만 10% · 100만+ 20% · 버스+지하철 월 1만 원 이상 이용 시" },
-        { cat: "고속버스·KTX", merchants: "KTX · 고속버스", rate: 0.05, per: "일 1회 · 월 2회", cap: "교통 통합 월 5,000점 (100만+ 10,000점)", note: "전월 20만 원 이상" },
-        { cat: "공공시설", merchants: "전국 공공시설 (에코머니 제휴)", free: "무료입장 또는 최대 50% 할인", per: "", cap: "—", note: "실적 무관 · 에코머니 홈페이지 확인" },
-        { cat: "친환경", merchants: "녹색/유기농 매장 · 에코머니 가맹점", free: "최대 24% 적립", per: "", cap: "—", note: "친환경 제품 1~24% · 저탄소농산물 9% · 에코머니 가맹점 최대 5% · Green&Service는 실적 무관" }
-      ]
-    },
-    {
-      id: "hyundai_zero_ed3",
-      name: "현대카드 ZERO Edition3",
-      issuer: "현대카드",
-      type: "신용",
-      reward: "청구할인",
-      spend: "전월 실적 무관",
-      cap: "할인 한도 없음",
-      key: "국내외 가맹점 0.8% 청구할인 · 실적·횟수·한도 조건 없음",
-      warn: "할인형(0.8%) 기준이에요 — 포인트형은 1.2% M포인트 적립이라 카드 실물 명칭을 확인해 주세요. 공과금·등록금·상품권·선불충전·고속도로 통행료·무이자할부는 할인에서 빠져요.",
-      excl: "국세·관세·지방세·공과금 · 전기·도시가스·관리비 · 학교 납입금·등록금 · 상품권·선불카드 구매·충전 · 건강보험·국민연금 등 4대보험 · 고속도로 통행료·후불하이패스·고속버스 · 무이자할부 · 카드론·현금서비스",
-      benefits: [
-        { cat: "전 가맹점", merchants: "국내외 전 가맹점", rate: 0.008, per: "", cap: "한도 없음", note: "실적·횟수·한도 조건 없음 · 결제일에 청구할인" }
-      ]
-    },
-    {
-      id: "lotte_las_vegas",
-      name: "디지로카 Las Vegas",
-      issuer: "롯데카드",
-      type: "신용",
-      reward: "결제일 할인",
-      spend: "전월 실적 무관",
-      cap: "월 통합 할인한도 10만원 · 국내 5만원 이상 2~3개월 무이자 할부",
-      key: "건당 결제액 0.5~2% 결제일 할인 · 무실적 · 국내 5만원 이상 2~3개월 무이자 할부",
-      warn: "할인율은 한 달 합계가 아니라 건당 결제금액으로 정해져요(10만원 미만 0.5% · 10~30만 1% · 30~50만 1.5% · 50만원 이상 2%). 무이자할부 건은 할인이 없어요.",
-      excl: "국세·지방세·4대보험 · 학교 납입금·등록금 · 공과금·관리비·도시가스·전기·수도·TV수신료 · 상품권·선불카드·포인트 충전 · 택시·고속버스·고속도로 통행료·대중교통(버스·지하철) · 무이자할부 · 현금서비스·카드론",
-      benefits: [
-        { cat: "전 가맹점", merchants: "국내외 전 가맹점(건당 10만원 미만 0.5% · 10~30만 1% · 30~50만 1.5% · 50만원 이상 2%)", rate: null, amountNote: "건당 0.5~2%", per: "", cap: "월 통합 10만원", note: "실적 조건 없음 · 큰 금액을 한 건으로 결제할수록 할인율이 올라가요" }
-      ]
-    },
-    {
-      id: "shinhan_gs_all_check",
-      name: "GS ALL 신한카드 체크",
-      issuer: "신한카드",
-      type: "체크",
-      reward: "GS ALL 포인트 적립",
-      spend: "전월 20만 원 이상",
-      cap: "GS리테일 3곳 합산 월 5,000P · 기본 적립은 한도 없음",
-      key: "GS25 10% · GS SHOP 5% · GS THE FRESH 5% · 국내외 0.2%",
-      warn: "GS리테일 특별 적립 3곳은 한도를 합쳐 써요(월 5,000P). 전월 20만원을 못 채우면 GS리테일 적립은 0원이고, GS Pay가 아닌 다른 간편결제명으로 찍히면 기본 0.2%만 붙어요.",
-      excl: "국세·지방세·지방세외수입·환경개선부담금 · 4대보험 · 유치원·초중고 납입금·대학 등록금 · 관리비·도시가스·전기·TV수신료·수도 · 상품권·선불전자지급수단 구매·충전 · 포인트·캐시 충전 · 현금서비스·카드론 · 취소 (백화점·할인점·면세점·공항 입점 매장은 적립 제외)",
-      benefits: [
-        { cat: "편의점", merchants: "GS25 (우리동네GS앱 포함)", rate: 0.1, per: "", cap: "GS리테일 3곳 합산 월 5,000P", note: "GS Pay·실물카드 결제 모두 · 다른 간편결제명으로 찍히면 기본 0.2%" },
-        { cat: "온라인쇼핑", merchants: "GS SHOP", rate: 0.05, per: "", cap: "GS리테일 3곳 합산 월 5,000P", note: "공식 온라인몰·우리동네GS앱" },
-        { cat: "마트", merchants: "GS THE FRESH", rate: 0.05, per: "", cap: "GS리테일 3곳 합산 월 5,000P", note: "오프라인 매장 · 입점 매장 제외" },
-        { cat: "전 가맹점", merchants: "국내외 전 가맹점(GS리테일 3곳 외)", rate: 0.002, per: "", cap: "한도 없음", note: "전월 20만원 이상 · 적립은 이용 익월 20일" }
-      ]
-    },
-    {
-      id: "shinhan_shinsegae_check",
-      name: "신세계 신한카드 체크",
-      issuer: "신한카드",
-      type: "체크",
-      reward: "캐시백·포인트 적립",
-      spend: "전월 30만 원 이상 (스타벅스·영화 캐시백은 실적 무관)",
-      cap: "스타벅스 월 1,500원 · 영화 월 4,000원 · 포인트 적립은 공시 한도 없음",
-      key: "스타벅스 건당 500원 캐시백(실적 무관) · 신세계백화점 입점 영화관 주말 2,000원(실적 무관) · 쿠팡·티몬 1% · 이마트·주유·대중교통·통신 0.5% · 롯데월드·서울랜드 50%",
-      warn: "스타벅스 500원 캐시백과 주말 영화관 2,000원은 전월 실적과 상관없이 받아요. 쿠팡·티몬 1%와 이마트·주유·대중교통·통신 자동이체 0.5% 적립, 롯데월드·서울랜드 50% 할인은 전월 30만 원 이상일 때만 돼요. 신세계백화점 점내 이용금액은 전월 실적에서 빠져요. 신규 발급 회원은 카드 사용 등록월의 다음 달 말까지 실적과 관계없이 30만 원 기준 서비스가 적용돼요. 공시에 월 적립 한도가 없어 포인트 적립은 한도 없음으로 정리했어요.",
-      excl: "실적 제외: 신세계백화점 점내 이용금액 · 장·단기 카드대출 · 연회비 · 각종 수수료 · 포인트 이용금액 · 이자 · 기프트카드 구매금액 · 선불카드 충전금액 · 거래 취소금액 (후불교통은 전전월, 해외는 매입월 반영) / 적립 제외: 제휴사 운영 간편결제 · 별도 POP-UP Site · 상품권 구매 / 스타벅스 캐시백 제외: 상품권·충전 금액 / 영화관 캐시백: 온라인 예매 제외(현장 발권만)",
-      benefits: [
-        { cat: "카페", merchants: "스타벅스(사이렌오더 포함)", amount: 500, per: "일 1회 · 월 3회", cap: "월 1,500원", note: "승인 건당 500원 캐시백 · 전월 실적 무관 · 상품권·충전 금액 제외" },
-        { cat: "영화", merchants: "신세계백화점 입점 영화관 (토·일)", amount: 2000, min: 10000, per: "일 1회 · 월 2회", cap: "월 4,000원", note: "1만 원 이상 거래 · 현장 발권만(온라인 예매 제외) · 전월 실적 무관" },
-        { cat: "온라인쇼핑", merchants: "쿠팡 · 티몬 (소셜커머스)", rate: 0.01, per: "전월 30만 원 이상", cap: "한도 없음(공시)", note: "마이신한포인트 적립 · 제휴사 운영 간편결제·POP-UP Site·상품권 구매 제외" },
-        { cat: "마트", merchants: "이마트 · 홈플러스 · 롯데마트 등 할인점", rate: 0.005, per: "전월 30만 원 이상", cap: "한도 없음(공시)", note: "마이신한포인트 적립 · 제휴사 운영 간편결제·POP-UP Site·상품권 구매 제외" },
-        { cat: "주유", merchants: "전 주유 가맹점 (LPG 제외)", rate: 0.005, per: "전월 30만 원 이상", cap: "한도 없음(공시)", note: "마이신한포인트 적립 · 제휴사 운영 간편결제·POP-UP Site·상품권 구매 제외" },
-        { cat: "대중교통", merchants: "지하철 · 버스 (후불교통)", rate: 0.005, per: "전월 30만 원 이상", cap: "한도 없음(공시)", note: "마이신한포인트 적립 · 후불교통 이용금액은 전전월 이용금액으로 반영" },
-        { cat: "이동통신", merchants: "SKT · KT · LG U+ · SK브로드밴드 자동이체", rate: 0.005, per: "전월 30만 원 이상", cap: "한도 없음(공시)", note: "마이신한포인트 적립 · 이동통신 자동이체 가맹점 기준" },
-        { cat: "놀이공원", merchants: "롯데월드 · 서울랜드 (자유이용권 본인)", free: "50% 할인", per: "일 1회 · 연 3회", cap: "—", note: "전월 30만 원 이상 · 롯데월드 온라인·현장매표소 / 서울랜드 현장매표소만" },
-        { cat: "백화점", merchants: "신세계백화점 · 신세계포인트 제휴 가맹점", free: "신세계멤버십 혜택", per: "", cap: "—", note: "신세계백화점 멤버십·신세계포인트는 제휴사 정책을 따름(카드 포인트 적립과 별도)" }
-      ]
-    },
-    {
-      id: "bc_kapick",
-      name: "BC 바로 KaPick",
-      issuer: "BC카드 · 카카오페이",
-      type: "신용",
-      reward: "카카오페이포인트 적립",
-      spend: "전월 15만 원 이상(Pick 7%) · 카카오페이·해외는 실적 무관",
-      cap: "Pick 그룹별 월 1,500~15,000P · 그 외 적립은 한도 없음",
-      key: "국내 카카오페이 1% · 해외 2% 무실적 · 쇼픽·먹픽·생픽 7%(전월 15만원 이상)",
-      warn: "7% 적립은 전월 15만원을 못 채우면 0원이에요. 7% 대상 가맹점은 카카오페이 1%와 겹치지 않고, PG·간편결제명으로 찍히면 7%에서 빠져요.",
-      excl: "무이자할부 이용금액 · 매출 취소 · PG·간편결제 전용 가맹점으로 찍힌 결제 (오쇼·편의점은 현장 결제만, 커피는 현장·공식앱만, 배달은 공식앱·홈페이지만, 통신은 자동납부만, 교통은 시외·고속·공항버스 제외)",
-      benefits: [
-        { cat: "쇼핑(쇼픽)", merchants: "쿠팡 · G마켓 · 올리브영 · 오늘의집 · 스타필드 · 다이소 · 자라 · 무신사 · 에이블리 · 29CM", rate: 0.07, per: "", cap: "쇼픽 월 1,500~15,000P", note: "전월 15만원 이상 · 오쇼·편의점은 현장 결제만(올리브영은 온라인도)" },
-        { cat: "카페·편의점·배달(먹픽)", merchants: "스타벅스 · 이디야 · 메가MGC커피 · 빽다방 · 컴포즈커피 · 매머드커피 · CU · GS25 · 이마트24 · 세븐일레븐 · 배달의민족 · 쿠팡이츠 · 요기요", rate: 0.07, per: "", cap: "먹픽 월 1,500~15,000P", note: "커피는 현장·공식앱, 편의점은 현장, 배달은 공식앱·홈페이지 결제만" },
-        { cat: "통신·교통·영화(생픽)", merchants: "SKT · KT · LG U+ 자동이체 · 시내버스·지하철 · 카카오T · CGV · 롯데시네마 · 메가박스", rate: 0.07, per: "", cap: "생픽 월 3,000~6,000P", note: "통신은 자동납부, 카카오T는 앱 자동결제만" },
-        { cat: "카카오페이", merchants: "국내 카카오페이 결제", rate: 0.01, per: "", cap: "한도 없음", note: "전월 실적 무관 · 7% 대상 가맹점은 제외" },
-        { cat: "해외", merchants: "해외 온·오프라인 가맹점", rate: 0.02, per: "", cap: "한도 없음", note: "전월 실적 무관 · 해외이용 수수료는 별도" }
-      ]
-    },
-    {
-      id: "samsung_taptap",
-      name: "네이버페이 taptap BY SAMSUNG CARD",
-      issuer: "삼성카드 · 네이버페이",
-      type: "신용",
-      reward: "네이버페이 포인트 적립",
-      spend: "전월 30만 원 이상 (기본 0.5%는 실적 무관)",
-      cap: "일상팩: 간편결제 5,000P + 커피·편의점·배달 5,000P / 온라인팩: 간편결제 10,000P + 추가 3,000P(월 1회)",
-      key: "네이버페이 온라인 간편결제 10% · 커피·편의점·배달 5%(일상팩) · 온라인 간편결제 7만 원↑ 3,000P(온라인팩) · 전 가맹점 0.5%",
-      warn: "일상 패키지와 온라인 패키지 중 하나만 골라요(삼성카드 앱에서 매월 변경, 변경 신청 다음 달 1일 반영). 패키지 혜택은 전월 30만 원 이상일 때만 붙고 발급월+1개월까지는 실적 없이 받아요. 기본 0.5%는 실적·한도 없이 쌓여요. 커피·편의점·배달을 네이버페이 온라인 간편결제로 결제하면 10%가 먼저 적용돼요.",
-      excl: "적립 제외: 무이자할부·다이어트할부 · 삼성카드 할인 적용 금액 · 고용/산재보험·장애인 고용부담금 · 국세·지방세·공과금 · 대학 등록금 · 대중교통·택시 · 고속버스(차내 단말기·앱) · 고속도로 통행료 · 모바일티머니 · 선불카드 충전 · 문자알림·스마트오토서비스 · 상품권 구매(5%) / 실적 제외: 패키지 적립이 적용된 이용금액 · 국세·지방세·공과금 · 아파트 관리비 · 대학 등록금 · 대중교통·택시 · 상품권 구매 · 선불카드 충전",
-      benefits: [
-        { cat: "온라인쇼핑", merchants: "네이버페이 온라인 간편결제", rate: 0.1, per: "일상팩·온라인팩 공통", cap: "일상팩 월 5,000P · 온라인팩 월 10,000P", note: "전월 30만 원 이상 · 적립률이 높은 혜택이 우선 적용" },
-        { cat: "카페", merchants: "스타벅스 · 투썸플레이스 · 카페베네 · 탐앤탐스 · 커피빈 · 엔제리너스 · 할리스커피 · 파스쿠찌 · 아티제 · 폴 바셋", rate: 0.05, per: "일상팩 · 오프라인", cap: "커피·편의점·배달 통합 월 5,000P", note: "스타벅스는 사이렌오더 포함 · 상품권·선불카드·모바일티머니 제외" },
-        { cat: "편의점", merchants: "CU · 세븐일레븐 · GS25 · 미니스톱", rate: 0.05, per: "일상팩 · 오프라인", cap: "커피·편의점·배달 통합 월 5,000P", note: "상품권·선불카드·모바일티머니 제외" },
-        { cat: "배달", merchants: "배달의민족 · 요기요 · 쿠팡이츠", rate: 0.05, per: "일상팩 · 공식 앱", cap: "커피·편의점·배달 통합 월 5,000P", note: "각 대상점 공식 홈페이지·앱 결제만(가맹점 직접 결제 제외)" },
-        { cat: "간편결제 추가", merchants: "네이버페이 온라인 간편결제 (건당 7만 원 이상)", amount: 3000, min: 70000, per: "온라인팩 · 월 1회 · 연 12회", cap: "월 3,000P", note: "10% 적립과 중복 적용 · 월 1회 · 연 12회" },
-        { cat: "전 가맹점", merchants: "국내외 온·오프라인 가맹점", rate: 0.005, per: "", cap: "한도 없음", note: "전월 실적 무관 · 다른 적립 혜택과 중복 불가 · 매출전표 접수 기준 다음 달 20일 적립" }
-      ]
-    },
-    {
-      id: "samsung_wconcept",
-      name: "W컨셉 삼성카드 (UNIQUE)",
-      issuer: "삼성카드 · W컨셉",
-      type: "신용",
-      reward: "W POINT 적립",
-      spend: "전월 30만 / 60만 / 90만 원 이상 (해외 1.5%는 실적 무관)",
-      cap: "W컨셉 10,000~30,000P · 커피·뷰티·컬리·통신 5,000~10,000P · 디지털콘텐츠 5,000P",
-      key: "W컨셉 7% · 커피·올리브영·컬리·이동통신 7% · 디지털콘텐츠 20% · 해외 1.5%",
-      warn: "적립 한도가 전월 이용금액 구간(30만/60만/90만 원)에 따라 달라져요. W컨셉은 공식 홈페이지·앱 결제만, 커피·뷰티는 오프라인만(임대매장 제외, 스타벅스는 사이렌오더 포함) 적립돼요. W POINT는 W컨셉에서만 현금처럼 써요.",
-      excl: "적립 제외: 무이자할부 · 삼성카드 할인 적용 금액 · 기프트/선불카드 구매·충전 · 상품권 구매 / 실적 제외: 4대보험·장애인 고용부담금 · 국세·지방세·공과금 · 아파트 관리비·부동산 임대료 · 유치원·초중고·대학 등록금 · 대중교통·택시 · 기프트/선불카드 구매·충전 · 상품권 구매",
-      benefits: [
-        { cat: "온라인쇼핑", merchants: "W컨셉 공식 홈페이지·앱", rate: 0.07, per: "", cap: "30만 10,000P · 60만 15,000P · 90만 30,000P", note: "전월 30만 원 이상 · 공식 홈페이지·앱 결제만 · 다음 달 25일 적립" },
-        { cat: "카페", merchants: "스타벅스 · 이디야커피 · 투썸플레이스 · 커피빈 · 블루보틀 (오프라인)", rate: 0.07, per: "오프라인", cap: "커피·뷰티·컬리·통신 통합 월 5,000~10,000P", note: "백화점·할인점·쇼핑몰 임대매장 제외 · 스타벅스는 사이렌오더 포함" },
-        { cat: "뷰티", merchants: "올리브영", rate: 0.07, per: "오프라인", cap: "커피·뷰티·컬리·통신 통합 월 5,000~10,000P", note: "백화점·할인점·쇼핑몰 임대매장 제외" },
-        { cat: "온라인쇼핑몰", merchants: "컬리", rate: 0.07, per: "공식 홈페이지·앱", cap: "커피·뷰티·컬리·통신 통합 월 5,000~10,000P", note: "컬리 공식 홈페이지·앱 결제만" },
-        { cat: "이동통신", merchants: "SKT · KT · LG U+ · 알뜰폰(SK텔링크·KT스카이라이프·KT M모바일·헬로모바일·미디어로그) 정기결제", rate: 0.07, per: "정기결제", cap: "커피·뷰티·컬리·통신 통합 월 5,000~10,000P", note: "결합상품 요금·단말기 구매·대리점 카드 결제 제외" },
-        { cat: "디지털콘텐츠", merchants: "넷플릭스 · 디즈니+ · 왓챠 · 웨이브 · 유튜브 프리미엄 · 티빙 · 멜론 · FLO (정기결제)", rate: 0.2, per: "정기결제", cap: "월 5,000P", note: "전월 30만 원 이상 · 구글플레이·앱스토어 인앱 결제 제외" },
-        { cat: "해외", merchants: "해외 가맹점 · 해외 직접구매", rate: 0.015, per: "", cap: "한도 없음", note: "전월 실적 무관 · 해외겸용 카드만 · 해외 이용 수수료 별도" }
-      ]
-    },
-    {
-      id: "shinhan_gs_prime_check",
-      name: "GS Prime 신한카드 체크",
-      issuer: "신한카드 · GS리테일",
-      type: "체크",
-      reward: "GS&POINT 적립",
-      spend: "전월 실적 조건 없음 · 적립 한도 없음",
-      cap: "한도 없음 (전월 실적 조건 없음)",
-      key: "GS리테일 1% · GS PAY 1% · 그 외 모든 가맹점 0.1%",
-      warn: "GS리테일 점내 가맹점과 GS PAY에 등록해 결제한 건만 1%예요. GS리테일 매장에서 네이버페이·스마일페이 등 다른 간편결제명으로 찍히면 0.1% 기본 적립만 붙어요. 신규 발급·유효기간 연장이 중단돼 기존 보유자만 유지·재발급돼요.",
-      excl: "적립 제외: 단기·장기 카드대출 · 연회비 · 각종 수수료·이자 · 기프트/선불카드 구매·충전 · 포인트 사용거래의 포인트 금액 · 지방세·수도요금·국세·4대보험 · 초중고 학교납입금·대학등록금 · 아파트관리비·도시가스·전기요금 · 상품권/선불전자지급수단 구매·충전 · 신한카드 할인 적용 거래(이벤트 포함) · 거래 취소 · 담배·종량제 봉투·핸드폰 충전·복권 등 수탁상품",
-      benefits: [
-        { cat: "편의점", merchants: "GS25 (GS리테일 점내)", rate: 0.01, per: "", cap: "한도 없음", note: "전월 실적 무관 · 익월 20일 적립 · 담배·종량제 봉투·상품권·복권 제외" },
-        { cat: "온라인쇼핑", merchants: "GS SHOP · GS Fresh Mall · about Pet", rate: 0.01, per: "", cap: "한도 없음", note: "GS리테일 공식 온라인몰 · 백화점·할인점·휴게소 등 특수매장 제외" },
-        { cat: "마트", merchants: "GS THE FRESH (GS수퍼마켓)", rate: 0.01, per: "", cap: "한도 없음", note: "GS리테일 점내 오프라인 매장" },
-        { cat: "간편결제", merchants: "GS PAY (GS PAY 등록 후 결제)", rate: 0.01, per: "", cap: "한도 없음", note: "GS PAY 등록 후 GS PAY 결제처에서 사용 시 1%" },
-        { cat: "전 가맹점", merchants: "국내외 모든 가맹점 (GS리테일·GS PAY 제외)", rate: 0.001, per: "", cap: "한도 없음", note: "기본 적립 · GS리테일 특별 적립과 중복 불가" }
-      ]
-    },
-    {
-      id: "shinhan_sol_travel_check",
-      name: "신한 SOL트래블 체크",
-      issuer: "신한카드",
-      type: "체크",
-      reward: "결제일 할인 · 수수료 면제",
-      spend: "국내 30만 원 이상 (해외 수수료 면제·해외 대중교통 1%는 실적 무관)",
-      cap: "편의점 월 3,000원 · 국내 대중교통 월 3,000원 · 해외 대중교통 월 3,000원 · CU 행사상품 1회 2,000원",
-      key: "해외 수수료 3종 면제(환전·결제·ATM) · 해외 대중교통 1% · 국내 4대 편의점 5% · 국내 대중교통 1% · 공항라운지 연 2회",
-      warn: "환율 100% 우대와 해외 결제·ATM 수수료 면제는 신한은행 SOL트래블 외화예금 계좌에 미리 환전해 둔 현지 통화로 결제할 때 적용돼요. 국내 편의점 5%·대중교통 1%·공항라운지는 전월 국내 이용금액 30만 원 이상일 때만 되고, 해외에서 쓴 금액은 그 실적에 안 잡혀요. 해외 이용 서비스는 MASTERCARD 브랜드만 제공돼요.",
-      excl: "실적 제외: 해외 이용금액 · 단기·장기 카드대출 · 연회비·각종 수수료·이자 · 기프트/선불카드 구매·충전 · 상품권/선불전자지급수단 구매·충전 · 지방세·국세·4대보험 · 초중고·대학 등록금 · 아파트관리비·도시가스·전기요금·수도요금 / 할인 제외: 상품권·선불충전 · 포인트 사용금액 · 신한카드 할인 적용 거래 · 거래 취소 · 해외 이용금액(국내 할인)",
-      benefits: [
-        { cat: "해외", merchants: "해외 가맹점 결제 · 해외 ATM 인출 (현지 통화)", free: "수수료 3종 면제", per: "", cap: "한도 없음", note: "국제브랜드 1% + 해외서비스 0.2% 면제 · 해외 ATM 건당 $3 + 1% 면제 · 환율 100% 우대(매매기준율) · 실적 무관 · SOL트래블 외화예금 계좌 필요 · 일본 3대 편의점·미국 스타벅스 5% 등 MTR 프로모션은 2026-12-31까지" },
-        { cat: "해외 대중교통", merchants: "해외 버스 · 지하철 · 트램 (컨택리스)", rate: 0.01, per: "", cap: "월 3,000원", note: "전월 실적 무관 · MASTERCARD 컨택리스만 · 택시 제외" },
-        { cat: "편의점", merchants: "CU · GS25 · 세븐일레븐 · 이마트24 (오프라인)", rate: 0.05, per: "일 1회 · 월 3회", cap: "월 3,000원", note: "전월 국내 30만 원 이상 · 온라인·임대매장 제외" },
-        { cat: "대중교통", merchants: "국내 시내버스 · 시외버스 · 지하철 · 공항버스 · 공항철도 (후불교통)", rate: 0.01, per: "", cap: "월 3,000원", note: "전월 국내 30만 원 이상 · 고속버스 제외" },
-        { cat: "편의점 행사", merchants: "CU 행사상품 (간편식 · Get커피)", rate: 0.05, per: "", cap: "결제 1회당 최대 2,000원", note: "전월 실적 무관 즉시할인 · 4대 편의점 5%와 중복 가능 · 전액 카드결제만" },
-        { cat: "공항라운지", merchants: "더라운지 (전 세계 공항)", free: "본인 연 2회 무료", per: "반기별 1회 · 연 2회", cap: "본인 1명", note: "전월 국내 30만 원 이상 · 신규는 등록월+1개월 내 국내 누적 30만 원 달성 시" }
-      ]
-    },
-    {
-      id: "epost_gaedeuk_check",
-      name: "우체국 개이득 체크카드 (교통)",
-      issuer: "우체국(우정사업본부) · BC",
-      type: "체크",
-      reward: "캐시백",
-      spend: "전월 10만 원 이상 (기본 0.3%는 실적 무관)",
-      cap: "OTT·패션·멤버십 합산 월 10,000원 · 기본 0.3%는 한도 없음",
-      key: "국내 전 가맹점 0.3% · OTT 30% · 패션 30% · 멤버십 30% (합산 월 1만 원)",
-      warn: "30% 캐시백은 OTT(건당 7천 원↑)·패션(건당 3만 원↑)·멤버십을 합쳐 월 1만 원까지만 받아요. 대상 가맹점 공식 홈페이지에서 신청·정기결제해야 하고 모바일 앱·인앱·간편결제는 빠져요. 30%가 붙은 결제는 기본 0.3%와 중복되지 않아요.",
-      excl: "캐시백 제외: 선불교통 구매·충전 · 제세공과금 · 대학등록금 · 상품권 구입·충전 · 현금카드 및 해외 이용 · OTT·패션·멤버십 이용금액(기본 0.3%) · 간편결제(네이버페이·카카오페이 등) · 구글플레이/앱스토어 결제 · 1회성 구매 · 통신요금 합산 청구 / 실적 제외: 선불교통 구매·충전 · 대학등록금 · 상품권 구입·충전 · 현금카드 및 해외 이용 · OTT·패션·멤버십 이용금액 · 제세공과금 납부금액",
-      benefits: [
-        { cat: "전 가맹점", merchants: "국내 전 가맹점", rate: 0.003, per: "", cap: "한도 없음", note: "전월 실적 무관 · OTT·패션·멤버십 이용금액 등 제외" },
-        { cat: "OTT", merchants: "유튜브 프리미엄 · 넷플릭스 · 웨이브 · 티빙 · 디즈니+", rate: 0.3, min: 7000, per: "정기결제 자동납부", cap: "OTT·패션·멤버십 합산 월 10,000원", note: "전월 10만 원 이상 · 공식 홈페이지 신청·PC 결제만(모바일 앱·인앱·구글플레이/앱스토어·간편결제 제외) · 1회성 결제 제외" },
-        { cat: "온라인쇼핑", merchants: "무신사 · 지그재그 · W컨셉 · 브랜디", rate: 0.3, min: 30000, per: "", cap: "OTT·패션·멤버십 합산 월 10,000원", note: "전월 10만 원 이상 · 공식 홈페이지·앱 결제만 · 무신사는 오프라인 매장 포함(가맹점 구분 가능한 곳) · 간편결제 제외" },
-        { cat: "멤버십", merchants: "네이버플러스 · 쿠팡 로켓와우", rate: 0.3, per: "정기결제", cap: "OTT·패션·멤버십 합산 월 10,000원", note: "전월 10만 원 이상 · 공식 홈페이지·앱 정기결제만" }
-      ]
-    },
-    {
-      id: "hyundai_dept_card",
-      name: "현대백화점카드",
-      issuer: "현대백화점(자체 발급)",
-      type: "신용(전용)",
-      reward: "즉시 할인",
-      spend: "4개월 차부터 직전 4개월 1건 이상(금액 무관)",
-      cap: "5% 할인 쿠폰 월 3매 · 주차권 월 2매",
-      key: "백화점 5% · 무이자 2~3개월 · 2시간 무료주차 2매",
-      warn: "더현대·현대백화점·커넥트현대·현대아울렛·더현대Hi에서만 써요. 임대매장·명품·가전·식품·식당가·푸드코트·할인매장은 5% 할인에서 빠지고, 주차권은 청구서를 받은 다음 달 1일에 백화점 앱으로 들어와요.",
-      excl: "임대매장 · 명품 · 가전 · 식품 · 식당가 · 푸드코트 · 할인매장",
-      benefits: [
-        { cat: "백화점", merchants: "더현대 · 현대백화점 · 커넥트현대 · 현대아울렛 · 더현대Hi", rate: 0.05, per: "매월 3매 자동 적용", cap: "쿠폰 3매", note: "오프라인 정상 상품 결제만 · 가입~3개월 차는 실적 무관, 4개월 차부터 직전 4개월 1건 이상이면 계속" },
-        { cat: "무이자할부", merchants: "5만 원 이상 결제", free: "연중 2~3개월", per: "", cap: "", note: "카드사가 정한 기간에 5만 원 이상 결제할 때" },
-        { cat: "무료주차", merchants: "현대백화점 APP", free: "2시간 무료주차권 2매", per: "월 1회", cap: "", note: "백화점 청구서를 받으면 익월 1일에 앱으로 지급" }
-      ]
-    }
-  ];
-  /* ══════ 만든 달(발급월) · 지금 혜택 가능한지 ══════
-     ready:true = 지금 실적 걱정 없이 혜택 가능(신규 유예·전월 충족·실적 무관) → 맨 위
-     그 안에서 만든 달 최신순 정렬. 발급월 미확인은 그룹 안 맨 뒤. */
-  var CBEN_ISS = {
-    nh_flex:            { issue: "26.11", key: 202611, sub: "2026-11-28 최초신규", ready: true,  stat: "바로 혜택 가능", detail: "신규 유예 ~12월" },
-    kb_nori2_global:    { issue: "25.12", key: 202512, sub: "2025-12-30 발급", ready: false, stat: "전월 실적 확인", detail: "20만 · 커피 10%는 실적 무관" },
-    kakaobank_the:      { issue: "26.10", key: 202610, sub: "26.10.17 발급(카뱅 더체크)", ready: true,  stat: "바로 혜택 가능", detail: "실적 무관 · 시즌1 ~2027.06.30" },
-    hana_mgplus_s:      { issue: "25.08", key: 202508, sub: "2025-08-01 발급 · 25.09~ 명세서", ready: true, stat: "바로 혜택 가능", detail: "전월 실적 충족 · 60만 구간" },
-    woori_ohacheck:     { issue: "26.10", key: 202610, sub: "10-17 발급(기억)",    ready: false, stat: "전월 실적 확인", detail: "20만 · 구간 한도" },
-    woori_shopping_plus:{ issue: "25.12", key: 202512, sub: "2025-12-22 발급", ready: false, stat: "전월 실적 확인", detail: "30만 · 미사용" },
-    bc_green_check:     { issue: "25.12", key: 202512, sub: "2025-12-19 발급 · 그린카드(BC바로) 신용", ready: false, stat: "전월 실적 확인", detail: "20만 · 기본 0.2~0.8% · 교통 10~20%" },
-    hyundai_zero_ed3:   { issue: "26.10", key: 202610, sub: "2026-10-23 발급", ready: true,  stat: "바로 혜택 가능", detail: "실적 무관 · 상시 0.8%" },
-    lotte_las_vegas:    { issue: "25.10", key: 202510, sub: "2025-10-14 발급", ready: true,  stat: "바로 혜택 가능", detail: "실적 무관 · 최대 2%" },
-    shinhan_gs_all_check: { issue: "25.12", key: 202512, sub: "2025-12-09 발급", ready: false, stat: "전월 실적 확인", detail: "20만 · GS25 10%" },
-    shinhan_shinsegae_check: { issue: "", key: 0, sub: "발급일 미확인", ready: false, stat: "전월 실적 확인", detail: "30만 · 스타벅스 500원은 실적 무관" },
-    bc_kapick:          { issue: "24.09", key: 202409, sub: "2024-09-10 발급 · 휴면", ready: true,  stat: "휴면 카드", detail: "카카오페이 1% 무실적 · 내카드한눈에 휴면" },
-    samsung_taptap:     { issue: "25.05", key: 202505, sub: "2025-05-14 발급", ready: false, stat: "전월 실적 확인", detail: "30만 · 기본 0.5%는 실적 무관" },
-    samsung_wconcept:   { issue: "", key: 0, sub: "발급일 미확인", ready: false, stat: "전월 실적 확인", detail: "30만 · 해외 1.5%는 실적 무관" },
-    shinhan_gs_prime_check: { issue: "", key: 0, sub: "발급일 미확인", ready: true, stat: "바로 혜택 가능", detail: "실적 무관 · GS리테일 1%" },
-    shinhan_sol_travel_check: { issue: "", key: 0, sub: "발급일 미확인", ready: true, stat: "바로 혜택 가능", detail: "해외 수수료 면제 무실적 · 국내 30만" },
-    epost_gaedeuk_check: { issue: "", key: 0, sub: "발급일 미확인", ready: false, stat: "전월 실적 확인", detail: "10만 · 기본 0.3%는 실적 무관" },
-    hyundai_dept_card:  { issue: "", key: 0, sub: "발급일 미확인 · 자체 발급", ready: false, stat: "직전 4개월 1건↑", detail: "5% 쿠폰 3매 · 금액 무관" }
-  };
-
-  /* 혜택 한 줄에 붙는 값: [오른쪽 큰 글씨(1회·건당·1일 한도 → 없으면 월 한도), 아래 작은 글씨(월 한도·실적 구간), 월 한도(원), 월 횟수, 통합 한도 이름, 1회 기준금액]
-     할인율(%)은 benefit의 rate에서 자동으로 큰 글씨 앞에 붙는다(50% · 1회 5,000원).
-     통합 한도가 있는 혜택은 월 한도를 비우고 pool로 묶어 계산한다. */
-  var CBEN_LIM = {
-    nh_flex: {
-      "카페": ["1회 5,000원", "월 10,000원 한도", 10000, 2, null, 5000],
-      "스트리밍": ["월 5,000원", "배달과 합쳐서", null, null, "nh_sd", null],
-      "배달": ["월 5,000원", "스트리밍과 합쳐서", null, null, "nh_sd", null],
-      "영화": ["월 5,000원", "", 5000, null, null, null],
-      "대중교통": ["월 5,000원", "통신과 합쳐서", null, null, "nh_tt", null],
-      "이동통신": ["월 5,000원", "교통과 합쳐서", null, null, "nh_tt", null],
-      "온라인쇼핑": ["월 5,000원", "편의점과 합쳐서", null, null, "nh_sc", null],
-      "편의점": ["월 5,000원", "쇼핑과 합쳐서", null, null, "nh_sc", null],
-      "간편결제": ["건당 1,000원", "월 2,000원 한도", 2000, 2, null, 1000],
-      "공항라운지": ["연 1회 무료", "본인 1명", null, null, null, null]
-    },
-    kb_nori2_global: {
-      "카페": ["월 3,000원", "실적 무관", 3000, null, null, null],
-      "모바일": ["월 5,000원", "", 5000, null, null, null],
-      "문화": ["월 7,000원", "", 7000, null, null, null],
-      "뷰티": ["월 2,000원", "", 2000, null, null, null],
-      "편의점": ["월 2,000원", "", 2000, null, null, null],
-      "구독": ["건당 1,000원", "월 2,000원 한도", 2000, 2, null, 1000],
-      "배달": ["건당 1,000원", "월 1,000원 한도", 1000, 1, null, 1000],
-      "이동통신": ["건당 2,500원", "월 2,500원 한도", 2500, 1, null, 2500],
-      "영화": ["건당 4,000원", "월 8,000원 한도", 8000, 2, null, 4000],
-      "놀이공원": ["건당 15,000원", "월 15,000원 한도", 15000, 1, null, 15000],
-      "해외": ["월 5,000원", "전월 30만", 5000, null, null, null],
-      "공항라운지": ["연 1회 무료", "전월 30만", null, null, null, null]
-    },
-    kakaobank_the: {
-      "전 가맹점": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", null],
-      "편의점": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", 1000],
-      "카페": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", 1000],
-      "멤버십": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", 1000],
-      "쇼핑": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", 1000],
-      "알뜰폰": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", 1000],
-      "전통시장": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", 1000],
-      "안경점": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", 1000],
-      "헬스장": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", 1000],
-      "병원·약국": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", 1000],
-      "학원": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", 1000],
-      "문화비": ["1일 1,000원", "월 20,000원(3팩 통합)", null, null, "ka", 1000],
-      "대중교통": ["건당 4,000원", "월 4,000원(팩 한도와 별도)", 4000, 1, null, 4000]
-    },
-    hana_mgplus_s: {
-      "간편결제": ["월 30,000원", "60만 구간 · 15,000~60,000원", null, null, "ha", null],
-      "영상 스트리밍": ["월 30,000원", "60만 구간 · 15,000~60,000원", null, null, "ha", null],
-      "디지털 멤버십": ["월 30,000원", "60만 구간 · 15,000~60,000원", null, null, "ha", null]
-    },
-    woori_ohacheck: {
-      "온라인쇼핑": ["건당 1,000원", "SHOPPING 월 2,000~6,000원", null, null, "wo_shop", 1000],
-      "안경점": ["건당 1,000원", "SHOPPING 월 2,000~6,000원", null, null, "wo_shop", 1000],
-      "간편결제": ["건당 1,000원", "SHOPPING 월 2,000~6,000원", null, null, "wo_shop", 1000],
-      "카페": ["건당 1,000원", "EAT 월 2,000~6,000원", null, null, "wo_eat", 1000],
-      "배달": ["건당 1,000원", "EAT 월 2,000~6,000원", null, null, "wo_eat", 1000],
-      "OTT": ["건당 1,000원", "PLAY 월 3,000~9,000원", null, null, "wo_play", 1000],
-      "공연티켓": ["건당 1,000원", "PLAY 월 3,000~9,000원", null, null, "wo_play", 1000],
-      "대중교통": ["건당 1,000원", "LIFE 월 3,000~9,000원", null, null, "wo_life", 1000],
-      "이동통신": ["건당 1,000원", "LIFE 월 3,000~9,000원", null, null, "wo_life", 1000],
-      "해외": ["건당 1,000원", "LIFE 월 3,000~9,000원", null, null, "wo_life", 1000],
-      "어학시험": ["건당 1,000원", "LIFE 월 3,000~9,000원", null, null, "wo_life", 1000]
-    },
-    woori_shopping_plus: {
-      "온라인쇼핑": ["월 4,000원", "30만 구간 · 70만 8,000원", null, null, "ws_on", null],
-      "온라인 간편결제": ["월 4,000원", "30만 구간 · 70만 8,000원", null, null, "ws_on", null],
-      "오프라인쇼핑": ["월 6,000원", "30만 구간 · 70만 12,000원", null, null, "ws_off", null],
-      "주유": ["주말 리터당 60원", "건당 10만·월 30만 원까지", 300000, null, null, null],
-      "카페": ["건당 1,000원", "월 5,000원 한도", 5000, null, null, 1000]
-    },
-    bc_green_check: {
-      "대형할인점": ["월 5,000점", "5대 업종 통합 월 10,000점", null, null, "bc_extra", null],
-      "백화점": ["월 5,000점", "5대 업종 통합 월 10,000점", null, null, "bc_extra", null],
-      "학원": ["월 5,000점", "5대 업종 통합 월 10,000점", null, null, "bc_extra", null],
-      "병원·의원": ["월 5,000점", "5대 업종 통합 월 10,000점", null, null, "bc_extra", null],
-      "주유": ["월 5,000점", "5대 업종 통합 월 10,000점", null, null, "bc_extra", null],
-      "대중교통": ["월 5,000점", "교통 통합 · 100만+ 10,000점", null, null, "bc_tr", null],
-      "고속버스·KTX": ["월 5,000점", "교통 통합 · 일 1회·월 2회", null, null, "bc_tr", null]
-    },
-    samsung_taptap: {
-      "온라인쇼핑": ["월 5,000P", "일상팩 · 전월 30만↑ (온라인팩 10,000P)", 5000, null, null, null],
-      "카페": ["월 5,000P", "커피·편의점·배달 통합", null, null, "st_life", null],
-      "편의점": ["월 5,000P", "커피·편의점·배달 통합", null, null, "st_life", null],
-      "배달": ["월 5,000P", "커피·편의점·배달 통합", null, null, "st_life", null],
-      "간편결제 추가": ["건당 3,000P", "온라인팩 · 월 1회 · 연 12회", 3000, 1, null, 3000]
-    },
-    samsung_wconcept: {
-      "온라인쇼핑": ["월 10,000P", "30만 구간 · 60만 15,000P · 90만 30,000P", 10000, null, null, null],
-      "카페": ["월 5,000P", "커피·뷰티·컬리·통신 통합 · 30만 구간", null, null, "wc_life", null],
-      "뷰티": ["월 5,000P", "커피·뷰티·컬리·통신 통합 · 30만 구간", null, null, "wc_life", null],
-      "온라인쇼핑몰": ["월 5,000P", "커피·뷰티·컬리·통신 통합 · 30만 구간", null, null, "wc_life", null],
-      "이동통신": ["월 5,000P", "커피·뷰티·컬리·통신 통합 · 30만 구간", null, null, "wc_life", null],
-      "디지털콘텐츠": ["월 5,000P", "전월 30만↑", 5000, null, null, null]
-    },
-    shinhan_sol_travel_check: {
-      "해외 대중교통": ["월 3,000원", "실적 무관", 3000, null, null, null],
-      "편의점": ["월 3,000원", "일 1회 · 월 3회 · 30만↑", 3000, 3, null, null],
-      "대중교통": ["월 3,000원", "전월 국내 30만↑", 3000, null, null, null],
-      "공항라운지": ["연 2회 무료", "전월 국내 30만↑", null, null, null, null]
-    },
-    epost_gaedeuk_check: {
-      "OTT": ["건당 7,000원↑", "합산 월 10,000원", null, null, "ep30", null],
-      "온라인쇼핑": ["건당 3만 원↑", "합산 월 10,000원", null, null, "ep30", null],
-      "멤버십": ["", "합산 월 10,000원", null, null, "ep30", null]
-    },
-    lotte_las_vegas: {
-      "전 가맹점": ["건당 0.5~2%", "월 통합 10만원 한도", null, null, "lv", null]
-    },
-    shinhan_gs_all_check: {
-      "편의점": ["월 5,000P", "GS리테일 3곳 합산", null, null, "gs", null],
-      "온라인쇼핑": ["월 5,000P", "GS리테일 3곳 합산", null, null, "gs", null],
-      "마트": ["월 5,000P", "GS리테일 3곳 합산", null, null, "gs", null]
-    },
-    shinhan_shinsegae_check: {
-      "카페": ["건당 500원", "월 1,500원 한도 · 실적 무관", 1500, 3, null, 500],
-      "영화": ["건당 2,000원", "월 4,000원 한도 · 실적 무관", 4000, 2, null, 2000],
-      "놀이공원": ["50% 할인", "전월 30만 원 이상 · 일 1회·연 3회", null, null, null, null]
-    }
-  };
-  /* 통합 한도: 이름 + 이번 달 기준 한도(다미 님 실적 구간 기준, 바뀌면 이 숫자만 고치면 된다) */
-  var CBEN_POOL = {
-    nh_sd: { lim: 5000, name: "스트리밍+배달" },
-    nh_tt: { lim: 5000, name: "교통+통신" },
-    nh_sc: { lim: 5000, name: "쇼핑+편의점" },
-    ka: { lim: 20000, name: "3팩" },
-    ha: { lim: 30000, name: "하나 통합" },
-    wo_shop: { lim: 2000, name: "SHOPPING(20만 구간)" },
-    wo_eat: { lim: 2000, name: "EAT(20만 구간)" },
-    wo_play: { lim: 3000, name: "PLAY(20만 구간)" },
-    wo_life: { lim: 3000, name: "LIFE(20만 구간)" },
-    ws_on: { lim: 4000, name: "온라인(30만 구간)" },
-    ws_off: { lim: 6000, name: "오프라인(30만 구간)" },
-    bc_tr: { lim: 5000, name: "그린카드 교통(20만 구간)" },
-    bc_extra: { lim: 10000, name: "5대 업종 추가" },
-    st_life: { lim: 5000, name: "커피·편의점·배달" },
-    wc_life: { lim: 5000, name: "커피·뷰티·컬리·통신(30만 구간)" },
-    ep30: { lim: 10000, name: "OTT·패션·멤버십 30%" },
-    lv: { lim: 100000, name: "라스베가스 월 통합" },
-    gs: { lim: 5000, name: "GS리테일 3곳" }
-  };
-  CBEN.forEach(function (card) {
-    var m = CBEN_ISS[card.id] || { issue: "", key: 0, sub: "발급월 미확인", ready: false, stat: "전월 실적 확인", detail: "" };
-    card.issue = m.issue; card.issueKey = m.key; card.issueSub = m.sub;
-    card.ready = !!m.ready; card.stat = m.stat; card.statDetail = m.detail;
-    var tbl = CBEN_LIM[card.id] || {};
-    card.benefits.forEach(function (b) {
-      var v = tbl[b.cat];
-      if (v) {
-        b.emph = v[0]; b.emphSub = v[1]; b.lim = v[2]; b.cnt = v[3]; b.pool = v[4]; b.per1 = v[5];
-      }
-    });
-  });
-  /* 정렬: 1) 지금 바로 혜택 가능한 카드 2) 만든 달 최신순 3) 원래 순서 */
-  var CBEN_SORTED = CBEN.map(function (c, i) { return { c: c, i: i }; }).sort(function (a, b) {
-    if (a.c.ready !== b.c.ready) return a.c.ready ? -1 : 1;
-    if (a.c.issueKey !== b.c.issueKey) return b.c.issueKey - a.c.issueKey;
-    return a.i - b.i;
-  }).map(function (o) { return o.c; });
-  /* 기본화면(검색어 없음) = 만든 달 최신순. 발급월 미확인은 그룹 맨 뒤 —
-     검색·칩을 누를 때만 위의 CBEN_SORTED('바로 가능' 상단)를 쓴다. */
-  var CBEN_BY_ISSUE = CBEN.map(function (c, i) { return { c: c, i: i }; }).sort(function (a, b) {
-    if (a.c.issueKey !== b.c.issueKey) return b.c.issueKey - a.c.issueKey;
-    return a.i - b.i;
-  }).map(function (o) { return o.c; });
-
-  var CBEN_TOTAL = CBEN.reduce(function (n, c) { return n + c.benefits.length; }, 0);
-  var CBEN_CHIPS = [
-    { label: "스타벅스", terms: ["스타벅스"] },
-    { label: "편의점", terms: ["편의점", "cu", "gs25", "이마트24"] },
-    { label: "배달", terms: ["배달"] },
-    { label: "쇼핑·쿠팡", terms: ["쇼핑", "쿠팡", "무신사", "지그재그", "백화점", "마트", "g마켓", "11번가"] },
-    { label: "대중교통", terms: ["대중교통", "버스", "지하철"] },
-    { label: "올리브영·다이소", terms: ["올리브영", "다이소"] },
-    { label: "OTT", terms: ["ott", "스트리밍", "넷플릭스", "유튜브", "디즈니", "티빙", "웨이브", "멜론"] },
-    { label: "간편결제", terms: ["간편결제"] },
-    { label: "병원·약국", terms: ["병원", "약국", "치과", "한의원", "건강진단"] }
-  ];
-  /* 검색어를 실제 가맹점·업종 낱말로 넓혀 주는 사전 */
-  var CBEN_ALIAS = {
-    "배민": ["배달의민족", "배민"],
-    "배달의민족": ["배달의민족"],
-    "요기요": ["요기요"],
-    "스벅": ["스타벅스"],
-    "스타벅스": ["스타벅스"],
-    "커피": ["카페", "커피빈", "메가mgc", "빽다방", "컴포즈", "매머드", "폴바셋", "이디야"],
-    "카페": ["카페"],
-    "편의점": ["편의점", "cu", "gs25", "이마트24"],
-    "편의": ["편의점", "cu", "gs25", "이마트24"],
-    "ott": ["ott", "스트리밍", "넷플릭스", "유튜브", "디즈니", "티빙", "웨이브", "멜론"],
-    "넷플릭스": ["넷플릭스"],
-    "넷플": ["넷플릭스"],
-    "유튜브": ["유튜브"],
-    "멜론": ["멜론"],
-    "교통": ["대중교통", "버스", "지하철"],
-    "대중교통": ["대중교통", "버스", "지하철"],
-    "버스": ["버스"],
-    "지하철": ["지하철"],
-    "택시": ["택시"],
-    "간편결제": ["간편결제"],
-    "페이": ["간편결제", "페이", "pay"],
-    "쿠팡": ["쿠팡", "쿠페이", "쿠팡이츠", "쿠팡와우"],
-    "병원": ["병원", "치과", "한방병원", "건강진단"],
-    "약국": ["약국"],
-    "메가커피": ["메가커피", "메가mgc"],
-    "메가": ["메가mgc", "메가커피"],
-    "빽다방": ["빽다방"],
-    "컴포즈": ["컴포즈"],
-    "매머드": ["매머드"],
-    "다이소": ["다이소"],
-    "올리브영": ["올리브영"],
-    "헬스장": ["헬스장", "종합스포츠센터", "수영장"],
-    "수영장": ["수영장"],
-    "전통시장": ["전통시장"],
-    "학원": ["학원"],
-    "교보문고": ["교보문고"],
-    "네이버플러스": ["네이버플러스"],
-    "쿠팡와우": ["쿠팡와우"],
-    "배민클럽": ["배민클럽"],
-    "쇼핑": ["쇼핑", "쿠팡", "무신사", "지그재그", "백화점", "마트", "아울렛", "올리브영", "다이소", "g마켓", "11번가"],
-    "마트": ["대형마트", "이마트", "홈플러스", "롯데마트", "트레이더스", "메가마트", "슈퍼"],
-    "주유": ["주유", "gs칼텍스", "s-oil", "오일뱅크"],
-    "영화": ["영화", "cgv", "롯데시네마"],
-    "통신": ["이동통신", "skt", "kt", "lg u+", "알뜰폰", "헬로모바일", "ktm모바일"],
-    "해외": ["해외"],
-    "라운지": ["라운지"],
-    "놀이공원": ["놀이공원", "에버랜드", "롯데월드"],
-    "에버랜드": ["에버랜드"],
-    "전기차": ["전기", "수소차", "충전"],
-    "어학": ["toeic", "opic", "hsk", "teps", "toefl", "어학시험"],
-    "도서": ["교보문고"],
-    "구독": ["스트리밍", "멤버십", "ott", "넷플릭스"],
-    "멤버십": ["멤버십"],
-    "탭탭": ["taptap"],
-    "taptap": ["taptap"],
-    "w컨셉": ["w컨셉"],
-    "컨셉": ["w컨셉"],
-    "gs프라임": ["gs prime", "gs리테일"],
-    "prime": ["gs prime"],
-    "sol": ["sol트래블"],
-    "트래블": ["sol트래블", "트래블"],
-    "개이득": ["개이득"],
-    "우체국": ["우체국"]
-  };
+  /* 내 카드 혜택 검색 데이터 — Firebase 비공개 경로(board/dami_v2_private)에서 로그인 후에만 불러온다 */
+  var CBEN = [];
+  var CBEN_ISS = {};
+  var CBEN_LIM = {};
+  var CBEN_POOL = {};
+  var CBEN_SORTED = [];
+  var CBEN_BY_ISSUE = [];
+  var CBEN_TOTAL = 0;
+  var CBEN_CHIPS = [];
+  var CBEN_ALIAS = {};
   var cBen = { q: "", chip: null, focus: null };
 
   function cBenPct(r) {
@@ -6813,11 +5235,14 @@
       html += '<div class="mblk"><div class="mgrid" style="grid-template-columns:34px repeat(' + cols + ',minmax(0,1fr))">' + rows + "</div></div>";
     });
     box.innerHTML = html;
-    if ($("cOwnTblMeta")) $("cOwnTblMeta").textContent = "15곳 · 앞 8열 + 뒤 7열";
+    if ($("cOwnTblMeta")) {
+      var n1 = (OWN_TBL[0] && OWN_TBL[0].head) ? OWN_TBL[0].head.length : 0;
+      var n2 = (OWN_TBL[1] && OWN_TBL[1].head) ? OWN_TBL[1].head.length : 0;
+      $("cOwnTblMeta").textContent = (n1 + n2) + "곳 · 앞 " + n1 + "열 + 뒤 " + n2 + "열";
+    }
   }
 
-  /* ══════ 🏦 계좌 전수 (2026-12-16 내계좌한눈에) ══════
-     잔고 금액은 표시하지 않는다(2026-12-16 다미 님 요청) — 계좌 목록·만기만. */
+  /* ══════ 🏦 계좌 전수 — 계좌 목록·만기만 ══════ */
   function accD(d) { return d ? String(d).slice(2).replace(/-/g, ".") : ""; }
   function renderAAcc() {
     var box = $("cAccList");
@@ -6850,7 +5275,7 @@
     });
     box.innerHTML = html;
 
-    if ($("cAccMeta")) $("cAccMeta").textContent = "2026-12-16 조회 · 은행 " + bankN + " · 증권 " + secN;
+    if ($("cAccMeta")) $("cAccMeta").textContent = (UI.accAsOf ? UI.accAsOf + " · " : "") + "은행 " + bankN + " · 증권 " + secN;
     if ($("cAccSum")) $("cAccSum").innerHTML =
       "<div><div class=\"k\">계좌</div><div class=\"v\">" + (bankN + secN) +
         "<small>개 · 은행 " + bankN + " / 증권 " + secN + "</small></div></div>" +
@@ -6897,11 +5322,13 @@
     var dec = items.filter(function (i) {
       return i.deadline && i.deadline.indexOf("2026-12") === 0 && i.status !== "done";
     }).length;
+    var st = (UI.stats && typeof UI.stats === "object") ? UI.stats : {};
+    var depLines = Array.isArray(st.depositLines) ? st.depositLines.map(esc).join("<br>") : "";
     $("cStats").innerHTML =
       '<div class="kstat"><div class="k">진행 중</div><div class="v">' + active + '<small>건</small></div></div>' +
       '<div class="kstat hot"><div class="k">12월 마감</div><div class="v">' + dec + '<small>건</small></div></div>' +
-      '<div class="kstat acc"><div class="k">12월 입금 예정</div><div class="s" style="margin-top:4px; line-height:1.45; color:var(--ink); font-weight:700; font-size:11px">현대 21만 (12/15~20)<br>농협 15.5만 (12/15~20)<br>농협 1만 (12/31)</div></div>' +
-      '<div class="kstat"><div class="k">통장 개설</div><div class="v">D-0</div><div class="s">20영업일 제한 없음</div></div>';
+      '<div class="kstat acc"><div class="k">' + esc(st.depositLabel || "") + '</div><div class="s" style="margin-top:4px; line-height:1.45; color:var(--ink); font-weight:700; font-size:11px">' + depLines + '</div></div>' +
+      '<div class="kstat"><div class="k">' + esc(st.acctLabel || "") + '</div><div class="v">' + esc(st.acctValue || "") + '</div><div class="s">' + esc(st.acctSub || "") + '</div></div>';
 
     var d = new Date();
     var todayEl = $("cToday");
@@ -6915,8 +5342,8 @@
     return m + "만" + (r ? " " + nf(r) : "") + "원";
   }
 
-  var NH1 = { target: 160000, parts: [{ k: "s1a", label: "12/14 결제예정", def: 100000 }, { k: "s1b", label: "11/30 쿠팡(미매입)", def: 65000 }] };
-  var NH2 = { target: 50000, k: "s2", def: 0 };
+  var NH1 = { target: 0, parts: [] };
+  var NH2 = { target: 0, k: "s2", def: 0 };
 
   function amtOf(k, def) {
     var v = pathGet(S, "card/amt/nh-flex/" + k);
@@ -6924,13 +5351,13 @@
     return Number(digits(String(v))) || 0;
   }
 
-  /* NH농협 올바른 FLEX 1·2단계 입력칸 — '지금 챙길 것'을 없애고 이벤트 카드 안으로 옮겼다 */
+  /* 카드 이벤트 1·2단계 입력칸 — '지금 챙길 것'을 없애고 이벤트 카드 안으로 옮겼다 */
   function nhStagesHTML() {
     return '<div class="stages">' +
       '<div class="stage">' +
-        '<div class="stage-head"><span>1단계 · 11/30까지 16만원 결제</span><b id="nh-s1-sum">-</b></div>' +
+        '<div class="stage-head"><span>' + esc(NH1.title || "") + '</span><b id="nh-s1-sum">-</b></div>' +
         '<div class="bar" id="nh-s1-barwrap"><i id="nh-s1-bar"></i></div>' +
-        '<div class="stage-note" id="nh-s1-note">목표 160,000원</div>' +
+        '<div class="stage-note" id="nh-s1-note">' + esc(NH1.note || ("목표 " + nf(NH1.target) + "원")) + '</div>' +
         '<div class="amounts">' +
           NH1.parts.map(function (p) {
             return '<label>' + esc(p.label) +
@@ -6940,9 +5367,9 @@
         "</div>" +
       "</div>" +
       '<div class="stage">' +
-        '<div class="stage-head"><span>2단계 · 12/1~10 NHpay 포함 5만원</span><b id="nh-s2-sum">-</b></div>' +
+        '<div class="stage-head"><span>' + esc(NH2.title || "") + '</span><b id="nh-s2-sum">-</b></div>' +
         '<div class="bar" id="nh-s2-barwrap"><i id="nh-s2-bar"></i></div>' +
-        '<div class="stage-note" id="nh-s2-note">목표 50,000원 · 12/10까지</div>' +
+        '<div class="stage-note" id="nh-s2-note">' + esc(NH2.note || ("목표 " + nf(NH2.target) + "원")) + '</div>' +
         '<div class="amounts one">' +
           "<label>결제한 금액" +
             '<span class="box"><input type="text" inputmode="numeric" data-amt="' + NH2.k + '" value="' + nf(amtOf(NH2.k, 0)) + '" aria-label="NHpay 5만원 단계 결제 금액"><span class="unit">원</span></span>' +
@@ -6975,7 +5402,7 @@
     if (n1) {
       if (sum1 >= NH1.target) {
         n1.className = "stage-note done";
-        n1.textContent = "달성 · " + nf(sum1 - NH1.target) + "원 초과 (목표 160,000원)";
+        n1.textContent = "달성 · " + nf(sum1 - NH1.target) + "원 초과 (목표 " + nf(NH1.target) + "원)";
       } else {
         n1.className = "stage-note";
         n1.textContent = "목표까지 " + nf(NH1.target - sum1) + "원 남음";
@@ -6996,10 +5423,10 @@
       var left = NH2.target - sum2;
       if (left <= 0) {
         n2.className = "stage-note done";
-        n2.textContent = "달성 · 12월 말 1만원 입금 예정";
+        n2.textContent = NH2.doneText || ("달성 · 목표 " + nf(NH2.target) + "원");
       } else {
         n2.className = "stage-note";
-        n2.textContent = "목표까지 " + nf(left) + "원 남음 · 12/10까지";
+        n2.textContent = "목표까지 " + nf(left) + "원 남음" + (NH2.deadlineShort ? " · " + NH2.deadlineShort : "");
       }
     }
   }
@@ -7249,6 +5676,7 @@
   }
 
   function renderAll(isRemote) {
+    if (!PRIV_READY) return; /* 로그인 뒤 비공개 시드가 채워지기 전에는 그리지 않는다 */
     renderDLHeader();
     renderDLFilters();
     renderDLItems();
@@ -7356,10 +5784,7 @@
       if (e.key === "Enter") { e.preventDefault(); this.blur(); saveWDay(false); }
     });
 
-    $("wExcl").innerHTML = WEXCL.map(function (x) {
-      return "<li><b>" + esc(x.d) + "</b><b>" + esc(x.w) + "</b><span>" + esc(x.t) + "</span></li>";
-    }).join("");
-    if ($("wExclN")) $("wExclN").textContent = WEXCL.length + "건";
+    renderWExcl();
   }
 
   function bindCard() {
