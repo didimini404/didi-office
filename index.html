@@ -943,10 +943,44 @@
   .mc--hd .cobox{display:inline-block; max-width:100%; padding:1px 3px; border:1px solid #A9C4F2; border-radius:3px; background:#EFF5FE; color:#1B64DA; font-size:9.5px; font-weight:850; line-height:1.35; letter-spacing:-.03em; white-space:nowrap}
   .mc--hd.mc--hot .cobox{border-color:#E6B7AC; background:#FDF2EF; color:#C0392B}
   .mc--hot{color:#C0392B}
+  .mc--pt{color:#1B64DA}
   .mc .ms{font-style:normal; display:block; font-size:7.5px; font-weight:650; color:var(--muted); line-height:1.15; letter-spacing:-.05em}
   .mc--hot .ms{color:#C97B6E}
   .mlegend{display:flex; flex-wrap:wrap; gap:2px 9px; margin:9px 3px 0; font-size:10px; font-weight:650; color:var(--ink2); line-height:1.4}
   .mlegend .b{color:var(--blue-ink)}
+
+  /* ── 계좌 전수 (내계좌한눈에 2026-12-16) ── */
+  .accsum{display:grid; grid-template-columns:1fr 1fr; background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden}
+  .accsum > div{padding:8px 11px}
+  .accsum > div:nth-child(even){border-left:1px solid var(--line2)}
+  .accsum > div:nth-child(n+3){border-top:1px solid var(--line2)}
+  .accsum .k{font-size:10px; color:var(--muted); font-weight:650}
+  .accsum .v{font-size:14.5px; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums; margin-top:1px}
+  .accsum .v small{font-size:10.5px; font-weight:700; color:var(--muted); margin-left:2px}
+  .accmat{display:grid; gap:5px; margin-top:8px}
+  .accmat .row{display:flex; align-items:baseline; gap:7px; background:var(--paper); border:1px solid var(--line); border-left:3px solid #C0392B; border-radius:var(--r-sm); padding:6px 9px; font-size:12px; line-height:1.35}
+  .accmat .row.mid{border-left-color:#B0742A}
+  .accmat .row .dd{flex:0 0 auto; font-size:10.5px; font-weight:800; color:#C0392B; font-variant-numeric:tabular-nums}
+  .accmat .row.mid .dd{color:#B0742A}
+  .accmat .row .nm{flex:1 1 auto; min-width:0; font-weight:750; letter-spacing:-.02em}
+  .accmat .row .nm i{font-style:normal; display:block; font-size:10px; font-weight:650; color:var(--muted); letter-spacing:-.03em}
+  .accmat .row .am{flex:0 0 auto; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.02em}
+  .accg{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md); padding:8px 11px 9px; margin-top:7px}
+  .accg__h{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding-bottom:5px; border-bottom:1px solid var(--line2)}
+  .accg__h .nm{font-size:12.5px; font-weight:850; letter-spacing:-.03em}
+  .accg__h .nm i{font-style:normal; font-size:10px; font-weight:650; color:var(--muted); margin-left:5px; letter-spacing:-.03em}
+  .accg__h .sm{flex:0 0 auto; font-size:11px; font-weight:800; color:var(--ink2); font-variant-numeric:tabular-nums}
+  .accr{display:flex; align-items:flex-start; justify-content:space-between; gap:8px; padding:5px 0}
+  .accr + .accr{border-top:1px dashed var(--line2)}
+  .accr .l{min-width:0}
+  .accr .n{font-size:12px; font-weight:720; line-height:1.32; letter-spacing:-.02em; overflow-wrap:anywhere}
+  .accr .m{display:flex; flex-wrap:wrap; gap:1px 7px; margin-top:2px; font-size:10px; font-weight:650; color:var(--muted); font-variant-numeric:tabular-nums}
+  .accr .m .mat{color:#C0392B; font-weight:800}
+  .accr .m .st2{color:#B0742A; font-weight:750}
+  .accr .r{flex:0 0 auto; text-align:right; font-size:12px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.02em; padding-top:1px}
+  .accr .r .none{color:var(--muted); font-weight:700}
+  .accr.off .n{color:var(--ink2)}
+  .accr.off .r{color:var(--muted)}
 
   /* 버튼식 필터(칩) — 구분 · 상태 두 줄 */
   .filters--chips{display:flex; flex-wrap:nowrap; gap:5px; align-items:center; margin-bottom:7px; overflow-x:auto; scrollbar-width:none}
@@ -1404,7 +1438,18 @@
         <div class="mlegend">
           <span>글=사용중</span><span>X=해지완료</span><span>( )=해지신청중</span><span>☆=실사용6개월</span><span class="b">(~월)=이벤트가능월</span>
         </div>
-        <p class="hint" style="margin-top:8px">＊2026-12-16 내카드한눈에 조회 기준 카드 17장으로 표를 맞췄어요: 삼성 taptap·W컨셉 보유 · 현대 스마일 → zero 에디션3 · 농협 올바른 FLEX 신청(11.28) · BC 그린카드(BC바로 신용) 보유 · BC 바로 KaPick 휴면 · 우리 카드의정석 오하CHECK(체크) 보유 · 신한 체크는 신세계·GS Prime·GS ALL·SOL트래블 4장 · 우체국 개이득 체크 · 카뱅 더체크</p>
+        <p class="hint" style="margin-top:8px">＊2026-12-16 내카드한눈에 조회 기준 카드 <b>18장</b>으로 표를 맞췄어요: 삼성 taptap·W컨셉 보유 · 현대 스마일 → zero 에디션3 · 농협 올바른 FLEX 신청(11.28) · BC 그린카드(BC바로 신용) 보유 · BC 바로 KaPick 휴면 · 우리 카드의정석 오하CHECK(체크) 보유 · 신한 체크는 신세계·GS Prime·GS ALL·SOL트래블 4장 · 우체국 개이득 체크 · 카뱅 더체크 · <b>현대백화점카드(자체 신용, 아래 ‘전용’ 줄)</b></p>
+      </section>
+
+      <section class="block">
+        <div class="sec__head">
+          <h2 class="sec__title">🏦 계좌 전수 (내계좌한눈에)</h2>
+          <span class="sec__meta" id="cAccMeta"></span>
+        </div>
+        <div class="accsum" id="cAccSum"></div>
+        <div class="accmat" id="cAccMat"></div>
+        <div id="cAccList"></div>
+        <p class="hint" style="margin-top:9px">2026-12-16 어카운트인포(내계좌한눈에)에서 조회한 <b>계좌 51개</b>예요 · 계좌번호는 넣지 않았어요. 잔고는 그날 조회값이라 지금과 다를 수 있고, <b>금액은 공개 페이지가 아니라 로그인한 이 기기에서만 서버(비공개)에서 불러와요.</b></p>
       </section>
 
       <section class="block">
@@ -3658,7 +3703,7 @@
         { id: "spend", t: "12월 실적 20만원 채우기" },
         { id: "cash", t: "3만원 캐시백 입금 확인 (25.12.30분)" }
       ],
-      note: "11월 189,000원 → 11/30까지 11,000원 추가 결제는 기한 지남(앱에서 확인) · 30만원 넘기면 해외 2%·공항라운지" },
+      note: "11월 189,000원 → 11/30까지 11,000원 추가 결제는 기한 지남(앱에서 확인) · 30만원 넘기면 해외 2%·공항라운지 · 카드 자동납부: KB아파트관리비(관리비 업종) 자동이체 2026-08-21 신청(2026-12-15 조회)" },
 
     { id: "lotte-lv", cat: "카드", kind: "신용", issuer: "롯데", name: "라스베가스", tag: "2025-10-14 발급",
       status: "active", issued: "2025-10-14", benefit: "21만원 받음 (20만+1만)",
@@ -3701,13 +3746,13 @@
         { id: "agree", t: "월말 마케팅 수신 동의 유지" },
         { id: "gift", t: "12/16 5,000원 상품권 확인" }
       ],
-      note: "최고 연 4.5%(200만원 한도) · 상품권·쿠폰·포인트로 낸 금액은 실적 제외 · 거래우대 이율은 셋째 주 마지막 영업일 익일부터" },
+      note: "최고 연 4.5%(200만원 한도) · 상품권·쿠폰·포인트로 낸 금액은 실적 제외 · 거래우대 이율은 셋째 주 마지막 영업일 익일부터 · 2026-10-18 개설 · 2026-12-16 잔고 0원" },
 
     { id: "sollink", cat: "통장", kind: "증권", issuer: "신한", name: "SOL링크 (신한투자증권)", tag: "기존 신한 통장 전환",
       status: "wait", focus: true, benefit: "~5만원",
       deadline: "2026-12-24", deadlineLabel: "신청 마감",
       tasks: [{ id: "apply", t: "신한 앱에서 SOL링크 전환 신청" }],
-      note: "20영업일 제한 미적용 · 신한 1년 무급여 조건과도 무관" },
+      note: "20영업일 제한 미적용 · 신한 1년 무급여 조건과도 무관 · 2026-12-16 증권사 12곳 조회에 신한투자증권이 없어 SOL링크는 아직 미개설" },
 
     { id: "shinhan-payroll", cat: "통장", kind: "통장", issuer: "신한", name: "급여 통장", tag: "1년 무급여 채우는 중",
       status: "wait", benefit: "3~5만원대 급여 이벤트",
@@ -3723,12 +3768,12 @@
     { id: "nh-bank", cat: "통장", kind: "통장", issuer: "NH농협은행", name: "거래중지 계좌", tag: "하남시지부",
       status: "wait",
       tasks: [{ id: "chk", t: "지금 거래 가능한지 확인 (영업점 본인 또는 올원뱅크 로그인)" }],
-      note: "거래중지 편입 예정 2026-08-23 · 올원뱅크 12개월 미로그인 제한 2026-10-27" },
+      note: "거래중지 편입 예정 2026-08-23 · 올원뱅크 12개월 미로그인 제한 2026-10-27 · 2026-12-16 내계좌한눈에에서 활동성(대상아님)으로 나와 거래 가능한 계좌로 보입니다" },
 
     { id: "kb-star", cat: "통장", kind: "통장", issuer: "KB", name: "별별통장2", tag: "보유 추정",
       status: "wait",
       tasks: [{ id: "chk", t: "앱에서 보유·이벤트 참여 상태 확인" }],
-      note: "캘린더 기록만 있고 메일 안내는 없음" },
+      note: "2026-12-16 내계좌한눈에 확인(KB국민은행 낙성대역 · 2026-09-01 개설) · 잔고는 보유 현황의 계좌 전수에 · 캘린더 기록만 있고 메일 안내는 없었음" },
 
     { id: "upbit", cat: "기타", kind: "가상자산", issuer: "업비트", name: "고객확인 재이행", tag: "입출금 제한",
       status: "wait",
@@ -3738,7 +3783,7 @@
     { id: "kiwoom", cat: "기타", kind: "증권", issuer: "키움증권", name: "휴면 전환 예정", tag: "장기 미사용",
       status: "wait",
       tasks: [{ id: "chk", t: "잔고·휴면 전환 여부 확인" }],
-      note: "2026-08-06 · 09-04 사전 안내" },
+      note: "2026-08-06 · 09-04 사전 안내 · 2026-12-16 위탁종합(2025-02-05 개설) 잔고 0원 · 활동성 계좌로 확인" },
 
     { id: "kb-kakaopay", cat: "카드", kind: "신용", issuer: "KB", name: "카카오페이 25만 → 22만", tag: "2026-11-30 마감",
       status: "done", benefit: "22만원 (미신청)", note: "노리2 보유 이력 확인이 먼저여서 신청 없이 마감" },
@@ -3798,13 +3843,16 @@
   var CTIMELINE = [
     { d: "2026-12-16", t: "신한 올리브영 5,000원 상품권 지급" },
     { d: "2026-12-24", t: "신한 SOL링크 신청 마감 (~5만원)" },
+    { d: "2026-12-27", t: "삼성월렛머니우리적금 360만원 만기 (우리은행)" },
     { d: "2026-12-31", cardBox: "KB신용", t: "마감 · 하나은행 연말 이체 1회 · 올리브영 12월분" },
     { d: "2027-01-01", t: "하나은행 비대면 이체 정지 시행" },
     { d: "2027-01-02", cardBox: "우리신용", t: "" },
+    { d: "2027-03-11", t: "수협 예적금 4,000만원 만기 (만기단리예탁금·더플러스정기적금)" },
     { d: "2027-03-01", cardBox: "롯데신용", t: "" },
     { d: "2027-04-01", t: "신한 급여이벤트 재확인" },
     { d: "2027-05-01", cardBox: "IBK신용", t: "" },
-    { d: "2028-05-01", cardBox: "현대신용", t: "" }
+    { d: "2028-05-01", cardBox: "현대신용", t: "" },
+    { d: "2029-05-20", t: "신한 청년도약계좌 2,170만원 만기" }
   ];
 
   /* ══════════════════════════════════════════════════════════
@@ -3818,7 +3866,8 @@
       rows: [
         { lab: "주기", cells: [["22년", 1], ["1년"], ["6개월"], ["22년", 1], ["1년"], ["21년", 1], ["6달"], ["1년"]] },
         { lab: "신용", cells: [["X", 0, "22년"], ["정석", 1, "(27.01)"], ["X", 1, "(26.12)"], ["tap", 1, "W컨셉"], ["라", 1, "(27.03)"], ["그린", 1, "KaPick휴면"], ["mg"], ["zero", 1, "(28.05)"]] },
-        { lab: "체크", cells: [["신세계", 0, "GS·SOL"], ["오하", 0, "x"], ["노리"], ["☆"], ["☆"], ["—"], ["—"], ["—"]] }
+        { lab: "체크", cells: [["신세계", 0, "GS·SOL"], ["오하", 0, "x"], ["노리"], ["☆"], ["☆"], ["—"], ["—"], ["—"]] },
+        { lab: "전용", cells: [["—"], ["—"], ["—"], ["—"], ["—"], ["—"], ["—"], ["백화점", 0, "자체"]] }
       ]
     },
     {
@@ -3867,17 +3916,29 @@
       status: "active", benefit: "전 가맹점 0.3% · OTT·패션·멤버십 30%",
       note: "2026-12-16 내카드한눈에 보유 확인 (교통) · 발급일 미확인" },
 
+    { id: "hyundai-dept-card", cat: "카드", kind: "신용(전용)", issuer: "현대백화점", name: "현대백화점카드", tag: "발급일 미확인 · 자체 발급",
+      status: "active", benefit: "백화점 5% 할인 쿠폰 월 3매 · 2시간 무료주차 2매",
+      note: "더현대·현대백화점·커넥트현대·현대아울렛·더현대Hi 전용 · 연회비 없음 · 어카운트인포(내계좌한눈에)에 안 뜨는 유통사 자체 신용카드라 2026-12-16 내카드한눈에 목록에는 없음 · 4개월 차부터 직전 4개월 1건 이상이면 5% 쿠폰 계속 · 혜택은 '혜택 검색' 참고 · 상품 안내 https://www.ehyundai.com/newPortal/card/TB/TB000002_V.do" },
+
     { id: "hana-mg", cat: "카드", kind: "신용", issuer: "하나", name: "MG+ S", tag: "2025-08-01 발급",
       status: "active", issued: "2025-08-01", benefit: "사용 중",
-      note: "25.09 명세서부터 확인됨 · 재참여 26.08~ · 혜택은 '혜택 검색'에 S 기준으로 정리" },
+      note: "25.09 명세서부터 확인됨 · 재참여 26.08~ · 혜택은 '혜택 검색'에 S 기준으로 정리 · 카드 자동납부: LG U+ 통신요금(요금 청구기관) 자동이체 2026-02-08 신청(2026-12-15 조회)" },
+
+    { id: "ins-samsung-ci", cat: "기타", kind: "보험", issuer: "삼성생명", name: "통합올인원CI보험(빈틈없이든든하게)", tag: "2018-04-06 개시 · 종신",
+      status: "active", issued: "2018-04-06", benefit: "월 105,300원 납입",
+      note: "2026-12-16 어카운트인포 보험 조회 기준 · 보장 종료 종신 · 납입 주기 매월 · 계좌 상태 정상" },
+
+    { id: "ins-samsung-silson", cat: "기타", kind: "보험", issuer: "삼성생명", name: "실손의료비1.0_기본[질병입원,표준]", tag: "2018-04-06 ~ 2094-04-06",
+      status: "active", issued: "2018-04-06", benefit: "실손 의료비 보장",
+      note: "2026-12-16 어카운트인포 보험 조회 기준 · 계좌 상태 정상" },
 
     { id: "hana-karrot", cat: "통장", kind: "통장", issuer: "하나은행", name: "당근머니 하나 통장", tag: "상시 상품",
       status: "wait", benefit: "최대 연 3% 이자 · 뽁기권 2배",
-      note: "가입 여부 미확인 · 기본 연 0.1%, 300만원까지, 월 최대 3만원 적립" },
+      note: "가입 여부 미확인 · 기본 연 0.1%, 300만원까지, 월 최대 3만원 적립 · 2026-12-16 내계좌한눈에 하나은행은 달달 하나 통장·하나제휴통장 2건뿐이라 미보유로 보임" },
 
     { id: "kb-gspay", cat: "통장", kind: "통장", issuer: "KB국민은행", name: "GS Pay통장", tag: "사진 이벤트 참여 여부 미확인",
       status: "wait", benefit: "추첨 · 1등 아이폰17 프로 256GB",
-      note: "GS Pay 사진알림 신청 + 응모 · 입금 시 파킹통장 금리 · 가입·응모 여부 미확인" },
+      note: "GS Pay 사진알림 신청 + 응모 · 입금 시 파킹통장 금리 · 가입·응모 여부 미확인 · 2026-12-16 KB 계좌는 KB국민ONE·별별통장2 2건뿐이라 GS Pay통장은 없는 것으로 보임" },
 
     { id: "nh-travel-check", cat: "카드", kind: "체크", issuer: "NH농협", name: "NH트래블리 체크", tag: "2024-10-08 해지",
       status: "done", issued: "2024-07-29", canceled: "2024-10-08", note: "체크라 신용 재참여 주기와 무관" },
@@ -3926,6 +3987,118 @@
 
     { id: "etc-own", cat: "기타", kind: "증권·기타", issuer: "카드사 밖", name: "참여 기록 (증권·휴대폰·쇼핑몰)", tag: "참고용",
       status: "wait", note: "카드사·은행이 아닌 곳(우리WON모바일 · 삼성생명 · M-STOCK · 오늘의집 등)에서 참여한 이벤트 사진이에요." }
+  ];
+
+  /* ══════════════════════════════════════════════════════════
+     3-1b. 계좌 전수 — 2026-12-16 어카운트인포(내계좌한눈에) 조회값
+     은행·저축은행·새마을금고·수협·우체국 30계좌 + 증권사 12곳 21계좌.
+     계좌번호는 적지 않는다. 잔고는 공개 페이지에 올리지 않고 서버(비공개)
+     card/accBal/{id}에서 읽어 로그인한 기기에서만 보이게 한다. */
+  var ACC = [
+    { g: "우리은행", k: "은행", rows: [
+      { id: "acc-wooribank-swallet", n: "삼성월렛머니우리통장", o: "2025-12-27" },
+      { id: "acc-wooribank-npay", n: "Npay머니우리통장", o: "2025-10-14" },
+      { id: "acc-wooribank-won", n: "WON통장", o: "2021-10-15" },
+      { id: "acc-wooribank-swallet-sav", n: "삼성월렛머니우리적금", o: "2025-12-27", m: "2026-12-27", t: "적금" }
+    ] },
+    { g: "신한은행", k: "은행", rows: [
+      { id: "acc-shinhan-youth", n: "신한 청년도약계좌", o: "2024-05-20", m: "2029-05-20", t: "적금" },
+      { id: "acc-shinhan-solmoim", n: "SOL모임통장", o: "2014-06-16" },
+      { id: "acc-shinhan-fx", n: "SOL트래블 외화예금", o: "2024-06-04", t: "외화" },
+      { id: "acc-shinhan-olive", n: "올리브영 SOL 통장", o: "2026-10-18" }
+    ] },
+    { g: "KB국민은행", k: "은행", rows: [
+      { id: "acc-kb-one", n: "KB국민ONE통장", o: "2022-03-07" },
+      { id: "acc-kb-byeol", n: "KB 별별통장2", o: "2026-09-01" }
+    ] },
+    { g: "NH농협은행", k: "은행", rows: [
+      { id: "acc-nh-housing", n: "주택청약종합저축", o: "2013-02-27", t: "청약" },
+      { id: "acc-nh-passbook", n: "보통예금", o: "2009-01-29" },
+      { id: "acc-nh-fx", n: "NH트래블리 외화예금", o: "2024-07-29", t: "외화", s: "idle" }
+    ] },
+    { g: "하나은행", k: "은행", rows: [
+      { id: "acc-hana-joint", n: "하나제휴통장", o: "2022-12-28" },
+      { id: "acc-hana-daldal", n: "달달 하나 통장", o: "2024-05-06" }
+    ] },
+    { g: "수협(회원조합)", k: "은행", rows: [
+      { id: "acc-suhyup-deposit", n: "만기단리예탁금", o: "2026-03-11", m: "2027-03-11", t: "예탁금" },
+      { id: "acc-suhyup-installment", n: "더플러스정기적금", o: "2026-03-11", m: "2027-03-11", t: "적금" }
+    ] },
+    { g: "카카오뱅크", k: "은행", rows: [
+      { id: "acc-kakao-main", n: "입출금통장", o: "2018-04-03" },
+      { id: "acc-kakao-saving", n: "카카오뱅크 저금통", o: "2020-03-21", s: "closing" },
+      { id: "acc-kakao-safe", n: "세이프박스", o: "2018-04-05", s: "closing" },
+      { id: "acc-kakao-fund", n: "키움더드림단기채증권투자신탁(채권)Ce", o: "2024-11-12", t: "펀드" }
+    ] },
+    { g: "토스뱅크", k: "은행", rows: [
+      { id: "acc-toss-main", n: "토스뱅크 통장", o: "2021-11-17" },
+      { id: "acc-toss-fx", n: "토스뱅크 외화보통예금", o: "2025-05-11", t: "외화" }
+    ] },
+    { g: "케이뱅크", k: "은행", rows: [
+      { id: "acc-kbank-main", n: "생활통장", o: "2023-10-09" }
+    ] },
+    { g: "새마을금고", k: "은행", rows: [
+      { id: "acc-mg-online", n: "온라인자립예탁금", o: "2025-07-22", t: "예탁금" }
+    ] },
+    { g: "저축은행", k: "은행", rows: [
+      { id: "acc-jt-jumpup", n: "JT 점프업II 저축예금_비대면", o: "2025-04-17" },
+      { id: "acc-daol-fi", n: "다올 FI 저축예금", o: "2022-10-21", s: "closing" }
+    ] },
+    { g: "SC제일은행", k: "은행", rows: [
+      { id: "acc-sc-h", n: "H 통장", o: "2024-10-30", s: "closing" }
+    ] },
+    { g: "경남은행", k: "은행", rows: [
+      { id: "acc-bnk-parking", n: "BNK 파킹통장", o: "2024-06-28" }
+    ] },
+    { g: "우체국", k: "은행", rows: [
+      { id: "acc-epost-main", n: "e-Postbank", o: "2025-01-13" }
+    ] },
+
+    { g: "토스증권", k: "증권", rows: [
+      { id: "acc-toss-sec", n: "종합계좌(기본)", o: "2021-04-12", t: "증권", note: "투자재산 보유 · 예수금 24,927원" }
+    ] },
+    { g: "카카오페이증권", k: "증권", rows: [
+      { id: "acc-kakaopay-sec", n: "종합계좌(모바일지점)", o: "2020-04-06", t: "증권", note: "투자재산 보유 · 예수금 69,056원" }
+    ] },
+    { g: "우리투자증권", k: "증권", rows: [
+      { id: "acc-woori-sec-1", n: "개인 계좌 1", o: "2021-01-11", t: "증권" },
+      { id: "acc-woori-sec-2", n: "개인 계좌 2", o: "2026-02-21", t: "증권" },
+      { id: "acc-woori-sec-3", n: "개인 계좌 3", o: "2026-02-21", t: "증권", note: "투자재산 보유 · 예수금 40원" },
+      { id: "acc-woori-sec-4", n: "개인 계좌 4", o: "2021-01-11", t: "증권" },
+      { id: "acc-woori-sec-5", n: "우리은행 연계 계좌 1", o: "2024-10-31", t: "증권" },
+      { id: "acc-woori-sec-6", n: "우리은행 연계 계좌 2", o: "2024-10-31", t: "증권" }
+    ] },
+    { g: "미래에셋증권", k: "증권", rows: [
+      { id: "acc-mirae-sec", n: "NDirect4 종합", o: "2020-06-09", t: "증권", note: "투자재산 보유" }
+    ] },
+    { g: "한국투자증권", k: "증권", rows: [
+      { id: "acc-hankuk-sec", n: "위탁계좌(고객센터)", o: "2021-03-31", t: "증권", note: "투자재산 보유" }
+    ] },
+    { g: "삼성증권", k: "증권", rows: [
+      { id: "acc-samsung-sec-1", n: "종합금융_한도제한", o: "2026-05-07", t: "증권" },
+      { id: "acc-samsung-sec-2", n: "종합(평생혜택 비대면)", o: "2024-05-30", t: "증권" },
+      { id: "acc-samsung-sec-3", n: "투신(N) CMA(비대면)", o: "2024-05-30", t: "CMA", s: "closing" }
+    ] },
+    { g: "KB증권", k: "증권", rows: [
+      { id: "acc-kb-sec", n: "Prime센터(은행연계) 01 종합위탁", o: "2021-07-07", t: "증권" }
+    ] },
+    { g: "NH투자증권", k: "증권", rows: [
+      { id: "acc-nh-sec", n: "스마트 증권매매(은행연계)", o: "2020-03-31", t: "증권", s: "idle" }
+    ] },
+    { g: "대신증권", k: "증권", rows: [
+      { id: "acc-daishin-1", n: "다이렉트3 종합투자상품", o: "2026-04-14", t: "증권" },
+      { id: "acc-daishin-2", n: "다이렉트3 해외증권상품", o: "2026-04-14", t: "증권" },
+      { id: "acc-daishin-3", n: "다이렉트3 벨런스 CMA", o: "2026-04-14", t: "CMA" }
+    ] },
+    { g: "키움증권", k: "증권", rows: [
+      { id: "acc-kiwoom-sec", n: "위탁종합", o: "2025-02-05", t: "증권" }
+    ] },
+    { g: "하나증권", k: "증권", rows: [
+      { id: "acc-hana-sec", n: "하나은행연계 Cyber 종합매매", o: "2024-09-27", t: "증권" }
+    ] },
+    { g: "현대차증권", k: "증권", rows: [
+      { id: "acc-hyundai-sec", n: "일반위탁(디지털PB센터)", o: "2025-11-11", t: "증권" }
+    ] }
   ];
 
   /* 카드사(발급사) 단위 '다음 이벤트' — 예전 카드사별 카드에 있던 문장을 카드 한 장에 붙인다 */
@@ -4125,7 +4298,7 @@
       period: "2026.12.01~12.31 (삼성월렛 머니 2026.10.01~12.31)",
       deadline: "2026-12-31", deadlineLabel: "12월 말 마감",
       url: "https://bridge.swalletevent.com/",
-      note: "결제수단: 네이버+스토어 결제창에서 SAMSUNG Pay 선택 필수 (일반 네이버페이 결제 제외) · ① 삼성월렛 머니: 최대 7.5% 적립 (기본 1.5% + 우리은행/삼성월렛머니 우리 통장 주계좌 설정 시 추가 1.5~6%, 추가 적립은 중복 불가) · ② 삼성(신용): 모니모 LINK → 3/5/10/15만↑ 1천/2천/4천/6천원 청구할인 (1회) · ③ KB(신용·체크): KB할인팩 → 5/10/15/30/100만↑ 2.5천/4천/6천/1.2만/3만원 청구할인 (1회) · ④ 신한(신용·체크): 마이샵 쿠폰 ON → 30만↑ 1.2만원 캐시백 · ⑤ 우리(신용·체크, 우리BC 제외): 우리WON 꾹 담기 → 3/5/10만↑ 1천/2천/4천원 청구할인 (1회) · ⑥ BC(신용·체크): 페이북 마이태그 → 3/5/10만↑ 1천/2천/4천원 청구할인 (1회) · ⑦ NH농협(개인신용): NH pay CATCH 담기 → 5/10/15만↑ 2천/4천/6천원 청구할인 (2회) · 우리·BC·NH는 12.07 시작 · 2026-12-16 등록 · 이벤트 안내: https://bridge.swalletevent.com/",
+      note: "결제수단: 네이버+스토어 결제창에서 SAMSUNG Pay 선택 필수 (일반 네이버페이 결제 제외) · ① 삼성월렛 머니: 최대 7.5% 적립 (기본 1.5% + 우리은행/삼성월렛머니 우리 통장 주계좌 설정 시 추가 1.5~6%, 추가 적립은 중복 불가) · ② 삼성(신용): 모니모 LINK → 3/5/10/15만↑ 1천/2천/4천/6천원 청구할인 (1회) · ③ KB(신용·체크): KB할인팩 → 5/10/15/30/100만↑ 2.5천/4천/6천/1.2만/3만원 청구할인 (1회) · ④ 신한(신용·체크): 마이샵 쿠폰 ON → 30만↑ 1.2만원 캐시백 · ⑤ 우리(신용·체크, 우리BC 제외): 우리WON 꾹 담기 → 3/5/10만↑ 1천/2천/4천원 청구할인 (1회) · ⑥ BC(신용·체크): 페이북 마이태그 → 3/5/10만↑ 1천/2천/4천원 청구할인 (1회) · ⑦ NH농협(개인신용): NH pay CATCH 담기 → 5/10/15만↑ 2천/4천/6천원 청구할인 (2회) · 우리·BC·NH는 12.07 시작 · 2026-12-16 등록 · 이미 삼성월렛머니우리통장 보유 중(2025-12-27 개설 · 연결 시 4.5% 적립 가능) · 이벤트 안내: https://bridge.swalletevent.com/",
       tasks: [
         { id: "pay", t: "네이버+스토어 결제창에서 SAMSUNG Pay 선택해 결제 (일반 네이버페이 결제 제외)" },
         { id: "money", t: "삼성월렛 머니 주계좌 설정 확인 (최대 7.5% 적립)" },
@@ -4188,7 +4361,7 @@
     return {
       dearliving: { checks: {}, day: {} },
       weight: {},
-      card: { ck: {}, amt: {}, note: {}, custom: {} },
+      card: { ck: {}, amt: {}, note: {}, custom: {}, accBal: {} },
       cardUsage: {}
     };
   }
@@ -4206,7 +4379,9 @@
         ck: (c.ck && typeof c.ck === "object") ? c.ck : {},
         amt: (c.amt && typeof c.amt === "object") ? c.amt : {},
         note: (c.note && typeof c.note === "object") ? c.note : {},
-        custom: (c.custom && typeof c.custom === "object") ? c.custom : {}
+        custom: (c.custom && typeof c.custom === "object") ? c.custom : {},
+        /* 계좌 잔고(2026-12-16 내계좌한눈에) — 공개 페이지에 안 올리고 서버에서만 읽는다 */
+        accBal: (c.accBal && typeof c.accBal === "object") ? c.accBal : {}
       },
       /* 이번 달 혜택 사용 기록: /cardUsage/{YYYY-MM}/{cardId}/{혜택이름} = {a:금액, n:횟수, h:[기록]} */
       cardUsage: (v.cardUsage && typeof v.cardUsage === "object") ? v.cardUsage : {}
@@ -6075,6 +6250,23 @@
         { cat: "온라인쇼핑", merchants: "무신사 · 지그재그 · W컨셉 · 브랜디", rate: 0.3, min: 30000, per: "", cap: "OTT·패션·멤버십 합산 월 10,000원", note: "전월 10만 원 이상 · 공식 홈페이지·앱 결제만 · 무신사는 오프라인 매장 포함(가맹점 구분 가능한 곳) · 간편결제 제외" },
         { cat: "멤버십", merchants: "네이버플러스 · 쿠팡 로켓와우", rate: 0.3, per: "정기결제", cap: "OTT·패션·멤버십 합산 월 10,000원", note: "전월 10만 원 이상 · 공식 홈페이지·앱 정기결제만" }
       ]
+    },
+    {
+      id: "hyundai_dept_card",
+      name: "현대백화점카드",
+      issuer: "현대백화점(자체 발급)",
+      type: "신용(전용)",
+      reward: "즉시 할인",
+      spend: "4개월 차부터 직전 4개월 1건 이상(금액 무관)",
+      cap: "5% 할인 쿠폰 월 3매 · 주차권 월 2매",
+      key: "백화점 5% · 무이자 2~3개월 · 2시간 무료주차 2매",
+      warn: "더현대·현대백화점·커넥트현대·현대아울렛·더현대Hi에서만 써요. 임대매장·명품·가전·식품·식당가·푸드코트·할인매장은 5% 할인에서 빠지고, 주차권은 청구서를 받은 다음 달 1일에 백화점 앱으로 들어와요.",
+      excl: "임대매장 · 명품 · 가전 · 식품 · 식당가 · 푸드코트 · 할인매장",
+      benefits: [
+        { cat: "백화점", merchants: "더현대 · 현대백화점 · 커넥트현대 · 현대아울렛 · 더현대Hi", rate: 0.05, per: "매월 3매 자동 적용", cap: "쿠폰 3매", note: "오프라인 정상 상품 결제만 · 가입~3개월 차는 실적 무관, 4개월 차부터 직전 4개월 1건 이상이면 계속" },
+        { cat: "무이자할부", merchants: "5만 원 이상 결제", free: "연중 2~3개월", per: "", cap: "", note: "카드사가 정한 기간에 5만 원 이상 결제할 때" },
+        { cat: "무료주차", merchants: "현대백화점 APP", free: "2시간 무료주차권 2매", per: "월 1회", cap: "", note: "백화점 청구서를 받으면 익월 1일에 앱으로 지급" }
+      ]
     }
   ];
   /* ══════ 만든 달(발급월) · 지금 혜택 가능한지 ══════
@@ -6097,7 +6289,8 @@
     samsung_wconcept:   { issue: "", key: 0, sub: "발급일 미확인", ready: false, stat: "전월 실적 확인", detail: "30만 · 해외 1.5%는 실적 무관" },
     shinhan_gs_prime_check: { issue: "", key: 0, sub: "발급일 미확인", ready: true, stat: "바로 혜택 가능", detail: "실적 무관 · GS리테일 1%" },
     shinhan_sol_travel_check: { issue: "", key: 0, sub: "발급일 미확인", ready: true, stat: "바로 혜택 가능", detail: "해외 수수료 면제 무실적 · 국내 30만" },
-    epost_gaedeuk_check: { issue: "", key: 0, sub: "발급일 미확인", ready: false, stat: "전월 실적 확인", detail: "10만 · 기본 0.3%는 실적 무관" }
+    epost_gaedeuk_check: { issue: "", key: 0, sub: "발급일 미확인", ready: false, stat: "전월 실적 확인", detail: "10만 · 기본 0.3%는 실적 무관" },
+    hyundai_dept_card:  { issue: "", key: 0, sub: "발급일 미확인 · 자체 발급", ready: false, stat: "직전 4개월 1건↑", detail: "5% 쿠폰 3매 · 금액 무관" }
   };
 
   /* 혜택 한 줄에 붙는 값: [오른쪽 큰 글씨(1회·건당·1일 한도 → 없으면 월 한도), 아래 작은 글씨(월 한도·실적 구간), 월 한도(원), 월 횟수, 통합 한도 이름, 1회 기준금액]
@@ -6619,16 +6812,81 @@
     var html = "";
     OWN_TBL.forEach(function (tb) {
       var cols = tb.head.length;
-      var rows = mtRow("주기", tb.rows[0].cells);
+      var rows = mtRow(tb.rows[0].lab || "주기", tb.rows[0].cells);
       rows += '<span class="mlab">카드</span>' + tb.head.map(function (nm, j) {
         return '<span class="mc mc--hd' + (tb.hot[j] ? " mc--hot" : "") + '"><span class="cobox">' + esc(nm) + "</span></span>";
       }).join("");
-      rows += mtRow("신용", tb.rows[1].cells);
-      rows += mtRow("체크", tb.rows[2].cells);
+      for (var ri = 1; ri < tb.rows.length; ri++) rows += mtRow(tb.rows[ri].lab, tb.rows[ri].cells);
       html += '<div class="mblk"><div class="mgrid" style="grid-template-columns:34px repeat(' + cols + ',minmax(0,1fr))">' + rows + "</div></div>";
     });
     box.innerHTML = html;
     if ($("cOwnTblMeta")) $("cOwnTblMeta").textContent = "15곳 · 앞 8열 + 뒤 7열";
+  }
+
+  /* ══════ 🏦 계좌 전수 (2026-12-16 내계좌한눈에) ══════
+     잔고는 공개 페이지에 적지 않고 서버(비공개) card/accBal/{id}에서만 읽는다. */
+  function accBalOf(id) {
+    var v = pathGet(S, "card/accBal/" + id);
+    if (v === undefined || v === null || v === "") return null;
+    var n = Number(digits(String(v)));
+    return isNaN(n) ? null : n;
+  }
+  function accD(d) { return d ? String(d).slice(2).replace(/-/g, ".") : ""; }
+  function accWon(n) { return n === null ? '<span class="none">—</span>' : nf(n) + "원"; }
+  function renderAAcc() {
+    var box = $("cAccList");
+    if (!box) return;
+    var total = 0, known = 0, bankN = 0, secN = 0, idleN = 0, closeN = 0, matN = 0;
+    var mats = [], html = "";
+    ACC.forEach(function (g) {
+      var gsum = 0, gknown = false, rowsHTML = "";
+      g.rows.forEach(function (r) {
+        var b = accBalOf(r.id);
+        if (b !== null) { gsum += b; total += b; known++; gknown = true; }
+        if (g.k === "은행") bankN++; else secN++;
+        if (r.s === "idle") idleN++;
+        if (r.s === "closing") closeN++;
+        var m = ['<span>개설 ' + accD(r.o) + "</span>"];
+        if (r.t) m.push("<span>" + esc(r.t) + "</span>");
+        if (r.m) {
+          var dd = daysTo(r.m);
+          matN++;
+          m.push('<span class="mat">만기 ' + accD(r.m) + (dd !== null && dd >= 0 ? " · " + ddayText(r.m) : "") + "</span>");
+          mats.push({ d: r.m, g: g.g, n: r.n, id: r.id, dd: dd });
+        }
+        if (r.s === "idle") m.push('<span class="st2">비활동성</span>');
+        if (r.s === "closing") m.push('<span class="st2">해지 신청</span>');
+        if (r.note) m.push("<span>" + esc(r.note) + "</span>");
+        rowsHTML += '<div class="accr' + (r.s ? " off" : "") + '">' +
+          '<div class="l"><div class="n">' + esc(r.n) + '</div><div class="m">' + m.join("") + "</div></div>" +
+          '<div class="r">' + accWon(b) + "</div></div>";
+      });
+      html += '<div class="accg"><div class="accg__h"><div class="nm">' + esc(g.g) +
+        '<i>' + g.rows.length + '계좌</i></div><div class="sm">' + (gknown ? nf(gsum) + '원' : '—') + '</div></div>' +
+        rowsHTML + "</div>";
+    });
+    box.innerHTML = html;
+
+    if ($("cAccMeta")) $("cAccMeta").textContent = "2026-12-16 조회 · 은행 " + bankN + " · 증권 " + secN;
+    if ($("cAccSum")) $("cAccSum").innerHTML =
+      '<div><div class="k">잔고 합계 (2026-12-16)</div><div class="v">' +
+        (known ? nf(total) + "<small>원</small>" : "—") + "</div></div>" +
+      "<div><div class=\"k\">계좌</div><div class=\"v\">" + (bankN + secN) +
+        "<small>개 · 은행 " + bankN + " / 증권 " + secN + "</small></div></div>" +
+      '<div><div class="k">만기 있는 계좌</div><div class="v">' + matN + "<small>개</small></div></div>" +
+      '<div><div class="k">비활동성 · 해지 신청</div><div class="v">' + (idleN + closeN) + "<small>개</small></div></div>";
+
+    var mbox = $("cAccMat");
+    if (mbox) {
+      mats.sort(function (a, b) { return String(a.d).localeCompare(String(b.d)); });
+      var list = mats.filter(function (e) { return e.dd === null || e.dd >= 0; });
+      mbox.innerHTML = list.map(function (e) {
+        var soon = e.dd !== null && e.dd <= 30;
+        return '<div class="row' + (soon ? "" : " mid") + '"><span class="dd">' + (e.dd !== null ? ddayText(e.d) : "") + "</span>" +
+          '<span class="nm">' + esc(e.n) + "<i>" + esc(e.g) + " · 만기 " + accD(e.d) + "</i></span>" +
+          '<span class="am">' + accWon(accBalOf(e.id)) + "</span></div>";
+      }).join("");
+    }
   }
 
   /* 카드 한 장에 붙는 참여 이력 · 사진 (접힘) */
@@ -7026,6 +7284,7 @@
     renderCStats();
     if (!isRemote || !inFocus("#cBenList")) renderCBen();
     renderCOwnTbl();
+    renderAAcc();
     renderCTimeline();
     if (!isRemote || !inFocus("#cList")) renderCList();
     if (!isRemote || !inFocus("#cEvList")) renderCEv();
