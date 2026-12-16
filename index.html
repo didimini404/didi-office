@@ -952,8 +952,9 @@
   /* ── 계좌 전수 (내계좌한눈에 2026-12-16) ── */
   .accsum{display:grid; grid-template-columns:1fr 1fr; background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden}
   .accsum > div{padding:8px 11px}
-  .accsum > div:nth-child(even){border-left:1px solid var(--line2)}
-  .accsum > div:nth-child(n+3){border-top:1px solid var(--line2)}
+  .accsum > div:first-child{grid-column:1/-1}
+  .accsum > div:nth-child(2){border-right:1px solid var(--line2)}
+  .accsum > div:nth-child(n+2){border-top:1px solid var(--line2)}
   .accsum .k{font-size:10px; color:var(--muted); font-weight:650}
   .accsum .v{font-size:14.5px; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums; margin-top:1px}
   .accsum .v small{font-size:10.5px; font-weight:700; color:var(--muted); margin-left:2px}
@@ -964,12 +965,10 @@
   .accmat .row.mid .dd{color:#B0742A}
   .accmat .row .nm{flex:1 1 auto; min-width:0; font-weight:750; letter-spacing:-.02em}
   .accmat .row .nm i{font-style:normal; display:block; font-size:10px; font-weight:650; color:var(--muted); letter-spacing:-.03em}
-  .accmat .row .am{flex:0 0 auto; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.02em}
   .accg{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md); padding:8px 11px 9px; margin-top:7px}
   .accg__h{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding-bottom:5px; border-bottom:1px solid var(--line2)}
   .accg__h .nm{font-size:12.5px; font-weight:850; letter-spacing:-.03em}
   .accg__h .nm i{font-style:normal; font-size:10px; font-weight:650; color:var(--muted); margin-left:5px; letter-spacing:-.03em}
-  .accg__h .sm{flex:0 0 auto; font-size:11px; font-weight:800; color:var(--ink2); font-variant-numeric:tabular-nums}
   .accr{display:flex; align-items:flex-start; justify-content:space-between; gap:8px; padding:5px 0}
   .accr + .accr{border-top:1px dashed var(--line2)}
   .accr .l{min-width:0}
@@ -977,10 +976,7 @@
   .accr .m{display:flex; flex-wrap:wrap; gap:1px 7px; margin-top:2px; font-size:10px; font-weight:650; color:var(--muted); font-variant-numeric:tabular-nums}
   .accr .m .mat{color:#C0392B; font-weight:800}
   .accr .m .st2{color:#B0742A; font-weight:750}
-  .accr .r{flex:0 0 auto; text-align:right; font-size:12px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.02em; padding-top:1px}
-  .accr .r .none{color:var(--muted); font-weight:700}
   .accr.off .n{color:var(--ink2)}
-  .accr.off .r{color:var(--muted)}
 
   /* 버튼식 필터(칩) — 구분 · 상태 두 줄 */
   .filters--chips{display:flex; flex-wrap:nowrap; gap:5px; align-items:center; margin-bottom:7px; overflow-x:auto; scrollbar-width:none}
@@ -1449,7 +1445,7 @@
         <div class="accsum" id="cAccSum"></div>
         <div class="accmat" id="cAccMat"></div>
         <div id="cAccList"></div>
-        <p class="hint" style="margin-top:9px">2026-12-16 어카운트인포(내계좌한눈에)에서 조회한 <b>계좌 51개</b>예요 · 계좌번호는 넣지 않았어요. 잔고는 그날 조회값이라 지금과 다를 수 있고, <b>금액은 공개 페이지가 아니라 로그인한 이 기기에서만 서버(비공개)에서 불러와요.</b></p>
+        <p class="hint" style="margin-top:9px">2026-12-16 어카운트인포(내계좌한눈에)에서 조회한 <b>계좌 51개</b>예요 · 계좌번호와 <b>잔고 금액은 넣지 않았어요.</b> 기관·상품 종류·개설일·만기일만 봐요.</p>
       </section>
 
       <section class="block">
@@ -3746,7 +3742,7 @@
         { id: "agree", t: "월말 마케팅 수신 동의 유지" },
         { id: "gift", t: "12/16 5,000원 상품권 확인" }
       ],
-      note: "최고 연 4.5%(200만원 한도) · 상품권·쿠폰·포인트로 낸 금액은 실적 제외 · 거래우대 이율은 셋째 주 마지막 영업일 익일부터 · 2026-10-18 개설 · 2026-12-16 잔고 0원" },
+      note: "최고 연 4.5%(200만원 한도) · 상품권·쿠폰·포인트로 낸 금액은 실적 제외 · 거래우대 이율은 셋째 주 마지막 영업일 익일부터 · 2026-10-18 개설" },
 
     { id: "sollink", cat: "통장", kind: "증권", issuer: "신한", name: "SOL링크 (신한투자증권)", tag: "기존 신한 통장 전환",
       status: "wait", focus: true, benefit: "~5만원",
@@ -3773,7 +3769,7 @@
     { id: "kb-star", cat: "통장", kind: "통장", issuer: "KB", name: "별별통장2", tag: "2026-09-01 개설",
       status: "wait",
       tasks: [{ id: "chk", t: "앱에서 보유·이벤트 참여 상태 확인" }],
-      note: "2026-12-16 내계좌한눈에 확인(KB국민은행 낙성대역 · 2026-09-01 개설) · 잔고는 보유 현황의 계좌 전수에 · 캘린더 기록만 있고 메일 안내는 없었음" },
+      note: "2026-12-16 내계좌한눈에 확인(KB국민은행 낙성대역 · 2026-09-01 개설) · 캘린더 기록만 있고 메일 안내는 없었음" },
 
     { id: "upbit", cat: "기타", kind: "가상자산", issuer: "업비트", name: "고객확인 재이행", tag: "입출금 제한",
       status: "wait",
@@ -3782,8 +3778,8 @@
 
     { id: "kiwoom", cat: "기타", kind: "증권", issuer: "키움증권", name: "휴면 전환 예정", tag: "장기 미사용",
       status: "wait",
-      tasks: [{ id: "chk", t: "잔고·휴면 전환 여부 확인" }],
-      note: "2026-08-06 · 09-04 사전 안내 · 2026-12-16 위탁종합(2025-02-05 개설) 잔고 0원 · 활동성 계좌로 확인" },
+      tasks: [{ id: "chk", t: "휴면 전환 여부 확인" }],
+      note: "2026-08-06 · 09-04 사전 안내 · 2026-12-16 위탁종합(2025-02-05 개설) · 활동성 계좌로 확인" },
 
     { id: "kb-kakaopay", cat: "카드", kind: "신용", issuer: "KB", name: "카카오페이 25만 → 22만", tag: "2026-11-30 마감",
       status: "done", benefit: "22만원 (미신청)", note: "노리2 보유 이력 확인이 먼저여서 신청 없이 마감" },
@@ -3992,8 +3988,7 @@
   /* ══════════════════════════════════════════════════════════
      3-1b. 계좌 전수 — 2026-12-16 어카운트인포(내계좌한눈에) 조회값
      은행·저축은행·새마을금고·수협·우체국 30계좌 + 증권사 12곳 21계좌.
-     계좌번호는 적지 않는다. 잔고는 공개 페이지에 올리지 않고 서버(비공개)
-     card/accBal/{id}에서 읽어 로그인한 기기에서만 보이게 한다. */
+     계좌번호는 적지 않고, 잔고 금액도 다루지 않는다(2026-12-16 다미 님 요청). */
   var ACC = [
     { g: "우리은행", k: "은행", rows: [
       { id: "acc-wooribank-swallet", n: "삼성월렛머니우리통장", o: "2025-12-27" },
@@ -4361,7 +4356,7 @@
     return {
       dearliving: { checks: {}, day: {} },
       weight: {},
-      card: { ck: {}, amt: {}, note: {}, custom: {}, accBal: {} },
+      card: { ck: {}, amt: {}, note: {}, custom: {} },
       cardUsage: {}
     };
   }
@@ -4379,9 +4374,7 @@
         ck: (c.ck && typeof c.ck === "object") ? c.ck : {},
         amt: (c.amt && typeof c.amt === "object") ? c.amt : {},
         note: (c.note && typeof c.note === "object") ? c.note : {},
-        custom: (c.custom && typeof c.custom === "object") ? c.custom : {},
-        /* 계좌 잔고(2026-12-16 내계좌한눈에) — 공개 페이지에 안 올리고 서버에서만 읽는다 */
-        accBal: (c.accBal && typeof c.accBal === "object") ? c.accBal : {}
+        custom: (c.custom && typeof c.custom === "object") ? c.custom : {}
       },
       /* 이번 달 혜택 사용 기록: /cardUsage/{YYYY-MM}/{cardId}/{혜택이름} = {a:금액, n:횟수, h:[기록]} */
       cardUsage: (v.cardUsage && typeof v.cardUsage === "object") ? v.cardUsage : {}
@@ -6824,25 +6817,16 @@
   }
 
   /* ══════ 🏦 계좌 전수 (2026-12-16 내계좌한눈에) ══════
-     잔고는 공개 페이지에 적지 않고 서버(비공개) card/accBal/{id}에서만 읽는다. */
-  function accBalOf(id) {
-    var v = pathGet(S, "card/accBal/" + id);
-    if (v === undefined || v === null || v === "") return null;
-    var n = Number(digits(String(v)));
-    return isNaN(n) ? null : n;
-  }
+     잔고 금액은 표시하지 않는다(2026-12-16 다미 님 요청) — 계좌 목록·만기만. */
   function accD(d) { return d ? String(d).slice(2).replace(/-/g, ".") : ""; }
-  function accWon(n) { return n === null ? '<span class="none">—</span>' : nf(n) + "원"; }
   function renderAAcc() {
     var box = $("cAccList");
     if (!box) return;
-    var total = 0, known = 0, bankN = 0, secN = 0, idleN = 0, closeN = 0, matN = 0;
+    var bankN = 0, secN = 0, idleN = 0, closeN = 0, matN = 0;
     var mats = [], html = "";
     ACC.forEach(function (g) {
-      var gsum = 0, gknown = false, rowsHTML = "";
+      var rowsHTML = "";
       g.rows.forEach(function (r) {
-        var b = accBalOf(r.id);
-        if (b !== null) { gsum += b; total += b; known++; gknown = true; }
         if (g.k === "은행") bankN++; else secN++;
         if (r.s === "idle") idleN++;
         if (r.s === "closing") closeN++;
@@ -6852,25 +6836,22 @@
           var dd = daysTo(r.m);
           matN++;
           m.push('<span class="mat">만기 ' + accD(r.m) + (dd !== null && dd >= 0 ? " · " + ddayText(r.m) : "") + "</span>");
-          mats.push({ d: r.m, g: g.g, n: r.n, id: r.id, dd: dd });
+          mats.push({ d: r.m, g: g.g, n: r.n, dd: dd });
         }
         if (r.s === "idle") m.push('<span class="st2">비활동성</span>');
         if (r.s === "closing") m.push('<span class="st2">해지 신청</span>');
         if (r.note) m.push("<span>" + esc(r.note) + "</span>");
         rowsHTML += '<div class="accr' + (r.s ? " off" : "") + '">' +
-          '<div class="l"><div class="n">' + esc(r.n) + '</div><div class="m">' + m.join("") + "</div></div>" +
-          '<div class="r">' + accWon(b) + "</div></div>";
+          '<div class="l"><div class="n">' + esc(r.n) + '</div><div class="m">' + m.join("") + "</div></div></div>";
       });
       html += '<div class="accg"><div class="accg__h"><div class="nm">' + esc(g.g) +
-        '<i>' + g.rows.length + '계좌</i></div><div class="sm">' + (gknown ? nf(gsum) + '원' : '—') + '</div></div>' +
+        '<i>' + g.rows.length + '계좌</i></div></div>' +
         rowsHTML + "</div>";
     });
     box.innerHTML = html;
 
     if ($("cAccMeta")) $("cAccMeta").textContent = "2026-12-16 조회 · 은행 " + bankN + " · 증권 " + secN;
     if ($("cAccSum")) $("cAccSum").innerHTML =
-      '<div><div class="k">잔고 합계 (2026-12-16)</div><div class="v">' +
-        (known ? nf(total) + "<small>원</small>" : "—") + "</div></div>" +
       "<div><div class=\"k\">계좌</div><div class=\"v\">" + (bankN + secN) +
         "<small>개 · 은행 " + bankN + " / 증권 " + secN + "</small></div></div>" +
       '<div><div class="k">만기 있는 계좌</div><div class="v">' + matN + "<small>개</small></div></div>" +
@@ -6883,8 +6864,7 @@
       mbox.innerHTML = list.map(function (e) {
         var soon = e.dd !== null && e.dd <= 30;
         return '<div class="row' + (soon ? "" : " mid") + '"><span class="dd">' + (e.dd !== null ? ddayText(e.d) : "") + "</span>" +
-          '<span class="nm">' + esc(e.n) + "<i>" + esc(e.g) + " · 만기 " + accD(e.d) + "</i></span>" +
-          '<span class="am">' + accWon(accBalOf(e.id)) + "</span></div>";
+          '<span class="nm">' + esc(e.n) + "<i>" + esc(e.g) + " · 만기 " + accD(e.d) + "</i></span></div>";
       }).join("");
     }
   }
