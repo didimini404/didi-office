@@ -3335,6 +3335,7 @@
       pts.forEach(function (q) { if (q.date <= todayKey()) latestPt = q; });
       wSelected = (latestPt || pts[pts.length - 1]).date;
     }
+    renderCBenChips();   /* 개인 데이터 로드 뒤 빠른 키워드 칩을 채운다 */
     renderWExcl();
     PRIV_READY = true;
   }
