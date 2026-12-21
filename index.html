@@ -529,6 +529,9 @@
   .detail .d-delta{font-size:11.5px; font-weight:750; margin-left:6px; font-variant-numeric:tabular-nums}
   .detail .d-note{font-size:11px; color:var(--muted); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .detail .d-health{font-size:11px; font-weight:700; color:var(--acc-ink); margin-top:3px; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .detail .d-health .wmacro{white-space:nowrap}
+  .detail .d-health .wmacro i{font-style:normal; margin:0 2px; opacity:.6}
+  .detail .d-health .wmacro .mp{display:inline-block; padding:0 4px; border-radius:6px; background:var(--acc-soft); font-weight:850}
 
   /* ── 건강 기록(걸음·수면·운동·활동 칼로리): didi-steps 앱이 채우는 칸 ── */
   .hbox{margin-top:4px; padding-top:13px; border-top:1px solid var(--line2)}
@@ -547,12 +550,17 @@
   #wHealthTable th, #wHealthTable td{padding:7px 5px; font-size:10.5px; white-space:normal; line-height:1.25}
   #wHealthTable th{font-size:9.5px; padding:7px 5px}
   #wHealthTable th:first-child, #wHealthTable td:first-child{width:52px; padding-left:9px; text-align:left}
-  #wHealthTable th:nth-child(2), #wHealthTable td:nth-child(2){width:74px; text-align:left}
+  #wHealthTable th:nth-child(2), #wHealthTable td:nth-child(2){width:96px; text-align:left}
   #wHealthTable th:nth-child(3), #wHealthTable td:nth-child(3){width:80px; text-align:left}
   #wHealthTable th:nth-child(4), #wHealthTable td:nth-child(4){text-align:left; padding-right:9px}
   #wHealthTable .hm{color:var(--muted); font-weight:700; font-size:9.5px}
   #wHealthTable .h1{display:block; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap}
   #wHealthTable .h2{display:block; font-size:9px; color:var(--muted); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  /* 탄·단·지 요약 칩 — 좁으면 두 줄로 접히고, 단백질만 진한 색으로 눈에 띄게 */
+  #wHealthTable .h2.hm-macro{display:flex; flex-wrap:wrap; align-items:baseline; gap:0 3px; white-space:normal; overflow:visible; text-overflow:clip; line-height:1.35}
+  #wHealthTable .hm-macro .mi{white-space:nowrap}
+  #wHealthTable .hm-macro .mi + .mi::before{content:"·"; margin-right:3px; opacity:.65}
+  #wHealthTable .hm-macro .mp{color:var(--acc-ink); font-weight:800}
   #wHealthTable tr.today td{background:var(--acc-soft)}
   #wHealthTable tr.today td:first-child{font-weight:800; color:var(--acc-ink)}
 
@@ -631,6 +639,17 @@
   .h3 .ilab{font-size:9px}
   .h3 .iunit{font-size:8.5px}
   .h3 input{font-size:13.5px}
+  /* 탄·단·지 입력칸 — 숫자 스피너 숨김, 단백질 라벨은 진한 색 */
+  .h3.hm{margin-bottom:0}
+  .h3.hm input[type="number"]{-moz-appearance:textfield; appearance:textfield}
+  .h3.hm input[type="number"]::-webkit-outer-spin-button,
+  .h3.hm input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+  .h3.hm .ibox--p .ilab{color:var(--acc-ink)}
+  @media (max-width:359px){
+    .h3.hm .ibox{padding:0 5px; gap:2px}
+    .h3.hm .ilab{font-size:8.5px}
+    .h3.hm input{font-size:12.5px}
+  }
 
   /* 수면·운동 — 왼쪽 라벨 + 오른쪽 입력이 한 칸 안에서 폭 끝까지 */
   .irows{display:flex; flex-direction:column; gap:6px}
@@ -1363,6 +1382,28 @@
           <label class="mfield full"><span class="ilab">컨디션·증상 메모</span><textarea id="wNote" rows="2" data-minh="30" placeholder="식후 체중 / 컨디션 메모"></textarea></label>
         </div>
 
+        <div class="wsub">
+          <span class="wsub__t">탄·단·지</span>
+          <span class="wmeta">하루 합계 · g</span>
+        </div>
+        <div class="h3 hm">
+          <label class="ibox">
+            <span class="ilab">탄수화물</span>
+            <input type="number" id="wCarbs" inputmode="decimal" step="0.1" min="0" max="1000" autocomplete="off" placeholder="61" aria-label="탄수화물 g">
+            <span class="iunit">g</span>
+          </label>
+          <label class="ibox ibox--p">
+            <span class="ilab">단백질</span>
+            <input type="number" id="wProtein" inputmode="decimal" step="0.1" min="0" max="1000" autocomplete="off" placeholder="12" aria-label="단백질 g">
+            <span class="iunit">g</span>
+          </label>
+          <label class="ibox">
+            <span class="ilab">지방</span>
+            <input type="number" id="wFat" inputmode="decimal" step="0.1" min="0" max="1000" autocomplete="off" placeholder="12.1" aria-label="지방 g">
+            <span class="iunit">g</span>
+          </label>
+        </div>
+
         <div class="kcalbar" id="wKcalBar" hidden>
           <span>섭취 <b id="wKbIn">–</b>kcal</span>
           <span>활동 <b id="wKbOut">–</b>kcal</span>
@@ -1381,7 +1422,7 @@
         <div class="tblwrap" style="border:0">
           <table id="wHealthTable"></table>
         </div>
-        <p class="hint wnote">didi-steps에서 받은 값이에요. 앱에서 저장하면 자동으로 채워져요.</p>
+        <p class="hint wnote">didi-steps에서 받은 값이에요. 탄·단·지는 기록에서 직접 적어요.</p>
       </div>
 
       <details class="card wcard wexcl excl">
@@ -4403,6 +4444,8 @@
     return {
       w: null, water: 0, b: "", l: "", s: "", d: "", note: "",
       steps: null, activeKcal: null, inKcal: null, sleepMinutes: null, sleepText: "", workouts: "",
+      /* 탄·단·지(g) — 하루 합계. 소수점 1자리까지, 비어 있으면 null */
+      carbs: null, protein: null, fat: null,
       /* didi-steps 1.3 이 삼성 헬스에서 읽어 채우는 체지방 — 사용자가 입력하는 칸은 아니다 */
       bodyFatPct: null, bodyFatKg: null
     };
@@ -4412,6 +4455,24 @@
     var n = Number(v);
     if (!isFinite(n) || n < 0) return null;
     return Math.round(n);
+  }
+  /* 탄·단·지 — 0~1000g, 소수점 1자리. 값이 없으면 null */
+  function wGOrNull(v) {
+    if (v === null || v === undefined || v === "") return null;
+    var n = Number(v);
+    if (!isFinite(n) || n < 0 || n > 1000) return null;
+    return Math.round(n * 10) / 10;
+  }
+  function wGFmt(n) {
+    return String(Math.round(Number(n) * 10) / 10);
+  }
+  /* 탄·단·지 요약 칩 HTML — 값이 있는 항목만, 단백질은 .mp 로 눈에 띄게 */
+  function wMacroChip(o) {
+    var out = [];
+    if (typeof o.carbs === "number") out.push('<span class="mi">탄 ' + wGFmt(o.carbs) + "g</span>");
+    if (typeof o.protein === "number") out.push('<span class="mi mp">단 ' + wGFmt(o.protein) + "g</span>");
+    if (typeof o.fat === "number") out.push('<span class="mi">지 ' + wGFmt(o.fat) + "g</span>");
+    return out.length ? '<span class="h2 hm-macro">' + out.join("") + "</span>" : "";
   }
   function wNorm(o) {
     var out = wBlank();
@@ -4427,6 +4488,9 @@
     out.steps = wNumOrNull(o.steps);
     out.activeKcal = wNumOrNull(o.activeKcal);
     out.inKcal = wNumOrNull(o.inKcal);
+    out.carbs = wGOrNull(o.carbs);
+    out.protein = wGOrNull(o.protein);
+    out.fat = wGOrNull(o.fat);
     out.sleepMinutes = wNumOrNull(o.sleepMinutes);
     out.sleepText = typeof o.sleepText === "string" ? o.sleepText : "";
     out.workouts = typeof o.workouts === "string" ? o.workouts : "";
@@ -4716,6 +4780,12 @@
     $("wDNote").textContent = wGetDay(p.date).note || "메모 없음";
     var hd = wGetDay(p.date);
     var bits = [];
+    /* 탄·단·지 — 줄 끝에서 잘리지 않게 맨 앞에 둔다. 단백질은 칩처럼 강조 */
+    var mb = [];
+    if (typeof hd.carbs === "number") mb.push('<span class="mi">탄 ' + wGFmt(hd.carbs) + "g</span>");
+    if (typeof hd.protein === "number") mb.push('<span class="mi mp">단 ' + wGFmt(hd.protein) + "g</span>");
+    if (typeof hd.fat === "number") mb.push('<span class="mi">지 ' + wGFmt(hd.fat) + "g</span>");
+    if (mb.length) bits.push('<span class="wmacro">' + mb.join("<i>·</i>") + "</span>");
     if (typeof hd.bodyFatKg === "number") {
       bits.push("체지방 " + hd.bodyFatKg.toFixed(1) + "kg" +
         (typeof hd.bodyFatPct === "number" ? " (" + hd.bodyFatPct.toFixed(1) + "%)" : ""));
@@ -4725,9 +4795,9 @@
     if (typeof hd.steps === "number") bits.push(hd.steps.toLocaleString("ko-KR") + "보");
     if (typeof hd.activeKcal === "number") bits.push(hd.activeKcal.toLocaleString("ko-KR") + "kcal");
     if (typeof hd.inKcal === "number") bits.push("섭취 " + hd.inKcal.toLocaleString("ko-KR") + "kcal");
-    if (hd.sleepText) bits.push("수면 " + hd.sleepText);
-    if (hd.workouts) bits.push(hd.workouts);
-    $("wDHealth").textContent = bits.join(" · ");
+    if (hd.sleepText) bits.push(esc("수면 " + hd.sleepText));
+    if (hd.workouts) bits.push(esc(hd.workouts));
+    $("wDHealth").innerHTML = bits.join(" · ");
     $("wDHealth").style.display = bits.length ? "block" : "none";
     $("wOpenDay").onclick = function () { wSelectDate(p.date); };
   }
@@ -4751,7 +4821,8 @@
       var hasSteps = typeof o.steps === "number";
       var hasKcal = typeof o.activeKcal === "number";
       var hasIn = typeof o.inKcal === "number";
-      if (hasSteps || hasKcal || hasIn || o.sleepText || o.workouts ||
+      var macroChip = wMacroChip(o);
+      if (hasSteps || hasKcal || hasIn || macroChip || o.sleepText || o.workouts ||
           typeof o.bodyFatPct === "number" || typeof o.bodyFatKg === "number") have++;
       var dd = parseYMD(d);
       var sleepMain = "—", sleepSub = "";
@@ -4768,7 +4839,7 @@
         (hasIn ? '<span class="h2">섭취 ' + o.inKcal.toLocaleString("ko-KR") + "kcal</span>" : "") +
         (typeof o.bodyFatPct === "number" || typeof o.bodyFatKg === "number"
           ? '<span class="h2">체지방 ' + (typeof o.bodyFatPct === "number" ? o.bodyFatPct.toFixed(1) + "%" : o.bodyFatKg.toFixed(1) + "kg") + "</span>"
-          : "") + "</td>" +
+          : "") + macroChip + "</td>" +
         '<td><span class="h1">' + esc(sleepMain) + "</span>" +
         (sleepSub ? '<span class="h2">' + esc(sleepSub) + "</span>" : "") + "</td>" +
         "<td>" + (o.workouts ? esc(o.workouts) : '<span class="h2">—</span>') + "</td>" +
@@ -4816,6 +4887,9 @@
     $("wSteps").value = (typeof d.steps === "number") ? d.steps.toLocaleString("ko-KR") : "";
     $("wKcal").value = (typeof d.activeKcal === "number") ? String(d.activeKcal) : "";
     $("wInKcal").value = (typeof d.inKcal === "number") ? String(d.inKcal) : "";
+    $("wCarbs").value = (typeof d.carbs === "number") ? String(d.carbs) : "";
+    $("wProtein").value = (typeof d.protein === "number") ? String(d.protein) : "";
+    $("wFat").value = (typeof d.fat === "number") ? String(d.fat) : "";
     $("wSleepText").value = d.sleepText || "";
     $("wWorkouts").value = d.workouts || "";
     $("wHealthTag").textContent = (typeof d.steps === "number" || d.sleepText || typeof d.bodyFatPct === "number") ? "앱에서 받은 값" : "didi-steps 앱에서 자동";
@@ -4841,6 +4915,14 @@
     if (!isFinite(n) || n < 0 || n > max) return NaN;
     return Math.round(n);
   }
+  /* 탄·단·지 입력값 — 빈칸이면 null, 숫자가 아니거나 범위 밖이면 NaN, 소수점 1자리로 반올림 */
+  function wMacroNum(id) {
+    var raw = $(id).value.trim();
+    if (raw === "") return null;
+    var n = Number(raw);
+    if (!isFinite(n) || n < 0 || n > 1000) return NaN;
+    return Math.round(n * 10) / 10;
+  }
   /* "6시간 40분 (00:30~07:10)" 같은 수면 문구에서 분을 다시 계산한다 */
   function wParseSleepText(t) {
     var s = String(t || "");
@@ -4863,6 +4945,10 @@
     var kcal = wHealthNum("wKcal", 20000);
     var inKcal = wHealthNum("wInKcal", 20000);
     if (isNaN(steps) || isNaN(kcal) || isNaN(inKcal)) return { err: "걸음 수·활동 칼로리·섭취 칼로리는 숫자로 적어 주세요" };
+    var carbs = wMacroNum("wCarbs");
+    var protein = wMacroNum("wProtein");
+    var macroFat = wMacroNum("wFat");
+    if (isNaN(carbs) || isNaN(protein) || isNaN(macroFat)) return { err: "탄수화물·단백질·지방은 0~1000 숫자로 적어 주세요" };
     var sleepText = $("wSleepText").value.trim();
     var workouts = $("wWorkouts").value.trim();
     var prev = wGetDay(wCurrent);
@@ -4874,6 +4960,7 @@
       s: $("wS").value.trim(), d: $("wD").value.trim(),
       note: $("wNote").value.trim(),
       steps: steps, activeKcal: kcal, inKcal: inKcal, sleepMinutes: sleepMinutes,
+      carbs: carbs, protein: protein, fat: macroFat,
       sleepText: sleepText, workouts: workouts,
       /* 체지방은 입력칸이 없다 — 앱(didi-steps)이 채운 값을 이 날짜 그대로 다시 저장한다 */
       bodyFatPct: prev.bodyFatPct, bodyFatKg: prev.bodyFatKg
@@ -4888,6 +4975,9 @@
     $("wWeight").value = (typeof o.w === "number") ? String(o.w) : "";
     $("wSteps").value = (typeof o.steps === "number") ? o.steps.toLocaleString("ko-KR") : "";
     $("wInKcal").value = (typeof o.inKcal === "number") ? String(o.inKcal) : "";
+    $("wCarbs").value = (typeof o.carbs === "number") ? String(o.carbs) : "";
+    $("wProtein").value = (typeof o.protein === "number") ? String(o.protein) : "";
+    $("wFat").value = (typeof o.fat === "number") ? String(o.fat) : "";
     wDirty = false;
     renderWSummary();
     renderWChart();
@@ -5762,7 +5852,7 @@
     $("wToday").addEventListener("click", function () { wSelectDate(todayKey()); });
 
     $("wWeight").addEventListener("input", function () { wDirty = true; });
-    ["wSteps", "wKcal", "wInKcal", "wSleepText", "wWorkouts"].forEach(function (id) {
+    ["wSteps", "wKcal", "wInKcal", "wCarbs", "wProtein", "wFat", "wSleepText", "wWorkouts"].forEach(function (id) {
       $(id).addEventListener("input", function () { wDirty = true; renderWKcalBar(); });
     });
     ["wB", "wL", "wS", "wD", "wNote"].forEach(function (id) {
