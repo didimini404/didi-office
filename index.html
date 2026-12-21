@@ -559,7 +559,7 @@
   /* 탄·단·지 요약 칩 — 좁으면 두 줄로 접히고, 단백질만 진한 색으로 눈에 띄게 */
   #wHealthTable .h2.hm-macro{display:flex; flex-wrap:wrap; align-items:baseline; gap:0 3px; white-space:normal; overflow:visible; text-overflow:clip; line-height:1.35}
   #wHealthTable .hm-macro .mi{white-space:nowrap}
-  #wHealthTable .hm-macro .mi + .mi::before{content:"·"; margin-right:3px; opacity:.65}
+  #wHealthTable .hm-macro .mi:not(:last-child)::after{content:"·"; margin-left:3px; opacity:.65}
   #wHealthTable .hm-macro .mp{color:var(--acc-ink); font-weight:800}
   #wHealthTable tr.today td{background:var(--acc-soft)}
   #wHealthTable tr.today td:first-child{font-weight:800; color:var(--acc-ink)}
@@ -4835,11 +4835,12 @@
         "<tr" + (d === today ? ' class="today"' : "") + ">" +
         "<td>" + (dd.getMonth() + 1) + "/" + dd.getDate() + ' <span class="hm">' + MON[dd.getDay()] + "</span></td>" +
         '<td><span class="h1">' + (hasSteps ? o.steps.toLocaleString("ko-KR") + "보" : "—") + "</span>" +
+        macroChip +
         (hasKcal ? '<span class="h2">' + o.activeKcal.toLocaleString("ko-KR") + "kcal</span>" : "") +
         (hasIn ? '<span class="h2">섭취 ' + o.inKcal.toLocaleString("ko-KR") + "kcal</span>" : "") +
         (typeof o.bodyFatPct === "number" || typeof o.bodyFatKg === "number"
           ? '<span class="h2">체지방 ' + (typeof o.bodyFatPct === "number" ? o.bodyFatPct.toFixed(1) + "%" : o.bodyFatKg.toFixed(1) + "kg") + "</span>"
-          : "") + macroChip + "</td>" +
+          : "") + "</td>" +
         '<td><span class="h1">' + esc(sleepMain) + "</span>" +
         (sleepSub ? '<span class="h2">' + esc(sleepSub) + "</span>" : "") + "</td>" +
         "<td>" + (o.workouts ? esc(o.workouts) : '<span class="h2">—</span>') + "</td>" +
