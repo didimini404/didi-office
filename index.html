@@ -1229,7 +1229,7 @@
   .wmemo-nk{flex:none; font-size:11px; font-weight:800; color:#8B7E70; letter-spacing:.01em}
   .wmemo-nk::after{content:"|"; margin-left:7px; color:#CFC4B4; font-weight:600}
   .wmemo-nv{flex:1 1 auto; min-width:0; font-size:12.5px; font-weight:650; color:#3B2F25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .wmemo-nv.empty{color:#A99C8D; font-weight:600}
+  .wmemo-nv.ph{color:#A99C8D; font-weight:600}
 
   /* 3. 체크리스트 + 달력 2단 */
   .wp-grid{display:grid; grid-template-columns:1fr; gap:12px}
@@ -1632,7 +1632,7 @@
         </div>
         <button class="wmemo-note" type="button" id="wMemoNoteBtn" aria-label="한 줄 기록 편집으로 가기">
           <span class="wmemo-nk">한 줄 기록</span>
-          <span class="wmemo-nv empty" id="wMemoNote">오늘의 한 줄 메모를 적어 보세요</span>
+          <span class="wmemo-nv ph" id="wMemoNote">오늘의 한 줄 메모를 적어 보세요</span>
         </button>
       </div>
 
@@ -5036,7 +5036,7 @@
     if (!nv) return;
     var nt = t ? String(t.value || "").trim() : "";
     nv.textContent = nt || "오늘의 한 줄 메모를 적어 보세요";
-    nv.className = "wmemo-nv" + (nt ? "" : " empty");
+    nv.className = "wmemo-nv" + (nt ? "" : " ph");
     nv.title = nt;
   }
   /* 아침 공복 메모 카드 — 최근 체지방 · 어제 공복 · 오늘 섭취 · 컨디션 태그 · 한 줄 기록 */
