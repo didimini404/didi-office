@@ -8,6 +8,7 @@
 <meta name="description" content="디어리빙 채널 보드 · 체중·식단 트래커 · 카드·통장 이벤트 현황판을 한 곳에 모은 개인 대시보드">
 <meta name="theme-color" content="#F5EFE4">
 <meta name="color-scheme" content="light">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -57,7 +58,7 @@
     background-image:radial-gradient(120% 55% at 50% 0%, #FCF8F0 0%, var(--cream) 55%, #F1EADC 100%);
     background-attachment:fixed;
     color:var(--ink);
-    font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-family:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
     font-size:15px;
     line-height:1.5;
     letter-spacing:-0.01em;
@@ -1075,6 +1076,312 @@
   }
   .logout:hover{color:var(--ink2); text-decoration:underline}
 
+
+  /* ══════════════════════════════════════════════════════════
+     웜 베이지 종이 플래너 테마 (v100) — 헤더·탭 바 + 체중·식단 탭
+     ══════════════════════════════════════════════════════════ */
+  .plhead{display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:2px 4px 0}
+  .plhead-title{margin:0; font-size:21px; font-weight:800; letter-spacing:-.045em; color:#463628; white-space:nowrap}
+  .plhead-title span{font-size:12.5px; font-weight:600; letter-spacing:-.01em; color:#9A8D7E; margin-left:5px}
+  .plhead .sync{font-weight:700}
+
+  /* 탭 바 = 웜 베이지 알약 트랙 + 선택된 탭은 종이 흰 알약 */
+  nav.tabs{
+    margin:12px 0 0; padding:5px; gap:4px;
+    background:#EAE2D4; border:1px solid #DFD5C4; border-radius:18px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 2px 8px rgba(70,54,40,.06);
+    -webkit-backdrop-filter:none; backdrop-filter:none;
+    top:8px;
+  }
+  .tab{
+    border:0; background:none; box-shadow:none; color:#8B7E70;
+    padding:9px 4px; border-radius:13px; font-weight:700; font-size:12.5px;
+    transition:background .15s ease, color .15s ease, box-shadow .15s ease;
+  }
+  .tab .ti{font-size:15px; line-height:1}
+  .tab[aria-selected="true"]{
+    background:#FCFBF7; color:#463628; border:0;
+    box-shadow:0 1px 2px rgba(70,54,40,.10), 0 4px 10px rgba(70,54,40,.08);
+    font-weight:800;
+  }
+  .tab[aria-selected="true"] .ti{filter:none}
+  .tab:active{transform:scale(.985)}
+  .plhead .sync[data-state="on"]{color:#5F7F6B}
+
+  /* 체중·식단 탭 = 웜 베이지 · 에스프레소 브라운 */
+  body[data-tab="weight"]{
+    --cream:#F3EEE6;
+    --paper:#FCFBF7;
+    --card2:#F8F4EC;
+    --ink:#3B2F25;
+    --ink2:#5B4C3F;
+    --muted:#8B7E70;
+    --line:#DAD0C1;
+    --line2:#ECE5D8;
+    --field:#F4EFE6;
+    --field-line:#E4DACB;
+    --blue:#5B4736;
+    --blue-ink:#463628;
+    --blue-soft:#EFE7DA;
+    --acc:#6A5340;
+    --acc-soft:#F0E7D9;
+    --acc-ink:#5B4736;
+    --ok:#5F7F6B;
+    --ok-soft:#E4EDE6;
+    --rose:#A5543F;
+    --rose-soft:#F4E2DD;
+    background:#F3EEE6;
+    background-image:radial-gradient(rgba(110,92,72,.13) 1px, transparent 1.2px);
+    background-size:14px 14px;
+    background-attachment:fixed;
+    color:var(--ink);
+  }
+  body[data-tab="weight"] ::selection{background:#EDE3C8; color:#3B2F25}
+
+  #panel-weight .wcol{gap:12px}
+  #panel-weight .wp-card{
+    position:relative;
+    background:#FCFBF7; border:1px solid #DAD0C1; border-radius:20px;
+    padding:15px 16px 16px;
+    box-shadow:0 2px 0 rgba(218,208,193,.85), 0 10px 22px rgba(122,104,82,.10);
+  }
+  #panel-weight .wp-hrow{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:10px}
+  #panel-weight .wp-h2{margin:0; font-size:15px; font-weight:800; letter-spacing:-.02em; color:#3B2F25}
+  #panel-weight .wp-hmeta{font-size:11px; font-weight:700; color:#9A8D7E; white-space:nowrap; font-variant-numeric:tabular-nums}
+
+  /* 마스킹테이프 */
+  .wp-tape{position:absolute; height:18px; border-radius:2px; pointer-events:none; z-index:2; box-shadow:0 1px 2px rgba(122,104,82,.12)}
+  .wp-tape--kraft{top:-9px; left:26%; width:110px; background:rgba(214,196,164,.82); transform:rotate(-1.2deg)}
+  .wp-tape--stripe{top:-9px; left:60%; width:94px; background:repeating-linear-gradient(115deg,#C7D2CB 0 6px, #E9EEE9 6px 12px); transform:rotate(1deg); opacity:.9}
+  .wp-tape--center{top:-9px; left:50%; width:124px; transform:translateX(-50%) rotate(-.7deg); background:rgba(214,196,164,.85)}
+
+  /* 1. 날짜 플래너 */
+  #panel-weight .wpl{padding-top:15px}
+  .wpl-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+  .wpl-date{display:flex; align-items:baseline; gap:10px; min-width:0}
+  .wpl-day{font-size:52px; line-height:.92; font-weight:800; letter-spacing:-.055em; color:#3B2F25; font-variant-numeric:tabular-nums}
+  .wpl-dateinfo{display:flex; flex-direction:column; gap:2px; padding-bottom:5px; min-width:0}
+  .wpl-wd{font-size:14px; font-weight:650; color:#6A5A4B; letter-spacing:.02em; line-height:1.15}
+  .wpl-ym{font-size:12.5px; font-weight:600; color:#9A8D7E; letter-spacing:.02em; font-variant-numeric:tabular-nums; line-height:1.15}
+  .wpl-chips{display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; padding-top:5px}
+  .wpl-chip{display:inline-flex; align-items:center; height:28px; padding:0 12px; border-radius:999px; font-size:11.5px; font-weight:750; font-variant-numeric:tabular-nums; white-space:nowrap; border:1px solid #E0D6C7; background:#F5F0E7; color:#5B4C3F}
+  .wpl-chip--delta[hidden]{display:none}
+  .wpl-chip--delta.up{background:#F4E1DC; border-color:#E8C9C2; color:#A5543F}
+  .wpl-chip--delta.down{background:#E4EDE6; border-color:#CCDCCF; color:#4F6E5B}
+  .wpl-chip--delta.flat{background:#F1ECE2; border-color:#E0D6C7; color:#6A5A4B}
+  .wpl-prog{margin-top:13px; padding-top:12px; border-top:1px solid #E5DCCE}
+  .wpl-proghead{display:flex; align-items:baseline; gap:7px; margin-bottom:8px; min-width:0}
+  .wpl-proglab{font-size:12.5px; font-weight:800; color:#3B2F25; letter-spacing:-.01em; white-space:nowrap}
+  .wpl-progval{font-size:11.5px; font-weight:600; color:#8B7E70; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .wpl-progval b{font-size:12px; font-weight:800; color:#5B4C3F}
+  .wpl-progsep{opacity:.6; margin:0 1px}
+  .wpl-progpct{margin-left:auto; font-size:12.5px; font-weight:800; color:#463628; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .wpl-bar{height:9px; background:#EDE7DB; border-radius:999px}
+  .wpl-bar > i{background:linear-gradient(90deg,#6A5340,#8A7059)}
+  .wpl-meta{display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 8px; margin-top:10px; font-size:10.5px; font-weight:700; color:#9A8D7E; font-variant-numeric:tabular-nums}
+  .wpl-meta .wpl-plan{color:#6A5A4B; font-weight:800}
+  .wpl-meta .wpl-week span{font-weight:600}
+  #panel-weight .wpl-stats{margin-top:10px; padding-top:10px; border-top:1px solid #E5DCCE}
+  #panel-weight .wpl-stats .stat dt{font-size:9.5px; color:#9A8D7E; font-weight:650}
+  #panel-weight .wpl-stats .stat dd{font-size:14px; color:#3B2F25; font-weight:800}
+  #panel-weight .wpl-stats .stat dd small{font-size:9px; color:#9A8D7E; font-weight:650}
+  #panel-weight .wpl-stats .stat dd.up{color:#A5543F}
+  #panel-weight .wpl-stats .stat dd.down{color:#4F6E5B}
+  #panel-weight .wpl-stats .stat .sub{font-size:9px; color:#9A8D7E}
+  #panel-weight .wpl-stats .stat + .stat{border-left-color:#E5DCCE}
+
+  /* 2. 아침 공복 메모 (모눈 종이) */
+  #panel-weight .wmemo{
+    background-color:#FCFBF7;
+    background-image:linear-gradient(#EEE8DC 1px, transparent 1px), linear-gradient(90deg, #EEE8DC 1px, transparent 1px);
+    background-size:22px 22px;
+    background-position:-1px -1px;
+    padding:18px 17px 12px;
+  }
+  .wmemo-top{display:flex; align-items:flex-start; gap:12px}
+  .wmemo-left{flex:1 1 auto; min-width:0}
+  .wmemo-lab{font-size:12px; font-weight:700; color:#8B7E70; letter-spacing:.02em}
+  .wmemo-big{display:flex; align-items:baseline; gap:6px; margin-top:7px}
+  .wmemo-hl{position:relative; display:inline-flex; align-items:baseline; padding:0 4px 2px; margin-left:-4px}
+  .wmemo-hl::before{content:""; position:absolute; left:0; right:0; bottom:7px; height:19px; background:#EDE3C8; border-radius:2px; z-index:0}
+  .wmemo-hl input{
+    position:relative; z-index:1; width:5.2ch; max-width:100%; padding:0; border:0; outline:none; border-radius:4px; background:transparent;
+    font:inherit; font-family:inherit; font-size:46px; line-height:1.05; font-weight:800; letter-spacing:-.05em; color:#3B2F25;
+    font-variant-numeric:tabular-nums; text-align:left; -moz-appearance:textfield; appearance:textfield;
+  }
+  .wmemo-hl input::placeholder{color:#CFC4B4; font-weight:800}
+  .wmemo-hl input:focus{background:rgba(255,252,246,.72); box-shadow:0 0 0 2px rgba(106,83,64,.28)}
+  .wmemo-unit{font-size:16px; font-weight:700; color:#8B7E70}
+  .wmemo-right{flex:0 0 auto; width:42%; max-width:186px; padding-left:13px; border-left:1px solid #DED4C5; min-width:0}
+  .wmemo-rlab{font-size:11px; font-weight:700; color:#9A8D7E}
+  .wmemo-fat{margin-top:2px; font-size:19px; font-weight:800; color:#3B2F25; letter-spacing:-.02em; font-variant-numeric:tabular-nums; line-height:1.25}
+  .wmemo-line{margin-top:3px; font-size:11px; color:#8B7E70; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .wmemo-line b{color:#5B4C3F; font-weight:750}
+  .wmemo-cond{display:flex; align-items:center; flex-wrap:wrap; gap:5px 6px; margin-top:13px; padding-top:10px; border-top:1px dashed #DDD3C3}
+  .wmemo-clab{font-size:11px; font-weight:700; color:#8B7E70; letter-spacing:.02em; margin-right:2px}
+  .wcond{display:flex; flex-wrap:wrap; gap:4px 2px}
+  .wcond-tag{display:inline-flex; align-items:center; gap:5px; height:27px; padding:0 9px 0 8px; border-radius:999px; border:1px solid transparent; background:none; color:#6A5A4B; font-size:11.5px; font-weight:700; cursor:pointer; white-space:nowrap}
+  .wcond-tag i{width:8px; height:8px; border-radius:50%; display:block; opacity:.85}
+  .wcond-tag:hover{background:#F4EFE6}
+  .wcond-tag[aria-pressed="true"]{background:#F7F1E7; border-color:#B9AB97; color:#3B2F25; font-weight:800}
+  .wcond-tag:focus-visible{outline:2px solid #5B4736; outline-offset:1px}
+  .wmemo-note{display:flex; align-items:baseline; gap:8px; width:100%; margin-top:10px; padding:9px 0 2px; border:0; border-top:1px solid #E8E0D3; background:none; text-align:left; cursor:pointer; font:inherit}
+  .wmemo-nk{flex:none; font-size:11px; font-weight:800; color:#8B7E70; letter-spacing:.01em}
+  .wmemo-nk::after{content:"|"; margin-left:7px; color:#CFC4B4; font-weight:600}
+  .wmemo-nv{flex:1 1 auto; min-width:0; font-size:12.5px; font-weight:650; color:#3B2F25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .wmemo-nv.empty{color:#A99C8D; font-weight:600}
+
+  /* 3. 체크리스트 + 달력 2단 */
+  .wp-grid{display:grid; grid-template-columns:1fr; gap:12px}
+  @media (min-width:641px){
+    .wp-grid{grid-template-columns:1.1fr .9fr; align-items:start}
+  }
+  #panel-weight .wck{padding-bottom:15px}
+  .wck-list{display:flex; flex-direction:column}
+  .wck-row{display:flex; align-items:flex-start; gap:10px; padding:9px 0; border-top:1px solid #E9E1D4; cursor:text}
+  .wck-row:first-child{border-top:0; padding-top:3px}
+  .wck-box{flex:none; width:19px; height:19px; margin-top:1px; border-radius:6px; border:1.5px solid #C9BCA9; background:#FCFBF7; position:relative; transition:background .15s ease, border-color .15s ease}
+  .wck-row.done .wck-box{background:#4A392B; border-color:#4A392B}
+  .wck-row.done .wck-box::after{content:""; position:absolute; left:5.5px; top:1px; width:5px; height:9px; border:solid #FFF9EF; border-width:0 2px 2px 0; transform:rotate(42deg)}
+  .wck-main{flex:1 1 auto; min-width:0}
+  .wck-top{display:flex; align-items:center; gap:6px; min-height:19px; min-width:0}
+  .wck-lab{font-size:12.5px; font-weight:800; color:#3B2F25; letter-spacing:-.01em; white-space:nowrap}
+  .wck-row.done .wck-lab{color:#6A5A4B}
+  .wck-main textarea{
+    display:block; width:100%; min-height:22px; margin-top:2px; padding:2px 0 1px; border:0; border-radius:4px; resize:none; overflow:hidden;
+    background:transparent; background-image:none; font:inherit; font-size:12.5px; line-height:1.45; font-weight:600; color:#3B2F25;
+  }
+  .wck-main textarea::placeholder{color:#A99C8D; font-weight:600}
+  .wck-main textarea:focus{outline:none; background:rgba(237,227,200,.4)}
+  .wck-pill{display:inline-flex; align-items:center; height:18px; padding:0 7px; border-radius:999px; background:#F4E2DD; color:#A5543F; font-size:9.5px; font-weight:800; letter-spacing:.01em; margin-left:auto; flex:none}
+  .wck-rec{font-size:10px; font-weight:650; color:#9A8D7E; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .wck-row:not(.need) .wck-pill, .wck-row:not(.need) .wck-rec{display:none}
+  .wck-row--routine{cursor:default}
+  .wck-rt{margin-left:auto; font-size:10px; font-weight:700; color:#9A8D7E; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .wck-row--routine .water{margin-top:5px; gap:8px; justify-content:flex-start}
+  .wck-row--routine .wmid{flex:0 1 auto; text-align:left; min-width:64px}
+  .wck-row--routine .wcount{font-size:12px}
+  .wck-row--routine .dots{justify-content:flex-start}
+  .wck-row--routine .round{width:30px; height:30px}
+  .wck-hint{display:block; margin-top:4px; font-size:9.5px}
+  .wck-macros{margin-top:9px; padding-top:11px; border-top:1px solid #E9E1D4}
+  .wck-mh{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:6px}
+  .wck-mh .wmeta{font-size:10px}
+  .btn.wp-addbtn{
+    display:block; width:100%; margin-top:12px; min-height:46px; border:0; border-radius:13px;
+    background:#4A392B; color:#FFF9EF; font-size:13px; font-weight:800; letter-spacing:-.01em; cursor:pointer;
+    box-shadow:0 3px 0 rgba(59,47,37,.16), 0 8px 16px rgba(70,54,40,.16);
+  }
+  .btn.wp-addbtn:hover{background:#3D2F23; border-color:#3D2F23}
+  .btn.wp-addbtn:active{transform:translateY(1px)}
+
+  /* 월간 달력 */
+  #panel-weight .wcal{padding-bottom:14px}
+  .wcal-nav{display:inline-flex; gap:4px}
+  .wcal-btn{width:26px; height:26px; border-radius:8px; border:1px solid #E2D8C8; background:#F8F4EC; color:#6A5A4B; font-size:13px; line-height:1; cursor:pointer; display:grid; place-items:center}
+  .wcal-btn:hover{background:#F1EADC}
+  .wcal-wd{display:grid; grid-template-columns:repeat(7,1fr); text-align:center; margin:0 0 3px; font-size:10.5px; font-weight:750; color:#8B7E70}
+  .wcal-wd .sun{color:#B06A5E}
+  .wcal-wd .sat{color:#7C8AA6}
+  .wcal-grid{display:grid; grid-template-columns:repeat(7,1fr); row-gap:2px}
+  .wcal-cell{
+    position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:3px;
+    height:40px; padding:4px 0 0; border:1px solid transparent; border-radius:11px; background:none; cursor:pointer; font:inherit;
+    color:#3B2F25; font-size:12.5px; font-weight:700; font-variant-numeric:tabular-nums;
+  }
+  .wcal-cell em{font-style:normal; line-height:1.2; width:22px; height:22px; display:grid; place-items:center; border-radius:7px}
+  .wcal-cell.future{color:#B8AC9C; font-weight:650}
+  .wcal-cell.other{visibility:hidden; pointer-events:none}
+  .wcal-cell .wcal-dots{display:flex; gap:2px; height:6px; align-items:center}
+  .wcal-cell .wcal-dots i{width:5px; height:5px; border-radius:50%; display:block; background:#E6DDD0}
+  .wcal-cell .wcal-dots i.faint{background:#E9E1D4}
+  .wcal-cell:hover em{background:#F1EADC}
+  .wcal-cell.today em{box-shadow:inset 0 0 0 1px #CDBFA9}
+  .wcal-cell.sel{background:#F8F3E9; border-color:#B9AB97}
+  .wcal-cell.sel em{font-weight:800; color:#3B2F25}
+  .wcal-cell:focus-visible{outline:2px solid #5B4736; outline-offset:1px}
+  .wcal-legend{display:flex; flex-wrap:wrap; gap:5px 11px; margin-top:11px; padding-top:10px; border-top:1px solid #E9E1D4; font-size:10.5px; font-weight:650; color:#8B7E70}
+  .wcal-legend span{display:inline-flex; align-items:center; gap:5px; white-space:nowrap}
+  .wcal-legend i{width:7px; height:7px; border-radius:50%; display:block}
+
+  /* 4. 최근 체중 메모 차트 */
+  #panel-weight .wchartcard{padding-top:19px}
+  .wchartctl{display:flex; flex-wrap:wrap; gap:5px 6px; justify-content:space-between; align-items:center; margin-bottom:7px}
+  .wchartctl .chips{gap:4px}
+  #panel-weight .wchartctl .chip{padding:4px 10px; font-size:10.5px; font-weight:750; border:1px solid #E2D8C8; background:#F8F4EC; color:#8B7E70; box-shadow:none}
+  #panel-weight .wchartctl .chip[aria-pressed="true"]{background:#4A392B; border-color:#4A392B; color:#FFF9EF; box-shadow:none}
+  #panel-weight .wtrend{margin:0 0 2px; font-size:10.5px; font-weight:700; color:#8B7E70; gap:5px}
+  #panel-weight .wtrend b{font-size:12px; font-weight:800; color:#3B2F25}
+  #panel-weight .wtrend b .wtrend__u{font-size:9.5px; color:#9A8D7E; font-weight:700}
+  #panel-weight .wtrend .wtrend__d{font-size:10px; font-weight:750; color:#9A8D7E}
+  #panel-weight .wtrend .wtrend__d.down{color:#4F6E5B}
+  #panel-weight .wtrend .wtrend__d.up{color:#A5543F}
+  #panel-weight svg#weightChart{max-width:640px; margin:2px auto 0; color:#8B7E70}
+  #panel-weight .legend{margin-top:5px; gap:9px; font-size:10px; color:#8B7E70}
+  #panel-weight .legend i{background:#5B4736; height:2px}
+  #panel-weight .legend i.poop{background:#F59E0B; box-shadow:inset 0 0 0 1.5px #D97706}
+  #panel-weight .legend i.tline{background:#9AB09F; height:3px; opacity:1}
+  #panel-weight .legend i.dash{border-top:2px dashed #B9AB97; background:none; height:0}
+  #panel-weight .legend b{color:#5B4C3F}
+  #panel-weight .detail{margin-top:8px; padding-top:8px; border-top:1px solid #E9E1D4}
+  #panel-weight .detail .d-w{color:#3B2F25}
+  #panel-weight .detail .d-health{color:#5B4736}
+  #panel-weight .detail .d-health .wmacro .mp{background:#EFE7DA}
+  #panel-weight .btn--ghost{background:#F8F4EC; border:1px solid #E2D8C8; box-shadow:none; color:#463628}
+  #panel-weight .btn--ghost:hover{background:#F1EADC; border-color:#D2C4B0}
+
+  /* 5. 기록(에디터) */
+  .wedit .daterow{margin-bottom:10px}
+  #panel-weight .icon-btn{border:1px solid #E2D8C8; background:#F8F4EC; box-shadow:none; color:#5B4C3F}
+  #panel-weight .icon-btn:hover{background:#F1EADC; border-color:#D2C4B0}
+  #panel-weight .daterow input[type="date"]{background-color:#F4EFE6; border-color:#E4DACB}
+  #panel-weight .daterow input[type="date"]:focus{border-color:#5B4736; outline-color:#5B4736; background-color:#FCFBF7}
+  #panel-weight .ibox input::placeholder,
+  #panel-weight .irow input::placeholder,
+  #panel-weight .mfield textarea::placeholder{color:#B3A695}
+  #panel-weight .mfield{background:#F4EFE6; border-color:#E4DACB}
+  #panel-weight .mfield textarea{color:#3B2F25}
+  #panel-weight .kcalbar{border-top-color:#E9E1D4}
+  #panel-weight .kcalbar b{color:#3B2F25}
+  #panel-weight .kcalbar .net b{color:#5B4736}
+  #panel-weight .btn.wp-save{background:#4A392B; border-color:#4A392B; color:#FFF9EF; width:100%; margin-top:12px; min-height:46px; border-radius:13px}
+  #panel-weight .btn.wp-save:hover{background:#3D2F23; border-color:#3D2F23}
+  #panel-weight .savehint{color:#9A8D7E}
+
+  /* 6. 최근 7일 건강 · 뺀 측정 */
+  #panel-weight .whealth .tblwrap{background:#FCFBF7}
+  #panel-weight th{color:#9A8D7E; border-bottom-color:#E2D8C8}
+  #panel-weight td{border-bottom-color:#EFE9DD}
+  #panel-weight #wHealthTable .hm{color:#9A8D7E}
+  #panel-weight #wHealthTable .h1{color:#3B2F25}
+  #panel-weight #wHealthTable .h2{color:#8B7E70}
+  #panel-weight #wHealthTable .hm-macro .mp{color:#5B4736}
+  #panel-weight #wHealthTable tr.today td{background:#F1EADD}
+  #panel-weight #wHealthTable tr.today td:first-child{color:#5B4736}
+  #panel-weight .wexcl > summary{list-style:none; cursor:pointer; margin-bottom:0; justify-content:flex-start}
+  #panel-weight .wexcl > summary .wp-hmeta{margin-left:auto}
+  #panel-weight .wexcl > summary::-webkit-details-marker{display:none}
+  #panel-weight .wexcl > summary::after{content:"▾"; flex:none; font-size:10px; color:#9A8D7E; margin-left:2px}
+  #panel-weight .wexcl[open] > summary{margin-bottom:8px}
+  #panel-weight .wexcl[open] > summary::after{content:"▴"}
+  #panel-weight .wexcl .whead{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+  #panel-weight .footlinks a{color:#5B4736}
+  #panel-weight .foot{color:#A2957F}
+
+  @media (max-width:640px){
+    #panel-weight .wp-card{padding:14px 14px 15px}
+    #panel-weight .wmemo{padding:17px 14px 11px}
+    .wpl-day{font-size:46px}
+    .wmemo-hl input{font-size:42px}
+    #panel-weight .wpl-stats .stat dd{font-size:13px}
+    .wcal-cell{height:38px}
+  }
+  @media (max-width:359px){
+    .wmemo-hl input{font-size:38px}
+    .wmemo-right{width:40%}
+    .wpl-day{font-size:42px}
+  }
+
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important; animation:none !important; scroll-behavior:auto !important}
   }
@@ -1083,9 +1390,10 @@
 <body data-tab="dearliving" data-auth="checking">
 <div class="wrap">
 
-  <div style="display:flex;justify-content:flex-end;margin-bottom:6px">
+  <header class="plhead">
+    <h1 class="plhead-title">디디 비서실 <span>personal planner</span></h1>
     <span class="sync" id="sync" data-state="wait"><i aria-hidden="true"></i><span id="syncTxt">연결 중…</span></span>
-  </div>
+  </header>
 
   <nav class="tabs" role="tablist" aria-label="비서실 탭">
     <button class="tab" type="button" role="tab" id="tab-dearliving" data-tab="dearliving" aria-selected="true" aria-controls="panel-dearliving"><span class="ti" aria-hidden="true">📦</span><span>디어리빙</span></button>
@@ -1245,18 +1553,37 @@
 
     <!-- ══════════════ ⚖️ 체중·식단 ══════════════ -->
     <section class="panel" id="panel-weight" role="tabpanel" aria-labelledby="tab-weight" hidden>
-      <div class="wcol">
+      <div class="wcol wp">
 
-      <div class="card wcard">
-        <div class="whead">
-          <h2 class="wttl" id="wPlanTitle">체중·식단</h2>
-          <span class="wsum__day" id="wSumWeek">—</span>
+      <!-- 1. 날짜 플래너 카드 -->
+      <div class="card wp-card wpl">
+        <div class="wpl-top">
+          <div class="wpl-date">
+            <span class="wpl-day" id="wPlanDay">–</span>
+            <span class="wpl-dateinfo">
+              <span class="wpl-wd" id="wPlanWd">&nbsp;</span>
+              <span class="wpl-ym" id="wPlanYm">&nbsp;</span>
+            </span>
+          </div>
+          <div class="wpl-chips">
+            <span class="wpl-chip wpl-chip--steps" id="wPlanSteps">– 보</span>
+            <span class="wpl-chip wpl-chip--delta" id="wPlanDelta" hidden>–</span>
+          </div>
         </div>
-        <div class="wbar">
-          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="wBarWrap"><i id="wBar" style="width:0%"></i></div>
-          <span class="wcount" id="wSumCount">—</span>
+        <div class="wpl-prog">
+          <div class="wpl-proghead">
+            <span class="wpl-proglab" id="wPlanProgLab">오늘의 단백질</span>
+            <span class="wpl-progval"><b id="wPlanProgNow">0g</b> <span class="wpl-progsep">/</span> <span id="wPlanProgGoal">53~65g</span></span>
+            <span class="wpl-progpct" id="wPlanProgPct">0%</span>
+          </div>
+          <div class="bar wpl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="오늘의 단백질" id="wBarWrap"><i id="wBar" style="width:0%"></i></div>
         </div>
-        <dl class="stats3">
+        <div class="wpl-meta">
+          <span class="wpl-plan" id="wPlanTitle">체중·식단</span>
+          <span class="wpl-week" id="wSumWeek">—</span>
+          <span class="wpl-count" id="wSumCount">—</span>
+        </div>
+        <dl class="stats3 wpl-stats">
           <div class="stat">
             <dt>최근 공복 체중</dt>
             <dd id="wStatWeight">–<small>kg</small></dd>
@@ -1275,14 +1602,151 @@
         </dl>
       </div>
 
-      <div class="card wcard">
-        <div class="whead">
-          <h2 class="wttl" id="wChartTitle">공복 체중 추이</h2>
-          <span class="wmeta" id="wChartTag">—</span>
+      <!-- 2. 아침 공복 메모 카드 (모눈 종이 + 마스킹테이프) -->
+      <div class="card wp-card wmemo">
+        <span class="wp-tape wp-tape--kraft" aria-hidden="true"></span>
+        <span class="wp-tape wp-tape--stripe" aria-hidden="true"></span>
+        <div class="wmemo-top">
+          <div class="wmemo-left">
+            <div class="wmemo-lab">아침 공복 메모</div>
+            <div class="wmemo-big">
+              <span class="wmemo-hl"><input type="text" id="wWeight" inputmode="decimal" autocomplete="off" placeholder="00.00" aria-label="공복 체중"></span><span class="wmemo-unit">kg</span>
+            </div>
+          </div>
+          <div class="wmemo-right">
+            <div class="wmemo-rlab">최근 체지방</div>
+            <div class="wmemo-fat" id="wMemoFat">– kg</div>
+            <div class="wmemo-line"><span id="wMemoYestLab">어제 공복</span> <b id="wMemoYest">– kg</b></div>
+            <div class="wmemo-line"><span id="wMemoInLab">오늘 섭취</span> <b id="wMemoIn">– kcal</b></div>
+          </div>
         </div>
-        <div class="chips trendchips wchartmode" id="wChartMode" role="group" aria-label="그래프 보기">
-          <button class="chip" type="button" data-wmode="weight" aria-pressed="true">체중</button>
-          <button class="chip" type="button" data-wmode="fat" aria-pressed="false">체지방량</button>
+        <div class="wmemo-cond">
+          <span class="wmemo-clab">컨디션</span>
+          <div class="wcond" id="wCondTags" role="group" aria-label="컨디션">
+            <button type="button" class="wcond-tag" data-cond="가벼움" aria-pressed="false"><i style="background:#9AB09F" aria-hidden="true"></i>가벼움</button>
+            <button type="button" class="wcond-tag" data-cond="무난함" aria-pressed="false"><i style="background:#6A5340" aria-hidden="true"></i>무난함</button>
+            <button type="button" class="wcond-tag" data-cond="부종감" aria-pressed="false"><i style="background:#C9A19E" aria-hidden="true"></i>부종감</button>
+            <button type="button" class="wcond-tag" data-cond="피곤함" aria-pressed="false"><i style="background:#AFA4B8" aria-hidden="true"></i>피곤함</button>
+            <button type="button" class="wcond-tag" data-cond="허기짐" aria-pressed="false"><i style="background:#D3B88C" aria-hidden="true"></i>허기짐</button>
+          </div>
+        </div>
+        <button class="wmemo-note" type="button" id="wMemoNoteBtn" aria-label="한 줄 기록 편집으로 가기">
+          <span class="wmemo-nk">한 줄 기록</span>
+          <span class="wmemo-nv empty" id="wMemoNote">오늘의 한 줄 메모를 적어 보세요</span>
+        </button>
+      </div>
+
+      <!-- 3. 식단·루틴 체크리스트 + 월간 달력 -->
+      <div class="wp-grid">
+        <div class="card wp-card wck">
+          <div class="wp-hrow">
+            <h2 class="wp-h2" id="wMealTitle">오늘 식단 · 루틴</h2>
+            <span class="wp-hmeta" id="wMealCount">0 / 4</span>
+          </div>
+          <div class="wck-list">
+            <label class="wck-row" data-wmeal="wB">
+              <span class="wck-box" aria-hidden="true"></span>
+              <span class="wck-main">
+                <span class="wck-top"><b class="wck-lab">아침</b></span>
+                <textarea id="wB" rows="1" data-minh="22" placeholder="먹은 것 메모"></textarea>
+              </span>
+            </label>
+            <label class="wck-row need" data-wmeal="wL">
+              <span class="wck-box" aria-hidden="true"></span>
+              <span class="wck-main">
+                <span class="wck-top"><b class="wck-lab">점심</b><span class="wck-rec">단백질 25g↑ 챙겨보기</span><span class="wck-pill">추천</span></span>
+                <textarea id="wL" rows="1" data-minh="22" placeholder="먹은 것 메모"></textarea>
+              </span>
+            </label>
+            <label class="wck-row" data-wmeal="wD">
+              <span class="wck-box" aria-hidden="true"></span>
+              <span class="wck-main">
+                <span class="wck-top"><b class="wck-lab">저녁</b></span>
+                <textarea id="wD" rows="1" data-minh="22" placeholder="먹은 것 메모"></textarea>
+              </span>
+            </label>
+            <label class="wck-row" data-wmeal="wS">
+              <span class="wck-box" aria-hidden="true"></span>
+              <span class="wck-main">
+                <span class="wck-top"><b class="wck-lab">간식</b></span>
+                <textarea id="wS" rows="1" data-minh="22" placeholder="음료·과자"></textarea>
+              </span>
+            </label>
+            <div class="wck-row wck-row--routine" data-wmeal="water">
+              <span class="wck-box" aria-hidden="true"></span>
+              <span class="wck-main">
+                <span class="wck-top"><b class="wck-lab">물 1.5L · 스트레칭</b><span class="wck-rt" id="wWaterRoutine">0 / 6컵</span></span>
+                <div class="water">
+                  <button class="round" type="button" id="wWaterMinus" aria-label="물 한 컵 줄이기">−</button>
+                  <div class="wmid">
+                    <div class="wcount"><b id="wWaterNum">0</b>컵</div>
+                    <div class="dots" id="wWaterDots"></div>
+                  </div>
+                  <button class="round" type="button" id="wWaterPlus" aria-label="물 한 컵 늘리기">+</button>
+                </div>
+                <span class="hint wck-hint" id="wWaterHint">1컵 ≈ 250ml</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="wck-macros">
+            <div class="wck-mh"><span class="wsub__t">탄·단·지</span><span class="wmeta">하루 합계 · g</span></div>
+            <div class="h3 hm">
+              <label class="ibox">
+                <span class="ilab">탄수화물</span>
+                <input type="number" id="wCarbs" inputmode="decimal" step="0.1" min="0" max="1000" autocomplete="off" placeholder="61" aria-label="탄수화물 g">
+                <span class="iunit">g</span>
+              </label>
+              <label class="ibox ibox--p">
+                <span class="ilab">단백질</span>
+                <input type="number" id="wProtein" inputmode="decimal" step="0.1" min="0" max="1000" autocomplete="off" placeholder="12" aria-label="단백질 g">
+                <span class="iunit">g</span>
+              </label>
+              <label class="ibox">
+                <span class="ilab">지방</span>
+                <input type="number" id="wFat" inputmode="decimal" step="0.1" min="0" max="1000" autocomplete="off" placeholder="12.1" aria-label="지방 g">
+                <span class="iunit">g</span>
+              </label>
+            </div>
+          </div>
+          <button class="btn wp-addbtn" type="button" id="wAddMealMemo">＋ 오늘 식단 메모 추가</button>
+        </div>
+
+        <div class="card wp-card wcal">
+          <div class="wp-hrow">
+            <h2 class="wp-h2" id="wCalTitle">–</h2>
+            <span class="wcal-nav">
+              <button type="button" class="wcal-btn" id="wCalPrev" aria-label="이전 달">‹</button>
+              <button type="button" class="wcal-btn" id="wCalNext" aria-label="다음 달">›</button>
+            </span>
+          </div>
+          <div class="wcal-wd" aria-hidden="true"><span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span></div>
+          <div class="wcal-grid" id="wCalGrid" role="group" aria-label="월간 달력"></div>
+          <div class="wcal-legend">
+            <span><i style="background:#9AB09F" aria-hidden="true"></i>공복 기록</span>
+            <span><i style="background:#D3B88C" aria-hidden="true"></i>보통</span>
+            <span><i style="background:#C9A19E" aria-hidden="true"></i>회복/운동</span>
+            <span><i style="background:#F59E0B" aria-hidden="true"></i>💩 다음날</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 최근 체중 메모 차트 -->
+      <div class="card wp-card wchartcard">
+        <span class="wp-tape wp-tape--center" aria-hidden="true"></span>
+        <div class="wp-hrow">
+          <h2 class="wp-h2" id="wChartTitle">최근 체중 메모</h2>
+          <span class="wp-hmeta" id="wChartTag">최근 5회</span>
+        </div>
+        <div class="wchartctl">
+          <div class="chips trendchips wchartmode" id="wChartMode" role="group" aria-label="그래프 보기">
+            <button class="chip" type="button" data-wmode="weight" aria-pressed="true">체중</button>
+            <button class="chip" type="button" data-wmode="fat" aria-pressed="false">체지방량</button>
+          </div>
+          <div class="chips trendchips wchartrange" id="wChartRange" role="group" aria-label="그래프 기간">
+            <button class="chip" type="button" data-wrange="recent" aria-pressed="true">최근 5회</button>
+            <button class="chip" type="button" data-wrange="all" aria-pressed="false">전체</button>
+          </div>
         </div>
         <div class="wtrend">
           <span>추세선</span>
@@ -1307,10 +1771,11 @@
         </div>
       </div>
 
-      <div class="card wcard">
-        <div class="whead">
-          <h2 class="wttl">기록</h2>
-          <span class="wmeta" id="wDayTag">—</span>
+      <!-- 5. 기록 (날짜 · 건강 기록 · 메모 · 저장) -->
+      <div class="card wp-card wedit" id="wEditor">
+        <div class="wp-hrow">
+          <h2 class="wp-h2">오늘 기록</h2>
+          <span class="wp-hmeta" id="wDayTag">—</span>
         </div>
         <div class="daterow">
           <button class="icon-btn" type="button" id="wPrevDay" aria-label="이전 날짜">‹</button>
@@ -1318,26 +1783,6 @@
           <button class="icon-btn" type="button" id="wNextDay" aria-label="다음 날짜">›</button>
           <button class="btn btn--ghost" type="button" id="wToday">오늘</button>
         </div>
-
-        <div class="wrow2">
-          <label class="ibox">
-            <span class="ilab">공복 체중</span>
-            <input type="text" id="wWeight" inputmode="decimal" autocomplete="off" placeholder="00.00" aria-label="공복 체중">
-            <span class="iunit">kg</span>
-          </label>
-          <div class="wh2">
-            <div class="water">
-              <span class="ilab">물 섭취</span>
-              <button class="round" type="button" id="wWaterMinus" aria-label="물 한 컵 줄이기">−</button>
-              <div class="wmid">
-                <div class="wcount"><b id="wWaterNum">0</b>컵</div>
-                <div class="dots" id="wWaterDots"></div>
-              </div>
-              <button class="round" type="button" id="wWaterPlus" aria-label="물 한 컵 늘리기">+</button>
-            </div>
-          </div>
-        </div>
-        <p class="hint wnote" id="wWaterHint">1컵 ≈ 250ml</p>
 
         <div class="wsub">
           <span class="wsub__t">건강 기록</span>
@@ -1370,54 +1815,30 @@
             <input type="text" id="wWorkouts" autocomplete="off" placeholder="걷기 35분, 골프 60분" aria-label="운동">
           </label>
         </div>
-
-        <div class="wsub">
-          <span class="wsub__t">식사</span>
-        </div>
-        <div class="meals">
-          <label class="mfield"><span class="ilab">아침</span><textarea id="wB" rows="2" data-minh="30" placeholder="두유 1개, 구운계란 1개"></textarea></label>
-          <label class="mfield"><span class="ilab">점심</span><textarea id="wL" rows="2" data-minh="30" placeholder="구운계란, 삼각김밥"></textarea></label>
-          <label class="mfield"><span class="ilab">간식</span><textarea id="wS" rows="2" data-minh="30" placeholder="음료·과자"></textarea></label>
-          <label class="mfield"><span class="ilab">저녁</span><textarea id="wD" rows="2" data-minh="30" placeholder="먹은 것 메모"></textarea></label>
-          <label class="mfield full"><span class="ilab">컨디션·증상 메모</span><textarea id="wNote" rows="2" data-minh="30" placeholder="식후 체중 / 컨디션 메모"></textarea></label>
-        </div>
-
-        <div class="wsub">
-          <span class="wsub__t">탄·단·지</span>
-          <span class="wmeta">하루 합계 · g</span>
-        </div>
-        <div class="h3 hm">
-          <label class="ibox">
-            <span class="ilab">탄수화물</span>
-            <input type="number" id="wCarbs" inputmode="decimal" step="0.1" min="0" max="1000" autocomplete="off" placeholder="61" aria-label="탄수화물 g">
-            <span class="iunit">g</span>
-          </label>
-          <label class="ibox ibox--p">
-            <span class="ilab">단백질</span>
-            <input type="number" id="wProtein" inputmode="decimal" step="0.1" min="0" max="1000" autocomplete="off" placeholder="12" aria-label="단백질 g">
-            <span class="iunit">g</span>
-          </label>
-          <label class="ibox">
-            <span class="ilab">지방</span>
-            <input type="number" id="wFat" inputmode="decimal" step="0.1" min="0" max="1000" autocomplete="off" placeholder="12.1" aria-label="지방 g">
-            <span class="iunit">g</span>
-          </label>
-        </div>
-
         <div class="kcalbar" id="wKcalBar" hidden>
           <span>섭취 <b id="wKbIn">–</b>kcal</span>
           <span>활동 <b id="wKbOut">–</b>kcal</span>
           <span class="net">순 섭취 <b id="wKbNet">–</b>kcal</span>
         </div>
 
-        <button class="btn" type="button" id="wSave" style="width:100%; margin-top:10px">저장</button>
+        <div class="wsub">
+          <span class="wsub__t">메모</span>
+          <span class="wmeta">💩 배변은 메모에 → 다음날 주황 점</span>
+        </div>
+        <label class="mfield full">
+          <span class="ilab">한 줄 기록 · 컨디션 메모</span>
+          <textarea id="wNote" rows="2" data-minh="30" placeholder="💩 6:25 · 식후 체중 / 컨디션 메모"></textarea>
+        </label>
+
+        <button class="btn wp-save" type="button" id="wSave">저장</button>
         <div class="savehint" id="wSaveHint">이 기기에 날짜별로 저장되고, 연결되면 자동으로 맞춰져요</div>
       </div>
 
-      <div class="card wcard">
-        <div class="whead">
-          <h2 class="wttl">최근 7일 건강</h2>
-          <span class="wmeta" id="wHealthMeta">—</span>
+      <!-- 6. 최근 7일 건강 -->
+      <div class="card wp-card whealth">
+        <div class="wp-hrow">
+          <h2 class="wp-h2">최근 7일 건강</h2>
+          <span class="wp-hmeta" id="wHealthMeta">—</span>
         </div>
         <div class="tblwrap" style="border:0">
           <table id="wHealthTable"></table>
@@ -1425,10 +1846,10 @@
         <p class="hint wnote">didi-steps에서 받은 값이에요. 탄·단·지는 기록에서 직접 적어요.</p>
       </div>
 
-      <details class="card wcard wexcl excl">
+      <details class="card wp-card wexcl excl">
         <summary class="whead">
-          <h2 class="wttl">그래프에서 뺀 측정</h2>
-          <span class="wmeta" id="wExclN">—</span>
+          <h2 class="wp-h2">그래프에서 뺀 측정</h2>
+          <span class="wp-hmeta" id="wExclN">—</span>
         </summary>
         <p class="hint wnote" style="margin:0 0 7px">식후·착의 측정은 체중 칸에 넣지 않고 메모로만 남겼어요.</p>
         <ul id="wExcl"></ul>
@@ -4412,6 +4833,22 @@
     try { localStorage.setItem("didi.wchartmode", wChartMode); } catch (e) {}
     renderWChart();
   }
+  /* 웜 베이지 플래너(v100) — 컨디션 한 가지(선택), 달력에 보여 줄 달, 그래프 기간(최근 5회/전체) */
+  var wCond = "";
+  var wCalY = 0, wCalM = 0;
+  var wChartRange = "recent";
+  try { if (localStorage.getItem("didi.wchartrange") === "all") wChartRange = "all"; } catch (e) {}
+  function wSetChartRange(r) {
+    wChartRange = (r === "all") ? "all" : "recent";
+    try { localStorage.setItem("didi.wchartrange", wChartRange); } catch (e) {}
+    renderWChart();
+  }
+  function wChartRangeUI() {
+    var box = $("wChartRange");
+    if (!box) return;
+    var b = box.querySelectorAll("[data-wrange]");
+    for (var i = 0; i < b.length; i++) b[i].setAttribute("aria-pressed", b[i].getAttribute("data-wrange") === wChartRange ? "true" : "false");
+  }
   /* 체지방량 그래프에 쓸 점 — 앱이 채운 bodyFatKg만 센다(없는 날은 건너뜀) */
   function wFatSeries() {
     var out = [];
@@ -4424,7 +4861,7 @@
   /* 제목·범례·토글 버튼을 지금 보기 방식에 맞춘다 */
   function wChartModeUI(fat) {
     var t = $("wChartTitle");
-    if (t) t.textContent = fat ? "체지방량 추이" : "공복 체중 추이";
+    if (t) t.textContent = fat ? "최근 체지방 메모" : "최근 체중 메모";
     var svg = $("weightChart");
     if (svg) svg.setAttribute("aria-label", fat ? "체지방량 추이와 추세선 그래프" : "공복 체중 추이와 추세선 그래프");
     var box = $("wChartMode");
@@ -4442,7 +4879,7 @@
 
   function wBlank() {
     return {
-      w: null, water: 0, b: "", l: "", s: "", d: "", note: "",
+      w: null, water: 0, b: "", l: "", s: "", d: "", note: "", cond: "",
       steps: null, activeKcal: null, inKcal: null, sleepMinutes: null, sleepText: "", workouts: "",
       /* 탄·단·지(g) — 하루 합계. 소수점 1자리까지, 비어 있으면 null */
       carbs: null, protein: null, fat: null,
@@ -4482,7 +4919,7 @@
       if (isFinite(n) && n > 0) out.w = Math.round(n * 100) / 100;
     }
     out.water = Math.max(0, Math.floor(Number(o.water) || 0));
-    ["b", "l", "s", "d", "note"].forEach(function (k) {
+    ["b", "l", "s", "d", "note", "cond"].forEach(function (k) {
       out[k] = typeof o[k] === "string" ? o[k] : "";
     });
     out.steps = wNumOrNull(o.steps);
@@ -4535,12 +4972,165 @@
     return wNoteOf(addDays(date, -1)).indexOf("💩") >= 0;
   }
 
+  /* ── 웜 베이지 플래너(v100) — 날짜 플래너 · 공복 메모 · 달력 · 체크리스트 ── */
+  function wWeekdayEn(d) {
+    return ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"][d.getDay()];
+  }
+  /* 단백질 목표 — 보통 53~65g, 운동한 날·운동 다음 회복일은 65~80g */
+  function wProteinGoal(date) {
+    var o = wGetDay(date), p = wGetDay(addDays(date, -1));
+    var recovery = !!(String(o.workouts || "").trim() || String(p.workouts || "").trim() ||
+      (typeof o.activeKcal === "number" && o.activeKcal >= 300) ||
+      (typeof p.activeKcal === "number" && p.activeKcal >= 300));
+    return recovery ? { lo: 65, hi: 80, recovery: true } : { lo: 53, hi: 65, recovery: false };
+  }
+  function sizeWWeightInput() {
+    var inp = $("wWeight");
+    if (!inp) return;
+    var n = (inp.value || "").length;
+    inp.style.width = Math.max(5, Math.min(8, n + 0.25)) + "ch";
+  }
+  /* 상단 날짜 플래너 — 날짜 · 걸음수 · 전일 대비 · 단백질 진행바 */
+  function renderWPlanner() {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(wCurrent)) wCurrent = todayKey();
+    var today = todayKey();
+    var d = parseYMD(wCurrent);
+    var isToday = wCurrent === today;
+    if ($("wPlanDay")) $("wPlanDay").textContent = String(d.getDate());
+    if ($("wPlanWd")) $("wPlanWd").textContent = wWeekdayEn(d);
+    if ($("wPlanYm")) $("wPlanYm").textContent = d.getFullYear() + "." + pad(d.getMonth() + 1);
+    var day = wGetDay(wCurrent);
+    if ($("wPlanSteps")) $("wPlanSteps").textContent = (typeof day.steps === "number") ? day.steps.toLocaleString("ko-KR") + " 보" : "– 보";
+    /* 전일 대비 — 이 날 측정과 바로 앞 측정의 차이 */
+    var pts = wSeries(), cur = null, prev = null;
+    pts.forEach(function (p) {
+      if (p.date <= wCurrent) { prev = cur; cur = p; }
+    });
+    var dEl = $("wPlanDelta");
+    if (dEl) {
+      if (cur && prev && cur.date === wCurrent) {
+        var dv = cur.w - prev.w;
+        dEl.textContent = fmtDelta(dv) + "kg";
+        dEl.className = "wpl-chip wpl-chip--delta " + (dv > 0 ? "up" : (dv < 0 ? "down" : "flat"));
+        dEl.hidden = false;
+      } else {
+        dEl.hidden = true;
+      }
+    }
+    /* 단백질 진행바 — 목표 상한(hi) 대비 % */
+    var g = wProteinGoal(wCurrent);
+    var pr = (typeof day.protein === "number") ? day.protein : 0;
+    var pct = Math.max(0, Math.min(100, Math.round(pr / g.hi * 100)));
+    if ($("wPlanProgLab")) $("wPlanProgLab").textContent = isToday ? "오늘의 단백질" : md(wCurrent) + " 단백질";
+    if ($("wPlanProgNow")) $("wPlanProgNow").textContent = (typeof day.protein === "number") ? wGFmt(day.protein) + "g" : "0g";
+    if ($("wPlanProgGoal")) $("wPlanProgGoal").textContent = g.lo + "~" + g.hi + "g" + (g.recovery ? " · 회복일" : "");
+    if ($("wPlanProgPct")) $("wPlanProgPct").textContent = pct + "%";
+    if ($("wBar")) $("wBar").style.width = pct + "%";
+    if ($("wBarWrap")) {
+      $("wBarWrap").setAttribute("aria-valuenow", String(pct));
+      $("wBarWrap").setAttribute("aria-label", (isToday ? "오늘" : md(wCurrent)) + " 단백질 " + pct + "%");
+    }
+  }
+  function updateWMemoNote() {
+    var nv = $("wMemoNote"), t = $("wNote");
+    if (!nv) return;
+    var nt = t ? String(t.value || "").trim() : "";
+    nv.textContent = nt || "오늘의 한 줄 메모를 적어 보세요";
+    nv.className = "wmemo-nv" + (nt ? "" : " empty");
+    nv.title = nt;
+  }
+  /* 아침 공복 메모 카드 — 최근 체지방 · 어제 공복 · 오늘 섭취 · 컨디션 태그 · 한 줄 기록 */
+  function renderWMemo() {
+    var day = wGetDay(wCurrent);
+    var today = todayKey();
+    var fat = null;
+    wDates().forEach(function (dd) {
+      if (dd > wCurrent) return;
+      var o = wGetDay(dd);
+      if (typeof o.bodyFatKg === "number" && isFinite(o.bodyFatKg) && o.bodyFatKg > 0) fat = o.bodyFatKg;
+    });
+    if ($("wMemoFat")) $("wMemoFat").textContent = (fat !== null) ? fat.toFixed(1) + " kg" : "– kg";
+    var y = wGetDay(addDays(wCurrent, -1));
+    if ($("wMemoYestLab")) $("wMemoYestLab").textContent = (wCurrent === today) ? "어제 공복" : "전날 공복";
+    if ($("wMemoYest")) $("wMemoYest").textContent = (typeof y.w === "number") ? kg(y.w) + " kg" : "– kg";
+    if ($("wMemoInLab")) $("wMemoInLab").textContent = (wCurrent === today) ? "오늘 섭취" : "그날 섭취";
+    if ($("wMemoIn")) $("wMemoIn").textContent = (typeof day.inKcal === "number") ? day.inKcal.toLocaleString("ko-KR") + " kcal" : "– kcal";
+    var tags = document.querySelectorAll("#wCondTags .wcond-tag");
+    for (var i = 0; i < tags.length; i++) tags[i].setAttribute("aria-pressed", tags[i].getAttribute("data-cond") === wCond ? "true" : "false");
+    updateWMemoNote();
+  }
+  /* 월간 달력 — 공복 기록(세이지) · 회복/운동(더스티 로즈) · 보통(오트) · 💩 다음날(주황) */
+  function renderWCalendar() {
+    var grid = $("wCalGrid");
+    if (!grid) return;
+    if (!wCalY && !wCalM) {
+      var base = parseYMD(/^\d{4}-\d{2}-\d{2}$/.test(wCurrent) ? wCurrent : todayKey());
+      wCalY = base.getFullYear(); wCalM = base.getMonth();
+    }
+    var y = wCalY, m = wCalM;
+    if ($("wCalTitle")) $("wCalTitle").textContent = y + "년 " + (m + 1) + "월";
+    var first = new Date(y, m, 1);
+    var days = new Date(y, m + 1, 0).getDate();
+    var today = todayKey();
+    var out = [];
+    for (var e = 0; e < first.getDay(); e++) out.push('<span class="wcal-cell other" aria-hidden="true"><em></em><span class="wcal-dots"></span></span>');
+    for (var d = 1; d <= days; d++) {
+      var key = y + "-" + pad(m + 1) + "-" + pad(d);
+      var o = wGetDay(key);
+      var hasW = typeof o.w === "number";
+      var hasWork = !!(String(o.workouts || "").trim()) || (typeof o.activeKcal === "number" && o.activeKcal >= 300);
+      var hasAny = hasW || hasWork || (typeof o.steps === "number") || (typeof o.inKcal === "number") ||
+        (typeof o.activeKcal === "number") || (typeof o.carbs === "number") || (typeof o.protein === "number") ||
+        (typeof o.fat === "number") || !!String(o.sleepText || "").trim() ||
+        !!(String(o.b || "").trim()) || !!(String(o.l || "").trim()) || !!(String(o.s || "").trim()) || !!(String(o.d || "").trim()) || !!String(o.note || "").trim();
+      var primary = hasW ? "#9AB09F" : (hasWork ? "#C9A19E" : (hasAny ? "#D3B88C" : ""));
+      var postPoop = wPostPoop(key);
+      var dots = '<i class="' + (primary ? "" : "faint") + '"' + (primary ? ' style="background:' + primary + '"' : '') + '></i>';
+      if (postPoop) dots += '<i style="background:#F59E0B"></i>';
+      var cls = "wcal-cell" + (key === wCurrent ? " sel" : "") + (key === today ? " today" : "") + (key > today ? " future" : "");
+      var lab = (m + 1) + "월 " + d + "일" + (hasW ? " · 공복 " + kg(o.w) + "kg" : "") + (postPoop ? " · 💩 다음날" : "");
+      out.push('<button type="button" class="' + cls + '" data-wday="' + key + '" aria-label="' + esc(lab) + '"' + (key === wCurrent ? ' aria-pressed="true"' : '') + '><em>' + d + '</em><span class="wcal-dots">' + dots + '</span></button>');
+    }
+    grid.innerHTML = out.join("");
+  }
+  function wCalMove(step) {
+    if (!wCalY && !wCalM) {
+      var b = parseYMD(/^\d{4}-\d{2}-\d{2}$/.test(wCurrent) ? wCurrent : todayKey());
+      wCalY = b.getFullYear(); wCalM = b.getMonth();
+    }
+    var dt = new Date(wCalY, wCalM + step, 1);
+    wCalY = dt.getFullYear(); wCalM = dt.getMonth();
+    renderWCalendar();
+  }
+  /* 식단 체크리스트 — 메뉴가 적힌 칸은 체크, 점심이 비어 있으면 추천 한 줄, 물 6컵이면 루틴 체크 */
+  function syncWChecklist() {
+    var ids = ["wB", "wL", "wD", "wS"];
+    var done = 0;
+    ids.forEach(function (id) {
+      var t = $(id);
+      if (!t) return;
+      var row = t.closest ? t.closest(".wck-row") : null;
+      var has = !!String(t.value || "").trim();
+      if (has) done++;
+      if (row) row.classList.toggle("done", has);
+    });
+    var l = $("wL");
+    if (l && l.closest) {
+      var lrow = l.closest(".wck-row");
+      if (lrow) lrow.classList.toggle("need", !String(l.value || "").trim());
+    }
+    if ($("wMealCount")) $("wMealCount").textContent = done + " / 4";
+    if ($("wMealTitle")) $("wMealTitle").textContent = (wCurrent === todayKey() ? "오늘" : md(wCurrent)) + " 식단 · 루틴";
+    var wrow = document.querySelector(".wck-row--routine");
+    if (wrow) wrow.classList.toggle("done", wWater >= 6);
+    if ($("wWaterRoutine")) $("wWaterRoutine").textContent = wWater + " / 6컵";
+  }
+
   function renderWSummary() {
     var today = todayKey();
     if (!W.start || !W.total) {
       $("wSumWeek").innerHTML = "–";
       $("wSumCount").textContent = "–";
-      $("wBar").style.width = "0%";
       $("wStatWeight").innerHTML = "–<small>kg</small>";
       $("wStatWeightDate").textContent = "기록 없음";
       $("wStatDelta").innerHTML = "–<small>kg</small>";
@@ -4569,8 +5159,6 @@
       }
     }
     $("wSumCount").textContent = countText;
-    $("wBar").style.width = Math.max(0, Math.min(100, pct)).toFixed(1) + "%";
-    $("wBarWrap").setAttribute("aria-valuenow", String(Math.round(pct)));
 
     var pts = wSeries();
     var latest = null;
@@ -4610,18 +5198,33 @@
   function renderWChart() {
     var svg = $("weightChart");
     var fat = wChartMode === "fat";
-    var pts = fat ? wFatSeries() : wSeries();
+    var all = fat ? wFatSeries() : wSeries();
     var today = todayKey();
     var dates = wDates();
     wChartModeUI(fat);
+    wChartRangeUI();
 
-    var rangeEnd = today;
-    if (dates.length && dates[dates.length - 1] > rangeEnd) rangeEnd = dates[dates.length - 1];
-    var rangeStart = W.start;
-    if (pts.length && pts[0].date < rangeStart) rangeStart = pts[0].date;
+    /* 최근 5회(기본) / 전체 — 최근 보기는 마지막 5개 측정만 그린다 */
+    var recent = (wChartRange !== "all");
+    var pts = (recent && all.length > 5) ? all.slice(all.length - 5) : all;
+    if (pts.length && (!wSelected || !pts.some(function (p) { return p.date === wSelected; }))) {
+      wSelected = pts[pts.length - 1].date;
+    }
+
+    var rangeEnd, rangeStart;
+    if (recent) {
+      rangeStart = pts.length ? pts[0].date : (W.start || today);
+      rangeEnd = pts.length ? pts[pts.length - 1].date : today;
+    } else {
+      rangeEnd = today;
+      if (dates.length && dates[dates.length - 1] > rangeEnd) rangeEnd = dates[dates.length - 1];
+      rangeStart = W.start;
+      if (pts.length && pts[0].date < rangeStart) rangeStart = pts[0].date;
+    }
+    if (!rangeStart) rangeStart = pts.length ? pts[0].date : today;
     if (rangeEnd < rangeStart) rangeEnd = rangeStart;
 
-    var Wd = 400, H = 200, L = 38, R = 14, T = 20, B = 26;
+    var Wd = 400, H = 200, L = recent ? 18 : 38, R = 16, T = 24, B = 28;
     var iw = Wd - L - R, ih = H - T - B;
     var span = Math.max(1, diffDays(rangeStart, rangeEnd));
 
@@ -4630,7 +5233,7 @@
     function wLbl(v) { return fat ? Number(v).toFixed(1) : kg(v); }
 
     var vals = [];
-    if (!fat) vals.push(W.startKg);
+    if (!fat && !recent) vals.push(W.startKg);
     pts.forEach(function (p) { vals.push(p.w); });
     var lo = vals.length ? Math.min.apply(null, vals) : 0;
     var hi = vals.length ? Math.max.apply(null, vals) : 1;
@@ -4639,8 +5242,7 @@
     else { var padY = (hi - lo) * 0.3; lo -= padY; hi += padY; }
     function yOf(w) { return T + ih - ((w - lo) / (hi - lo)) * ih; }
 
-    /* 추세선 = 최소제곱 선형 회귀(OLS) — 모든 측정점 (x: 시작일부터 일수, y: 공복 체중)과의
-       수직 거리 제곱합이 최소가 되는 직선 y = a + b*x. 첫 점·끝 점을 잇는 선이 아니다. */
+    /* 추세선 = 최소제곱 선형 회귀(OLS) — 보이는 측정점 전체와의 수직 거리 제곱합이 최소인 직선 */
     var tN = pts.length, tSx = 0, tSy = 0, tSxx = 0, tSxy = 0;
     for (var ti = 0; ti < tN; ti++) {
       var tx = diffDays(rangeStart, pts[ti].date);
@@ -4673,23 +5275,38 @@
     for (var t = 0; t < 4; t++) {
       var val = lo + (hi - lo) * (t / 3);
       var y = yOf(val);
-      s.push('<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (Wd - R) + '" y2="' + y.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.10" stroke-width="1"/>');
-      s.push('<text x="' + (L - 7) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9.5" fill="currentColor" fill-opacity="0.5">' + val.toFixed(dec) + '</text>');
+      s.push('<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (Wd - R) + '" y2="' + y.toFixed(1) + '" stroke="#B9AB97" stroke-opacity="0.3" stroke-width="1"/>');
+      if (!recent) {
+        s.push('<text x="' + (L - 7) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9.5" fill="#8B7E70" fill-opacity="0.85">' + val.toFixed(dec) + '</text>');
+      }
     }
-    var dayCount = diffDays(rangeStart, rangeEnd);
-    var step = Math.max(1, Math.ceil((dayCount + 1) / 5));
-    for (var d0 = 0; d0 <= dayCount; d0 += step) {
-      var ds = addDays(rangeStart, d0);
-      var x = xOf(ds);
-      s.push('<text x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="0.5">' + md(ds) + '</text>');
-    }
-    if (!fat) {
-      var ys = yOf(W.startKg);
-      s.push('<line x1="' + L + '" y1="' + ys.toFixed(1) + '" x2="' + (Wd - R) + '" y2="' + ys.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 4"/>');
+    if (recent) {
+      /* 최근 보기 — 측정일마다 날짜를 아래에 (모눈 메모 느낌) */
+      pts.forEach(function (p) {
+        s.push('<text x="' + xOf(p.date).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="9.5" font-weight="650" fill="#8B7E70">' + md(p.date) + '</text>');
+      });
+      if (pts.length === 1) {
+        s.push('<text x="' + (xOf(pts[0].date) + 8).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="start" font-size="9.5" font-weight="650" fill="#A99C8D">1회 측정</text>');
+      }
+    } else {
+      var dayCount = diffDays(rangeStart, rangeEnd);
+      var step = Math.max(1, Math.ceil((dayCount + 1) / 5));
+      for (var d0 = 0; d0 <= dayCount; d0 += step) {
+        var ds = addDays(rangeStart, d0);
+        var x = xOf(ds);
+        s.push('<text x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="9.5" fill="#8B7E70" fill-opacity="0.85">' + md(ds) + '</text>');
+      }
     }
 
+    var startIn = !fat && !!W.startKg && W.startKg >= lo && W.startKg <= hi;
+    if (startIn) {
+      var ys = yOf(W.startKg);
+      s.push('<line x1="' + L + '" y1="' + ys.toFixed(1) + '" x2="' + (Wd - R) + '" y2="' + ys.toFixed(1) + '" stroke="#B9AB97" stroke-opacity="0.8" stroke-width="1" stroke-dasharray="4 4"/>');
+    }
+    if ($("wLegStart")) $("wLegStart").style.display = startIn ? "" : "none";
+
     if (!pts.length) {
-      s.push('<text x="' + (Wd / 2) + '" y="' + (H / 2) + '" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.45">' + (fat ? "아직 체지방량 기록이 없어요" : "아직 공복 체중 기록이 없어요") + '</text>');
+      s.push('<text x="' + (Wd / 2) + '" y="' + (H / 2) + '" text-anchor="middle" font-size="11.5" fill="#8B7E70">' + (fat ? "아직 체지방량 기록이 없어요" : "아직 공복 체중 기록이 없어요") + '</text>');
       svg.innerHTML = s.join("");
       $("wChartTag").textContent = "기록 없음";
       $("wDetail").style.display = "none";
@@ -4701,28 +5318,26 @@
     var line = "M" + linePts.map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" L");
     var area = line + " L" + linePts[linePts.length - 1][0].toFixed(1) + " " + (T + ih) + " L" + linePts[0][0].toFixed(1) + " " + (T + ih) + " Z";
     s.push('<defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1">' +
-           '<stop offset="0%" stop-color="#3FA87F" stop-opacity="0.24"/>' +
-           '<stop offset="100%" stop-color="#3FA87F" stop-opacity="0"/></linearGradient></defs>');
+           '<stop offset="0%" stop-color="#D3B88C" stop-opacity="0.42"/>' +
+           '<stop offset="100%" stop-color="#D3B88C" stop-opacity="0.03"/></linearGradient></defs>');
     s.push('<path d="' + area + '" fill="url(#wg)"/>');
+    s.push('<path d="' + line + '" fill="none" stroke="#5B4736" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>');
 
-    s.push('<path d="' + line + '" fill="none" stroke="#3FA87F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>');
-
-    /* 추세선 — 회귀 직선을 첫 측정일부터 마지막 측정일까지 그린다.
-       첫 점·끝 점을 단순히 잇는 선으로 보이지 않게 파란 실선으로 얹는다. */
+    /* 추세선 — 회귀 직선을 첫 측정일부터 마지막 측정일까지 그린다(세이지색). */
     if (tN >= 2) {
       var tX0 = diffDays(rangeStart, pts[0].date), tX1 = diffDays(rangeStart, pts[tN - 1].date);
       var tY0 = Math.max(T, Math.min(T + ih, yOf(tIcpt + tSlope * tX0)));
       var tY1 = Math.max(T, Math.min(T + ih, yOf(tIcpt + tSlope * tX1)));
       s.push('<line x1="' + xOf(pts[0].date).toFixed(1) + '" y1="' + tY0.toFixed(1) +
              '" x2="' + xOf(pts[tN - 1].date).toFixed(1) + '" y2="' + tY1.toFixed(1) +
-             '" stroke="#3B6FD4" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.85"/>');
+             '" stroke="#9AB09F" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.95"/>');
     }
 
     if (wSelected) {
       for (var q = 0; q < pts.length; q++) {
         if (pts[q].date === wSelected) {
           var xg = xOf(pts[q].date);
-          s.push('<line x1="' + xg.toFixed(1) + '" y1="' + T + '" x2="' + xg.toFixed(1) + '" y2="' + (T + ih) + '" stroke="#3FA87F" stroke-opacity="0.3" stroke-width="1"/>');
+          s.push('<line x1="' + xg.toFixed(1) + '" y1="' + T + '" x2="' + xg.toFixed(1) + '" y2="' + (T + ih) + '" stroke="#B9AB97" stroke-opacity="0.6" stroke-width="1"/>');
         }
       }
     }
@@ -4736,9 +5351,9 @@
       /* 전날 💩 기록이 있는 다음날 측정점은 주황 점으로 (이모지는 얹지 않는다) — 체중 보기에서만 */
       var postPoop = !fat && wPostPoop(p.date);
       var dotR = sel ? (postPoop ? 5.4 : 5) : (postPoop ? 4.2 : 3.6);
-      s.push('<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + dotR + '" fill="' + (postPoop ? "#F59E0B" : "#ffffff") + '" stroke="' + (postPoop ? "#D97706" : "#3FA87F") + '" stroke-width="2.2"/>');
+      s.push('<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + dotR + '" fill="' + (postPoop ? "#F59E0B" : (sel ? "#5B4736" : "#FCFBF7")) + '" stroke="' + (postPoop ? "#D97706" : "#5B4736") + '" stroke-width="2.2"/>');
       if (!manyPts || sel || pi === 0 || pi === pts.length - 1) {
-        s.push('<text x="' + px.toFixed(1) + '" y="' + (above ? py - 9 : py + 16).toFixed(1) + '" text-anchor="middle" font-size="' + (sel ? 11 : 9.5) + '" font-weight="700" fill="currentColor">' + wLbl(p.w) + '</text>');
+        s.push('<text x="' + px.toFixed(1) + '" y="' + (above ? py - 9 : py + 16).toFixed(1) + '" text-anchor="middle" font-size="' + (sel ? 11 : 10) + '" font-weight="' + (sel ? "800" : "700") + '" fill="#463628">' + wLbl(p.w) + '</text>');
       }
       s.push('<circle class="wpt" data-d="' + p.date + '" cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="15" fill="transparent" style="cursor:pointer"/>');
     });
@@ -4752,10 +5367,7 @@
         renderWDetail();
       });
     }
-    $("wChartTag").textContent = pts.length + "회 측정";
-    if (!wSelected || !pts.some(function (p) { return p.date === wSelected; })) {
-      wSelected = pts[pts.length - 1].date;
-    }
+    $("wChartTag").textContent = recent ? ("최근 " + pts.length + "회") : (pts.length + "회 측정");
   }
 
   function renderWDetail() {
@@ -4857,6 +5469,7 @@
     var out = [];
     for (var i = 0; i < n; i++) out.push('<i class="' + (i < wWater ? "on" : "") + '"></i>');
     $("wWaterDots").innerHTML = out.join("");
+    syncWChecklist();
   }
 
   /* 입력한 값으로 하루 섭취−활동을 바로 계산해 보여준다 */
@@ -4900,6 +5513,8 @@
     $("wS").value = d.s || "";
     $("wD").value = d.d || "";
     $("wNote").value = d.note || "";
+    wCond = d.cond || "";
+    sizeWWeightInput();
     ["wB", "wL", "wS", "wD", "wNote"].forEach(function (id) { autoGrow($(id)); });
     renderWWater();
     renderWKcalBar();
@@ -4959,7 +5574,7 @@
       w: w, water: wWater,
       b: $("wB").value.trim(), l: $("wL").value.trim(),
       s: $("wS").value.trim(), d: $("wD").value.trim(),
-      note: $("wNote").value.trim(),
+      note: $("wNote").value.trim(), cond: wCond || "",
       steps: steps, activeKcal: kcal, inKcal: inKcal, sleepMinutes: sleepMinutes,
       carbs: carbs, protein: protein, fat: macroFat,
       sleepText: sleepText, workouts: workouts,
@@ -4981,9 +5596,13 @@
     $("wFat").value = (typeof o.fat === "number") ? String(o.fat) : "";
     wDirty = false;
     renderWSummary();
+    renderWPlanner();
     renderWChart();
     renderWDetail();
     renderWHealthTable();
+    renderWCalendar();
+    renderWMemo();
+    syncWChecklist();
     renderWKcalBar();
     $("wDayTag").textContent = wDayTag();
     if (!silent) toast("저장했어요 · " + md(wCurrent));
@@ -4994,7 +5613,14 @@
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
     if (wDirty && wCurrent !== date) saveWDay(true);
     wCurrent = date;
+    /* 달력은 고른 날짜의 달을 보여 준다 */
+    var sd = parseYMD(date);
+    wCalY = sd.getFullYear(); wCalM = sd.getMonth();
     fillWForm();
+    renderWPlanner();
+    renderWMemo();
+    renderWCalendar();
+    syncWChecklist();
   }
 
   /* ══════════════════════════════════════════════════════════
@@ -5776,10 +6402,14 @@
     renderDLToday();
 
     renderWSummary();
+    renderWPlanner();
     renderWChart();
     renderWDetail();
     renderWHealthTable();
+    renderWCalendar();
     if (!isRemote || !wDirty) fillWForm();
+    renderWMemo();
+    syncWChecklist();
 
     renderCStats();
     if (!isRemote || !inFocus("#cBenList")) renderCBen();
@@ -5845,6 +6475,14 @@
         wmbtns[wmi].addEventListener("click", function () { wSetChartMode(this.getAttribute("data-wmode")); });
       }
     }
+    /* 그래프 기간 — 최근 5회 / 전체 */
+    var wrbox = $("wChartRange");
+    if (wrbox) {
+      var wrbtns = wrbox.querySelectorAll("[data-wrange]");
+      for (var wri = 0; wri < wrbtns.length; wri++) {
+        wrbtns[wri].addEventListener("click", function () { wSetChartRange(this.getAttribute("data-wrange")); });
+      }
+    }
     $("wDate").addEventListener("change", function () {
       if (/^\d{4}-\d{2}-\d{2}$/.test(this.value)) wSelectDate(this.value);
     });
@@ -5852,13 +6490,48 @@
     $("wNextDay").addEventListener("click", function () { wSelectDate(addDays(wCurrent, 1)); });
     $("wToday").addEventListener("click", function () { wSelectDate(todayKey()); });
 
-    $("wWeight").addEventListener("input", function () { wDirty = true; });
+    $("wWeight").addEventListener("input", function () { wDirty = true; sizeWWeightInput(); });
     ["wSteps", "wKcal", "wInKcal", "wCarbs", "wProtein", "wFat", "wSleepText", "wWorkouts"].forEach(function (id) {
       $(id).addEventListener("input", function () { wDirty = true; renderWKcalBar(); });
     });
     ["wB", "wL", "wS", "wD", "wNote"].forEach(function (id) {
-      $(id).addEventListener("input", function () { wDirty = true; autoGrow(this); });
+      $(id).addEventListener("input", function () {
+        wDirty = true; autoGrow(this);
+        if (id === "wNote") updateWMemoNote();
+        syncWChecklist();
+      });
     });
+
+    /* 월간 달력 — 날짜를 누르면 그 날 기록으로 이동, ‹ › 로 달 이동 */
+    var cgrid = $("wCalGrid");
+    if (cgrid) cgrid.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("[data-wday]") : null;
+      if (!b) return;
+      wSelectDate(b.getAttribute("data-wday"));
+    });
+    if ($("wCalPrev")) $("wCalPrev").addEventListener("click", function () { wCalMove(-1); });
+    if ($("wCalNext")) $("wCalNext").addEventListener("click", function () { wCalMove(1); });
+
+    /* 컨디션 점 태그 — 하나만 켜지고 다시 누르면 꺼짐(선택값은 그날 기록에 저장) */
+    var condBox = $("wCondTags");
+    if (condBox) condBox.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("[data-cond]") : null;
+      if (!b) return;
+      var v = b.getAttribute("data-cond");
+      wCond = (wCond === v) ? "" : v;
+      renderWMemo();
+      if (saveWDay(true)) toast(wCond ? "컨디션 · " + wCond : "컨디션 지웠어요");
+    });
+
+    /* 한 줄 기록(메모) 미리보기·식단 메모 버튼 → 기록 카드의 메모 칸으로 */
+    function focusWNote() {
+      var t = $("wNote");
+      if (!t) return;
+      try { t.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (err) {}
+      t.focus();
+    }
+    if ($("wMemoNoteBtn")) $("wMemoNoteBtn").addEventListener("click", focusWNote);
+    if ($("wAddMealMemo")) $("wAddMealMemo").addEventListener("click", focusWNote);
 
     $("wWaterPlus").addEventListener("click", function () {
       wWater = Math.min(20, wWater + 1);
