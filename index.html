@@ -1327,6 +1327,7 @@
   #panel-weight .detail .d-w{color:#3B2F25}
   #panel-weight .detail .d-health{color:#5B4736}
   #panel-weight .detail .d-health .wmacro .mp{background:#EFE7DA}
+  #panel-weight .detail .btn--ghost{white-space:nowrap; flex:none}
   #panel-weight .btn--ghost{background:#F8F4EC; border:1px solid #E2D8C8; box-shadow:none; color:#463628}
   #panel-weight .btn--ghost:hover{background:#F1EADC; border-color:#D2C4B0}
 
@@ -1358,6 +1359,11 @@
   #panel-weight #wHealthTable .hm-macro .mp{color:#5B4736}
   #panel-weight #wHealthTable tr.today td{background:#F1EADD}
   #panel-weight #wHealthTable tr.today td:first-child{color:#5B4736}
+  @media (min-width:641px){
+    #wHealthTable th:first-child, #wHealthTable td:first-child{width:64px}
+    #wHealthTable th:nth-child(2), #wHealthTable td:nth-child(2){width:210px}
+    #wHealthTable th:nth-child(3), #wHealthTable td:nth-child(3){width:120px}
+  }
   #panel-weight .wexcl > summary{list-style:none; cursor:pointer; margin-bottom:0; justify-content:flex-start}
   #panel-weight .wexcl > summary .wp-hmeta{margin-left:auto}
   #panel-weight .wexcl > summary::-webkit-details-marker{display:none}
