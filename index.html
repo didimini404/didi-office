@@ -592,7 +592,7 @@
   .wtrend__d.up{color:var(--rose)}
   #panel-weight svg#weightChart{margin:1px auto 0}
   .legend i.tline{background:#3B6FD4; opacity:.75; height:3px; border-radius:2px}
-  .legend i.poop{width:9px; height:9px; border-radius:50%; background:#F59E0B; box-shadow:inset 0 0 0 1.5px #D97706; margin-right:5px}
+  .legend i.poop{width:9px; height:9px; border-radius:50%; background:#4E8A5C; box-shadow:inset 0 0 0 1.5px #3B6E49; margin-right:5px}
   .legend b{font-weight:750; color:var(--ink2); font-variant-numeric:tabular-nums}
   #panel-weight .legend{margin-top:5px; gap:9px; font-size:10px}
   #panel-weight .detail{margin-top:7px; padding-top:7px; gap:8px}
@@ -1321,7 +1321,7 @@
   #panel-weight svg#weightChart{max-width:640px; margin:2px auto 0; color:#8B7E70}
   #panel-weight .legend{margin-top:5px; gap:9px; font-size:10px; color:#8B7E70}
   #panel-weight .legend i{background:#5B4736; height:2px}
-  #panel-weight .legend i.poop{background:#F59E0B; box-shadow:inset 0 0 0 1.5px #D97706}
+  #panel-weight .legend i.poop{background:#4E8A5C; box-shadow:inset 0 0 0 1.5px #3B6E49}
   #panel-weight .legend i.tline{background:#9AB09F; height:3px; opacity:1}
   #panel-weight .legend i.dash{border-top:2px dashed #B9AB97; background:none; height:0}
   #panel-weight .legend b{color:#5B4C3F}
@@ -1782,7 +1782,7 @@
             <span><i style="background:#C9A19E" aria-hidden="true"></i>회복/운동</span>
             <span>🔥 격한 운동</span>
             <span>🍔 과식</span>
-            <span><i style="background:#F59E0B" aria-hidden="true"></i>배변 다음날</span>
+            <span><i style="background:#4E8A5C" aria-hidden="true"></i>배변 다음날</span>
           </div>
         </div>
       </div>
@@ -4919,7 +4919,7 @@
   function wDispNote(s) {
     return String(s || "").replace(/💩/g, "배변");
   }
-  /* 전날(prev) 메모에 배변 기록(💩 또는 '배변')이 있으면 그다음 날 체중 점을 주황색으로 그린다 */
+  /* 전날(prev) 메모에 배변 기록(💩 또는 '배변')이 있으면 그다음 날 체중 점을 초록(#4E8A5C)으로 그린다 */
   function wPostPoop(date) {
     var n = wNoteOf(addDays(date, -1));
     return n.indexOf("💩") >= 0 || n.indexOf("배변") >= 0;
@@ -5020,7 +5020,7 @@
     for (var i = 0; i < tags.length; i++) tags[i].setAttribute("aria-pressed", tags[i].getAttribute("data-cond") === wCond ? "true" : "false");
     updateWMemoNote();
   }
-  /* 월간 달력 — 공복 기록(세이지) · 회복/운동(더스티 로즈) · 보통(오트) + 🔥 격한 운동 · 🍔 과식 아이콘 · 배변 다음날 주황점 */
+  /* 월간 달력 — 공복 기록(세이지) · 회복/운동(더스티 로즈) · 보통(오트) + 🔥 격한 운동 · 🍔 과식 아이콘 · 배변 다음날 선명한 초록 점(#4E8A5C) */
   function renderWCalendar() {
     var grid = $("wCalGrid");
     if (!grid) return;
@@ -5048,7 +5048,7 @@
       var postPoop = wPostPoop(key);
       var ics = wDayIcons(key);
       var dots = '<i class="' + (primary ? "" : "faint") + '"' + (primary ? ' style="background:' + primary + '"' : '') + '></i>' +
-        (postPoop ? '<i style="background:#F59E0B"></i>' : "") +
+        (postPoop ? '<i style="background:#4E8A5C"></i>' : "") +
         ics.map(function (ic) { return '<span class="wcal-ic">' + ic + "</span>"; }).join("");
       var cls = "wcal-cell" + (key === wCurrent ? " sel" : "") + (key === today ? " today" : "") + (key > today ? " future" : "");
       var labBits = [];
@@ -5311,11 +5311,11 @@
       var px = xOf(p.date), py = yOf(p.w);
       var sel = p.date === wCurrent;
       var above = py > T + 26;
-      /* 전날 배변 기록이 있는 다음날 측정점은 주황 점으로 — 체중 보기에서만 */
+      /* 전날 배변 기록이 있는 다음날 측정점은 초록 점(#4E8A5C)으로 — 체중 보기에서만 */
       var postPoop = !fat && wPostPoop(p.date);
       var dotR = sel ? (postPoop ? 5.4 : 5.2) : (postPoop ? 4.2 : 3.6);
       if (sel) s.push('<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="8.8" fill="none" stroke="#5B4736" stroke-width="1.8" stroke-opacity="0.6"/>');
-      s.push('<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + dotR + '" fill="' + (postPoop ? "#F59E0B" : (sel ? "#5B4736" : "#FCFBF7")) + '" stroke="' + (postPoop ? "#D97706" : "#5B4736") + '" stroke-width="2.2"/>');
+      s.push('<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + dotR + '" fill="' + (postPoop ? "#4E8A5C" : (sel ? "#5B4736" : "#FCFBF7")) + '" stroke="' + (postPoop ? "#3B6E49" : "#5B4736") + '" stroke-width="2.2"/>');
       var nearSel = selX !== null && !sel && Math.abs(px - selX) < 30;
       if (!manyPts || sel || ((pi === 0 || pi === pts.length - 1) && !nearSel)) {
         s.push('<text x="' + px.toFixed(1) + '" y="' + (above ? py - 9 : py + 16).toFixed(1) + '" text-anchor="middle" font-size="' + (sel ? 11 : 10) + '" font-weight="' + (sel ? "800" : "700") + '" fill="#463628">' + wLbl(p.w) + '</text>');
