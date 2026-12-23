@@ -1595,7 +1595,7 @@
           <span id="wLegStart"><i class="dash"></i>시작 <b id="wStartLeg">–</b></span>
         </div>
         <div class="legend wilegend" id="wIconLegend" aria-label="아이콘 범례">
-          <span title="활동 500kcal 이상 또는 10,000보 이상인 날">🔥 격한 운동·1만보↑</span>
+          <span title="활동 500kcal 이상 또는 12,000보 이상인 날">🔥 격한 운동·1.2만보↑</span>
           <span title="섭취 1,800kcal 이상인 날">🍔 과식 1,800kcal↑</span>
         </div>
         <div class="detail" id="wDetail">
@@ -1780,7 +1780,7 @@
             <span><i style="background:#9AB09F" aria-hidden="true"></i>공복 기록</span>
             <span><i style="background:#D3B88C" aria-hidden="true"></i>보통</span>
             <span><i style="background:#C9A19E" aria-hidden="true"></i>회복/운동</span>
-            <span>🔥 격한 운동·1만보↑</span>
+            <span>🔥 격한 운동·1.2만보↑</span>
             <span>🍔 과식</span>
             <span><i style="background:#4E8A5C" aria-hidden="true"></i>배변 다음날</span>
           </div>
@@ -4924,11 +4924,11 @@
     var n = wNoteOf(addDays(date, -1));
     return n.indexOf("💩") >= 0 || n.indexOf("배변") >= 0;
   }
-  /* 날짜 아이콘 규칙 — 🔥 격한 운동(활동 500kcal↑ 또는 10,000보↑: 걷기·골프 같은 가벼운 workouts 텍스트는 보지 않는다) · 🍔 과식(섭취 1,800kcal↑). 배변 다음날은 아이콘 없이 초록 점으로만 표시(v102~) */
+  /* 날짜 아이콘 규칙 — 🔥 격한 운동(활동 500kcal↑ 또는 12,000보↑: 걷기·골프 같은 가벼운 workouts 텍스트는 보지 않는다) · 🍔 과식(섭취 1,800kcal↑). 배변 다음날은 아이콘 없이 초록 점으로만 표시(v102~) */
   function wDayIcons(date) {
     var o = wGetDay(date);
     var out = [];
-    if ((typeof o.activeKcal === "number" && o.activeKcal >= 500) || (typeof o.steps === "number" && o.steps >= 10000)) out.push("🔥");
+    if ((typeof o.activeKcal === "number" && o.activeKcal >= 500) || (typeof o.steps === "number" && o.steps >= 12000)) out.push("🔥");
     if (typeof o.inKcal === "number" && o.inKcal >= 1800) out.push("🍔");
     return out;
   }
@@ -5053,7 +5053,7 @@
       var cls = "wcal-cell" + (key === wCurrent ? " sel" : "") + (key === today ? " today" : "") + (key > today ? " future" : "");
       var labBits = [];
       if (hasW) labBits.push("공복 " + kg(o.w) + "kg");
-      if (ics.indexOf("🔥") >= 0) labBits.push("🔥 격한 운동·1만보↑");
+      if (ics.indexOf("🔥") >= 0) labBits.push("🔥 격한 운동·1.2만보↑");
       if (ics.indexOf("🍔") >= 0) labBits.push("🍔 과식");
       if (postPoop) labBits.push("배변 다음날");
       var lab = (m + 1) + "월 " + d + "일" + (labBits.length ? " · " + labBits.join(" · ") : "");
