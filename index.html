@@ -5300,6 +5300,7 @@
 
     /* 점이 많으면 숫자는 처음·마지막·선택한 점만 (겹침 방지) — 누르면 아래에 값이 떠요 */
     var manyPts = pts.length > 7;
+    var selX = selIn ? xOf(wCurrent) : null;
     pts.forEach(function (p, pi) {
       var px = xOf(p.date), py = yOf(p.w);
       var sel = p.date === wCurrent;
@@ -5309,7 +5310,8 @@
       var dotR = sel ? (postPoop ? 5.4 : 5.2) : (postPoop ? 4.2 : 3.6);
       if (sel) s.push('<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="8.8" fill="none" stroke="#5B4736" stroke-width="1.8" stroke-opacity="0.6"/>');
       s.push('<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + dotR + '" fill="' + (postPoop ? "#F59E0B" : (sel ? "#5B4736" : "#FCFBF7")) + '" stroke="' + (postPoop ? "#D97706" : "#5B4736") + '" stroke-width="2.2"/>');
-      if (!manyPts || sel || pi === 0 || pi === pts.length - 1) {
+      var nearSel = selX !== null && !sel && Math.abs(px - selX) < 30;
+      if (!manyPts || sel || ((pi === 0 || pi === pts.length - 1) && !nearSel)) {
         s.push('<text x="' + px.toFixed(1) + '" y="' + (above ? py - 9 : py + 16).toFixed(1) + '" text-anchor="middle" font-size="' + (sel ? 11 : 10) + '" font-weight="' + (sel ? "800" : "700") + '" fill="#463628">' + wLbl(p.w) + '</text>');
       }
       s.push('<circle class="wpt" data-d="' + p.date + '" cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="13" fill="transparent" style="cursor:pointer"/>');
