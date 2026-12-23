@@ -1596,7 +1596,7 @@
         </div>
         <div class="legend wilegend" id="wIconLegend" aria-label="아이콘 범례">
           <span title="활동 500kcal 이상 또는 12,000보 이상인 날">🔥 격한 운동·1.2만보↑</span>
-          <span title="섭취 1,800kcal 이상인 날">🍔 과식 1,800kcal↑</span>
+          <span title="섭취 2,000kcal 이상인 날">🍔 많이 먹은 날 2,000kcal↑</span>
         </div>
         <div class="detail" id="wDetail">
           <div class="d-main">
@@ -1781,7 +1781,7 @@
             <span><i style="background:#D3B88C" aria-hidden="true"></i>보통</span>
             <span><i style="background:#C9A19E" aria-hidden="true"></i>회복/운동</span>
             <span>🔥 격한 운동·1.2만보↑</span>
-            <span>🍔 과식</span>
+            <span>🍔 많이 먹은 날 2,000kcal↑</span>
             <span><i style="background:transparent; border:2px solid #4E8A5C; box-sizing:border-box" aria-hidden="true"></i>배변 다음날</span>
           </div>
         </div>
@@ -4924,12 +4924,12 @@
     var n = wNoteOf(addDays(date, -1));
     return n.indexOf("💩") >= 0 || n.indexOf("배변") >= 0;
   }
-  /* 날짜 아이콘 규칙 — 🔥 격한 운동(활동 500kcal↑ 또는 12,000보↑: 걷기·골프 같은 가벼운 workouts 텍스트는 보지 않는다) · 🍔 과식(섭취 1,800kcal↑). 배변 다음날은 아이콘 없이 초록 점으로만 표시(v102~) */
+  /* 날짜 아이콘 규칙 — 🔥 격한 운동(활동 500kcal↑ 또는 12,000보↑: 걷기·골프 같은 가벼운 workouts 텍스트는 보지 않는다) · 🍔 많이 먹은 날(섭취 2,000kcal↑). 배변 다음날은 아이콘 없이 속 빈 초록 링으로만 표시(v102~) */
   function wDayIcons(date) {
     var o = wGetDay(date);
     var out = [];
     if ((typeof o.activeKcal === "number" && o.activeKcal >= 500) || (typeof o.steps === "number" && o.steps >= 12000)) out.push("🔥");
-    if (typeof o.inKcal === "number" && o.inKcal >= 1800) out.push("🍔");
+    if (typeof o.inKcal === "number" && o.inKcal >= 2000) out.push("🍔");
     return out;
   }
 
@@ -5020,7 +5020,7 @@
     for (var i = 0; i < tags.length; i++) tags[i].setAttribute("aria-pressed", tags[i].getAttribute("data-cond") === wCond ? "true" : "false");
     updateWMemoNote();
   }
-  /* 월간 달력 — 공복 기록(세이지) · 회복/운동(더스티 로즈) · 보통(오트) + 🔥 격한 운동 · 🍔 과식 아이콘 · 배변 다음날 속 빈 초록 링(#4E8A5C) */
+  /* 월간 달력 — 공복 기록(세이지) · 회복/운동(더스티 로즈) · 보통(오트) + 🔥 격한 운동 · 🍔 많이 먹은 날 아이콘 · 배변 다음날 속 빈 초록 링(#4E8A5C) */
   function renderWCalendar() {
     var grid = $("wCalGrid");
     if (!grid) return;
@@ -5054,7 +5054,7 @@
       var labBits = [];
       if (hasW) labBits.push("공복 " + kg(o.w) + "kg");
       if (ics.indexOf("🔥") >= 0) labBits.push("🔥 격한 운동·1.2만보↑");
-      if (ics.indexOf("🍔") >= 0) labBits.push("🍔 과식");
+      if (ics.indexOf("🍔") >= 0) labBits.push("🍔 많이 먹은 날 2,000kcal↑");
       if (postPoop) labBits.push("배변 다음날");
       var lab = (m + 1) + "월 " + d + "일" + (labBits.length ? " · " + labBits.join(" · ") : "");
       out.push('<button type="button" class="' + cls + '" data-wday="' + key + '" aria-label="' + esc(lab) + '"' + (key === wCurrent ? ' aria-pressed="true"' : '') + '><em>' + d + '</em><span class="wcal-dots">' + dots + '</span></button>');
