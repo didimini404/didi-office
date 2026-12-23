@@ -1590,14 +1590,13 @@
         <svg id="weightChart" viewBox="0 0 400 214" role="img" aria-label="공복 체중 추이와 추세선 그래프"></svg>
         <div class="legend">
           <span id="wLegW"><i></i><span id="wLegWLab">공복 체중</span></span>
-          <span id="wLegPoop"><i class="poop"></i>전날 💩 다음날</span>
+          <span id="wLegPoop"><i class="poop"></i>전날 배변 다음날</span>
           <span id="wTrendLeg"><i class="tline"></i>추세선</span>
           <span id="wLegStart"><i class="dash"></i>시작 <b id="wStartLeg">–</b></span>
         </div>
         <div class="legend wilegend" id="wIconLegend" aria-label="아이콘 범례">
-          <span title="활동 500kcal 이상 또는 운동 기록이 있는 날">🔥 격한 운동 500kcal↑</span>
+          <span title="활동 500kcal 이상인 날">🔥 격한 운동 500kcal↑</span>
           <span title="섭취 1,800kcal 이상인 날">🍔 과식 1,800kcal↑</span>
-          <span title="전날 메모에 💩 배변 기록이 있는 날">💩 배변 다음날</span>
         </div>
         <div class="detail" id="wDetail">
           <div class="d-main">
@@ -1687,7 +1686,7 @@
         </div>
         <label class="wmemo-note" for="wNote">
           <span class="wmemo-nk">한 줄 기록</span>
-          <textarea id="wNote" rows="1" data-minh="20" placeholder="오늘의 한 줄 메모를 적어 보세요 (예: 💩 6:25)" aria-label="한 줄 기록"></textarea>
+          <textarea id="wNote" rows="1" data-minh="20" placeholder="오늘의 한 줄 메모를 적어 보세요 (예: 배변 6:25)" aria-label="한 줄 기록"></textarea>
         </label>
       </div>
 
@@ -1783,7 +1782,7 @@
             <span><i style="background:#C9A19E" aria-hidden="true"></i>회복/운동</span>
             <span>🔥 격한 운동</span>
             <span>🍔 과식</span>
-            <span>💩 배변 다음날</span>
+            <span><i style="background:#F59E0B" aria-hidden="true"></i>배변 다음날</span>
           </div>
         </div>
       </div>
@@ -4772,6 +4771,7 @@
   var wCurrent = todayKey();
   var wWater = 0;
   var wDirty = false;
+  var wNoteRaw = ""; /* DB 원문 메모(💩 포함) — 화면에는 '배변'으로 바꿔 보여 주고, 저장할 때 원문을 지킨다 */
   /* 선택한 날짜는 wCurrent 하나만 쓴다 — 그래프 점·달력 칸·식단·루틴·메모가 모두 이 날짜를 따라간다 */
   /* 그래프 보기 — "weight" = 공복 체중(kg) · "fat" = 체지방량(kg, didi-steps가 넣은 값) */
   var wChartMode = "weight";
@@ -4915,17 +4915,21 @@
     if (!n && Object.prototype.hasOwnProperty.call(WD, date)) n = wNorm(WD[date]).note || "";
     return n;
   }
-  /* 전날(prev) 메모에 💩 기록이 있으면 그다음 날 체중 점을 주황색으로 그린다 */
-  function wPostPoop(date) {
-    return wNoteOf(addDays(date, -1)).indexOf("💩") >= 0;
+  /* 화면 표시용 메모 — DB 원문(💩 포함)은 그대로 두고, 화면에 보여 줄 때만 '배변'으로 바꾼다 */
+  function wDispNote(s) {
+    return String(s || "").replace(/💩/g, "배변");
   }
-  /* 날짜 아이콘 규칙 — 🔥 격한 운동(활동 500kcal↑ 또는 운동 기록) · 🍔 과식(섭취 1,800kcal↑) · 💩 배변 다음날(기존 주황점 규칙 그대로) */
+  /* 전날(prev) 메모에 배변 기록(💩 또는 '배변')이 있으면 그다음 날 체중 점을 주황색으로 그린다 */
+  function wPostPoop(date) {
+    var n = wNoteOf(addDays(date, -1));
+    return n.indexOf("💩") >= 0 || n.indexOf("배변") >= 0;
+  }
+  /* 날짜 아이콘 규칙 — 🔥 격한 운동(활동 500kcal↑만: 걷기·골프 같은 가벼운 workouts 텍스트는 제외) · 🍔 과식(섭취 1,800kcal↑). 배변 다음날은 아이콘 없이 주황점으로만 표시(v102) */
   function wDayIcons(date) {
     var o = wGetDay(date);
     var out = [];
-    if ((typeof o.activeKcal === "number" && o.activeKcal >= 500) || !!String(o.workouts || "").trim()) out.push("🔥");
+    if (typeof o.activeKcal === "number" && o.activeKcal >= 500) out.push("🔥");
     if (typeof o.inKcal === "number" && o.inKcal >= 1800) out.push("🍔");
-    if (wPostPoop(date)) out.push("💩");
     return out;
   }
 
@@ -5016,7 +5020,7 @@
     for (var i = 0; i < tags.length; i++) tags[i].setAttribute("aria-pressed", tags[i].getAttribute("data-cond") === wCond ? "true" : "false");
     updateWMemoNote();
   }
-  /* 월간 달력 — 공복 기록(세이지) · 회복/운동(더스티 로즈) · 보통(오트) + 🔥 격한 운동 · 🍔 과식 · 💩 배변 다음날 아이콘 */
+  /* 월간 달력 — 공복 기록(세이지) · 회복/운동(더스티 로즈) · 보통(오트) + 🔥 격한 운동 · 🍔 과식 아이콘 · 배변 다음날 주황점 */
   function renderWCalendar() {
     var grid = $("wCalGrid");
     if (!grid) return;
@@ -5041,15 +5045,17 @@
         (typeof o.fat === "number") || !!String(o.sleepText || "").trim() ||
         !!(String(o.b || "").trim()) || !!(String(o.l || "").trim()) || !!(String(o.s || "").trim()) || !!(String(o.d || "").trim()) || !!String(o.note || "").trim();
       var primary = hasW ? "#9AB09F" : (hasWork ? "#C9A19E" : (hasAny ? "#D3B88C" : ""));
+      var postPoop = wPostPoop(key);
       var ics = wDayIcons(key);
       var dots = '<i class="' + (primary ? "" : "faint") + '"' + (primary ? ' style="background:' + primary + '"' : '') + '></i>' +
+        (postPoop ? '<i style="background:#F59E0B"></i>' : "") +
         ics.map(function (ic) { return '<span class="wcal-ic">' + ic + "</span>"; }).join("");
       var cls = "wcal-cell" + (key === wCurrent ? " sel" : "") + (key === today ? " today" : "") + (key > today ? " future" : "");
       var labBits = [];
       if (hasW) labBits.push("공복 " + kg(o.w) + "kg");
       if (ics.indexOf("🔥") >= 0) labBits.push("🔥 격한 운동");
       if (ics.indexOf("🍔") >= 0) labBits.push("🍔 과식");
-      if (ics.indexOf("💩") >= 0) labBits.push("💩 다음날");
+      if (postPoop) labBits.push("배변 다음날");
       var lab = (m + 1) + "월 " + d + "일" + (labBits.length ? " · " + labBits.join(" · ") : "");
       out.push('<button type="button" class="' + cls + '" data-wday="' + key + '" aria-label="' + esc(lab) + '"' + (key === wCurrent ? ' aria-pressed="true"' : '') + '><em>' + d + '</em><span class="wcal-dots">' + dots + '</span></button>');
     }
@@ -5305,7 +5311,7 @@
       var px = xOf(p.date), py = yOf(p.w);
       var sel = p.date === wCurrent;
       var above = py > T + 26;
-      /* 전날 💩 기록이 있는 다음날 측정점은 주황 점으로 — 체중 보기에서만 */
+      /* 전날 배변 기록이 있는 다음날 측정점은 주황 점으로 — 체중 보기에서만 */
       var postPoop = !fat && wPostPoop(p.date);
       var dotR = sel ? (postPoop ? 5.4 : 5.2) : (postPoop ? 4.2 : 3.6);
       if (sel) s.push('<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="8.8" fill="none" stroke="#5B4736" stroke-width="1.8" stroke-opacity="0.6"/>');
@@ -5317,7 +5323,7 @@
       s.push('<circle class="wpt" data-d="' + p.date + '" cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="13" fill="transparent" style="cursor:pointer"/>');
     });
 
-    /* 날짜 아이콘 배지(🔥 🍔 💩) — 측정점이 없는 날(예: 12/20 🔥)도 선 위 자리에 세로로 쌓아 옆 날짜와 겹치지 않게 */
+    /* 날짜 아이콘 배지(🔥 🍔) — 측정점이 없는 날(예: 12/20 🔥)도 선 위 자리에 세로로 쌓아 옆 날짜와 겹치지 않게 */
     var dayCount2 = diffDays(rangeStart, rangeEnd);
     for (var di = 0; di <= dayCount2; di++) {
       var dd = addDays(rangeStart, di);
@@ -5398,7 +5404,8 @@
       wEl.textContent = "공복 기록 없음";
       dl.textContent = "";
     }
-    $("wDNote").textContent = o.note || "메모 없음";
+    var dnote = wDispNote(o.note);
+    $("wDNote").textContent = dnote || "메모 없음";
     var bits = [];
     /* 탄·단·지 — 줄 끝에서 잘리지 않게 맨 앞에 둔다. 단백질은 칩처럼 강조 */
     var mb = [];
@@ -5518,7 +5525,8 @@
     $("wL").value = d.l || "";
     $("wS").value = d.s || "";
     $("wD").value = d.d || "";
-    $("wNote").value = d.note || "";
+    wNoteRaw = d.note || "";
+    $("wNote").value = wDispNote(wNoteRaw);
     wCond = d.cond || "";
     sizeWWeightInput();
     ["wB", "wL", "wS", "wD", "wNote"].forEach(function (id) { autoGrow($(id)); });
@@ -5568,7 +5576,12 @@
       w: w, water: wWater,
       b: $("wB").value.trim(), l: $("wL").value.trim(),
       s: $("wS").value.trim(), d: $("wD").value.trim(),
-      note: $("wNote").value.trim(), cond: wCond || "",
+      note: (function () {
+        var shown = $("wNote").value.trim();
+        /* 화면에 '배변'으로 바꿔 보여 준 원문을 그대로 두었으면 DB 원문(💩 포함)을 유지한다 */
+        if (wNoteRaw && shown === wDispNote(wNoteRaw).trim()) return wNoteRaw;
+        return shown;
+      })(), cond: wCond || "",
       /* 걸음·활동 칼로리·섭취 칼로리·수면·운동은 didi-steps가 채운 값을 그대로 둔다 */
       steps: prev.steps, activeKcal: prev.activeKcal, inKcal: prev.inKcal, sleepMinutes: prev.sleepMinutes,
       carbs: carbs, protein: protein, fat: macroFat,
@@ -5583,6 +5596,7 @@
     if (!o) { toast("체중은 숫자로 적어 주세요 (예: 52.3)"); return false; }
     if (o.err) { toast(o.err); return false; }
     store("weight/" + wCurrent, o);
+    wNoteRaw = o.note || "";
     $("wWeight").value = (typeof o.w === "number") ? String(o.w) : "";
     $("wCarbs").value = (typeof o.carbs === "number") ? String(o.carbs) : "";
     $("wProtein").value = (typeof o.protein === "number") ? String(o.protein) : "";
